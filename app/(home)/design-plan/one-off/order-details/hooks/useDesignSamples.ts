@@ -1,0 +1,38 @@
+import { Favourite } from "@/lib/interfaces";
+import { getDesignAssets } from "@/services/Contentful";
+import Designs from "@/services/Designs";
+import { useEffect, useState } from "react";
+
+interface Data{
+    [key:string]:any
+}
+
+interface DesignSamples{
+    basic:Favourite[],
+    standard:Favourite[],
+    premium:Favourite[]
+}
+
+export default function useDesignSamples(){
+    const [loading,setLoading] = useState(true);
+    const [designSamples,setDesignSamples] = useState<DesignSamples>({
+        basic: [],
+        standard: [],
+        premium:[]
+    })
+    useEffect(()=>{
+        async function getDesignSamples(){
+            const res = await Designs.getDesignSamples()
+            if(res.status === "success"){
+                const basic:Favourite[] = res.designSamples.filter((sample:Favourite)=>sample.designPackage === "basic")
+                const standard:Favourite[] = res.designSamples.filter((sample:Favourite)=>sample.designPackage === "standard")
+                const premium:Favourite[] = res.designSamples.filter((sample:Favourite)=>sample.designPackage === "premium")
+                setDesignSamples({basic,premium,standard})
+                setLoading(false);
+            }
+        }
+        getDesignSamples()
+    },[])
+
+    return {designSamples,loading}
+}

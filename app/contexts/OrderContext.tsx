@@ -1,0 +1,26 @@
+"use client";
+
+import { ReactNode, createContext } from "react";
+import { OrderDetailData } from "@/lib/interfaces";
+import { useOrderDetail } from "@/lib/hooks";
+
+interface OrderDetailContext{
+    order:OrderDetailData | null,
+    loading:boolean,
+    completeOrder:()=>void,
+}
+
+export const OrderDetailContext = createContext<OrderDetailContext>({
+    order:null,
+    loading:true,
+    completeOrder:()=>{}
+})
+
+export default function OrderDetailContextProvider(props:{children:ReactNode}){
+    const contextData = useOrderDetail()
+    return(
+        <OrderDetailContext.Provider value={contextData}>
+            {props.children}
+        </OrderDetailContext.Provider>
+    )
+}

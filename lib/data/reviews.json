@@ -1,0 +1,42 @@
+[
+    {
+        "author":"Ecarg Oyabeda",
+        "image":"/images/Testimony.png",
+        "id":1,
+        "rating":5,
+        "date":"12:51PM 8th-Jan-23",
+        "comment":"I love the design and the creativity behind the initiative"
+    },
+    {
+        "author":"Suoicerp Werdna",
+        "id":2,
+        "rating":4,
+        "image":"/images/Testimony-2.png",
+        "date":"12:51PM 8th-Jan-23",
+        "comment":"It was very simple to order a flyer and the whole process was simple and basic as possible. I love it. I don't think there's anything I would want to change yet."
+    },
+    {
+        "author":"Divad Niwdog",
+        "id":3,
+        "rating":4,
+        "image":"/images/Testimony-3.png",
+        "date":"12:51PM 8th-Jan-23",
+        "comment":"The end product would be amazing"
+    },
+    {
+        "author":"Suoicerp Ereji",
+        "id":3,
+        "rating":4,
+        "image":"/images/Testimony-4.png",
+        "date":"12:51PM 8th-Jan-23",
+        "comment":"I love the design and the creativity behind the   "
+    },
+    {
+        "author":"Annehcu Ugoneme",
+        "id":3,
+        "rating":4,
+        "image":"/images/Testimony-5.png",
+        "date":"12:51PM 8th-Jan-23",
+        "comment":"It's innovative, yeah! very very innovative and so easy to make my orders. "
+    }
+]

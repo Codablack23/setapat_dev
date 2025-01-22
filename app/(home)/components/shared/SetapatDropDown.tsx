@@ -1,0 +1,77 @@
+import ChevronDown from "@/app/icons/chevron-down"
+import { useState } from "react"
+
+
+interface Data{
+  [key: string]: any
+}
+
+
+export interface SetapatOption{
+  value:string,
+  label:string
+}
+
+interface DropDownProps{
+  value:string,
+  className?:string,
+  readonly?:boolean,
+  containerClass?:string,
+  optionsClassName?:string,
+  onSelect:(value:any,option?:Data)=>void,
+  options:SetapatOption[]
+}
+export function SetapatDropDown(props:DropDownProps){
+  const {options} = props
+
+  const [open,setOpen] = useState(false)
+  const currentOption = options.find((option)=>option.value===props.value.toLowerCase())
+
+  function toggleDropDown(){
+    setOpen(!open)
+  }
+  function selectOption(value:string){
+    return ()=>{
+      props.onSelect(value)
+      setOpen(false)
+    }
+  }
+
+
+  function getHeaderContent(){
+    if(props.readonly) return (
+      <header onClick={toggleDropDown} className={`hover:border-0 hover:bg-[#F0F0F0] ${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-2 min-h-[36px] items-center border-black`}>
+      <p className="font-bold text-sm sm:text-base capitalize">{props.value}</p>
+    </header>
+    )
+    return (
+      <header onClick={toggleDropDown} className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-2 min-h-[36px] items-center border-black`}>
+      <p className="font-bold text-sm sm:text-base">{currentOption? currentOption.label:"Select Category"}</p>
+      <button type="button" className={`${open && "rotate-180"} h-6 w-6 sm:h-9 sm:w-9 flex items-center justify-center`}>
+        <ChevronDown height={7} width={12} className="sm:hidden"/>
+        <ChevronDown className="hidden sm:inline-block"/>
+      </button>
+   </header>
+    )
+  }
+
+  
+  return (
+    <div className={`relative ${props.containerClass}`}>
+      {getHeaderContent()}
+     {open
+     ?(<ul className="bg-[#F0F0F0] absolute z-10 top-8 left-0 w-full card my-1">
+      {options.map((option,i)=>{
+        return <li
+        onClick={selectOption(option.value)}
+        className={`font-bold text-xs sm:text-base ${props.optionsClassName} ${i !== options.length - 1 ?"border-b ":"" } cursor-pointer hover:text-white hover:bg-[#A8A8A8] border-[#A8A8A8] px-3 p-2`}
+        key={option.value}>
+            {option.label}
+        </li>
+      })}
+    </ul>)
+     :null
+     }
+    </div>
+  )
+}

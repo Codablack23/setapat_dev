@@ -1,0 +1,80 @@
+import { useContext } from "react"
+import { OrderDetailsContext } from "../../context/OrderDetailsContext"
+import { A1_DESIGNS, designPlans,designTypes } from "@/app/constants"
+import { DesignPlanKeys } from "@/app/constants/design-plans"
+import { PageSetupSummaryItemProps, PageSummaryItemProps } from "@/lib/interfaces"
+import { Data, } from "../../interfaces"
+import { generateFullUnit } from "@/utils/helpers"
+
+
+interface ResizeSummaryItemProps{
+    extra:Data
+}
+
+function ResizeSummaryItem({extra}:ResizeSummaryItemProps){
+    return (
+        <li className="flex justify-between sm:text-base font-medium  py-2 px-3 sm:px-6 sm:border border-gray-200" key={extra.value}>
+            <div className="flex items-center">
+            <p className="text-sm sm:text-base font-medium">Resize Cost - </p>
+            <p className="font-normal ml-1 text-xs sm:text-sm">{extra.label} ({extra.height}x{extra.width}<span className="lowercase">{generateFullUnit(extra.unit)}</span>)</p>
+            </div>
+            <p className="text-sm sm:text-base font-bold">N{extra.price.toLocaleString(undefined,{maximumFractionDigits:4})}</p>
+        </li>
+    )
+}
+
+function PageSummaryItem(props:PageSetupSummaryItemProps){
+
+    const getPrice = ()=>{
+        const designObjectType = designTypes.find(designType => designType.name === props.designType)
+        const packagePrices = designPlans[props.designPackage as DesignPlanKeys].price
+        if(designObjectType) return packagePrices[designObjectType.class]
+        return packagePrices.A
+    }
+
+    return (
+        <li className={`flex text-sm sm:text-base justify-between font-medium py-3 px-3 sm:px-6 ${props.border && "border-y sm:border border-gray-200"}`}>
+            <div className="flex items-center text-sm sm:text-base">
+                <p className="font-medium">{props.pageNumber}. {props.designType} {props.pages && <span>({props.pages})</span>}</p>
+                <p className="font-normal ml-1 text-sm capitalize">- {props.designPackage}</p>
+            </div>
+            <p className="font-bold">N{getPrice().toLocaleString(undefined,{maximumFractionDigits:4})}</p>
+        </li>
+    )
+}
+
+function SummaryItem(props:PageSummaryItemProps){
+    const {orderDetail,designExtras} = useContext(OrderDetailsContext);
+    const {pageSetup,pageNumber} = props
+
+    function getDesignExtraByPage(){
+        return designExtras
+        .filter((extra)=>extra.page === pageNumber)
+        .map((extra,index)=>{
+            return (
+                <ResizeSummaryItem extra={extra} key={Math.random() * index }/>
+            )
+        })
+    }
+
+    return (
+        <div>
+            <PageSummaryItem border pages={props.pages} pageNumber={pageNumber} designType={pageSetup.designType} designPackage={orderDetail?.designPackage}/>
+            {getDesignExtraByPage()}
+        </div>
+    )
+}
+
+export default function PagesOrderSummary(){
+    const {pageSetup,orderDetail} = useContext(OrderDetailsContext)
+    if(orderDetail && A1_DESIGNS.includes(orderDetail.designType.toLowerCase())){
+        return (
+            <SummaryItem pages={pageSetup.length} pageSetup={pageSetup[0]} pageNumber={1}/>
+        )
+    }
+    return (
+        pageSetup.map((page,pageNumber)=>{
+           return <SummaryItem key={Math.random() * pageNumber} pageSetup={page} pageNumber={pageNumber + 1}/>
+        })
+    )
+}

@@ -1,0 +1,30 @@
+import { Select } from "antd";
+interface ReasonProps{
+    value:string,
+    setValue:(value:string) => void,
+    isEditing:boolean
+}
+const options = [
+    {value:"",label:"Select Reason for Choosing Setapat"},
+    {value:"small-scale-business",label:"Small Scale Business"},
+    {value:"large-scale-business",label:"Large Scale Business"},
+    {value:"medium-scale-business",label:"Medium Scale Business"},
+    {value:"non-profit",label:"Non Profit or Charity"},
+    {value:"designer",label:"Designer"},
+    {value:"SMes",label:"SMEs"},
+    {value:"others",label:"Others"},
+]
+export default function Reason(props:ReasonProps){
+    return (
+      <div className="my-8">
+        <p className="text-lg font-semibold my-3">What are you using Setapat for? </p>
+        <Select
+        disabled={!props.isEditing}
+        style={{width:"100%"}}
+        value={props.value}
+        options={options}
+        onSelect={props.setValue}
+        />
+      </div>
+    )
+}

@@ -1,0 +1,94 @@
+import CustomModal from "@/app/(home)/components/shared/Modal";
+import { useContext } from "react";
+import { OrderDetailsContext } from "../../context/OrderDetailsContext";
+import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
+import { A1_DESIGNS, designPlans,designTypes} from "@/app/constants";
+import { DesignPlanKeys } from "@/app/constants/design-plans";
+import { PageSetupSummaryItemProps, PageResizePreviewItemProps } from "@/lib/interfaces";
+import { DESIGN_EXTRAS_OPTIONS } from "@/lib/constants";
+import { SetapatSelectDropdown } from "./SetapatSelectDropDown";
+import { Data } from "../../interfaces";
+
+
+interface Props {
+    handleSelect:(extra:Data)=>void,
+    closeModal:()=>void,
+}
+function PageResizeSummaryItem(props:PageSetupSummaryItemProps){
+
+    const getPrice = ()=>{
+        const designObjectType = designTypes.find(designType => designType.name === props.designType)
+        const packagePrices = designPlans[props.designPackage as DesignPlanKeys].price
+        if(designObjectType) return packagePrices[designObjectType.class]
+        return packagePrices.A
+    }
+
+    return (
+        <li className={`flex text-sm sm:text-base bg-[#F0F0F0] justify-between font-medium py-3 px-3 sm:px-6 ${props.border && "border-y sm:border border-gray-200"}`}>
+            <div className="flex items-center text-sm sm:text-base">
+                <p className="font-medium">{props.pageNumber}. {props.designType}</p>
+                <p className="font-normal ml-1 text-sm capitalize">- {props.designPackage}</p>
+            </div>
+            <p className="font-bold">N{getPrice().toLocaleString(undefined,{maximumFractionDigits:4})}</p>
+        </li>
+    )
+}
+
+function PageResizePreviewItem(props:PageResizePreviewItemProps){
+    const {orderDetail} = useContext(OrderDetailsContext);
+    const {pageSetup,pageNumber,handleSelect} = props
+
+    const selectDesignExtra = (value:string,record:Data)=>{
+        handleSelect({
+            ...record,
+            page:pageNumber,
+        })
+    }
+
+    return (
+        <div className="pt-14 mx-auto">
+            <header className="h-6 md:h-12 bg-black flex items-center px-4 rounded-t-[7px]  text-sm md:text-lg capitalize text-white">
+                page {pageNumber}
+            </header>
+            <PageResizeSummaryItem pageNumber={pageNumber}  key={Math.random()} designType={pageSetup.designType} designPackage={orderDetail?.designPackage}/>
+            <PageSetupDetailCard {...pageSetup} pages={pageNumber}/>
+            <SetapatSelectDropdown
+                value=""
+                options={DESIGN_EXTRAS_OPTIONS}
+                selectOption={selectDesignExtra}
+            />
+    </div>
+    )
+}
+
+
+export default function PageResizeModal(props:Props){
+    const {pageSetup,orderDetail} = useContext(OrderDetailsContext)
+
+    
+
+    return (
+        <CustomModal
+            title={<p className="lg:font-medium">RESIZE PAGE SETUP</p>}
+            isOpen theme="light"
+            closeModal={props.closeModal}
+        >
+            <section className="max-w-[724px] mx-auto">
+                {A1_DESIGNS.includes(orderDetail?.designType.toLowerCase())?
+                (<PageResizePreviewItem
+                    handleSelect={props.handleSelect}
+                    pageSetup={pageSetup[0]}
+                    pageNumber={1}
+                />)
+                :pageSetup.map((page,pageNumber)=>(
+                    <PageResizePreviewItem
+                        handleSelect={props.handleSelect}
+                        key={pageNumber}
+                        pageSetup={page}
+                        pageNumber={pageNumber + 1}
+                    />
+                ))}
+            </section>
+        </CustomModal>
+    )
+}

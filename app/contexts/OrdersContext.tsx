@@ -25,8 +25,8 @@ export default function OrdersContextProvider(props:{children:ReactNode}){
     async function fetchOrders(){
         const res  = await OrdersService.getOrders()
         if(res.status !== "success") return;
-        if(res.data !== null) return;
-        if(res.data.orders){
+        if(res.data == null) return;
+        if(res.data?.orders){
             setOrders(res.data.orders)
         }
     }
@@ -36,7 +36,7 @@ export default function OrdersContextProvider(props:{children:ReactNode}){
             const res  = await OrdersService.getOrders()
             setLoading(false)
             if(res.status !== "success") return;
-            if(res.data === null) return;
+            if(res.data == null) return;
             if(res.data.orders){
                 setOrders(res.data.orders)
             }

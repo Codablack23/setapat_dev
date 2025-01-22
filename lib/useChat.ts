@@ -26,7 +26,7 @@ export default function useChat(){
                     sent:true,
                     loading:false
                 }));
-                const sortedMessage = messages.toSorted((a,b)=>{
+                const sortedMessage = messages.sort((a,b)=>{
                     const dateA = new Date(a.createdAt as string) as  any;
                     const dateB = new Date(b.createdAt as string) as any;
                     return dateA - dateB;

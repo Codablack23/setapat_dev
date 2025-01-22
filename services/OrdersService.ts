@@ -11,7 +11,8 @@ interface RateFormData{
 }
 interface APIResponse {
   status: "failed" | "success",
-  error?: unknown,
+  error?: any,
+  error_code?: string
   error_message?: string,
   data?: {
     [key: string]: any

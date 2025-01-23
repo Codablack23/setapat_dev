@@ -38,7 +38,7 @@ export default function AuthContextProvider(props:{children:ReactNode}){
     },[])
 
     useEffect(()=>{
-        if(user !== null){
+        if(user){
           SocketProvider.connectUser(user.email,user.user_id)
           SocketProvider.eventListener("connected user",(data)=>console.log(data))
           SocketProvider.eventListener("notify-user",getNotification)

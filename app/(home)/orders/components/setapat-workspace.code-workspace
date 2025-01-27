@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "../../../.."
+		},
+		{
+			"path": "../../../../../setapat-backend"
+		},
+		{
+			"path": "../../../../../setapat/setapat-dashboard"
+		},
+		{
+			"path": "../../../../../setapat/waitlist"
+		}
+	],
+	"settings": {}
+}

@@ -13,20 +13,30 @@ interface FileInfo{
 }
 
 interface SubmissionAssetFormat{
+   [pageNumber:string]:{
     pageNumber: number;
     files:{
         [key:string]:FileInfo
     }
+   }
 }
 
-const defaultAsset:SubmissionAssetFormat[] = [{
+const defaultAsset:SubmissionAssetFormat = {
+  1:{
     pageNumber:1,
     files:{}
-}]
+  }
+}
 
 export default function SubmissionMessage(props:ChatMessageProps){
 
-    const submissions = parseJSON(props.assets as string,defaultAsset)
+    const assets = parseJSON(props.assets as string,defaultAsset)
+
+    console.log({assets})
+
+    const submissions = Object.keys(assets).map(key => assets[key])
+
+
     const jsDate = new Date(props.createdAt as string)
     const luxonDate = DateTime.fromJSDate(jsDate)
 

@@ -54,7 +54,19 @@ function PageResizePreviewItem(props:PageResizePreviewItemProps){
             <PageSetupDetailCard {...pageSetup} pages={pageNumber}/>
             <SetapatSelectDropdown
                 value=""
-                options={DESIGN_EXTRAS_OPTIONS}
+                options={DESIGN_EXTRAS_OPTIONS.map(option => {
+                    return {
+                        ...option,
+                        render() {
+                            return (
+                                <div className="flex items-center justify-between">
+                                    <p>{option.label}</p>
+                                    <p>₦{option.price.toLocaleString()}</p>
+                                </div>
+                            )
+                        },
+                    }
+                })}
                 selectOption={selectDesignExtra}
             />
     </div>

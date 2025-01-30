@@ -1,11 +1,12 @@
 import ChevronDown from "@/app/icons/chevron-down"
-import { useRef } from "react"
+import { ReactNode, useRef } from "react"
 import { Data } from "../../interfaces"
 
 
 interface Options{
     value:string,
     label:string,
+    render?:(options?:Data)=>ReactNode
     [key:string]:any,
 }
 
@@ -51,7 +52,12 @@ export function SetapatSelectDropdown(props:DropDownProps){
             </header>
             <ul ref={dropdownRef} className={"absolute z-[500] bg-[#E3E3E3] card w-full max-h-0 overflow-hidden rounded left-0 top-[37px]"}>
                 {options.map(option => (
-                    <li className="p-2 py-3 cursor-pointer text-xs font-bold border-b border-b-[#BDBDBD]" onClick={handleSelect(option)} key={option.value}>{option.label}</li>
+                    <li className="p-2 py-3 cursor-pointer text-xs sm:text-base font-bold border-b border-b-[#BDBDBD]" onClick={handleSelect(option)} key={option.value}>
+                        {option.render
+                        ?option.render(option)
+                        :option.label
+                        }
+                    </li>
                 ))}
             </ul>
         </div>

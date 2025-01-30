@@ -79,6 +79,8 @@ export default function usePageSetup(pageNumber:number){
 
         const { _paperSizes } = getDesignTypeDetails(selectedDesignType)
         const _paper = _paperSizes.find(size=>size.slug === paper)
+
+
         if(!_paper) return;
 
         const dimensions = _paper.dimensions[currentPageSetup.unit]

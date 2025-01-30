@@ -2,7 +2,7 @@ import { SetapatDropDown } from "@/app/(home)/components/shared/SetapatDropDown"
 import { WidthField, HeightField, OrientationField } from "./components";
 import usePageSetup from "../../hooks/usePageSetup";
 import {OneOffOrderContext} from "@/app/contexts/one-off-order/OneOffOrderContext";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import CircleCloseIcon from "@/app/icons/close-circle";
 import DesignTypeSelector from "../DesignTypeSelector";
 import ConfirmationModal from "../PackageModal";
@@ -22,15 +22,26 @@ interface PageSetupFormDesignTypeProps{
 }
 
 function PageSetupFormHeader(props:PageSetupFormHeaderProps){
+    const [isOpen,setIsOpen] = useState(false);
     const {pageNumber} = props
     const {removePage,pageSetup:allPagesSetup} = useContext(OneOffOrderContext);
     const pages = allPagesSetup.length
     if(pageNumber > 1){
         return (
+            <>
+            {isOpen && (
+                 <ConfirmationModal
+                 title={`Page ${pageNumber}`}
+                 description="Are you sure you want to remove this page?"
+                 onCancel={()=>{setIsOpen(false)}}
+                 onContinue={()=>removePage(pageNumber)}
+             />
+            )}
             <header className="bg-black text-white justify-between rounded-t-[7px] px-4 mb-4 h-11 flex items-center text-lg">
                 <p className="uppercase">Page {pageNumber}</p>
-                <button onClick={()=>removePage(pageNumber)}><CircleCloseIcon fillColor="white"/></button>
+                <button onClick={()=>setIsOpen(true)}><CircleCloseIcon fillColor="white"/></button>
             </header>
+            </>
         )
     }
     if(pages >  1){
@@ -126,9 +137,18 @@ export default function PageSetupForm(props:Props) {
                     <SetapatDropDown
                         value={unit}
                         containerClass="text-xs sm:text-lg"
-                        onSelect={updateUnit}
+                        onSelect={(value,option)=>{
+                            if(option?.disabled) return false;
+                            updateUnit(value);
+                        }}
                         options={[
-                            ...data._unitsOptions,
+                            ...data._unitsOptions.map(option=>{
+                                if(option?.disabled && paperType !== "custom") return option;
+                                return{
+                                    ...option,
+                                    disabled:false
+                                }
+                            }),
                         ]}
                     />
                 </div>

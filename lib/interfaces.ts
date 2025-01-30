@@ -124,6 +124,7 @@ export interface DesignType{
     name: string;
     class:DesignClassKeys
     units:UnitsType[],
+    defaultUnit?:UnitsType,
     slug: string;
     id: string | number;
     subtypes:DesignSubType[];

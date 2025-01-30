@@ -78,6 +78,7 @@ export default function useOneOffOrder(){
 
     const handleSelectDesignType = (type: string) => {
             const designType = designTypes.find(designType=>designType.name===type)
+            // console.log({designType})
             if(designType){
                 const {_unit,_paperType,_class,_height,_width} = getDesignTypeDetails(designType)
                 const extraDeliveryTime = getExtraDeliveryTime(pageSetup.length - 1,newOrder.quickDelivery)

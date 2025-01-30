@@ -9,7 +9,8 @@ interface Data{
 
 export interface SetapatOption{
   value:string,
-  label:string
+  label:string,
+  disabled?:boolean,
 }
 
 interface DropDownProps{
@@ -30,9 +31,9 @@ export function SetapatDropDown(props:DropDownProps){
   function toggleDropDown(){
     setOpen(!open)
   }
-  function selectOption(value:string){
+  function selectOption(option:SetapatOption){
     return ()=>{
-      props.onSelect(value)
+      props.onSelect(option.value,option)
       setOpen(false)
     }
   }
@@ -63,8 +64,8 @@ export function SetapatDropDown(props:DropDownProps){
      ?(<ul className="bg-[#F0F0F0] absolute z-10 top-8 left-0 w-full card my-1">
       {options.map((option,i)=>{
         return <li
-        onClick={selectOption(option.value)}
-        className={`font-bold text-xs sm:text-base ${props.optionsClassName} ${i !== options.length - 1 ?"border-b ":"" } cursor-pointer hover:text-white hover:bg-[#A8A8A8] border-[#A8A8A8] px-3 p-2`}
+        onClick={selectOption(option)}
+        className={`font-bold text-xs sm:text-base ${option.disabled?"opacity-30 cursor-not-allowed":"cursor-pointer"} ${props.optionsClassName} ${i !== options.length - 1 ?"border-b ":"" } hover:text-white hover:bg-[#A8A8A8] border-[#A8A8A8] px-3 p-2`}
         key={option.value}>
             {option.label}
         </li>

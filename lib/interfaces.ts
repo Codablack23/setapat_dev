@@ -149,6 +149,7 @@ export interface PageSetupPreviewItemProps{
   pageNumber:number,
 }
 export interface PageResizePreviewItemProps{
+  border: string
   pageSetup:PageSetUp,
   pageNumber:number,
   handleSelect:(extra:Data)=>void,

@@ -5,6 +5,6 @@ import { stepComponents } from "../../lib/constants";
 
 export default function CurrentStep(){
     const {step} = useContext(OrderDetailsContext)
-    const Step = stepComponents[step-1];
+    const Step = stepComponents[step - 1];
     return <Step/>
 }

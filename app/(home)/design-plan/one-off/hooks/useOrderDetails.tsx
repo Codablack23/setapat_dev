@@ -61,12 +61,11 @@ export const useOrderDetails:UseOrderDetailFunction =()=>{
         const getOrder = async ()=>{
             const res = await OrdersService.getOrder(orderId as string)
             setLoading(false)
+
             if(res.status === "success"){
                 const order = res.data?.order
                 setOrderDetail(order)
-                setConfidential(order.confidential)
                 setPageSetup(order.pageSetup)
-                console.log(order.pageSetup)
                 if(order.designBrief){
                     setDesignBrief(order.designBrief)
                 }

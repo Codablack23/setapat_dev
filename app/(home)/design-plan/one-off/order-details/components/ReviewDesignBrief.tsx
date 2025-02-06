@@ -15,8 +15,8 @@ export default function ReviewDesignBrief(){
     const [promptshown,setPromptShown] = useState(false)
 
     return(
-        <div className="grid lg:grid-cols-2 gap-20 my-2 sm:my-8">
-            <div>
+        <div className="grid lg:grid-cols-8 my-2 sm:my-8">
+            <div className="col-span-4">
                 <DesignBriefForm readOnly/>
                     <PageSetupDetailCard {...pageSetup[0]} pages={1}
                 />
@@ -24,8 +24,9 @@ export default function ReviewDesignBrief(){
                 <DesignAssetPicker readonly/>
                 </div>
             </div>
-            <div className="my-2 md:my-1">
-                <div className="lg:w-[85%] sm:ml-auto">
+            <div></div>
+            <div className="my-2 col-span-3 md:my-1">
+                <div className="">
                     <OrderSummary/>
                     <ConfidentialButton
                         confidential={confidential}

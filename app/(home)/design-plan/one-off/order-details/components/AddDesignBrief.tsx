@@ -43,6 +43,7 @@ export default function AddDesignBrief(){
 
     //for updating the global design extras and the currently choosen design extras
     const updateDesignExtra=(designExtra:Data)=>{
+        console.log(designExtra)
         setCurrentDesignExtra(designExtra)
         const updatedDesignExtra = designExtras.map(extra=>{
             if(extra.id !== designExtra.id) return extra

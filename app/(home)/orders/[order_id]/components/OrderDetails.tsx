@@ -26,6 +26,11 @@ export default function OrderDetails(){
         preferences:[]
     })
     const designExtras = parseJSON<Data[]>(order.designExtras,[])
+
+    async function copyId(){
+        await navigator.clipboard.writeText(order.order_id)
+    }
+
     return(
     <div className="grid md:grid-cols-2 sm:gap-20 mt-7">
          <UploadModal open={open} designAssets={designAssets} onClose={()=>{setOpen(false)}}/>
@@ -35,7 +40,7 @@ export default function OrderDetails(){
                     <p className="sm:text-[#A8A8A8] text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">{order.designType} Design - {order.designPackage}</p>
                 </div>
                 <div className="flex items-center md:hidden">
-                    <OrderNumber order={order} copyId={()=>{}}/>
+                    <OrderNumber order={order} copyId={copyId}/>
                 </div>
             </header>
             <div className="mt-4 rounded-md ">
@@ -60,7 +65,7 @@ export default function OrderDetails(){
                 {order.confidential && <ConfidentialButton confidential={order.confidential}/>}
             </div>
             <div className="hidden md:block">
-                <OrderNumber order={order} copyId={()=>{}}/>
+                <OrderNumber order={order} copyId={copyId}/>
             </div>
             <div className="h-[1px] sm:hidden bg-[#A8A8A8] my-2"></div>
             <OrderDateDetails order={order}/>

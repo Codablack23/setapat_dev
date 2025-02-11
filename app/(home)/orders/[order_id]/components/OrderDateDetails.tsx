@@ -23,8 +23,8 @@ export default function OrderDateDetails(props: Props){
                 <header className="bg-[#333333] h-6 sm:h-11 flex items-center rounded-t-md p-2 px-4 text-white uppercase">
                   <p className="text-xs lg:font-medium sm:text-base">design delivery Time</p>
                 </header>
-                <div className="px-4 mt-[7px]">
-                    <div className="flex items-center mb-1 lg:my-4 justify-between">
+                <div className=" mt-[15px]">
+                    <div className="flex items-center mb-1 justify-between">
                         <p className="text-xs lg:font-medium sm:text-base">Design Delivery Time</p>
                         <p className="text-[10px] leading-3 sm:text-base">{order.deliveryTime}hrs or less</p>
                     </div>
@@ -39,7 +39,7 @@ export default function OrderDateDetails(props: Props){
                 <div className="">
                     {order.deliveryDate
                     ?(
-                    <div className="flex items-center px-4 my-1 justify-between">
+                    <div className="flex items-center mt-[13px] justify-between">
                         <p className="text-xs sm:text-base sm:font-medium">Ready Time</p>
                         <p className="text-[10px] sm:text-base">{getReadyDate(order.deliveryDate)} {getMeridian(order.deliveryDate)}</p>
                     </div>

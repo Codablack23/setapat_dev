@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function Page(){
     return(
-      <section className="my-8 grid md:grid-cols-2 gap-3">
+      <section className="my-8 grid lg:grid-cols-8 md:grid-cols-2 gap-3">
         <div>
         <form className="border border-gray-200 md:w-9/12 p-6">
            <h3 className="font-semibold text-2xl text-center mb-4 text-gray-900">Confirm Your Account</h3>

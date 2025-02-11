@@ -78,10 +78,10 @@ export default function DesignExtraSelector(props:Props){
     }
     return (
         <div className="my-4 mt-[55px] sm:mt-20">
-            <header className="bg-setapat-black px-4 rounded-t-md h-6 flex items-center  text-white text-xs sm:text-lg uppercase">
+            <header className="bg-[#000] px-4 rounded-t-md h-[44px] flex items-center  text-white text-xs sm:text-lg uppercase">
                 <p>ADD DESIGN EXTRAS</p>
             </header>
-            <p className="text-xs sm:text-lg uppercase px-4 my-2">Resize design for multipurpose use</p>
+            <p className="text-xs sm:text-lg uppercase my-2">Resize design for multipurpose use</p>
             <div className="my-2">
                 <PageDesignExtraSelector
                     handleSelect={handleSelect}

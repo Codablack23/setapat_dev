@@ -31,7 +31,7 @@ export default function ContinueButton(props:Props){
         <button
         onClick={handleSubmit}
         disabled={!isValid} className={"mt-[9px] sm:mt-4 sm:my-4 flex items-center justify-center w-full bg-[#FFCC00] disabled:bg-[#A8A8A8] disabled:text-white disabled:cursor-not-allowed sm:text-xl text-base h-[48px] rounded-md"}>
-            <span className={`${isValid?"text-black font-black":"text-white"}`}>Continue</span>
+            <span className={`${isValid?"text-black font-normal":"text-white"}`}>Continue</span>
             {!isValid
             ?null
             :<span className="font-black pl-1 text-black"> ₦{total.toLocaleString(undefined,{maximumFractionDigits:4})} </span>

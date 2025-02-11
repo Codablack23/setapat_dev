@@ -32,6 +32,7 @@ interface PageSetupPreviewItemProps {
 interface PageSetupSummaryItemProps {
 	designType: string;
 	border?: true;
+	bg?: boolean;
 	designPackage: string;
 	pageNumber: number;
 }
@@ -50,7 +51,9 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 	return (
 		<>
 			<li
-				className={`flex text-sm bg-[#F0F0F0] sm:text-base justify-between font-medium py-3 px-3 sm:px-6 ${
+				className={`flex text-sm ${
+					props.bg && "bg-[#F0F0F0]"
+				} sm:text-base justify-between font-medium py-3 px-3 sm:px-6 ${
 					props.border && "border-y sm:border border-gray-200"
 				}`}>
 				<div className="flex items-center text-sm sm:text-base">
@@ -118,6 +121,7 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 			<PageSetupSummaryItem
 				pageNumber={pageNumber}
 				key={Math.random()}
+				bg
 				designType={pageSetup.designType}
 				designPackage={newOrder.designPackage}
 			/>
@@ -142,7 +146,7 @@ export default function PageSetupPreviewModal(props: Props) {
 							pageNumber={pageIndex + 1}
 						/>
 					))}
-					<section className="pt-20">
+					<section className="pt-[14px]">
 						<PageSetupSummary />
 					</section>
 					<button

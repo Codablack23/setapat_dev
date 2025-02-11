@@ -13,7 +13,7 @@ export default function ConfidentialButton(props: Props) {
 	return (
 		// ====>====>====> CONFIDENTIAL COMPONENTS ====>===>===>
 		<div className="bg-[#E3E3E3] pl-[14px] pr-3 flex h-6 sm:h-12 justify-between items-center">
-			<div className="flex items-center justify-between w-full relative">
+			<div className="flex items-center justify-between w-full ">
 				<div className="flex items-center gap-2 ">
 					<SetapatCheckBox
 						onClick={() => props.setConfidential(!props.confidential)}
@@ -39,7 +39,7 @@ export default function ConfidentialButton(props: Props) {
 
 				{/* ====>====>====>====> POP-UP DESIGN ====>====>====> */}
 				<div
-					className={` fixed w-full h-full flex items-center justify-center top-[300px] right-[230px] sm:absolute sm:w-[350px] ${
+					className={` fixed w-full h-full flex items-center justify-center mx-auto top-0 bottom-0 right-0 left-0 sm:w-[350px] ${
 						props.promptShown ? "modal-shown" : "modal-hidden"
 					} helper top-0 right-0 text-left`}>
 					<div className="px-4">
@@ -51,11 +51,11 @@ export default function ConfidentialButton(props: Props) {
 						</button>
 
 						{/* ====>====>===> POP-UP ITEMS ===>====>====> */}
-						<div className="bg-black min-h-[150px] text-[20px] font-[400] lg:w-[539px] lg:h-[180px] p-2 text-white rounded-md px-[32px] pt-[31px]">
-							<p className="my-2 py-2 w-10/12 border-b border-gray-100 text-sm sm:text-base">
+						<div className="lg:bg-black bg-[#333333] text-[20px] font-[400] md:h-[166px] lg:w-[539px] lg:h-[180px] p-2 text-white rounded-md px-[32px] lg:pt-[31px] md:pt-[18px]">
+							<p className="my-2 py-2 w-10/12 border-b border-gray-100 text-[14px] lg:text-[20px] sm:text-base">
 								Mark as Confidential
 							</p>
-							<p className="text-xs sm:text-sm">
+							<p className="text-[14px] lg:text-[20px]">
 								Confidential Orders are classified design files that users
 								restrict us permission to share on our site
 							</p>

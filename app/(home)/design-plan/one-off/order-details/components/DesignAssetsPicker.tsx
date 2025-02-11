@@ -23,7 +23,7 @@ function AssetOption({handleClick,designUploads,title,icon}:AssetOptionsProps){
         <div className="flex items-center gap-[7px] sm:gap-4">
             <button onClick={handleClick} className="card-inner min-w-[175px] rounded-md text-left sm:text-center flex items-center flex-1 px-[7px] h-[34px] font-medium">
                 {icon}
-                <span className="ml-2 text-xs sm:text-base">{title}</span>
+                <span className="ml-2 text-[20px] sm:text-base font-normal">{title}</span>
             </button>
             { designUploads > 0
                 ?(
@@ -33,7 +33,7 @@ function AssetOption({handleClick,designUploads,title,icon}:AssetOptionsProps){
                 </div>
                 )
                 :(<div className="flex-1">
-                    <p className="text-[10px] w-[70%] leading-[1.25] sm:text-base font-normal sm:font-medium">Upload images/pictures to be used in the design </p>
+                    <p className="text-[10px] w-[70%] leading-[1.25] sm:text-base font-normal">Upload images/pictures to be used in the design </p>
                 </div>)
             }
         </div>

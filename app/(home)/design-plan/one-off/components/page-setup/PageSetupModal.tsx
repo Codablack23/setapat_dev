@@ -56,6 +56,7 @@ export default function PageSetupModal(props: Props) {
                             pageNumber={1}
                         />
                     )}
+
                     <div className="max-w-[650px] mx-auto">
                         <div className="pl-2 sm:pl-3 flex my-[7px] mx-auto sm:my-[14px] items-center gap-4 text-sm sm:text-base font-bold">
                             <div className="flex-[5] md:flex-1">

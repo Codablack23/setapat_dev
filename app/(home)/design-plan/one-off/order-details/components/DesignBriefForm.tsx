@@ -84,7 +84,7 @@ export default function DesignBriefForm(props: Props) {
 				<p className="text-base sm:text-3xl">Design Brief</p>
 			</div>
 			{!readOnly && (
-				<div className="text-sm leading-5 sm:text-lg my-1 sm:my-4 font-normal sm:font-medium">
+				<div className="text-sm leading-5 sm:text-lg my-1 sm:my-4 font-[400]">
 					<p>
 						Provide the complete details, description of the design you want.
 						Add elements and pick design samples as needed.

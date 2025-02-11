@@ -40,7 +40,7 @@ export function BackHeader2({ title, action }: HeaderProps) {
 				<ArrowLeftIcon className="w-12" />
 			</button>
 			<span className="font-medium text-sm md:hidden">Back</span>
-			<p className="uppercase ml-auto md:ml-8 text-[18px] sm:text-base text-end font-[500] text-[#000]">
+			<p className="uppercase ml-auto md:ml-[137px] text-[18px] sm:text-base text-end font-[500] text-[#000]">
 				{title}
 			</p>
 		</div>

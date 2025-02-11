@@ -64,8 +64,8 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 
 	return (
 		<div className="pt-14 mx-auto">
-			<header className="h-6 md:h-12 bg-black flex items-center px-4 rounded-t-[7px]  text-sm md:text-lg capitalize text-white">
-				page {pageNumber}
+			<header className="h-6 md:h-[51px] bg-black flex items-center px-4 rounded-t-[7px]  text-sm md:text-lg capitalize text-white">
+				PAGE {pageNumber}
 			</header>
 			<PageResizeSummaryItem
 				pageNumber={pageNumber}
@@ -174,6 +174,13 @@ export function PageResizePreviewModal(props: Props) {
 					</li>
 					<div>
 						<PagePreviewDetailCard />
+					</div>
+
+					{/* ===>====>===> APPLY BUTTON ===>===>====>====> */}
+					<div className="w-full pt-[14px]">
+						<button className="w-full h-[51px] bg-[#333333] text-[#ffff] md:text-[24px] font-[400] rounded-[7px]">
+							Apply
+						</button>
 					</div>
 				</div>
 			</section>

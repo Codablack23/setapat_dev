@@ -31,7 +31,7 @@ export default function OrderDetails() {
 		await navigator.clipboard.writeText(order.order_id);
 	}
 	return (
-		<div className="grid md:grid-cols-2 sm:gap-20 mt-7">
+		<div className="grid md:grid-cols-8 mt-7">
 			<UploadModal
 				open={open}
 				designAssets={designAssets}
@@ -39,7 +39,7 @@ export default function OrderDetails() {
 					setOpen(false);
 				}}
 			/>
-			<div>
+			<div className="col-span-4">
 				<header className="my-[10px] flex items-center justify-between">
 					<div className="lg:min-w-[148px]">
 						<p className="sm:text-[#A8A8A8] text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
@@ -52,7 +52,7 @@ export default function OrderDetails() {
 					</div>
 				</header>
 				<div className="mt-4 rounded-md ">
-					<div className="sm:border border-[#A8A8A8] bg-[#F0F0F0] px-4 py-6 rounded-md">
+					<div className="sm:border bg-[#F0F0F0] px-4 py-6 rounded-md">
 						<p
 							className="text-xs leading-[18px] sm:text-base"
 							style={{ wordBreak: "break-all" }}>
@@ -61,23 +61,26 @@ export default function OrderDetails() {
 					</div>
 					<PageSetupDetailCard {...pageSetup} />
 				</div>
-				<div className="mt-[7px] sm:mt-4 sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
-					<p className="uppercase sm:font-bold text-[10px] sm:text-base text-[#333333]">
-						total Cost
-					</p>
-					<p className="uppercase text-xs sm:text-base font-bold">
-						₦{order.amount.toLocaleString()}
-					</p>
-				</div>
+
 				<div className="h-[1px] bg-[#A8A8A8] my-2" />
 				<ViewPageSetup />
 				<ViewUploads
 					openModal={() => setOpen(true)}
 					designAssets={designAssets}
 				/>
+			<div className="mt-[7px] sm:mt-4 sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
+				<p className="uppercase sm:font-bold text-[10px] sm:text-base text-[#333333]">
+					total Cost
+				</p>
+				<p className="uppercase text-xs sm:text-base font-bold">
+					₦{order.amount.toLocaleString()}
+				</p>
+			</div>
 			</div>
 
-			<div>
+			<div></div>
+
+			<div className="col-span-3">
 				<div className="md:hidden">
 					{order.confidential && (
 						<ConfidentialButton confidential={order.confidential} />
@@ -95,7 +98,7 @@ export default function OrderDetails() {
 					)}
 				</div>
 				<OrderChatRoom />
-				<CompleteOrderButton />
+				<CompleteOrderButton togglePrompt={() => {}} />
 			</div>
 		</div>
 	);

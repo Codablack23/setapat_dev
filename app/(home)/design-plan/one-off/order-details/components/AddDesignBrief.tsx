@@ -77,14 +77,17 @@ export default function AddDesignBrief() {
 				</div>
 			)}
 
-			<div className="w-full md:w-[90%] col-span-4">
+			{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
+			<div className="w-full col-span-4">
 				<DesignBriefForm />
 				<PageSetupDetailCard {...pageSetup[0]} pages={1} />
 				<DesignAssetPicker />
 				<div className="md:hidden">
 					<ContinueButton isValid={isValid} />
 				</div>
+				
 				<DesignExtraSelector handleSelect={handleSelect} />
+
 				<CustomModal
 					title="RESIZE PAGE SETUP"
 					isOpen={modalOpen}
@@ -99,7 +102,10 @@ export default function AddDesignBrief() {
 					)}
 				</CustomModal>
 			</div>
+			
 			<div></div>
+
+			{/* ===>===>ORDER SUMMARY ON DESIGN BRIEF ===>===> */}
 			<div className="hidden sm:block my-20 col-span-3  md:my-1">
 				<DesignOrderSummary />
 			</div>

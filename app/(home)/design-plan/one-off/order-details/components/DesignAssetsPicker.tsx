@@ -33,7 +33,7 @@ function AssetOption({handleClick,designUploads,title,icon}:AssetOptionsProps){
                 </div>
                 )
                 :(<div className="flex-1">
-                    <p className="text-[10px] max-w-[107px] sm:max-w-[100%] leading-[1.25] sm:text-base font-normal sm:font-medium">Upload images/pictures to be used in the design </p>
+                    <p className="text-[10px] w-[70%] leading-[1.25] sm:text-base font-normal sm:font-medium">Upload images/pictures to be used in the design </p>
                 </div>)
             }
         </div>

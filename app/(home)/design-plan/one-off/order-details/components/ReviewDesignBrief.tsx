@@ -1,3 +1,5 @@
+/** @format */
+
 "use client";
 import { useContext, useState } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
@@ -9,34 +11,35 @@ import DesignBriefForm from "./DesignBriefForm";
 import OrderSummary from "./OrderSummary";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 
+export default function ReviewDesignBrief() {
+	const { setConfidential, confidential, pageSetup } =
+		useContext(OrderDetailsContext);
+	const [promptshown, setPromptShown] = useState(false);
 
-export default function ReviewDesignBrief(){
-    const {setConfidential,confidential,pageSetup} = useContext(OrderDetailsContext)
-    const [promptshown,setPromptShown] = useState(false)
+	return (
+		<div className="grid lg:grid-cols-8 my-2 sm:my-8">
+			<div className="lg:col-span-4">
+				<DesignBriefForm readOnly />
+				<PageSetupDetailCard {...pageSetup[0]} pages={1} />
+				<div className="my-3">
+					<DesignAssetPicker readonly />
+				</div>
+			</div>
 
-    return(
-        <div className="grid lg:grid-cols-8 my-2 sm:my-8">
-            <div className="col-span-4">
-                <DesignBriefForm readOnly/>
-                    <PageSetupDetailCard {...pageSetup[0]} pages={1}
-                />
-                <div className="my-3">
-                <DesignAssetPicker readonly/>
-                </div>
-            </div>
-            <div></div>
-            <div className="my-2 col-span-3 md:my-1">
-                <div className="">
-                    <OrderSummary/>
-                    <ConfidentialButton
-                        confidential={confidential}
-                        setConfidential={setConfidential}
-                        promptShown={promptshown}
-                        togglePrompt={()=>setPromptShown(prev=>!prev)}
-                    />
-                    <DesignReviewContinueBtn/>
-                </div>
-            </div>
-        </div>
-    )
+			<div></div>
+
+			<div className="my-2 lg:col-span-3 md:my-1">
+				<div className="">
+					<OrderSummary />
+					<ConfidentialButton
+						confidential={confidential}
+						setConfidential={setConfidential}
+						promptShown={promptshown}
+						togglePrompt={() => setPromptShown((prev) => !prev)}
+					/>
+					<DesignReviewContinueBtn />
+				</div>
+			</div>
+		</div>
+	);
 }

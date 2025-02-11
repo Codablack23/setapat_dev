@@ -65,40 +65,38 @@ export default function AddDesignBrief(){
                 </div>
             </AntdModal> */}
 
-            {
-                submitting && (
-                    <div className="h-full fixed top-0 left-0 w-full z-[1000] flex items-center justify-center bg-[rgba(0,0,0,0.2)]">
-                        <div className="flex-1 rounded-full relative bg-[rgba(0,0,0,0.4)] flex items-center justify-center text-center h-[90px]  max-w-[90px] mx-auto">
-                            <SetapatLogo width={50} height={50}/>
-                            <div className="w-full h-full absolute border-[3px] rounded-full border-gray-400"></div>
-                            <div className="w-full h-full absolute rotating-animation border-[3px] rounded-full border-l-primary border-t-primary"></div>
-                        </div>
-                    </div>
-                )
-            }
+			{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
+			<div className="w-full col-span-4">
+				<DesignBriefForm />
+				<PageSetupDetailCard {...pageSetup[0]} pages={1} />
+				<DesignAssetPicker />
+				<div className="md:hidden">
+					<ContinueButton isValid={isValid} />
+				</div>
+				
+				<DesignExtraSelector handleSelect={handleSelect} />
 
-            <div className="w-full md:w-[90%] col-span-3 ">
-                <DesignBriefForm/>
-                <PageSetupDetailCard {...pageSetup[0]} pages={1}/>
-                <DesignAssetPicker/>
-                <div className="md:hidden">
-                    <ContinueButton isValid={isValid} />
-                </div>
-                <DesignExtraSelector handleSelect={handleSelect}/>
-                <CustomModal title="RESIZE PAGE SETUP" isOpen={modalOpen} theme="light" closeModal={()=>setModalOpen(false)}>
-                    {currentDesignExtra && (
-                        <AdjustDesignExtra
-                        designExtra={currentDesignExtra}
-                        updateDesignExtra={updateDesignExtra}
-                        closeModal={()=>setModalOpen(false)}
-                        />)
-                    }
-                </CustomModal>
-            </div>
+				<CustomModal
+					title="RESIZE PAGE SETUP"
+					isOpen={modalOpen}
+					theme="light"
+					closeModal={() => setModalOpen(false)}>
+					{currentDesignExtra && (
+						<AdjustDesignExtra
+							designExtra={currentDesignExtra}
+							updateDesignExtra={updateDesignExtra}
+							closeModal={() => setModalOpen(false)}
+						/>
+					)}
+				</CustomModal>
+			</div>
+			
+			<div></div>
 
-            <div className="hidden sm:block my-20 col-span-2  md:my-1">
-                <DesignOrderSummary/>
-            </div>
-    </div>
-    )
+			{/* ===>===>ORDER SUMMARY ON DESIGN BRIEF ===>===> */}
+			<div className="hidden sm:block my-20 col-span-3  md:my-1">
+				<DesignOrderSummary />
+			</div>
+		</div>
+	);
 }

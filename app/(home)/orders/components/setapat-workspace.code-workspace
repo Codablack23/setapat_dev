@@ -11,6 +11,12 @@
 		},
 		{
 			"path": "../../../../../setapat/waitlist"
+		},
+		{
+			"path": "../../../../../setapat-supervisor"
+		},
+		{
+			"path": "../../../../../setapat-admin"
 		}
 	],
 	"settings": {}

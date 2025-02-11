@@ -205,10 +205,15 @@ export default function OrderReciept(props:OrderRecieptProps) {
                     <div className="bg-primary text-black px-[14px] pb-[14px] rounded-b-[7px] sm:pt-3">
                         <header className="flex items-center justify-between">
                             <p className="font-bold text-xs sm:text-lg leading-6">Disclaimer:</p>
-                            <p className="text-xs hidden sm:block sm:text-lg leading-6">{order?.designType} Design - <span className="capitalize">{order?.designPackage}</span></p>
+                            {/* <p className="text-xs hidden sm:block sm:text-lg leading-6">{order?.designType} Design - <span className="capitalize">{order?.designPackage}</span></p> */}
                         </header>
-                        <p className="text-[10px] leading-3 sm:text-lg tracking-[0]">
-                            This is a reminder that any design orders you place with us online are subject to our terms and conditions, please do ready our terms and conditions for more information. If you have any questions or concerns about your order, please contact us immediately. Thank you for choosing our design services.
+                        <p className="text-[10px] leading-3 md:leading-2 sm:text-lg tracking-[0]">
+                        This is a reminder that any design order you place with us 
+are subject to our terms and conditions, please do ready our
+terms and conditions for more information. If you have any
+questions or concerns about your order, please contact us
+immediately.<br/>
+Thank you for choosing our design services.
                         </p>
                     </div>
                     <div className="mt-12 flex gap-[14px]">

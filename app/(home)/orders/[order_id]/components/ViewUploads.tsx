@@ -132,7 +132,6 @@ export function UploadModal(props:UploadModalProps){
 }
 export default function ViewUploads(props:Props){
     const {designAssets} = props
-    console.log(designAssets)
     return(
         <div className="flex items-center gap-2 my-2">
         <button onClick={props.openModal} className="card-inner min-w-[298px] inline-flex items-center rounded-lg px-4 h-8 md:h-12">
@@ -141,7 +140,7 @@ export default function ViewUploads(props:Props){
          </button>
          <div className="text-[10px] leading-3 sm:text-sm">
              <p>Uploaded</p>
-             <p>({designAssets?designAssets.images.length:0} items)</p>
+             <p>({designAssets?designAssets.images.length + designAssets.preferences.length + designAssets.designSamples.length:0} items)</p>
          </div>
       </div>
     )

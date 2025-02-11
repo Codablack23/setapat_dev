@@ -11,7 +11,22 @@ import {
 
 import { generateFullUnit } from "@/utils/helpers";
 
+interface Conversions{
+    [key:string]:number;
+}
 
+const unitConversions:Conversions = {
+    mm:1,
+    cm:10,
+    inch:0.03937,
+    in:0.03937,
+    px:3.7795,
+    ft:0.003281,
+}
+
+export const getConversionByDefaultUnit = (unit:string,baseUnit:string) => {
+    return (unitConversions[baseUnit]/unitConversions[unit]);
+}
 
 export const designTypes:DesignType[] = [
     {

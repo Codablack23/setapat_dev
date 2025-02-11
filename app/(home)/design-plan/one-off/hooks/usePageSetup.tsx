@@ -1,8 +1,8 @@
 import {OneOffOrderContext} from "@/app/contexts/one-off-order/OneOffOrderContext"
-import { useContext, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import { designTypes } from "@/app/constants"
 import { Orientation } from "../interfaces"
-import { getDefaultDesignType, getDesignTypeDetails } from "@/app/constants/designTypes"
+import { getConversionByDefaultUnit, getDefaultDesignType, getDesignTypeDetails } from "@/app/constants/designTypes"
 import { UnitsType } from "@/lib/interfaces"
 
 export default function usePageSetup(pageNumber:number){
@@ -12,6 +12,10 @@ export default function usePageSetup(pageNumber:number){
         const page = pageSetup.find((page,index)=>(index+1) == pageNumber)
         if(page != null) return page;
         return pageSetup[0]
+    }
+
+    const getOrientation = ():Orientation=>{
+        return "portrait"
     }
 
     const currentPage = getPageSetupDetails()
@@ -102,19 +106,22 @@ export default function usePageSetup(pageNumber:number){
     }
 
     const updateUnit = (designUnit:UnitsType)=>{
-
+        const selectedDesignType = designTypes.find(type=>type.name === currentPageSetup.designType)
+        const conversion = getConversionByDefaultUnit(designUnit, currentPageSetup.unit)
         if(currentPageSetup.paperType == "custom"){
+
             const updatedPageSetup = {
                 ...currentPageSetup,
+                width:(parseFloat(currentPageSetup.width as string) * conversion).toFixed(2),
+                height:(parseFloat(currentPageSetup.height as string) * conversion).toFixed(2),
                 unit:designUnit,
             }
-    
+
             setCurrentPageSetup(updatedPageSetup)
             updateCurrentPage(pageNumber,updatedPageSetup)
             return;
         }
 
-        const selectedDesignType = designTypes.find(type=>type.name === currentPageSetup.designType)
         if(!selectedDesignType) return;
 
         const { _units,_paperSizes } = getDesignTypeDetails(selectedDesignType)
@@ -137,6 +144,7 @@ export default function usePageSetup(pageNumber:number){
             unit:_unit,
         }
 
+
         setCurrentPageSetup(updatedPageSetup)
         updateCurrentPage(pageNumber,updatedPageSetup)
     }
@@ -147,6 +155,21 @@ export default function usePageSetup(pageNumber:number){
         return getDesignTypeDetails(selectedDesignType)
     }
 
+    // useEffect(()=>{
+    //     const height = parseFloat(currentPageSetup.height.toString())
+    //     const width = parseFloat(currentPageSetup.width.toString())
+    //     if(width > height){
+    //         setCurrentPageSetup(prev=>({
+    //             ...prev,
+    //             orientation:"landscape"
+    //         }))
+    //     }else{
+    //         setCurrentPageSetup(prev=>({
+    //             ...prev,
+    //             orientation:"portrait"
+    //         }))
+    //     }
+    // },[currentPageSetup.height,currentPageSetup.width])
 
     return {
         ...currentPageSetup,

@@ -57,6 +57,14 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
         setUnit(props.designExtra.baseUnit)
      },[props.designExtra])
 
+    //  useEffect(()=>{
+    //     if(width > height){
+    //         setOrientation("landscape")
+    //     }else{
+    //         setOrientation("portrait")
+    //     }
+    //  },[width,height])
+
     return{
         width,
         height,

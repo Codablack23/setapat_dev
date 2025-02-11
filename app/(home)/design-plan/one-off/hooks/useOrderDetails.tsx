@@ -1,5 +1,5 @@
 import OrdersService from "@/services/OrdersService"
-import { useParams, useSearchParams } from "next/navigation"
+import { useParams, usePathname, useSearchParams } from "next/navigation"
 import { useRouter } from "next/navigation"
 import { useState, useEffect } from "react"
 import { BriefAttachment, Data, ErrorHandle, OrderDetail, PageSetUp, UseOrderDetailFunction } from '../interfaces';
@@ -8,6 +8,7 @@ import { BriefAttachment, Data, ErrorHandle, OrderDetail, PageSetUp, UseOrderDet
 
 
 export const useOrderDetails:UseOrderDetailFunction =()=>{
+    const pathName = usePathname()
     const router = useRouter()
     const [completedStep,setCompletedStep] = useState<number[]>([])
     const [designBrief, setDesignBrief] = useState("")
@@ -42,6 +43,7 @@ export const useOrderDetails:UseOrderDetailFunction =()=>{
     }
     const goToStep = (_step:number)=> {
         setStep(_step)
+        router.push(`${pathName}?step=${_step}`)
     }
 
     const updateDesignSamples = (_samples:string[])=>{
@@ -65,7 +67,12 @@ export const useOrderDetails:UseOrderDetailFunction =()=>{
             if(res.status === "success"){
                 const order = res.data?.order
                 setOrderDetail(order)
-                setPageSetup(order.pageSetup)
+                console.log({pageSetup:order.pageSetup})
+                setPageSetup(
+                    order.pageSetup?
+                    order.pageSetup.sort((page1:any,page2:any)=>page1.pageNumber - page2.pageNumber)
+                    :[]
+                )
                 if(order.designBrief){
                     setDesignBrief(order.designBrief)
                 }
@@ -91,6 +98,10 @@ export const useOrderDetails:UseOrderDetailFunction =()=>{
         }
         getOrder()
     },[orderId])
+
+    useEffect(()=>{
+
+    },[step])
 
     useEffect(() => {
         if(parseFloat(stepParams as string)){

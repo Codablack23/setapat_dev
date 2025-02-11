@@ -11,7 +11,6 @@ import PagesOrderSummary from "./PagesOrderSummary";
 export default function DesignOrderSummary(){
     const { orderDetail:orderDetails, designExtras, designBrief,pageSetup} = useContext(OrderDetailsContext)
 
-    console.log(orderDetails)
 
     const designType = designTypes.find(design=>design.name === orderDetails?.designType);
     const designClass = designType?.class as string

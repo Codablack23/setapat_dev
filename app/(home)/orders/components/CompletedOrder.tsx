@@ -44,7 +44,7 @@ export default function CompletedOrder(props: Props) {
 
     // order.order_submissions.forEach((submission)=>{
         const acceptedSumission = order.order_submissions[order.order_submissions.length - 1]
-        const designData = parseJSON<DesignSubmissionsDesignObject[]>(acceptedSumission.design,[])
+        const designData = parseJSON<DesignSubmissionsDesignObject[]>(acceptedSumission && acceptedSumission.design,[])
         designData.forEach(item=>{
             const files = item.files
             const fileKeys = Object.keys(files)

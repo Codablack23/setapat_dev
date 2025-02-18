@@ -36,7 +36,7 @@ export default function RootLayout({
 								<OrdersContextProvider>
 									<SidebarContextProvider>
 										<Navbar />
-										<main className="main-container mb-[14px] px-[17px] lg:px-0">
+										<main className="main-container mb-[14px] lg:px-0">
 											<StyledComponentsRegistry>
 												{children}
 											</StyledComponentsRegistry>

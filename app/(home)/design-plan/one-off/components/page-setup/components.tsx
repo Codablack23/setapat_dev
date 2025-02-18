@@ -42,7 +42,9 @@ export const WidthField = (props: WidthFieldProps) => {
 		<div className="flex-1 text-xs sm:text-sm md:text-lg">
 			<div className="flex gap-2 sm:gap-0 justify-between items-center">
 				<div className="sm:flex-1">
-					<p className="font-normal sm:font-medium">Width</p>
+					<p className="font-[400] lg:font-[500] text-[12px] lg:text-[18px]">
+						Width
+					</p>
 				</div>
 				<div className="flex-1  max-w-[155px] ml-auto flex min-h-[51px] items-center border rounded-md border-setapat-black p-2">
 					<input
@@ -66,9 +68,11 @@ export const HeightField = (props: WidthFieldProps) => {
 	const [editable, setEditable] = useState(false);
 	return (
 		<div className="flex-1 text-xs sm:text-sm md:text-lg">
-			<div className="flex gap-2 sm:gap-0 justify-between items-center">
+			<div className="flex gap-[4px] sm:gap-0 justify-between items-center">
 				<div className="sm:flex-1">
-					<p className="font-normal sm:font-medium">Height</p>
+					<p className="font-[400] lg:font-[500] text-[12px] lg:text-[18px]">
+						Height
+					</p>
 				</div>
 				<div className="flex-1  max-w-[155px] ml-auto min-h-[51px] flex items-center border rounded-md border-setapat-black p-2">
 					<input

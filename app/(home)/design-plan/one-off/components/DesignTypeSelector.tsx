@@ -5,6 +5,7 @@ import ChevronDown from "@/app/icons/chevron-down";
 import { designTypes } from "@/app/constants";
 import { useState } from "react";
 import { DesignTypeModalProps, DesignTypeProps } from "@/lib/interfaces";
+import ChevronDownIconMobile from "@/app/icons/chevrondownicon";
 
 function DesignTypeOption(props: DesignTypeProps) {
 	const { designType, togglePopUp, handleSelectDesignType } = props;
@@ -17,26 +18,35 @@ function DesignTypeOption(props: DesignTypeProps) {
 		<div
 			onClick={handleSelect}
 			className={`p-2 cursor-pointer border-y flex border-[#E3E3E3] hover:bg-[#A8A8A8] hover:text-white items-center justify-between  text-sm font-bold`}>
-			<p className="font-normal sm:font-bold">{designType.name}</p>
+			<p className="font-[400] text-[14px] md:font-[700] md:text-[18px]">
+				{designType.name}
+			</p>
 		</div>
 	);
 }
 
 function DesignTypeModal(props: DesignTypeModalProps) {
 	return (
-		<div className="fixed px-4 top-0 z-[900] pt-20  left-0 w-full overflow-auto h-full">
+		<div className="fixed md:px-4 top-0 z-[900] pt-[80px] md:pt-[110px] lg:pt-[98px] mx-auto md:mx-0 px-0 left-0 w-full overflow-auto h-full">
 			<div className="bg-white fixed z-[899] top-0 left-0 w-full h-full"></div>
-			<div className="main-container sm:px-8 md:mt-[51px]">
+			<div className="main-container md:px-8 lg:px-0 md:mt-[51px]">
 				<div className="md:flex gap-4 sm:my-8">
 					<div className="flex-[3]">
-						<div className="relative mt-8 sm:my-8 z-[900] md:w-[80%] lg:w-[86%]">
+						<div className="relative mx-auto md:px-0 pr-[20px] md:pr-0 pl-[35px] md:pl-0 lg:pl-[0px] md:mx-0 mt-8 sm:my-8 z-[900] w-[100%] md:w-[80%] lg:w-[86%]">
 							<header
 								onClick={props.togglePopUp}
-								className="border cursor-pointer h-9 sm:h-12 md:hover:bg-[#E3E3E3] border-[#333333] px-[14px] justify-between rounded-md flex items-center">
-								<p className="font-light text-sm sm:text-xl">
+								className="border cursor-pointer mx-auto md:mx-0 h-9 sm:h-12 pl-[14px] pr-[6px] md:hover:bg-[#E3E3E3] border-[#333333] md:px-[14px] justify-between rounded-md flex items-center">
+								<p className="lg:font-light font-[400] text-[14px] lg:text-xl">
 									Select Design Type
 								</p>
-								<button className="ml-auto rotate-180">
+
+								{/* ===>===>====> CHEVRONDOWN ICON FOR MOBILE SCREEN  */}
+								<button className="ml-auto rotate-180 md:hidden ">
+									<ChevronDownIconMobile />
+								</button>
+
+								{/* ===>===>===> CHEVRONDOWN ICON FOR BIGGER SCREEN */}
+								<button className="ml-auto rotate-180 hidden md:block">
 									<ChevronDown height={12} width={14} />
 								</button>
 							</header>
@@ -82,12 +92,18 @@ export default function DesignTypeSelector(props: Props) {
 			<div
 				onClick={togglePopUp}
 				className="bg-[#E3E3E3] h-9 sm:h-[51px] px-[14px] justify-between cursor-pointer rounded-md flex items-center">
-				<p className="font-light text-sm sm:text-lg">
+				<p className="lg:font-light font-[400] text-[14px] md:text-lg">
 					{titleShown
 						? currentDesignType || "Select Design Type"
 						: "Select Design Type"}
 				</p>
-				<button className="ml-auto p-2">
+
+				{/* ===>===>====> CHEVRONDOWN ICON FOR MOBILE SCREEN  */}
+				<button className="ml-auto  md:hidden ">
+					<ChevronDownIconMobile />
+				</button>
+				{/* ===>===>===> CHEVRONDOWN ICON FOR BIGGER SCREEN */}
+				<button className="ml-auto p-2 hidden md:block">
 					<ChevronDown height={12} width={14} />
 				</button>
 			</div>

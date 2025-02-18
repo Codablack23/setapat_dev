@@ -145,6 +145,8 @@ export default function OneOffSteps() {
 							stepCount={steps.length}
 						/>
 					</div>
+
+					{/* ===>===> MOBILE VERSION STEPS CARD ===>===>===> */}
 					<div className="flex px-4 gap-[7px] overflow-x-auto md:hidden flex-nowrap">
 						{steps.map((step, index) => (
 							<StepCard

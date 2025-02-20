@@ -31,7 +31,7 @@ export default function OrderDetails() {
 		await navigator.clipboard.writeText(order.order_id);
 	}
 	return (
-		<div className="grid md:grid-cols-8 mt-7">
+		<div className="lg:grid lg:grid-cols-8 mt-7">
 			<UploadModal
 				open={open}
 				designAssets={designAssets}
@@ -39,7 +39,7 @@ export default function OrderDetails() {
 					setOpen(false);
 				}}
 			/>
-			<div className="col-span-4">
+			<div className="lg:col-span-4">
 				<header className="my-[10px] flex items-center justify-between">
 					<div className="lg:min-w-[148px]">
 						<p className="sm:text-[#A8A8A8] text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
@@ -86,8 +86,8 @@ export default function OrderDetails() {
 						<ConfidentialButton confidential={order.confidential} />
 					)}
 				</div>
-				<div className="hidden md:block">
 					{/* ====>====>====> VIEW ORDER FOR LARGE SCREEN ====>====>====> */}
+				<div className="hidden md:block">
 					<OrderNumber order={order} copyId={copyOrderId} />
 				</div>
 				<div className="h-[1px] sm:hidden bg-[#A8A8A8] my-2"></div>

@@ -168,7 +168,7 @@ export default function TopDesigns(props: Props) {
 					favourites={props.dataList}
 				/>
 			)}
-			<div className="main-container relative mt-[37px] mb-2 pr-2">
+			<div className="main-container relative mt-[37px] mb-2 pr-0 lg:pr-2">
 				<header className="flex items-center justify-between">
 					<h3 className="text-normal text-base leading-3 sm:leading-normal md:text-2xl md:font-bold mb-0">
 						Top Designs
@@ -179,7 +179,7 @@ export default function TopDesigns(props: Props) {
 				</header>
 
 				<div
-					className="flex design-collection-container gap-[5px] flex-nowrap overflow-x-scroll md:overflow-x-hidden"
+					className="flex design-collection-container gap-[5px] flex-nowrap overflow-x-auto md:overflow-x-hidden"
 					ref={designRef}>
 					<button
 						onClick={scroll(-450)}

@@ -91,7 +91,7 @@ export default function DesignTypeSelector(props: Props) {
 			)}
 			<div
 				onClick={togglePopUp}
-				className="bg-[#E3E3E3] h-9 sm:h-[51px] px-[14px] justify-between cursor-pointer rounded-md flex items-center">
+				className="bg-[#E3E3E3] h-9 sm:h-[51px] lg:px-[14px] px-[10px] mb-[10px] justify-between cursor-pointer rounded-md flex items-center">
 				<p className="lg:font-light font-[400] text-[14px] md:text-lg">
 					{titleShown
 						? currentDesignType || "Select Design Type"

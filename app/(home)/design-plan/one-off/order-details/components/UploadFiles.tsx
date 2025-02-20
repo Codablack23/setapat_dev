@@ -1,264 +1,390 @@
-import { Image } from "antd"
-import { ReactNode, useContext, useState } from "react"
-import Firebase from "@/services/Firebase"
-import { OrderDetailsContext } from "../../context/OrderDetailsContext"
-import Spinner from "@/app/(home)/components/Spinner"
-import StarIcon from "@/app/icons/star"
-import { BriefAttachment, BriefAttachmentType } from "../../interfaces"
+/** @format */
 
-interface UploadedFiles extends File{
-  uploadURL:string | null,
-  extension? :string,
+import { Image } from "antd";
+import { ReactNode, useContext, useState } from "react";
+import Firebase from "@/services/Firebase";
+import { OrderDetailsContext } from "../../context/OrderDetailsContext";
+import Spinner from "@/app/(home)/components/Spinner";
+import StarIcon from "@/app/icons/star";
+import { BriefAttachment, BriefAttachmentType } from "../../interfaces";
+
+interface UploadedFiles extends File {
+	uploadURL: string | null;
+	extension?: string;
 }
 
-type VoidSuccessFunction = (value:string[],files?:UploadedFiles[])=>void
-type AttachmentTypeHandler = (value:string)=>BriefAttachmentType;
-type HandleFileChange = (selectedFiles: FileList | null) => Promise<void>
-type UseUpload = (onSuccess:VoidSuccessFunction)=>[boolean,HandleFileChange]
+type VoidSuccessFunction = (value: string[], files?: UploadedFiles[]) => void;
+type AttachmentTypeHandler = (value: string) => BriefAttachmentType;
+type HandleFileChange = (selectedFiles: FileList | null) => Promise<void>;
+type UseUpload = (
+	onSuccess: VoidSuccessFunction,
+) => [boolean, HandleFileChange];
 
-const getAttachmentType:AttachmentTypeHandler = (fileType:string)=>{
-  if(fileType.includes("image")) return "image";
-  if(fileType.includes("audio")) return "audio";
-  if(fileType.includes("video")) return "video";
-  return "document"
+const getAttachmentType: AttachmentTypeHandler = (fileType: string) => {
+	if (fileType.includes("image")) return "image";
+	if (fileType.includes("audio")) return "audio";
+	if (fileType.includes("video")) return "video";
+	return "document";
+};
+
+const useUpload: UseUpload = (onSuccess) => {
+	const [loading, setLoading] = useState(false);
+
+	const handleChange = async (selectedFiles: FileList | null) => {
+		setLoading(true);
+		const files = convertFileList(selectedFiles as FileList);
+		const promises = await Promise.all(
+			files.map(async (file) => {
+				const uploads = await Firebase.uploadFiles(file);
+
+				const uploadedFiles = {
+					...file,
+					name: file.name,
+					extension: file.type.slice(file.type.indexOf("/") + 1),
+					type: file.type,
+					size: file.size,
+					uploadURL: uploads,
+				};
+				return uploadedFiles;
+			}),
+		);
+
+		const uploadedFiles = promises.filter((file) => file.uploadURL != null);
+		const uploads: string[] = uploadedFiles.map(
+			(file) => file.uploadURL,
+		) as string[];
+		setLoading(false);
+
+		onSuccess(uploads as string[], uploadedFiles);
+	};
+
+	return [loading, handleChange];
+};
+
+interface FileData {
+	url?: string;
+	[key: string]: any;
 }
 
-const useUpload:UseUpload = (onSuccess)=>{
-  const [loading, setLoading] = useState(false)
-
-  const handleChange = async(selectedFiles:FileList | null)=>{
-    setLoading(true)
-    const files = convertFileList(selectedFiles as FileList)
-    const promises = await Promise.all(files.map(async(file) => {
-        const uploads = await Firebase.uploadFiles(file)
-
-        const uploadedFiles = {
-          ...file,
-          name:file.name,
-          extension:file.type.slice(file.type.indexOf("/") + 1),
-          type:file.type,
-          size:file.size,
-          uploadURL:uploads
-        }
-        return uploadedFiles
-    }))
-
-    const uploadedFiles = promises.filter((file) => file.uploadURL != null)
-    const uploads:string[] = uploadedFiles.map((file) => file.uploadURL) as string[]
-    setLoading(false)
-
-    onSuccess(uploads as string[],uploadedFiles)
-  }
-
-  return [loading,handleChange]
+interface UploadProps {
+	open: boolean;
+	closeModal: () => void;
+	uploads: FileData[];
 }
 
-interface FileData{
-    url?:string
-    [key:string]:any
+interface UploadAttachmentProps {
+	open: boolean;
+	closeModal: () => void;
 }
 
-interface UploadProps{
-    open:boolean,
-    closeModal:()=>void,
-    uploads:FileData[]
+const convertFileList = (allFiles: FileList) => {
+	const fileList: File[] = [];
+	for (let index = 0; index < (allFiles as FileList).length; index++) {
+		const item = allFiles.item(index);
+		if (item) {
+			fileList.push(item);
+		}
+	}
+	return fileList;
+};
+
+interface UploadOptionProps {
+	loading: boolean;
+	title: String;
+	disabled?: boolean;
+	rounded?: "top" | "bottom" | "none";
+	icon: ReactNode;
+	htmlFor?: string;
 }
 
-interface UploadAttachmentProps{
-    open:boolean,
-    closeModal:()=>void,
+function UploadOption(props: UploadOptionProps) {
+	const { loading, title, icon, htmlFor, rounded, disabled } = props;
+	const getRoundedCorners = () => {
+		if (rounded === "bottom") return "rounded-b-lg";
+		if (rounded === "top") return "rounded-t-lg";
+		return "";
+	};
+	return (
+		<label htmlFor={htmlFor}>
+			<div
+				className={`bg-[#E3E3E3] items-center ${getRoundedCorners()} ${
+					disabled ? "cursor-not-allowed" : "cursor-pointer"
+				} h-[34px] lg:h-12 mb-[1px] lg:my-1 flex gap-2 text-left px-[14px] w-full`}>
+				{icon}
+				<p className="text-sm lg:text-lg">{title}</p>
+				{loading && (
+					<div className="ml-auto">
+						<Spinner width={16} height={16} />
+					</div>
+				)}
+			</div>
+		</label>
+	);
 }
 
-const convertFileList = (allFiles:FileList)=>{
-  const fileList:File[] = []
-  for (let index = 0; index < (allFiles as FileList).length; index++) {
-    const item = allFiles.item(index);
-    if(item){
-      fileList.push(item)
-    }
-  }
-  return fileList
+export function UploadImage(props: UploadProps) {
+	const { updateDesignUploads } = useContext(OrderDetailsContext);
+	const [loading, handleChange] = useUpload((files) => {
+		updateDesignUploads(files);
+		props.closeModal();
+	});
+
+	return (
+		<div
+			className={`${
+				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
+			} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
+			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full sm:max-w-lg sm:ml-14 p-4 py-6 mt-5">
+				<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
+					Upload Image
+				</p>
+				<input
+					multiple
+					onChange={(e) => handleChange(e.target.files)}
+					type="file"
+					className="hidden"
+					name="image-upload"
+					id="image-upload"
+				/>
+				<div className="my-2">
+					<UploadOption
+						rounded="top"
+						title={"From Gallery"}
+						icon={
+							<Image
+								preview={false}
+								height={24}
+								width={24}
+								src="/icons/image-icon-2.png"
+								alt="gallery-image"
+							/>
+						}
+						loading={loading}
+						htmlFor="image-upload"
+					/>
+					<UploadOption
+						title={"From Google Drive"}
+						icon={
+							<Image
+								preview={false}
+								height={24}
+								width={24}
+								src="/icons/google-drive.png"
+								alt="gallery-image"
+							/>
+						}
+						loading={false}
+						disabled
+					/>
+					<UploadOption
+						title={"From DropBox"}
+						icon={
+							<Image
+								preview={false}
+								height={24}
+								width={24}
+								src="/icons/dropbox.png"
+								alt="gallery-image"
+							/>
+						}
+						loading={false}
+						disabled
+					/>
+				</div>
+			</div>
+			<div
+				onClick={props.closeModal}
+				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
+		</div>
+	);
 }
 
-interface UploadOptionProps{
-  loading:boolean,
-  title:String,
-  disabled?:boolean,
-  rounded?:"top" | "bottom" | "none"
-  icon:ReactNode,
-  htmlFor?:string,
+export function UploadAttachmentBrief(props: UploadAttachmentProps) {
+	const { briefAttachment, setBriefAttachment } =
+		useContext(OrderDetailsContext);
+	const [processingImage, handleImageUpload] = useUpload((_, uploadedFiles) => {
+		if (!uploadedFiles) return;
+
+		const uploadedBriefAttachments: BriefAttachment[] = uploadedFiles.map(
+			(uploaded) => {
+				const attachment: BriefAttachment = {
+					fileSize: uploaded.size,
+					type: getAttachmentType(uploaded.type),
+					name: uploaded.name,
+					extension: uploaded.extension,
+					fileURL: uploaded.uploadURL || "",
+				};
+				return attachment;
+			},
+		);
+
+		setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
+		props.closeModal();
+		props.closeModal();
+	});
+
+	const [processingDocument, handleDocumentUpload] = useUpload(
+		(_, uploadedFiles) => {
+			if (!uploadedFiles) return;
+
+			const uploadedBriefAttachments: BriefAttachment[] = uploadedFiles.map(
+				(uploaded) => {
+					const attachment: BriefAttachment = {
+						fileSize: uploaded.size,
+						type: "document",
+						fileURL: uploaded.uploadURL || "",
+						name: uploaded.name,
+						extension: uploaded.extension,
+					};
+					return attachment;
+				},
+			);
+
+			setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
+			props.closeModal();
+		},
+	);
+
+	return (
+		<div
+			className={`${
+				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
+			} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
+			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full sm:max-w-lg sm:ml-14 p-4 py-6 mt-5">
+				<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
+					Attachment
+				</p>
+				<input
+					multiple
+					onChange={(e) => handleImageUpload(e.target.files)}
+					type="file"
+					className="hidden"
+					name="image-upload"
+					id="image-brief-upload"
+				/>
+				<input
+					multiple
+					onChange={(e) => handleDocumentUpload(e.target.files)}
+					type="file"
+					className="hidden"
+					name="image-upload"
+					id="document-brief-upload"
+				/>
+				<div className="my-2">
+					<UploadOption
+						rounded="top"
+						title={"As Photo or Video"}
+						icon={
+							<Image
+								preview={false}
+								height={24}
+								width={24}
+								src="/icons/image-icon-2.png"
+								alt="gallery-image"
+							/>
+						}
+						loading={processingImage}
+						htmlFor="image-brief-upload"
+					/>
+					<UploadOption
+						title={"As Document"}
+						icon={
+							<Image
+								preview={false}
+								height={24}
+								width={24}
+								src="/icons/google-drive.png"
+								alt="gallery-image"
+							/>
+						}
+						loading={processingDocument}
+						htmlFor="document-brief-upload"
+					/>
+				</div>
+			</div>
+			<div
+				onClick={props.closeModal}
+				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
+		</div>
+	);
 }
 
-function UploadOption(props:UploadOptionProps){
-  const {loading,title,icon,htmlFor,rounded,disabled} = props
-  const getRoundedCorners = () => {
-    if(rounded === "bottom") return "rounded-b-lg"
-    if(rounded === "top") return "rounded-t-lg"
-    return ""
-  }
-  return (
-    <label htmlFor={htmlFor}>
-      <div className={`bg-[#E3E3E3] items-center ${getRoundedCorners()} ${disabled ? "cursor-not-allowed":"cursor-pointer"} h-[34px] lg:h-12 mb-[1px] lg:my-1 flex gap-2 text-left px-[14px] w-full`}>
-        {icon}
-        <p className="text-sm lg:text-lg">{title}</p>
-        {loading && (
-          <div className="ml-auto">
-            <Spinner width={16} height={16}/>
-          </div>
-          )
-        }
-      </div>
-    </label>
-  )
-
-}
-
-export function UploadImage(props:UploadProps){
-  const {updateDesignUploads} = useContext(OrderDetailsContext)
-  const [loading,handleChange] = useUpload((files)=>{
-    updateDesignUploads(files)
-    props.closeModal()
-  })
-
-    return(
-        <div  className={`${props.open?"-translate-y-[-0%]":"-translate-y-[-100%]"} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[1000]`}>
-        <div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full sm:max-w-lg sm:ml-14 p-4 py-6 mt-5">
-         <p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">Upload Image</p>
-         <input multiple  onChange={(e)=>handleChange(e.target.files)} type="file" className="hidden"  name="image-upload" id="image-upload" />
-          <div className="my-2">
-            <UploadOption
-              rounded="top"
-              title={"From Gallery"}
-              icon={ <Image preview={false} height={24} width={24} src="/icons/image-icon-2.png" alt="gallery-image"/>}
-              loading={loading}
-              htmlFor="image-upload"
-            />
-            <UploadOption
-              title={"From Google Drive"}
-              icon={  <Image preview={false} height={24} width={24} src="/icons/google-drive.png" alt="gallery-image"/>}
-              loading={false}
-              disabled
-            />
-            <UploadOption
-              title={"From DropBox"}
-              icon={ <Image preview={false} height={24} width={24} src="/icons/dropbox.png" alt="gallery-image"/>}
-              loading={false}
-              disabled
-            />
-          </div>
-        </div>
-        <div onClick={props.closeModal} className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
-      </div>
-    )
-}
-
-export function UploadAttachmentBrief(props:UploadAttachmentProps){
-  const {briefAttachment,setBriefAttachment} = useContext(OrderDetailsContext)
-  const [processingImage,handleImageUpload] = useUpload((_,uploadedFiles)=>{
-    if(!uploadedFiles) return;
-
-    const uploadedBriefAttachments:BriefAttachment[] = uploadedFiles.map(uploaded=>{
-      const attachment:BriefAttachment = {
-        fileSize:uploaded.size,
-        type:getAttachmentType(uploaded.type),
-        name:uploaded.name,
-        extension:uploaded.extension,
-        fileURL:uploaded.uploadURL || ""
-      }
-      return attachment;
-    })
-
-    setBriefAttachment([...briefAttachment,...uploadedBriefAttachments])
-    props.closeModal()
-    props.closeModal()
-  })
-
-
-  const [processingDocument,handleDocumentUpload] = useUpload((_,uploadedFiles)=>{
-    if(!uploadedFiles) return;
-
-    const uploadedBriefAttachments:BriefAttachment[] = uploadedFiles.map(uploaded=>{
-      const attachment:BriefAttachment = {
-        fileSize:uploaded.size,
-        type:"document",
-        fileURL:uploaded.uploadURL || "",
-        name:uploaded.name,
-        extension:uploaded.extension,
-      }
-      return attachment;
-    })
-
-    setBriefAttachment([...briefAttachment,...uploadedBriefAttachments])
-    props.closeModal()
-  })
-
-  return(
-        <div  className={`${props.open?"-translate-y-[-0%]":"-translate-y-[-100%]"} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[1000]`}>
-        <div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full sm:max-w-lg sm:ml-14 p-4 py-6 mt-5">
-         <p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">Attachment</p>
-         <input multiple  onChange={(e)=>handleImageUpload(e.target.files)} type="file" className="hidden"  name="image-upload" id="image-brief-upload" />
-         <input multiple  onChange={(e)=>handleDocumentUpload(e.target.files)} type="file" className="hidden"  name="image-upload" id="document-brief-upload" />
-          <div className="my-2">
-            <UploadOption
-              rounded="top"
-              title={"As Photo or Video"}
-              icon={ <Image preview={false} height={24} width={24} src="/icons/image-icon-2.png" alt="gallery-image"/>}
-              loading={processingImage}
-              htmlFor="image-brief-upload"
-            />
-            <UploadOption
-              title={"As Document"}
-              icon={  <Image preview={false} height={24} width={24} src="/icons/google-drive.png" alt="gallery-image"/>}
-              loading={processingDocument}
-              htmlFor="document-brief-upload"
-            />
-          </div>
-        </div>
-        <div onClick={props.closeModal} className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
-      </div>
-    )
-}
-
-export function UploadPreference(props:UploadProps){
-  const {updateDesignPreference} = useContext(OrderDetailsContext)
-  const [loading,handleChange] = useUpload((files)=>{
-    updateDesignPreference(files)
-    props.closeModal()
-  })
-  return(
-    <div  className={`${props.open?"-translate-y-[-0%]":"-translate-y-[-100%]"} text-[#333333] fixed main-transition flex items-end sm:items-center sm:p-4 top-0 left-0 w-full h-full z-[1000]`}>
-      <div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000]  max-w-lg sm:ml-14 p-4 py-6 mt-5">
-        <p className="text-gray-400">Upload Preference</p>
-        <input multiple onChange={(e)=>handleChange(e.target.files)} type="file" className="hidden"  name="image-preference" id="image-preference" />
-        <div className="my-2">
-          <UploadOption
-              rounded="top"
-              title={"From Gallery"}
-              icon={ <Image preview={false} height={24} width={24} src="/icons/image-icon-2.png" alt="gallery-image"/>}
-              loading={loading}
-              htmlFor="image-preference"
-            />
-            <UploadOption
-              title={"From Google Drive"}
-              icon={  <Image preview={false} height={24} width={24} src="/icons/google-drive.png" alt="gallery-image"/>}
-              loading={false}
-              disabled
-            />
-            <UploadOption
-              title={"From DropBox"}
-              icon={ <Image preview={false} height={24} width={24} src="/icons/dropbox.png" alt="gallery-image"/>}
-              loading={false}
-              disabled
-            />
-            <UploadOption
-              title={"From Favorites"}
-              icon={ <StarIcon height={24} width={24}/>}
-              loading={false}
-              disabled
-            />
-          </div>
-      </div>
-      <div onClick={props.closeModal} className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
-    </div>
-    )
+export function UploadPreference(props: UploadProps) {
+	const { updateDesignPreference } = useContext(OrderDetailsContext);
+	const [loading, handleChange] = useUpload((files) => {
+		updateDesignPreference(files);
+		props.closeModal();
+	});
+	return (
+		<div
+			className={`${
+				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
+			} text-[#333333] fixed main-transition flex items-end sm:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
+			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000]  max-w-lg sm:ml-14 p-4 py-6 mt-5">
+				<p className="text-gray-400">Upload Preference</p>
+				<input
+					multiple
+					onChange={(e) => handleChange(e.target.files)}
+					type="file"
+					className="hidden"
+					name="image-preference"
+					id="image-preference"
+				/>
+				<div className="my-2">
+					<UploadOption
+						rounded="top"
+						title={"From Gallery"}
+						icon={
+							<Image
+								preview={false}
+								height={24}
+								width={24}
+								src="/icons/image-icon-2.png"
+								alt="gallery-image"
+							/>
+						}
+						loading={loading}
+						htmlFor="image-preference"
+					/>
+					<UploadOption
+						title={"From Google Drive"}
+						icon={
+							<Image
+								preview={false}
+								height={24}
+								width={24}
+								src="/icons/google-drive.png"
+								alt="gallery-image"
+							/>
+						}
+						loading={false}
+						disabled
+					/>
+					<UploadOption
+						title={"From DropBox"}
+						icon={
+							<Image
+								preview={false}
+								height={24}
+								width={24}
+								src="/icons/dropbox.png"
+								alt="gallery-image"
+							/>
+						}
+						loading={false}
+						disabled
+					/>
+					<UploadOption
+						title={"From Favorites"}
+						icon={<StarIcon height={24} width={24} />}
+						loading={false}
+						disabled
+					/>
+				</div>
+			</div>
+			<div
+				onClick={props.closeModal}
+				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
+		</div>
+	);
 }

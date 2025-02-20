@@ -76,10 +76,12 @@ export default function PageSetupTerms(props: Props) {
 	}
 	return (
 		<>
-			<header className="h-[51px] mt-8 bg-black sm:h-12 rounded-t-[7px] flex items-center px-4">
-				<p className="text-white text-sm lg:text-lg">EXTRA PAGE TERMS</p>
+			<header className="lg:h-[51px] h-[24px] mt-8 lg:bg-black bg-setapat-black sm:h-12 rounded-t-[7px] flex items-center lg:px-4 px-[15px]">
+				<p className="text-white font-[400] text-[12px] lg:text-lg">
+					EXTRA PAGE TERMS
+				</p>
 			</header>
-			<div className="my-6 text-black text-xs sm:text-xl">
+			<div className="lg:my-6 pt-[7px] text-black text-xs sm:text-xl">
 				<p>
 					{" "}
 					<span className="capitalize">{newOrder.designType}</span> Design is
@@ -88,10 +90,14 @@ export default function PageSetupTerms(props: Props) {
 					design pages <b>(Charges Apply)</b> and specify in the “Design Brief”
 					field.{" "}
 				</p>
-				<p className="mt-6">
+				<p className="lg:mt-6 my-[14px]">
 					<b>NB:</b> Every extra page will add an six hour (6hrs) to the default
 					delivery time across this plan&apos;s packages. That is 6 hours per
 					page.
+				</p>
+
+				<p className="text-[12px] lg:text-[20px] font-normal pb-[14px] lg:pb-[25px]">
+					<b>Quick Delivery</b> charges apply per page.
 				</p>
 			</div>
 			<button

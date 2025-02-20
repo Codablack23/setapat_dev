@@ -46,7 +46,7 @@ export const WidthField = (props: WidthFieldProps) => {
 						Width
 					</p>
 				</div>
-				<div className="flex-1  max-w-[155px] ml-auto flex min-h-[51px] items-center border rounded-md border-setapat-black p-2">
+				<div className="flex-1  max-w-[155px] ml-auto flex lg:min-h-[51px] min-h-[36px] items-center border rounded-md border-setapat-black p-2">
 					<input
 						onChange={(e) => props.handleInput(parseFloat(e.target.value))}
 						readOnly={props.paperType !== "custom" && !editable}
@@ -74,7 +74,7 @@ export const HeightField = (props: WidthFieldProps) => {
 						Height
 					</p>
 				</div>
-				<div className="flex-1  max-w-[155px] ml-auto min-h-[51px] flex items-center border rounded-md border-setapat-black p-2">
+				<div className="flex-1  max-w-[155px] ml-auto lg:min-h-[51px] min-h-[36px] flex items-center border rounded-md border-setapat-black p-2">
 					<input
 						type="number"
 						onChange={(e) => props.handleInput(parseFloat(e.target.value))}
@@ -98,9 +98,9 @@ export const OrientationField = (props: OrientationFieldProps) => (
 		<p className="md:hidden font-normal sm:font-medium">Orientation</p>
 		<button
 			onClick={() => props.changeOrientation("portrait")}
-			className="p-1 flex items-center h-9 w-9 sm:h-[51px] sm:w-[51px] justify-center rounded-md border border-[#A8A8A8]">
+			className="p-1 flex items-center h-[36px] w-[36px] lg:h-[51px] lg:w-[51px] justify-center rounded-md border border-[#A8A8A8]">
 			<span
-				className={`inline-block h-6 w-4 sm:h-[33px] sm:w-[24px] ${
+				className={`inline-block h-6 w-4 lg:h-[33px] lg:w-[24px] ${
 					props.orientation === "portrait" ? "bg-setapat-black" : "bg-[#A8A8A8]"
 				} `}></span>
 		</button>
@@ -114,7 +114,9 @@ export const OrientationField = (props: OrientationFieldProps) => (
 						: "bg-[#A8A8A8]"
 				} `}></span>
 		</button>
-		<p className="hidden md:block">Orientation</p>
+		<p className="hidden md:block text-[12px] font-[400] lg:text-[18px] lg:font-[500]">
+			Orientation
+		</p>
 	</div>
 );
 
@@ -123,13 +125,13 @@ export const PagesField = (props: PagesFieldProps) => (
 		<div className="">
 			<p className="font-normal sm:font-medium">Number of Pages</p>
 		</div>
-		<div className="flex-1 flex border pr-[14px] max-w-[155px] min-h-[51px] border-setapat-black rounded-md items-center">
+		<div className="flex-1 flex border pr-[14px] max-w-[155px] lg:min-h-[51px] min-h-[36px] border-setapat-black rounded-md items-center">
 			<p className="w-full p-2">{props.pages}</p>
 			<button
 				onClick={props.addPage}
 				className="flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
 				<PlusIcon className="hidden sm:inline-block" height={48} width={48} />
-				<PlusIcon className="sm:hidden" height={18} width={18} />
+				<PlusIcon className="sm:hidden" height={24} width={24} />
 			</button>
 		</div>
 	</div>

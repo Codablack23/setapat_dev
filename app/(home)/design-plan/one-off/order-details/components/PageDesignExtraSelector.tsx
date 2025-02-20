@@ -59,10 +59,10 @@ export default function PageDesignExtraSelector(props: Props) {
 						disabled
 							? "border-[#A8A8A8] cursor-not-allowed"
 							: "sm:hover:bg-[#E3E3E3] border-[#333333] cursor-pointer"
-					} w-full h-[51px] px-4`}>
+					} w-full h-[36px] lg:h-[51px] px-4`}>
 					<div className="flex-1 sm:font-bold">
 						<p
-							className={`text-[18px] leading-6 ${
+							className={`lg:text-[18px] text-[14px] leading-6 ${
 								disabled ? "text-[#A8A8A8]" : "text-black"
 							} `}>
 							Select Page to Resize

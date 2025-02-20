@@ -53,15 +53,17 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 				</header>
 
 				<form onSubmit={handleSubmit}>
-					<div className="grid grid-cols-2 pl-[7px] sm:pl-4 pt-[7px] sm:pt-4 gap-2 sm:gap-4">
-						<div className="gap-4">
-							<div className="flex justify-between flex-[3] items-center">
-								<p className="flex-1 text-[18px] font-[500]">Width</p>
-								<div className="flex flex-1 items-center justify-between gap-4 border w-full max-w-[191px] border-black rounded-md min-h-[51px] px-2">
+					<div className="grid grid-cols-2 pl-[7px] sm:pl-4 pt-[7px] sm:pt-4 gap-2 lg:gap-4">
+						<div className="lg:gap-4">
+							<div className="flex gap-[7px] lg:gap-0 justify-between lg:flex-[3] items-center">
+								<p className="lg:flex-1 text-[12px] lg:text-[18px] font-[500]">
+									Width
+								</p>
+								<div className="flex flex-1 items-center justify-between gap-4 border w-full max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-2">
 									<input
 										onChange={handleInput(setWidth)}
 										type="number"
-										className="w-11/12 text-xs sm:text-lg outline-0"
+										className="w-11/12 text-[12px] lg:text-lg outline-0"
 										value={
 											orientation === "portrait"
 												? convertDimensions(width, unit)
@@ -70,14 +72,16 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 									/>
 									<button type="button">
 										<EditIcon className="hidden md:inline-block" />
-										<EditIcon height={18} width={18} className="md:hidden" />
+										<EditIcon height={24} width={24} className="md:hidden" />
 									</button>
 								</div>
 							</div>
 
-							<div className="flex justify-between mt-[7px] sm:mt-[15px] items-center">
-								<p className="flex-1 text-[18px] font-[500]">Height</p>
-								<div className="flex flex-1 items-center justify-between gap-4 border w-full max-w-[191px] border-black rounded-md min-h-[51px] px-2">
+							<div className="flex gap-[3px] lg:gap-0 justify-between mt-[7px] sm:mt-[15px] items-center">
+								<p className="lg:flex-1 lg:text-[18px] text-[12px] font-[500]">
+									Height
+								</p>
+								<div className="flex items-center justify-between gap-4 border w-[123px] max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-2">
 									<div>
 										<input
 											onChange={handleInput(setHeight)}
@@ -110,19 +114,19 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 									<button
 										type="button"
 										onClick={changeOrientation("portrait")}
-										className="p-2 border rounded-lg h-[51px] w-[51px] flex items-center justify-center border-gray-400">
+										className="p-2 border rounded-lg lg:h-[51px] h-[36px] lg:w-[51px] w-[36px] flex items-center justify-center border-gray-400">
 										<span
 											className={`inline-block ${
 												orientation === "portrait"
 													? "bg-[#333333]"
 													: "bg-gray-300"
-											}  w-[23.16px] h-[33.69px]`}></span>
+											}  w-[23.16px] lg:h-[33.69px] h-[24px]`}></span>
 									</button>
 
 									<button
 										type="button"
 										onClick={changeOrientation("landscape")}
-										className="h-[51px] w-[51px] flex items-center justify-center border rounded-lg border-gray-400">
+										className="lg:h-[51px] h-[36px] lg:w-[51px] w-[36px] flex items-center justify-center border rounded-lg border-gray-400">
 										<span
 											className={`inline-block ${
 												orientation === "landscape" ? "bg-dark" : "bg-gray-300"

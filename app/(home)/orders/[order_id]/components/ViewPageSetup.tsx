@@ -266,7 +266,7 @@ export default function ViewPageSetup() {
 			<div className="flex items-center gap-2">
 				<button
 					onClick={openModal}
-					className="card-inner inline-flex min-w-[298px] items-center rounded-lg px-4 h-8 md:h-12">
+					className="card-inner inline-flex lg:min-w-[298px] min-w-[175px] items-center rounded-lg px-4 h-8 md:h-12">
 					<i className="bi bi-eye-fill text-xl mr-2"></i>
 					<span className="text-xs sm:text-base">View Page Setup</span>
 				</button>

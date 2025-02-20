@@ -48,10 +48,10 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 					disabled
 						? "border-[#A8A8A8] cursor-not-allowed"
 						: "sm:hover:bg-[#E3E3E3] border-[#333333] cursor-pointer"
-				} w-full h-[51px] px-[14px]`}>
+				} w-full lg:h-[51px] h-[36px] px-[14px] mt-[14px]`}>
 				<div className="flex-1 sm:font-bold">
 					<p
-						className={`text-[18px] leading-6 ${
+						className={`lg:text-[18px] text-[14px] leading-6 ${
 							disabled ? "text-[#A8A8A8]" : "text-black"
 						} `}>
 						{currentValue
@@ -77,11 +77,11 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 			<ul
 				ref={dropdownRef}
 				className={
-					"absolute z-[500] bg-[#E3E3E3] card w-full px-[14px] max-h-0 overflow-hidden rounded left-0 top-[52px]"
+					"absolute z-[500] bg-[#E3E3E3] card w-full px-[14px] max-h-0 overflow-hidden rounded left-0 top-[41px] lg:top-[52px]"
 				}>
 				{options.map((option) => (
 					<li
-						className=" py-3 cursor-pointer text-xs sm:text-base font-bold border-b border-b-[#BDBDBD]"
+						className="py-3 cursor-pointer text-xs sm:text-base font-bold border-b border-b-[#BDBDBD]"
 						onClick={handleSelect(option)}
 						key={option.value}>
 						{option.render ? option.render(option) : option.label}

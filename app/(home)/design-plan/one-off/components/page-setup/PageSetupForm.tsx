@@ -42,8 +42,8 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 						onContinue={() => removePage(pageNumber)}
 					/>
 				)}
-				<header className="md:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-4 mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
-					<p className="lg:uppercase text-[12px] md:text-[20px]">
+				<header className="md:bg-black bg-[#333333] text-white mt-[25px] lg:m-[61px] justify-between rounded-t-[7px] lg:px-4 pl-[12px] lg:pl-0 pr-[8px] lg:pr-0 mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
+					<p className="uppercase text-[12px] md:text-[20px]">
 						Page {pageNumber}
 					</p>
 					<button onClick={() => setIsOpen(true)}>
@@ -56,7 +56,7 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	if (pages > 1) {
 		return (
 			<header className="md:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-4 lg:mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
-				<p className="lg:uppercase text-[12px] md:text-[20px]">
+				<p className="uppercase text-[12px] md:text-[20px]">
 					Page {pageNumber}
 				</p>
 			</header>
@@ -77,7 +77,7 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 	}
 	return (
 		<header className="flex items-center justify-between pt-[7px] lg:pt-0">
-			<p className="text-[18px] pl-2 sm:pl-0 md:text-[48px] sm:font-light md:text-black lg:text-setapat-black">
+			<p className="text-[18px] pl-2 mb-[10px] lg:mb-[13px] sm:pl-0 md:text-[48px] sm:font-light md:text-black lg:text-setapat-black">
 				{props.designType}
 			</p>
 			<p className="text-[14px] lg:text-[28px] font-light italic">Default</p>
@@ -106,7 +106,7 @@ export default function PageSetupForm(props: Props) {
 	const data = getDesignOptions();
 
 	return (
-		<div className="max-w-[650px] pt-14 mx-auto">
+		<div className="max-w-[650px]  lg:pt-14 mx-auto">
 			<PageSetupFormHeader pageNumber={pageNumber} />
 			<PageSetupFormDesignType
 				updateDesignType={updateDesignType}

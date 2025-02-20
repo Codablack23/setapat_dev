@@ -64,7 +64,7 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 
 	return (
 		<div className="pt-14 mx-auto">
-			<header className="h-6 md:h-[51px] bg-black flex items-center px-4 rounded-t-[7px]  text-sm md:text-lg capitalize text-white">
+			<header className="h-6 lg:h-[51px] bg-black flex items-center px-4 rounded-t-[7px]  text-sm md:text-lg capitalize text-white">
 				PAGE {pageNumber}
 			</header>
 			<PageResizeSummaryItem
@@ -163,7 +163,7 @@ export function PageResizePreviewModal(props: Props) {
 				{/* ===>===>===>===>BANNER===>===>===> */}
 				<div className="py-[14px]">
 					<li
-						className={`flex text-sm sm:text-base bg-[#E3E3E3] justify-between font-medium py-3 px-3 sm:px-6 ${"border-y sm:border border-gray-200"}`}>
+						className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
 						<div className="flex items-center text-sm sm:text-base">
 							<p className="font-medium">Flex Banner</p>
 						</div>
@@ -172,7 +172,7 @@ export function PageResizePreviewModal(props: Props) {
 							<CircleCloseIcon className="cursor-pointer" />
 						</div>
 					</li>
-					<div>
+					<div className="mt-[1px] lg:mt-0">
 						<PagePreviewDetailCard />
 					</div>
 

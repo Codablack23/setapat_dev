@@ -12,13 +12,13 @@ import PaymentMethods from "./PaymentMethods";
 
 export default function Payment() {
 	return (
-		<div className="md:grid grid-cols-8 pt-5 min-h-[350px]">
+		<div className="lg:grid lg:grid-cols-8 pt-5 min-h-[350px]">
 			<div className="col-span-4">
 				<PaymentMethods />
 			</div>
 			<div></div>
-			<div className="md:my-1 col-span-3">
-				<div className="">
+			<div className="lg:my-1 lg:col-span-3">
+				<div className="p-0 m-0">
 					<OrderSummary />
 					<PaymentContinueBtn />
 				</div>

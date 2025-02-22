@@ -54,9 +54,9 @@ export default function Page() {
 							exclusive proposals that a User can get quotation in response to
 							specific design requirements. Custom Orders are requests made by a
 							User to receive a Custom Offer from Setapat. Quick Delivery Charge
-							are additional services offered on top of the Setapat’s Gig for an
+							are additional services offered on top of the Setapat&quot;s Gig for an
 							additional price defined by the package type. Resizing Charge are
-							additional services offered on top of the Setapat’s Gig for an
+							additional services offered on top of the Setapat&quot;s Gig for an
 							additional price defined by the resize type. Design Packages
 							(Basic, Standard, & Premium) are under One-Off Plan offer services
 							in different formats and prices. Order Page is where Users drop

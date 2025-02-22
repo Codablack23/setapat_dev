@@ -65,7 +65,7 @@ export default function Navbar() {
 	return (
 		<>
 			<SideBar open={open} closeModal={closeSidebar} />
-			<nav className="md:shadow sticky top-0 bg-white h-[54px] lg:h-[95px] z-[1000] lg:py-[20px]">
+			<nav className="md:shadow sticky top-0 bg-white h-[54px] lg:h-[105px] z-[1000] lg:py-[20px]">
 				<div className="flex shadow md:shadow-none py-[10.93px] items-center justify-center md:justify-between px-[17px] lg:p-2 sm:p-4 main-container">
 					{/*  */}
 					<div

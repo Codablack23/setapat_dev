@@ -200,7 +200,7 @@ export default function Page() {
 							&apos;AS IS&apos; and &apos;AS AVAILABLE&apos; Disclaimer
 						</p>
 						<p>
-							The Service is provided to You "AS IS" and "AS AVAILABLE" and with
+							The Service is provided to You &apos;AS IS&apos; and &apos;AS AVAILABLE&apos; and with
 							all faults and defects without warranty of any kind. To the
 							maximum extent permitted under applicable law, the Company, on its
 							own behalf and on behalf of its Affiliates and its and their

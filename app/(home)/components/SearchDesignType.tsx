@@ -127,14 +127,14 @@ export default function SearchByDesignType(props: DesignTypeModalProps) {
 			<div
 				onClick={props.togglePopUp}
 				className="hidden cursor-pointer flex-[2] md:flex items-center navbar-search">
-				<div className="flex 100 bg-[#f0f0f0] p-2 w-full rounded-md  items-center">
+				<div className="flex 100 bg-[#f0f0f0] px-[14px] w-full rounded-md  items-center justify-between h-[59px]">
 					<input
 						type="text"
 						placeholder="Search for design types"
 						className="placeholder:text-[#737171] border-none focus:border-none focus:outline-none bg-[#f0f0f0]"
 					/>
-					<button className="ml-auto">
-						<SearchIcon width={28} height={28} />
+					<button className="">
+						<SearchIcon width={37} height={38} />
 					</button>
 				</div>
 			</div>

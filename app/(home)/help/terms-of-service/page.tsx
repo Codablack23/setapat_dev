@@ -110,7 +110,7 @@ export default function Page() {
 						<p className="font-bold text-sm  md:text-base">Design Plans</p>
 						<p>
 							ONE-OFF PLAN: One-Off Plan allows for exibility, it allows you to
-							demand a specic order or specification{" "}
+							demand a specic order or specification
 						</p>
 					</div>
 

@@ -190,7 +190,7 @@ export default function Page() {
 							purpose. Some states do not allow the exclusion of implied
 							warranties or limitation of liability for incidental or
 							consequential damages, which means that some of the above
-							limitations may not apply. In these states, each party's liability
+							limitations may not apply. In these states, each party&quot;s liability
 							will be limited to the greatest extent permitted by law.
 						</p>
 					</div>
@@ -301,7 +301,7 @@ export default function Page() {
 						<p>
 							Except as provided herein, the failure to exercise a right or to
 							require performance of an obligation under these Terms shall not
-							effect a party's ability to exercise such right or require such
+							effect a party&quot;s ability to exercise such right or require such
 							performance at any time thereafter nor shall the waiver of a
 							breach constitute a waiver of any subsequent breach.
 						</p>
@@ -325,7 +325,7 @@ export default function Page() {
 						<p>
 							We reserve the right, at Our sole discretion, to modify or replace
 							these Terms at any time. If a revision is material We will make
-							reasonable efforts to provide at least 30 days' notice prior to
+							reasonable efforts to provide at least 30 days&quot; notice prior to
 							any new terms taking effect. What constitutes a material change
 							will be determined at Our sole discretion. By continuing to access
 							or use Our Service after those revisions become effective, You

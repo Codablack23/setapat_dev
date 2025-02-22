@@ -15,7 +15,7 @@ export default function Page() {
 		<section className="text-sm leading-6 mx-4 sm:text-lg font-light">
 			<BackHeader2 title="Font and Image License" />
 
-			<div className="lg:my-6 mt-[19px] lg:mt-0 md:mx-auto mb-32">
+			{/* <div className="lg:my-6 mt-[19px] lg:mt-0 md:mx-auto mb-32">
 				<LinedTitle title={<p className="font-medium">Our Terms Of Use</p>} />
 
 				<div className="my-3">
@@ -347,7 +347,7 @@ export default function Page() {
 						<p>By mail: 2nd Floor, Maxxy Plaza, Sars Road, Oppt Big Treat</p>
 					</div>
 				</div>
-			</div>
+			</div> */}
 		</section>
 	);
 }

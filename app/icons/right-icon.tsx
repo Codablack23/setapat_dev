@@ -1,11 +1,26 @@
+/** @format */
+
 import { IconProps } from "@/lib/interfaces";
 
-export default function RightIcon(props:IconProps){
-    const {width, height,className,fillColor} = props;
-    return(
-        <svg className={className} width={width || "12"} height={height || "18"} viewBox="0 0 12 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 9L3 0L0.885 2.115L7.755 9L0.885 15.885L3 18L12 9Z" fill={fillColor || "currentColor"}/>
-            <path d="M12 9L3 0L0.885 2.115L7.755 9L0.885 15.885L3 18L12 9Z" fill={fillColor || "currentColor"} fill-opacity="0.2"/>
-        </svg>
-    )
+export default function RightIcon(props: IconProps) {
+	const { width, height, className, fillColor } = props;
+	return (
+		<svg
+			className={className}
+			width={width || "24"}
+			height={height || "24"}
+			viewBox="0 0 24 24"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg">
+			<path
+				d="M16 12L10 6L8.59 7.41L13.17 12L8.59 16.59L10 18L16 12Z"
+				fill="black"
+			/>
+			<path
+				d="M16 12L10 6L8.59 7.41L13.17 12L8.59 16.59L10 18L16 12Z"
+				fill="black"
+				fill-opacity="0.2"
+			/>
+		</svg>
+	);
 }

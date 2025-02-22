@@ -60,13 +60,13 @@ export default function DesignCollections(props: Props) {
 	}
 
 	return (
-		<div className="main-container relative mt-7 md:mt-2">
-			<h3 className="sm:text-lg text-base leading-4 sm:leading-normal pb-2 md:text-2xl font-normal text-black tracking-[0.15px] md:font-bold">
+		<div className="main-container relative mt-[29px] md:mt-2 ">
+			<h3 className="sm:text-lg text-base leading-4 px-[17px] sm:leading-normal pb-2 md:text-2xl font-normal text-black tracking-[0.15px] md:font-bold">
 				Design Collection
 			</h3>
 			<div
 				onDrag={scroll(450)}
-				className="flex gap-[5px] design-collection-container flex-nowrap overflow-x-scroll md:overflow-x-hidden"
+				className="flex gap-[11px] design-collection-container px-[17px] flex-nowrap overflow-x-scroll md:overflow-x-hidden"
 				ref={collectionRef}>
 				<button
 					onClick={scroll(-450)}

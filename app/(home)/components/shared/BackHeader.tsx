@@ -17,7 +17,7 @@ export default function BackHeader({ title, action }: HeaderProps) {
 	};
 
 	return (
-		<div className="flex items-center my-2">
+		<div className="flex items-center my-2 pt-[4px]">
 			<button onClick={handleAction}>
 				<ArrowLeftIcon />
 			</button>
@@ -33,7 +33,7 @@ export function BackHeader2({ title, action }: HeaderProps) {
 		router.back();
 	};
 	return (
-		<div className="flex items-center w-full h-14 md:h-[51px]">
+		<div className="flex items-center pt-[4px] lg:pt-[10px] w-full h-14 md:h-[51px]">
 			<button
 				onClick={handleAction}
 				className="flex items-center w-12 h-12 gap-4">

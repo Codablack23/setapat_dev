@@ -29,6 +29,7 @@ function DesignTypeOption(props: DesignTypeProps) {
 				<p className="text-sm sm:text-base font-normal sm:font-bold">
 					{designType.name}
 				</p>
+
 				{designType.subtypes.length > 0 ? (
 					<button
 						onClick={() => setShown(!shown)}
@@ -39,6 +40,7 @@ function DesignTypeOption(props: DesignTypeProps) {
 					</button>
 				) : null}
 			</div>
+
 			<div
 				className={`card ${
 					shown ? "max-h-screen overflow-auto" : "max-h-[0] overflow-hidden"
@@ -74,7 +76,7 @@ export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 	return (
 		<div className="fixed top-0 z-[900] pt-32 left-0 w-full overflow-auto h-full">
 			<div className="bg-white fixed z-[899] top-0 left-0 w-full h-full"></div>
-			<div className="w-[520px] lg:pl-3 flex flex-col justify-center items-center mx-auto">
+			<div className="w-[515px] lg:pl-[16px] flex flex-col justify-center items-center mx-auto">
 				<div className="relative mt-16 z-[900] w-full 2xl:max-w-xl mx-auto">
 					<header
 						onClick={props.togglePopUp}
@@ -129,7 +131,7 @@ export default function SearchByDesignType(props: DesignTypeModalProps) {
 					<input
 						type="text"
 						placeholder="Search for design types"
-						className="placeholder:text-[#737171] bg-[#f0f0f0]"
+						className="placeholder:text-[#737171] border-none focus:border-none focus:outline-none bg-[#f0f0f0]"
 					/>
 					<button className="ml-auto">
 						<SearchIcon width={28} height={28} />

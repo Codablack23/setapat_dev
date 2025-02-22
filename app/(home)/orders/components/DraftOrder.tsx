@@ -27,7 +27,7 @@ export default function DraftOrder(props: Props) {
 				<header className="bg-[#A8A8A8] text-white h-6 md:h-11 flex items-center justify-center rounded-t-lg text-center uppercase text-xs sm:text-base">
 					<p>Draft</p>
 				</header>
-				<div className="flex p-3 gap-2 sm:gap-4">
+				<div className="flex p-3 gap-2 sm:gap-4 px-[14px] lg:px-[20px]">
 					<div className="flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
 							<div className="p-2 relative w-full border rounded-md bg-white border-[#A8A8A8] h-[156px] md:h-[340px]">

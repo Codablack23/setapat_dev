@@ -40,7 +40,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 
 	return (
 		<div className="main-container">
-			<div className="max-w-xl mx-auto mt-[102px]">
+			<div className="max-w-xl mx-auto lg:mt-[102px] mt-[4px]">
 				<header className="bg-dark rounded-t-md flex items-center px-4 min-h-[24px] md:min-h-[44px] text-white uppercase text-xs sm:text-lg">
 					PAGE 1
 				</header>
@@ -59,7 +59,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 								<p className="lg:flex-1 text-[12px] lg:text-[18px] font-[500]">
 									Width
 								</p>
-								<div className="flex flex-1 items-center justify-between gap-4 border w-full max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-2">
+								<div className="flex flex-1 items-center justify-between gap-4 border w-full max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-[14px]">
 									<input
 										onChange={handleInput(setWidth)}
 										type="number"
@@ -81,7 +81,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 								<p className="lg:flex-1 lg:text-[18px] text-[12px] font-[500]">
 									Height
 								</p>
-								<div className="flex items-center justify-between gap-4 border w-[123px] max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-2">
+								<div className="flex items-center justify-between gap-4 border w-[123px] max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-[14px]">
 									<div>
 										<input
 											onChange={handleInput(setHeight)}
@@ -96,7 +96,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 									</div>
 									<button type="button" className="">
 										<EditIcon className="hidden md:inline-block" />
-										<EditIcon height={18} width={18} className="md:hidden" />
+										<EditIcon height={24} width={24} className="md:hidden" />
 									</button>
 								</div>
 							</div>
@@ -137,7 +137,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 							</div>
 						</div>
 					</div>
-					<button className="bg-setapat-black mt-5 w-full py-2 rounded-md my-2 text-white">
+					<button className="bg-setapat-black mt-5 w-full h-[48px] font-normal text-[16px] lg:text-[24px] rounded-md my-2 text-white">
 						Add
 					</button>
 				</form>

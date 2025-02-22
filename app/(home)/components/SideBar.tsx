@@ -31,7 +31,7 @@ const helpLinks = [
 	{
 		id: 2,
 		href: "/design-types",
-		title: "Design Types",
+		title: "Design Types & Category",
 		Icon: DesignTypesIcon,
 	},
 	{
@@ -58,13 +58,13 @@ export function SideBar(props: UploadProps) {
 					: "translate-x-[-100%]"
 			}  text-[#333333] fixed main-transition sm:flex items-center top-0 left-0 w-full h-full z-[10000]`}>
 			<div className="relative z-[100000] flex-1 sm:ml-14 mt-6">
-				<div className="max-h-[700px] max-w-[630px] pt-[72px] md:py-20 sm:py-12  h-screen bg-white sm:shadow px-4">
-					<div className="flex items-center justify-between cursor-pointer h-14 sm:h-12">
+				<div className="max-h-[700px] max-w-[630px] pt-[72px] md:py-20 sm:py-12  h-screen bg-white sm:shadow px-[17px]">
+					<div className="flex items-center justify-between cursor-pointer h-14 sm:h-12 pr-[12px] lg:pr-[21px]">
 						<p className="uppercase font-[300] lg:font-[400] text-[14px]">
 							Menu
 						</p>
 						<button onClick={props.closeModal}>
-							<CircleCloseIcon className="md:hidden" height={20} width={20} />
+							<CircleCloseIcon className="md:hidden" height={24} width={24} />
 							<CircleCloseIcon className="hidden md:inline-block" />
 						</button>
 					</div>

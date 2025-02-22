@@ -71,7 +71,7 @@ export function Design(props: TDprops) {
 	return (
 		<>
 			{context}
-			<div className="min-w-[150px] mx-1 card sm:min-w-[250px] rounded-b-md">
+			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[250px] rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
 					<Image
 						width={"100%"}
@@ -169,7 +169,7 @@ export default function TopDesigns(props: Props) {
 				/>
 			)}
 			<div className="main-container relative mt-[37px] mb-2 pr-0 lg:pr-2">
-				<header className="flex items-center justify-between">
+				<header className="flex items-center justify-between px-[17px]">
 					<h3 className="text-normal text-base leading-3 sm:leading-normal md:text-2xl md:font-bold mb-0">
 						Top Designs
 					</h3>
@@ -179,7 +179,7 @@ export default function TopDesigns(props: Props) {
 				</header>
 
 				<div
-					className="flex design-collection-container gap-[5px] flex-nowrap overflow-x-auto md:overflow-x-hidden"
+					className="flex design-collection-container pl-[17px] gap-[5px] flex-nowrap overflow-x-auto md:overflow-x-hidden"
 					ref={designRef}>
 					<button
 						onClick={scroll(-450)}

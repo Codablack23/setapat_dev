@@ -13,7 +13,7 @@ interface Props {
 
 export default function ItemLink(link: Props) {
 	return (
-		<li className="flex px-[14px] sm:px-[14px] gap-[7px] sm:gap-3 h-9 sm:h-[51px] mb-[7px] sm:hover:bg-[#333333] sm:hover:text-white transition-all text-sm md:text-lg items-center bg-gray-200 font-bold">
+		<li className="flex px-[14px] sm:px-[14px] gap-[7px] sm:gap-3 h-9 sm:h-[51px] mb-[7px] sm:hover:bg-[#333333] sm:hover:text-white transition-all text-sm md:text-lg items-center bg-[#F0F0F0] font-bold">
 			<span className="inline-flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
 				<link.Icon className="md:hidden" height={"24px"} width={"24px"} />
 				<link.Icon

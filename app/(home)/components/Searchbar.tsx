@@ -4,8 +4,8 @@ import SearchIcon from "@/app/icons/search";
 
 const Searchbar = () => {
 	return (
-		<div className="md:hidden">
-			<div className="flex bg-[#f0f0f0] pr-2 pl-[15px] h-[56px] w-full rounded-md items-center">
+		<div className="md:hidden mt-[12px]">
+			<div className="flex bg-[#f0f0f0] ] px-[14px] h-[56px] w-full rounded-md items-center">
 				<input
 					type="text"
 					placeholder="Search for design type"

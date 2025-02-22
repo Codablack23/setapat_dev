@@ -20,7 +20,7 @@ export default function Reason(props: ReasonProps) {
 	return (
 		<div className="lg:my-8 mt-[22px] lg:mt-0">
 			<p className="lg:text-lg tex-[14px] lg:font-semibold pl-[32px] lg:pl-[14px] font-medium mb-[3px] lg:mb-0 lg:my-3">
-				What are you using Setapat for?{" "}
+				What are you using Setapat for?
 			</p>
 			<Select
 				disabled={!props.isEditing}

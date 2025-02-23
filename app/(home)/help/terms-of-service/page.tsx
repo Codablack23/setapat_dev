@@ -54,30 +54,30 @@ export default function Page() {
 							exclusive proposals that a User can get quotation in response to
 							specific design requirements. Custom Orders are requests made by a
 							User to receive a Custom Offer from Setapat. Quick Delivery Charge
-							are additional services offered on top of the Setapat&quot;s Gig for an
-							additional price defined by the package type. Resizing Charge are
-							additional services offered on top of the Setapat&quot;s Gig for an
-							additional price defined by the resize type. Design Packages
-							(Basic, Standard, & Premium) are under One-Off Plan offer services
-							in different formats and prices. Order Page is where Users drop
-							the design brief and communicate with Setapat in connection with
-							an ordered Gig. Orders are the formal agreements between a User
-							and Setapat after a payment was made from Setapat Gig Page.
-							Country refers to: Nigeria Company (referred to as either "the
-							Company", "We", "Us" or "Our" in this Agreement) refers to Setapat
-							Systems, 27 Sars Road, Rukpokwu, Portharcourt . Device means any
-							device that can access the Service such as a computer, a cellphone
-							or a digital tablet. Service refers to the Website. Terms and
-							Conditions (also referred as "Terms") mean these Terms and
-							Conditions that form the entire agreement between You and the
-							Company regarding the use of the Service. Third-party Social Media
-							Service means any services or content (including data,
-							information, products or services) provided by a third-party that
-							may be displayed, included or made available by the Service.
-							Website www.setapat.com You means the individual accessing or
-							using the Service, or the company, or other legal entity on behalf
-							of which such individual is accessing or using the Service, as
-							applicable.
+							are additional services offered on top of the Setapat&quot;s Gig
+							for an additional price defined by the package type. Resizing
+							Charge are additional services offered on top of the
+							Setapat&quot;s Gig for an additional price defined by the resize
+							type. Design Packages (Basic, Standard, & Premium) are under
+							One-Off Plan offer services in different formats and prices. Order
+							Page is where Users drop the design brief and communicate with
+							Setapat in connection with an ordered Gig. Orders are the formal
+							agreements between a User and Setapat after a payment was made
+							from Setapat Gig Page. Country refers to: Nigeria Company
+							(referred to as either "the Company", "We", "Us" or "Our" in this
+							Agreement) refers to Setapat Systems, 27 Sars Road, Rukpokwu,
+							Portharcourt . Device means any device that can access the Service
+							such as a computer, a cellphone or a digital tablet. Service
+							refers to the Website. Terms and Conditions (also referred as
+							"Terms") mean these Terms and Conditions that form the entire
+							agreement between You and the Company regarding the use of the
+							Service. Third-party Social Media Service means any services or
+							content (including data, information, products or services)
+							provided by a third-party that may be displayed, included or made
+							available by the Service. Website www.setapat.com You means the
+							individual accessing or using the Service, or the company, or
+							other legal entity on behalf of which such individual is accessing
+							or using the Service, as applicable.
 						</p>
 					</div>
 
@@ -190,14 +190,14 @@ export default function Page() {
 							purpose. Some states do not allow the exclusion of implied
 							warranties or limitation of liability for incidental or
 							consequential damages, which means that some of the above
-							limitations may not apply. In these states, each party&quot;s liability
-							will be limited to the greatest extent permitted by law.
+							limitations may not apply. In these states, each party&quot;s
+							liability will be limited to the greatest extent permitted by law.
 						</p>
 					</div>
 
 					<div className="my-3">
 						<p className="font-bold text-sm md:text-base">
-							"AS IS" and "AS AVAILABLE" Disclaimer
+							&apos;AS IS&apos; and &apos;AS AVAILABLE&apos; Disclaimer
 						</p>
 						<p>
 							The Service is provided to You "AS IS" and "AS AVAILABLE" and with
@@ -301,8 +301,8 @@ export default function Page() {
 						<p>
 							Except as provided herein, the failure to exercise a right or to
 							require performance of an obligation under these Terms shall not
-							effect a party&quot;s ability to exercise such right or require such
-							performance at any time thereafter nor shall the waiver of a
+							effect a party&quot;s ability to exercise such right or require
+							such performance at any time thereafter nor shall the waiver of a
 							breach constitute a waiver of any subsequent breach.
 						</p>
 					</div>
@@ -325,8 +325,8 @@ export default function Page() {
 						<p>
 							We reserve the right, at Our sole discretion, to modify or replace
 							these Terms at any time. If a revision is material We will make
-							reasonable efforts to provide at least 30 days&quot; notice prior to
-							any new terms taking effect. What constitutes a material change
+							reasonable efforts to provide at least 30 days&quot; notice prior
+							to any new terms taking effect. What constitutes a material change
 							will be determined at Our sole discretion. By continuing to access
 							or use Our Service after those revisions become effective, You
 							agree to be bound by the revised terms. If You do not agree to the

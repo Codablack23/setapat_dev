@@ -17,7 +17,7 @@ import {
 function QuickDeliveryCard(props: QuickDelivery) {
 	const { quickDelivery, handleSetQuickDelivery, quickDeliveryPrice } = props;
 	return (
-		<li className="flex px-4 mt-[7px] bg-[#E3E3E3] h-6 sm:h-11 justify-between items-center">
+		<li className="flex px-4 lg:px-[28px] mt-[7px] bg-[#E3E3E3] h-6 py-[3px] sm:h-11 lg:py-[10px] justify-between items-center">
 			<div className="flex gap-[12px] accent-gray-300 items-center">
 				<SetapatCheckBox
 					checked={quickDelivery}
@@ -37,7 +37,7 @@ function QuickDeliveryCard(props: QuickDelivery) {
 function ListItem(props: ListItemProps) {
 	const { title, value } = props;
 	return (
-		<li className="flex px-4 border border-gray-100 justify-between h-6 sm:h-11 items-center">
+		<li className="flex px-4 lg:px-[28px] border border-gray-100 justify-between h-6 lg:h-11 items-center">
 			<p className="font-light text-xs sm:text-base">{title}</p>
 			<p className="font-semibold text-xs sm:text-base capitalize">{value}</p>
 		</li>

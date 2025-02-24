@@ -30,35 +30,37 @@ export default function Footer() {
 							<ul className="w-full text-right md:text-left">
 								<li className="mb-3 md:mb-0">
 									<Link href={"/about"}>
-										<p className="lg:text-xs text-[10px] sm:text-base">
+										<p className="lg:text-[22px] text-[10px] sm:text-base">
 											About Setapat
 										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/plans-pricing"}>
-										<p className="lg:text-xs text-[10px] sm:text-base">
+										<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
 											Plans & Pricing
 										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/design-types"}>
-										<p className="lg:text-xs text-[10px] sm:text-base">
+										<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
 											Design Types & Categories
 										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/help/font-and-image-license"}>
-										<p className="lg:text-xs sm:text-base">
+										<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
 											Font & Image License
 										</p>
 									</Link>
 								</li>
 								<li className="hidden md:block">
 									<Link href={"/help/faqs"}>
-										<p className="lg:text-xs sm:text-base">FAQs</p>
+										<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
+											FAQs
+										</p>
 									</Link>
 								</li>
 							</ul>
@@ -68,17 +70,21 @@ export default function Footer() {
 								<ul className="">
 									<li className="mb-3 md:mb-0 block md:hidden">
 										<Link href={"/help/faqs"}>
-											<p className="lg:text-xs sm:text-base">FAQs</p>
+											<p className="lg:text-[22px] text-[10px] sm:text-base">
+												FAQs
+											</p>
 										</Link>
 									</li>
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/privacy-policy"}>
-											<p className="lg:text-xs sm:text-base">Privacy Policy</p>
+											<p className="lg:text-[22px] text-[10px] sm:text-base">
+												Privacy Policy
+											</p>
 										</Link>
 									</li>
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/terms-of-service"}>
-											<p className="lg:text-xs sm:text-base">
+											<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
 												Terms of Service
 											</p>
 										</Link>
@@ -86,7 +92,9 @@ export default function Footer() {
 								</ul>
 							</div>
 							<div className="flex-[3] hidden md:flex items-center gap-8">
-								<p className="font-semibold">Connect with Us</p>
+								<p className="font-bold text-[12px] lg:text-[22px]">
+									Connect with Us
+								</p>
 								<div className="flex gap-4 items-center">
 									<Link href={"/"}>
 										<p className="">

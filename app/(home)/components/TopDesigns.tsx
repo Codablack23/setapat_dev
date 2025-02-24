@@ -168,7 +168,7 @@ export default function TopDesigns(props: Props) {
 					favourites={props.dataList}
 				/>
 			)}
-			<div className="main-container relative mt-[37px] mb-2 lg:mb-[24px] pr-0 lg:pr-0">
+			<div className="main-container relative mt-[37px] mb-2 lg:mb-[48px] pr-0 lg:pr-0">
 				<header className="flex items-center justify-between px-[17px] lg:px-0">
 					<h3 className="text-[16px] text-base leading-3 lg:leading-normal lg:text-[32px] lg:font-bold mb-0">
 						Top Designs

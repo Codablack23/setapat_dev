@@ -30,29 +30,35 @@ export default function Footer() {
 							<ul className="w-full text-right md:text-left">
 								<li className="mb-3 md:mb-0">
 									<Link href={"/about"}>
-										<p className="text-xs sm:text-base">About Setapat</p>
+										<p className="lg:text-xs text-[10px] sm:text-base">
+											About Setapat
+										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/plans-pricing"}>
-										<p className="text-xs sm:text-base">Plans & Pricing</p>
+										<p className="lg:text-xs text-[10px] sm:text-base">
+											Plans & Pricing
+										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/design-types"}>
-										<p className="text-xs sm:text-base">
+										<p className="lg:text-xs text-[10px] sm:text-base">
 											Design Types & Categories
 										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/help/font-and-image-license"}>
-										<p className="text-xs sm:text-base">Font & Image License</p>
+										<p className="lg:text-xs sm:text-base">
+											Font & Image License
+										</p>
 									</Link>
 								</li>
 								<li className="hidden md:block">
 									<Link href={"/help/faqs"}>
-										<p className="text-xs sm:text-base">FAQs</p>
+										<p className="lg:text-xs sm:text-base">FAQs</p>
 									</Link>
 								</li>
 							</ul>
@@ -62,17 +68,19 @@ export default function Footer() {
 								<ul className="">
 									<li className="mb-3 md:mb-0 block md:hidden">
 										<Link href={"/help/faqs"}>
-											<p className="text-xs sm:text-base">FAQs</p>
+											<p className="lg:text-xs sm:text-base">FAQs</p>
 										</Link>
 									</li>
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/privacy-policy"}>
-											<p className="text-xs sm:text-base">Privacy Policy</p>
+											<p className="lg:text-xs sm:text-base">Privacy Policy</p>
 										</Link>
 									</li>
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/terms-of-service"}>
-											<p className="text-xs sm:text-base">Terms of Service</p>
+											<p className="lg:text-xs sm:text-base">
+												Terms of Service
+											</p>
 										</Link>
 									</li>
 								</ul>

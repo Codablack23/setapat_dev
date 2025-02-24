@@ -81,7 +81,7 @@ export default function Testimonial() {
 	return (
 		<div className="main-container relative md:my-6">
 			<div className="flex justify-between items-center">
-				<p className="text-base leading-4 sm:leading-normal md:text-2xl sm:font-bold mt-4 md:mt-0 mb-4 text-[#333333]">
+				<p className="text-base leading-4 sm:leading-normal lg:text-2xl lg:font-bold mt-4 md:mt-0 mb-4 text-[#333333]">
 					What our Customers are saying
 				</p>
 				<button className="hidden sm:inline-block">

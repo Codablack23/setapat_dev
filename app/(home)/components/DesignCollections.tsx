@@ -20,7 +20,7 @@ interface Props {
 function DesignCollection({ collection }: DCprops) {
 	return (
 		<>
-			<div className="md:mb-2 mx-1 card p-1 h-[160px] lg:h-auto  pb-[4px] rounded-b-lg">
+			<div className="lg:mb-[23px] mx-1 card p-1 h-[160px] lg:h-auto  pb-[4px] rounded-b-lg">
 				<div className="h-[115px] w-[115px] sm:hidden">
 					<Image
 						width={"100%"}
@@ -41,9 +41,11 @@ function DesignCollection({ collection }: DCprops) {
 						preview={false}
 					/>
 				</div>
-				<div className="p-1 md:px-4 md:py-4 capitalize">
+				<div className="lg:pl-[28px] pl-[9px] lg:pb-[24px] pb-[7px] lg:pt-[19px] pt-[3px] capitalize">
 					<p className="text-xs md:text-base">{collection.designType}</p>
-					<p className="text-xs md:text-base">({collection.designPackage})</p>
+					<p className="text-xs md:text-base pt-[2px]">
+						({collection.designPackage})
+					</p>
 				</div>
 			</div>
 		</>
@@ -60,22 +62,22 @@ export default function DesignCollections(props: Props) {
 	}
 
 	return (
-		<div className="main-container relative mt-[29px] md:mt-2 ">
-			<h3 className="sm:text-lg text-base leading-4 px-[17px] sm:leading-normal pb-2 md:text-2xl font-normal text-black tracking-[0.15px] md:font-bold">
+		<div className="main-container relative mt-[29px] lg:mt-[52px]">
+			<h3 className="lg:text-[32px] text-[16px] text-base leading-4 px-[17px] sm:leading-normal pb-2 md:text-2xl font-normal text-black tracking-[0.15px] lg:font-bold">
 				Design Collection
 			</h3>
 			<div
 				onDrag={scroll(450)}
-				className="flex gap-[11px] design-collection-container px-[17px] flex-nowrap overflow-x-scroll md:overflow-x-hidden"
+				className="flex gap-[11px] design-collection-container px-[17px] lg:px-0 flex-nowrap overflow-x-scroll md:overflow-x-hidden"
 				ref={collectionRef}>
 				<button
 					onClick={scroll(-450)}
-					className="hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-4 bg-yellow-400 absolute top-1/2 text-black">
+					className="hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-[21px] bg-yellow-400 absolute top-1/2 text-black">
 					<ArrowLeftIcon />
 				</button>
 				<button
 					onClick={scroll(2559 - 1096)}
-					className="hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-4 text-black">
+					className="hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-[4px] text-black">
 					<ArrowRightIcon />
 				</button>
 				{props.collections.map((design) => (

@@ -42,7 +42,7 @@ export default async function Home() {
 					<TopDesigns dataList={topDesign} />
 				</Suspense>
 
-				<div className="px-[17px]">
+				<div className="px-[17px] lg:px-0">
 					<hr />
 					<Testimonial />
 					<hr />

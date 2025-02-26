@@ -91,9 +91,9 @@ function BottomBarButton(props:BottomBarButtonProps){
 
   return (
     <div onClick={goToPage} className={`flex-1 min-h-[54px] sm:min-h-[70px] cursor-pointer ${getActiveClass(currentTab,link.name,"bg-primary text-setapat-black")} capitalize flex items-center justify-center`} key={link.id}>
-    <div className="text-center flex-1">
+    <div className="text-center ">
       <div className="text-center h-6 w-6 mx-auto items-center flex justify-center">
-        <link.Icon width={18} height={18}/>
+        <link.Icon />
       </div>
       <p className="text-xs">{link.name}</p>
     </div>

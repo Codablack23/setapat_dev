@@ -25,7 +25,7 @@ export default function Footer() {
 							className="max-w-[120px] sm:max-w-[150px] mx-auto md:mx-0"
 						/>
 					</div>
-					<div className="flex items-start justify-center md:justify-normal gap-4 md:gap-10 mb-10">
+					<div className="flex items-start justify-center md:justify-normal gap-[32px] md:gap-10 mb-10">
 						<div className="flex-1 md:flex-[1]">
 							<ul className="w-full text-right md:text-left">
 								<li className="mb-3 md:mb-0">
@@ -56,19 +56,12 @@ export default function Footer() {
 										</p>
 									</Link>
 								</li>
-								<li className="hidden md:block">
-									<Link href={"/help/faqs"}>
-										<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
-											FAQs
-										</p>
-									</Link>
-								</li>
 							</ul>
 						</div>
 						<div className="md:flex items-start flex-1 md:flex-[3]">
 							<div className="flex-1 md:flex-[2]">
 								<ul className="">
-									<li className="mb-3 md:mb-0 block md:hidden">
+									<li className="mb-3 md:mb-0">
 										<Link href={"/help/faqs"}>
 											<p className="lg:text-[22px] text-[10px] sm:text-base">
 												FAQs
@@ -153,7 +146,7 @@ export default function Footer() {
 							</Link>
 						</div>
 					</div>
-					<div className="text-[10px] md:text-lg pt-10 text-center">
+					<div className="text-[10px] lg:text-[22px] pt-10 text-center">
 						<p className="">© Setapat {year} | All Rights Reserved</p>
 					</div>
 				</div>

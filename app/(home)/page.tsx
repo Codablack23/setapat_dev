@@ -46,7 +46,9 @@ export default async function Home() {
 					<hr />
 					<Testimonial />
 					<hr />
-					<Sponsors />
+					<div className="lg:mt-[56px] mt-37px">
+						<Sponsors />
+					</div>
 					<br />
 					<br />
 					<br className="hidden md:block" />

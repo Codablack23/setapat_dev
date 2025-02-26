@@ -6,8 +6,8 @@ import { Image } from "antd";
 
 export default function Sponsors() {
 	return (
-		<section className="main-container">
-			<p className="lg:pt-[51px] font-normal leading-4 text-base md:text-[32px] lg:font-bold">
+		<section className="main-container lg:pt-[40px]">
+			<p className="font-normal leading-4 text-base lg:text-[32px] lg:font-bold">
 				We design for these brands <br className="md:hidden" /> and a thousand
 				more others.
 			</p>

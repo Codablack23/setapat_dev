@@ -15,7 +15,7 @@ export default function Footer() {
 		<div className="mt-40">
 			<div className="border-t mx-4 max-w-[1124px] md:mx-auto border-[#A8A8A8] mb-4 md:mb-9"></div>
 			<footer className="bg-[#333333] pt-12 sm:pt-8 pb-20 text-left text-[#E3E3E3] text-base md:text-lg w-full min-h-[520px] sm:min-h-[350px]">
-				<div className="main-container">
+				<div className="main-container lg:pt-[67px]">
 					<div className="mb-4">
 						<Image
 							alt="Setapat Logo"
@@ -25,8 +25,9 @@ export default function Footer() {
 							className="max-w-[120px] sm:max-w-[150px] mx-auto md:mx-0"
 						/>
 					</div>
-					<div className="flex items-start justify-center md:justify-normal gap-[32px] md:gap-10 mb-10">
-						<div className="flex-1 md:flex-[1]">
+
+					<div className="flex items-start justify-center lg:justify-normal gap-[32px] md:gap-10 mb-10">
+						<div className="flex-1 lg:flex-[2]">
 							<ul className="w-full text-right md:text-left">
 								<li className="mb-3 md:mb-0">
 									<Link href={"/about"}>
@@ -58,9 +59,11 @@ export default function Footer() {
 								</li>
 							</ul>
 						</div>
-						<div className="md:flex items-start flex-1 md:flex-[3]">
-							<div className="flex-1 md:flex-[2]">
-								<ul className="">
+
+						{/*  */}
+						<div className="lg:flex items-start flex-1 lg:flex-[3]">
+							<div className="flex-1 lg:flex-[2]">
+								<ul className="lg:flex lg:flex-col lg:gap-[8px]">
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/faqs"}>
 											<p className="lg:text-[22px] text-[10px] sm:text-base">
@@ -77,13 +80,15 @@ export default function Footer() {
 									</li>
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/terms-of-service"}>
-											<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
+											<p className="lg:text-[22px] text-[10px] sm:text-base">
 												Terms of Service
 											</p>
 										</Link>
 									</li>
 								</ul>
 							</div>
+
+							{/*  */}
 							<div className="flex-[3] hidden md:flex items-center gap-8">
 								<p className="font-bold text-[12px] lg:text-[22px]">
 									Connect with Us

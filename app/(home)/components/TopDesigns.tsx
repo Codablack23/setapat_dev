@@ -123,7 +123,7 @@ export function Design(props: TDprops) {
 								/>
 							)}
 							<button>
-								<span className="block">
+								<span className="block lg:hidden">
 									<ShareIcon width={20} height={20} />
 								</span>
 								<span className="hidden lg:block">

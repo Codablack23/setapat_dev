@@ -15,15 +15,15 @@ interface AuthUserNavProps {
 function AuthUserNav(props: AuthUserNavProps) {
 	if (props.isLoggedIn) {
 		return (
-			<div className="hidden md:flex flex-1 items-center gap-4 justify-end">
+			<div className="hidden lg:flex flex-1 items-center gap-[13px] justify-end">
 				<Link href={"/cart/"}>
-					<CartIconOutlined height={22} width={22} />
+					<Cart height={36} width={36} />
 				</Link>
 				<Link href={"/help/"}>
-					<QuestionMarkIcon width={32} height={32} />
+					<QuestionMarkIcon width={36} height={36} />
 				</Link>
 				<Link href={"/profile/"}>
-					<AvatarIcon />
+					<AvatarIcon width={40} height={40} />
 				</Link>
 			</div>
 		);
@@ -45,6 +45,7 @@ import SearchByDesignType, {
 } from "./components/SearchDesignType";
 import { SideBar } from "./components/SideBar";
 import { SidebarContext } from "../contexts/SidebarContext";
+import Cart from "../icons/cart";
 
 export default function Navbar() {
 	const [shown, setShown] = useState(false);
@@ -65,8 +66,8 @@ export default function Navbar() {
 	return (
 		<>
 			<SideBar open={open} closeModal={closeSidebar} />
-			<nav className="md:shadow sticky top-0 bg-white h-[54px] lg:h-[105px] z-[1000] lg:py-[20px]">
-				<div className="flex shadow md:shadow-none py-[10.93px] items-center justify-center md:justify-between px-[17px] lg:p-2 sm:p-4 main-container">
+			<nav className="md:shadow sticky top-0 bg-white h-[54px] lg:h-[100px] z-[1000] lg:py-[20px] px-[17px]">
+				<div className="flex shadow md:shadow-none py-[10.93px] items-center justify-center md:justify-between lg:px-[17px] main-container">
 					{/*  */}
 					<div
 						className={`flex flex-1 items-center ${
@@ -74,7 +75,7 @@ export default function Navbar() {
 						} md:justify-start`}>
 						<button
 							onClick={openSidebar}
-							className="md:inline-flex items-center hidden mr-4">
+							className="lg:inline-flex items-center hidden mr-4">
 							<Image
 								src="/icons/menu.svg"
 								alt="menu"
@@ -83,6 +84,7 @@ export default function Navbar() {
 								preview={false}
 							/>
 						</button>
+						{/*  */}
 						<Link href={"/"}>
 							<div className="max-w-[500px]">
 								<Image
@@ -96,9 +98,12 @@ export default function Navbar() {
 							</div>
 						</Link>
 					</div>
-					<SearchByDesignType togglePopUp={togglePopUp} />
+					<div className="lg:w-[724px] lg:flex lg:flex-col items-center justify-center">
+						<SearchByDesignType togglePopUp={togglePopUp} />
+					</div>
 					<AuthUserNav isLoggedIn={getAuthStatus()} />
 				</div>
+
 				<div className="main-container hidden">
 					<div className="flex items-center w-full mx-auto">
 						<div className="flex 100 bg-gray-200 p-2 w-full rounded-md  items-center">

@@ -19,14 +19,14 @@ function DesignTypeOption(props: DesignTypeProps) {
 		<li>
 			<div
 				onClick={() => setShown(!shown)}
-				className={`p-2 cursor-pointer border-y flex ${
+				className={`px-[14px] lg:h-[51px] cursor-pointer border-y flex ${
 					designType.subtypes.length > 0
 						? shown
 							? "bg-white border-x rounded-md border-[#333333]"
 							: "border-[#E3E3E3]"
 						: "border-[#E3E3E3] hover:bg-[#A8A8A8] hover:text-white"
 				} items-center justify-between  text-sm font-bold`}>
-				<p className="text-sm sm:text-base font-normal sm:font-bold">
+				<p className="text-sm lg:[18px] font-normal lg:font-bold">
 					{designType.name}
 				</p>
 
@@ -76,14 +76,14 @@ export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 	return (
 		<div className="fixed top-0 z-[900] pt-32 left-0 w-full overflow-auto h-full">
 			<div className="bg-white fixed z-[899] top-0 left-0 w-full h-full"></div>
-			<div className="w-[515px] lg:pl-[16px] flex flex-col justify-center items-center mx-auto">
+			<div className="lg:w-[724px] lg:pl-[16px] flex flex-col justify-center items-center mx-auto">
 				<div className="relative mt-16 z-[900] w-full 2xl:max-w-xl mx-auto">
 					<header
 						onClick={props.togglePopUp}
-						className="border cursor-pointer hover:bg-[#E3E3E3] border-[#333333] px-3 p-2 justify-between rounded-md flex items-center">
+						className="border cursor-pointer lg:h-[51px] hover:bg-[#E3E3E3] border-[#333333] pl-3 pr-[14px] justify-between rounded-md flex items-center">
 						<p className="font-light text-base">Select Design Type</p>
 						<button className="ml-auto rotate-180">
-							<ChevronDown height={12} width={14} />
+							<ChevronDown height={11} width={18} />
 						</button>
 					</header>
 					<ul className="mt-1 bg-[#F0F0F0] card">
@@ -127,7 +127,7 @@ export default function SearchByDesignType(props: DesignTypeModalProps) {
 			<div
 				onClick={props.togglePopUp}
 				className="hidden cursor-pointer flex-[2] md:flex items-center navbar-search">
-				<div className="flex 100 bg-[#f0f0f0] px-[14px] w-full rounded-md  items-center justify-between h-[59px]">
+				<div className="flex bg-[#f0f0f0] px-[13.79px] w-full rounded-md items-center justify-between h-[59px]">
 					<input
 						type="text"
 						placeholder="Search for design types"

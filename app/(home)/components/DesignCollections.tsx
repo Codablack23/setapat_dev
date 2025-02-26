@@ -20,8 +20,8 @@ interface Props {
 function DesignCollection({ collection }: DCprops) {
 	return (
 		<>
-			<div className="lg:mb-[23px] mx-1 card p-1 h-[160px] lg:h-auto  pb-[4px] rounded-b-lg">
-				<div className="h-[115px] w-[115px] sm:hidden">
+			<div className="lg:mb-[23px] mx-1 lg:mx-0 card p-1 lg:p-0 h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
+				<div className="h-[115px] w-[115px] block lg:hidden">
 					<Image
 						width={"100%"}
 						height={`115px`}
@@ -31,7 +31,7 @@ function DesignCollection({ collection }: DCprops) {
 						preview={false}
 					/>
 				</div>
-				<div className="h-[227px] w-[227px] hidden sm:block">
+				<div className="h-[227px] w-[227px] hidden lg:block">
 					<Image
 						width={"227px"}
 						height={`227px`}
@@ -41,11 +41,9 @@ function DesignCollection({ collection }: DCprops) {
 						preview={false}
 					/>
 				</div>
-				<div className="lg:pl-[28px] pl-[9px] lg:pb-[24px] pb-[7px] lg:pt-[19px] pt-[3px] capitalize">
-					<p className="text-xs md:text-base">{collection.designType}</p>
-					<p className="text-xs md:text-base pt-[2px]">
-						({collection.designPackage})
-					</p>
+				<div className="lg:pl-[28px] lg:flex lg:flex-col lg:gap-[8px] pl-[9px] lg:pb-[24px] pb-[7px] lg:pt-[19px] pt-[3px] capitalize font-normal">
+					<p className="text-xs lg:text-[20px]">{collection.designType}</p>
+					<p className="text-xs lg:text-[20px]">({collection.designPackage})</p>
 				</div>
 			</div>
 		</>
@@ -62,22 +60,23 @@ export default function DesignCollections(props: Props) {
 	}
 
 	return (
-		<div className="main-container relative mt-[29px] lg:mt-[52px]">
-			<h3 className="lg:text-[32px] text-[16px] text-base leading-4 px-[17px] sm:leading-normal pb-2 md:text-2xl font-normal text-black tracking-[0.15px] lg:font-bold">
+		<div className="main-container w-full relative mt-[29px] lg:mt-[52px]">
+			<h3 className="lg:text-[32px] text-[16px] text-base leading-4 px-[17px] sm:leading-normal pb-2 font-normal text-black tracking-[0.15px] lg:font-bold">
 				Design Collection
 			</h3>
+
 			<div
 				onDrag={scroll(450)}
-				className="flex gap-[11px] design-collection-container px-[17px] lg:px-0 flex-nowrap overflow-x-scroll md:overflow-x-hidden"
+				className="flex gap-[11px] design-collection-container w-full px-[17px] lg:px-0 overflow-x-scroll lg:overflow-x-hidden "
 				ref={collectionRef}>
 				<button
 					onClick={scroll(-450)}
 					className="hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-[21px] bg-yellow-400 absolute top-1/2 text-black">
-					<ArrowLeftIcon />
+					<ArrowLeftIcon iconColor="#d1d5db" className="text-gray-300" />
 				</button>
 				<button
 					onClick={scroll(2559 - 1096)}
-					className="hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-[4px] text-black">
+					className="hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-[21px] text-black">
 					<ArrowRightIcon />
 				</button>
 				{props.collections.map((design) => (

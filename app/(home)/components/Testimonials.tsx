@@ -56,32 +56,30 @@ function RatingStars({ rating }: { rating: number }) {
 }
 function Testimony({ author, comment, date, image, rating }: TDprops) {
 	return (
-		<div className="w-full lg:min-w-[561px] min-h-[102px] sm:border sm:border-[#A8A8A8] lg:min-h-[192px] mr-3 p-2 rounded-md">
-			<div className="flex items-center w-full gap-2 lg:gap-[29px] pt-[7px] lg:px-[28px] lg:pt-[11px]">
-				<div className="">
-					<div className="w-[80px] h-[80%] lg:w-[100px] lg:h-[100px] ">
-						<Image
-							width={"100%"}
-							height={"100%"}
-							className="object-cover rounded-md"
-							src={image}
-							alt={image}
-							preview={false}
-						/>
-					</div>
+		<div className="w-full">
+			<div className="flex w-full gap-2 lg:pl-[28px] lg:w-[500px] lg:h-[192px] lg:gap-[29px] sm:border sm:border-[#A8A8A8] rounded-md">
+				<div className="w-[80px] h-[80%] lg:w-[138px] lg:h-[138px] lg:mt-[28px] mt-[7px]">
+					<Image
+						width={"100%"}
+						height={"100%"}
+						className="object-cover rounded-md"
+						src={image}
+						alt={image}
+						preview={false}
+					/>
 				</div>
 
-				<div className="flex-[3]">
-					<div className="flex items-center w-full justify-between">
-						<div className="flex items-center gap-2">
-							<div>
-								<p className="md:text-lg text-xs sm:mb-0">{author}</p>
-							</div>
+				<div className="flex-[3] lg:pt-[28px]">
+					<div className="flex items-center gap-1 justify-between">
+						<div>
+							<p className="lg:text-[24px] text-xs sm:mb-0">{author}</p>
 						</div>
-						<div className="flex text-[9px] font-light sm:font-normal leading-3 sm:text-xs">
+
+						<div className="flex lg:text-xs lg:w-[70px] font-light lg:font-normal text-[9px]">
 							{date}
 						</div>
 					</div>
+
 					<RatingStars rating={rating} />
 					<p className="text-[#333333] text-[10px] leading-3 md:text-sm mt-0 md:my-0">
 						{comment.slice(0, 70)}...
@@ -98,9 +96,9 @@ export default function Testimonial() {
 		return () => designRef.current?.scrollBy(x, 0);
 	}
 	return (
-		<div className="main-container relative md:my-6">
+		<div className="main-container relative lg:mt-[56px] mt-[37px] lg:mb-[47px] mb-[26px]">
 			<div className="flex justify-between items-center">
-				<p className="text-base leading-4 sm:leading-normal lg:text-[32px] lg:font-bold mt-4 lg:mt-[56px] mb-4 text-[#333333]">
+				<p className="text-base leading-4 sm:leading-normal lg:text-[32px] lg:font-bold mt-4  mb-4 text-[#333333]">
 					What our Customers are saying
 				</p>
 				<button className="hidden sm:inline-block">
@@ -108,7 +106,7 @@ export default function Testimonial() {
 				</button>
 			</div>
 			<div
-				className="lg:flex design-collection-container max-h-[320px] pt-2 flex-nowrap overflow-hidden"
+				className="lg:flex lg:gap-[16px] design-collection-container max-h-[320px] pt-2 overflow-hidden"
 				ref={designRef}
 				onClick={scroll(500)}>
 				{reviews.map((review) => (

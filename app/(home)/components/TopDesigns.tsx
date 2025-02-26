@@ -16,6 +16,7 @@ import FavouriteModal from "../profile/favorite/components/FavouriteModal";
 
 interface Props {
 	dataList: Favourite[];
+	currentLength?: number;
 }
 
 interface LikeButtonProps {
@@ -23,6 +24,7 @@ interface LikeButtonProps {
 	liked: boolean;
 }
 
+// ===>>===>>=== LIKE BUTTON FUNCTION ===>>===>>===>>
 function LikeButton(props: LikeButtonProps) {
 	return (
 		<button onClick={props.handleClick} className="">
@@ -95,17 +97,19 @@ export function Design(props: TDprops) {
 					/>
 				</div>
 				<div className="p-2 mt-1 sm:mt-4">
-					<p className="text-xs  sm:text-base sm:font-semibold">
+					<p className="text-xs lg:text-[18px] sm:text-base lg:font-bold">
 						{props.design.designType}
 					</p>
-					<p className="text-xs  sm:text-base sm:font-semibold capitalize">
+					<p className="text-xs lg:text-[18px] sm:text-base lg:font-bold capitalize">
 						({props.design.designPackage})
 					</p>
-					<div className="flex items-center gap-4 my-1 sm:my-4">
+					{/* ===>>===>>=== ACTION BUTTONS */}
+					<div className="flex items-center gap-4 my-1 lg:my-4">
 						<div className="flex items-center gap-1">
 							<LikeButton handleClick={handleReaction} liked={liked} />
 							<p className="text-sm ml-1">{likes}</p>
 						</div>
+
 						<div className="flex items-center ml-auto sm:ml-0 gap-4">
 							{isFavourite ? (
 								<FavouriteButton
@@ -119,10 +123,10 @@ export function Design(props: TDprops) {
 								/>
 							)}
 							<button>
-								<span className="sm:hidden">
+								<span className="block lg:hidden">
 									<ShareIcon width={20} height={20} />
 								</span>
-								<span className="hidden sm:block">
+								<span className="hidden lg:block">
 									<ShareIcon />
 								</span>
 							</button>
@@ -137,6 +141,7 @@ export function Design(props: TDprops) {
 export default function TopDesigns(props: Props) {
 	const [open, setOpen] = useState(false);
 	const [index, setIndex] = useState(0);
+	const [length, currentLength] = useState(props.currentLength);
 
 	const designRef = useRef<HTMLDivElement>(null);
 	function scroll(x: number) {
@@ -158,6 +163,8 @@ export default function TopDesigns(props: Props) {
 		setOpen(false);
 	}
 
+	// ===> ACTIVE AND INACTIVE FUNCTIONS
+
 	return (
 		<>
 			{open && (
@@ -168,7 +175,7 @@ export default function TopDesigns(props: Props) {
 					favourites={props.dataList}
 				/>
 			)}
-			<div className="main-container relative mt-[37px] mb-2 lg:mb-[48px] pr-0 lg:pr-0">
+			<div className="main-container relative mt-[37px] lg:mt-[56px] mb-2 lg:mb-[48px] pr-0 lg:pr-0">
 				<header className="flex items-center justify-between px-[17px] lg:px-0">
 					<h3 className="text-[16px] text-base leading-3 lg:leading-normal lg:text-[32px] lg:font-bold mb-0">
 						Top Designs
@@ -184,12 +191,14 @@ export default function TopDesigns(props: Props) {
 					<button
 						onClick={scroll(-450)}
 						className="hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-4 bg-yellow-400 absolute top-1/2 text-black">
-						<ArrowLeftIcon />
+						<ArrowLeftIcon
+							iconColor={index === scroll.length - 1 ? "#A8A8A8" : "#333333"}
+						/>
 					</button>
 
 					<button
 						onClick={scroll(2559 - 1096)}
-						className="hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-[4px] text-black">
+						className="hidden lg:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-[18px] text-black">
 						<ArrowRightIcon />
 					</button>
 					{props.dataList.map((design, designIndex) => (

@@ -52,7 +52,6 @@ function ModalFavourite(props: Favourite) {
 							<p className="text-base">{likes}</p>
 						</div>
 						<button className="">
-							{/* <i className="bi text-xl text-yellow-500 bi-star-fill"></i> */}
 							<span className="sm:hidden">
 								<StarIcon height={16} width={16} fillColor="#ffcc00" />
 							</span>
@@ -112,12 +111,12 @@ export default function FavouriteModal(props: Props) {
 				<section className="max-w-[420px] mx-auto relative">
 					<button
 						onClick={prev}
-						className="bg-[#E3E3E3] z-20 h-10 w-10 rounded-full flex items-center justify-center absolute top-[40%] left-0 sm:-left-20">
+						className="bg-yellow-300 z-20 h-10 w-10 rounded-full flex items-center justify-center absolute top-[40%] left-0 sm:-left-[54px]">
 						<ArrowLeftIcon iconColor={index == 0 ? "#A8A8A8" : "#333333"} />
 					</button>
 					<button
 						onClick={next}
-						className="bg-[#E3E3E3] z-20 h-10 w-10 rounded-full flex items-center justify-center absolute top-[40%] right-4 sm:-right-16">
+						className="bg-yellow-300 z-20 h-10 w-10 rounded-full flex items-center justify-center absolute top-[40%] right-4 lg:right-[-43px]">
 						<ArrowRightIcon
 							iconColor={index == favourites.length - 1 ? "#A8A8A8" : "#333333"}
 						/>

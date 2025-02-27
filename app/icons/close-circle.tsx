@@ -4,8 +4,8 @@ import { IconProps } from "@/lib/interfaces";
 
 export default function CircleCloseIcon(props: IconProps) {
 	const { width, height, fillColor, className } = props;
-	const iconWidth = width || 26;
-	const iconheight = width || 26;
+	const iconWidth = width || 24;
+	const iconheight = width || 24;
 	const fill = fillColor || "black";
 	return (
 		<svg

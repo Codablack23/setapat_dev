@@ -19,7 +19,7 @@ export default function Page() {
 						Welcome to <br className="sm:hidden" />{" "}
 						<span className="font-black ">One-Off Plan</span>
 					</p>
-					<p className="text-sm leading-[15px] mt-[18px] sm:text-base md:text-4xl max-w-[200px] mx-auto md:max-w-[100%] sm:font-light sm:leading-[1.0] sm:mt-2">
+					<p className="text-sm leading-[15px] mt-[18px] sm:text-base md:text-4xl max-w-[200px] mx-auto lg:max-w-[65%] sm:font-light sm:leading-[1.0] sm:mt-2">
 						Let&apos;s help you get started with steps on how to use this plan
 					</p>
 				</div>

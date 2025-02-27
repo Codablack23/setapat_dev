@@ -55,22 +55,14 @@ export default function AddDesignBrief(){
     const isValid = designBrief.trim().length > 1  && designBrief.length > 80
 
     return(
-        <div className="grid lg:grid-cols-5 gap-8 my-2 sm:my-8">
-            {/* <AntdModal open closable={false} closeIcon={null} centered footer={null}>
-                <div className="flex text-center h-[100px] w-full items-center justify-center">
-                <div className="text-black flex flex-col gap-2 items-center justify-center text-center ">
-                <Spinner />
-                <p className="text-xl font-semibold">Updating Order</p>
-                </div>
-                </div>
-            </AntdModal> */}
+        <div className="grid lg:grid-cols-8 gap-8 my-2 sm:my-8">
 
 			{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
 			<div className="w-full col-span-4">
 				<DesignBriefForm />
 				<PageSetupDetailCard {...pageSetup[0]} pages={1} />
 				<DesignAssetPicker />
-				<div className="md:hidden">
+				<div className="lg:hidden">
 					<ContinueButton isValid={isValid} />
 				</div>
 				

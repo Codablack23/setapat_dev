@@ -10,8 +10,8 @@ export default function ChevronLeft(props: IconProps) {
 	return (
 		<svg
 			className={className}
-			width={width || "12"}
-			height={height || "18"}
+			width={width || "18"}
+			height={height || "14"}
 			viewBox="0 0 12 18"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">

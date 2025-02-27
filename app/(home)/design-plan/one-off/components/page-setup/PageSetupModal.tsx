@@ -50,23 +50,25 @@ export default function PageSetupModal(props: Props) {
 					onContinue={() => setShowPageErr(false)}
 				/>
 			)}
-			<div className="fixed pt-[60px] pb-12 sm:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
-				<div className="main-container px-4">
-					<div className="mt-[30px]">
+			<div className="fixed pt-[55px] pb-[89px] lg:pb-12 lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0 ">
+				<div className="main-container px-4 mx-auto">
+					<div className="lg:mt-[30px]">
 						<BackHeader2 title="Page Setup" action={props.closeModal} />
 					</div>
 					{newOrder.class !== "A1" &&
 						pageSetup.map((page, pageNumber) => (
-							<PageSetupForm
-								pageNumber={pageNumber + 1}
-								key={`page-setup-${page}`}
-							/>
+							<div className="lg:max-w-[733px] mx-auto lg:pl-3">
+								<PageSetupForm
+									pageNumber={pageNumber + 1}
+									key={`page-setup-${page}`}
+								/>
+							</div>
 						))}
 					{newOrder.class === "A1" && <PageSetupForm pageNumber={1} />}
 
-					<div className="max-w-[650px] mx-auto">
-						<div className="pl-2 sm:pl-3 flex my-[7px] mx-auto sm:my-[14px] items-center gap-4 text-sm sm:text-base font-bold">
-							<div className="flex-[5] md:flex-1">
+					<div className="max-w-[650px] lg:max-w-[724px] mx-auto lg:pl-3">
+						<div className="pl-2 lg:pl-2 flex my-[7px] mx-auto lg:my-[14px] items-center gap-4 text-sm sm:text-base font-bold">
+							<div className="flex-[5] lg:flex-1">
 								<PagesField pages={pageSetup.length} addPage={addExtraPage} />
 							</div>
 							{newOrder.class.toLowerCase() === "a1" && (

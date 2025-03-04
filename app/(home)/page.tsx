@@ -13,16 +13,16 @@ import BottomBar from "./BottomBar";
 
 export default async function Home() {
 	const res = await Designs.getDesignSamples();
-	if (res.status === "success" && res.designSamples) {
-		const designCollection = res.designSamples.filter(
+	if (res?.status === "success" && res.data && res.data.designSamples) {
+		const designCollection = res.data.designSamples.filter(
 			(design: any) => design.category === "design-collection",
 		);
-		const topDesign = res.designSamples.filter(
+		const topDesign = res.data.designSamples.filter(
 			(design: any) => design.category === "top-designs",
 		);
 
 		return (
-			<section className="text-[#333333] lg:px-4 py-3">
+			<section className="text-[#333333] lg:px-4">
 				<div className="px-[17px]">
 					<Searchbar />
 					<SelectDesignPlan />

@@ -1,5 +1,5 @@
 import { getCountries } from "@/services/Contentful";
-import { notification } from 'antd';
+import { notification, message } from 'antd';
 import { ReactNode, useEffect, useState } from "react";
 import * as Yup from "yup";
 import Accounts from "@/services/Accounts";
@@ -22,12 +22,12 @@ interface FormValues{
 }
 
 export default function useSignUpForm(){
-    const router = useRouter
+    const router = useRouter()
     const [isLoading,setIsLoading] = useState(false)
     const [loading,setLoading] = useState(true)
     const [options,setOptions] = useState<CountryCodes[]>([{
         value:"+234",
-        label:"+234 NGA",
+        label:"+234",
         call_code:"+234",
         cc:"NGA",
     }])
@@ -41,7 +41,7 @@ export default function useSignUpForm(){
         phone:"",
     }
 
-    
+
     const [call_code,setCallCode] = useState("+234")
     const handleSelectCallCode=(value:string,)=>{
         setCallCode(value)
@@ -61,18 +61,16 @@ export default function useSignUpForm(){
             ...values,
             phoneNumber:`${call_code}${values.phone}`,
         })
-
-        if(res.status == "success"){
-            window.location.assign("/accounts/onboarding")
-            return;
-        }
-        if(res.errors){
-            openNotification("Account creation Failed",res.errors[0].msg)
-            return;
-        }
-        openNotification("Account creation Failed",res.error_message || res.message)
-
+        console.log(res)
         setIsLoading(false)
+
+        if(res.status != "success"){
+            openNotification("Account creation Failed",res.message)
+            return;
+        }
+        router.push("/accounts/onboarding")
+        openNotification("Account creation Failed",res.message)
+
     }
 
 
@@ -80,11 +78,11 @@ export default function useSignUpForm(){
         firstName: Yup.string()
         .min(2, 'Name must be minimum 2')
         .max(100, 'Name must not be more than 100 characters')
-        .required('Name is required'), 
+        .required('Name is required'),
         lastName: Yup.string()
         .min(2, 'Last Name must be minimum 2')
         .max(100, 'Last Name must not be more than 100 characters')
-        .required('Last Name is required'), 
+        .required('Last Name is required'),
         phone: Yup.string()
         .min(9, 'Phone Number must be minimum 9')
         .max(20, 'Phone Number must not be more than 20 digits')
@@ -115,7 +113,7 @@ export default function useSignUpForm(){
             }))
             const countryOptions = rearrangedData.map((d:any)=>({
                 value:`${d.call_code}`,
-                label:`${d.call_code} ${d.cc}`,
+                label:`${d.call_code}`,
                 call_code:`${d.call_code}`,
                 cc:d.cc
             }))

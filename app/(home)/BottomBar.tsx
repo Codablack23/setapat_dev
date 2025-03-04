@@ -108,7 +108,7 @@ export default function BottomBar(props:BottomBarProps){
 
    const {currentTab} = props
 
-   if(user == null && loading) return null
+   if(user == null && !loading) return null
     return(
       <div className="fixed z-[1000] sm:hidden bg-white bottom-0 left-0 w-full">
         <div className=" flex">

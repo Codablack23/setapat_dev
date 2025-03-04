@@ -13,7 +13,7 @@ const Searchbar = () => {
 
 	return (
 		<div className="lg:hidden mt-[12px]">
-			<div className="flex bg-[#f0f0f0] ] pl-[14px] h-[56px] w-full rounded-md items-center justify-between">
+			<div className="flex bg-[#f0f0f0] ] pl-[15px] h-[56px] w-full rounded-md items-center justify-between">
 				<input
 					type="text"
 					placeholder="Search for design type"

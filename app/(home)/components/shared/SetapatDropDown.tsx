@@ -57,7 +57,7 @@ export function SetapatDropDown(props: DropDownProps) {
 					onClick={toggleDropDown}
 					className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[14px] min-h-[36px] lg:min-h-[51px] items-center border-black`}>
 					<p className="lg:font-bold font-[400] text-sm sm:text-base">
-						{currentOption ? currentOption.label : "Select Category"}
+						{currentOption ? currentOption.label : "Select Options"}
 					</p>
 					<button
 						type="button"

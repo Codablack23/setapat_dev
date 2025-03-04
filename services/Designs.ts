@@ -1,61 +1,45 @@
 import { data } from "autoprefixer"
-import axios from "axios"
+import axios, { Axios, AxiosError } from "axios"
 import { api, axiosHeaderConfig } from "./repo"
 
-interface OrderData{
-    [key:string]:any
+interface OrderData {
+    [key: string]: any
 }
-interface APIResponse{
-    status:string,
-    error?:unknown,
-    error_message?:string,
-    data?:{
-        [key:string]:any
-    },
-    user?:{
-        [key:string]:any
-    },
-    message?:string
+interface APIResponse {
+    status: string,
+    error?: unknown,
+    error_message?: string,
+    data?: {
+        [key: string]: any
+    }
 }
 
 
-class DesignService{
-    private api:string = api as string
-    private response:APIResponse = {
-        status:"failed",
-        error_message:"could connect to server please check your internet and try again"
-    }
-    async getDesignSamples(){
-        let apiResponse = {...this.response}
+class DesignService {
+    private api: string = api as string
+    async getDesignSamples() {
         try {
-        const res:any = await axios.get(`${this.api}/design-samples/`,axiosHeaderConfig).then((res)=>{
-            return res
-           }).catch((err)=>{
-             return err.response
-           })
+            const res = await axios.get<APIResponse>(`${this.api}/design-samples/`, axiosHeaderConfig)
             return res.data
-           }
-          catch(err:any){
-           apiResponse.error = err
-           return apiResponse
-         }
+        }
+        catch (err: any) {
+            return (err as AxiosError<APIResponse>).response?.data
+        }
     }
-    async react(id:string){
-        let apiResponse = {...this.response}
+    async react(id: string) {
         try {
-        const res:any = await axios.post(`${this.api}/design-samples/reaction/${id}`,{},axiosHeaderConfig).then((res)=>{
-            return res
-           }).catch((err)=>{
-             return err.response
-           })
+            const res: any = await axios.post(`${this.api}/design-samples/reaction/${id}`, {}, axiosHeaderConfig).then((res) => {
+                return res
+            }).catch((err) => {
+                return err.response
+            })
             return res.data
-           }
-          catch(err:any){
-           apiResponse.error = err
-           return apiResponse
-         }
+        }
+        catch (err: any) {
+            return (err as AxiosError).response?.data
+        }
     }
-   
+
 }
 
 export default new DesignService() as DesignService

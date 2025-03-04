@@ -41,10 +41,10 @@ export default function DesignSample(props: Favourite) {
 					/>
 				</div>
 				<div className="px-[7px] py-[2px]">
-					<p className="text-xs sm:text-lg sm:font-bold capitalize">
+					<p className="text-xs sm:text-base sm:font-bold capitalize">
 						{props.designType}
 					</p>
-					<p className="text-xs sm:text-lg sm:font-bold capitalize">
+					<p className="text-xs sm:text-base sm:font-bold capitalize">
 						({props.designPackage})
 					</p>
 					<div className="flex gap-3 items-center my-2">

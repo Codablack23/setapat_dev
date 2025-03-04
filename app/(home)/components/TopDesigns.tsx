@@ -97,10 +97,10 @@ export function Design(props: TDprops) {
 					/>
 				</div>
 				<div className="p-2 mt-1 sm:mt-4">
-					<p className="text-xs lg:text-[18px] sm:text-base lg:font-bold">
+					<p className="text-xs lg:text-base sm:text-base lg:font-bold">
 						{props.design.designType}
 					</p>
-					<p className="text-xs lg:text-[18px] sm:text-base lg:font-bold capitalize">
+					<p className="text-xs lg:text-base sm:text-base lg:font-bold capitalize">
 						({props.design.designPackage})
 					</p>
 					{/* ===>>===>>=== ACTION BUTTONS */}
@@ -177,7 +177,7 @@ export default function TopDesigns(props: Props) {
 			)}
 			<div className="main-container relative mt-[37px] lg:mt-[56px] mb-2 lg:mb-[48px] pr-0 lg:pr-0">
 				<header className="flex items-center justify-between px-[17px] lg:px-0">
-					<h3 className="text-[16px] text-base leading-3 lg:leading-normal lg:text-[32px] lg:font-bold mb-0">
+					<h3 className="text-[16px] text-base leading-3 lg:leading-normal lg:text-[24px] lg:font-bold mb-[17px]">
 						Top Designs
 					</h3>
 					<button className="p-4 sm:hidden">

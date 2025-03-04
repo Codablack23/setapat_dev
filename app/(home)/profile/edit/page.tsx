@@ -71,7 +71,7 @@ const handleSave = async ()=>{
     message.success("Profile updated Successfully")
     setIsEditing(false)
    }else{
-    openNotification(res.error_code,res.error_message)
+    openNotification("Error",res.message)
    }
 
 }

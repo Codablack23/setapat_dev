@@ -38,13 +38,13 @@ export default function DesignSamplesContextProvider(props:ContextProvider){
         async function getDesignSamples(){
             const res = await Designs.getDesignSamples()
             // console.log(res)
-            if(res.status !== "success"){
+            if(res?.status !== "success"){
                 return;
             }
-            if(!res.designSamples) return null;
-            const basicDesigns = res.designSamples.filter((design:any)=>design.designPackage === "basic")
-            const standardDesigns = res.designSamples.filter((design:any)=>design.designPackage === "standard")
-            const premiumDesigns = res.designSamples.filter((design:any)=>design.designPackage === "premium")
+            if(!res?.data?.designSamples) return null;
+            const basicDesigns = res?.data?.designSamples.filter((design:any)=>design.designPackage === "basic")
+            const standardDesigns = res?.data?.designSamples.filter((design:any)=>design.designPackage === "standard")
+            const premiumDesigns = res?.data?.designSamples.filter((design:any)=>design.designPackage === "premium")
             setBasic(basicDesigns)
             setStandard(standardDesigns)
             setPremium(premiumDesigns)

@@ -8,7 +8,7 @@ import { Image } from "antd";
 export default function Navbar() {
 	return (
 		<nav
-			className="sticky top-0 lg:pt-12 pt-[68px] pb-2 sm:py-10 bg-white"
+			className="sticky top-0  pb-2 sm:py-8 bg-white"
 			style={{ zIndex: 1000 }}>
 			<div className="flex items-center justify-center md:justify-between px-1 main-container">
 				<div className={`flex flex-1 items-center justify-center`}>

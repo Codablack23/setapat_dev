@@ -76,7 +76,7 @@ export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 	return (
 		<div className="fixed top-0 z-[900] pt-32 left-0 w-full overflow-auto h-full">
 			<div className="bg-white fixed z-[899] top-0 left-0 w-full h-full"></div>
-			<div className="lg:w-[724px] lg:pl-[16px] flex flex-col justify-center items-center mx-auto">
+			<div className="lg:w-[600px] lg:pl-[16px] flex flex-col justify-center items-center mx-auto">
 				<div className="relative mt-16 z-[900] w-full 2xl:max-w-xl mx-auto">
 					<header
 						onClick={props.togglePopUp}

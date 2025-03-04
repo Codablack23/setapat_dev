@@ -44,10 +44,10 @@ export function useForm(token:string){
         const response = await Accounts.resetPassword(token,newPassword)
         setLoading(false)
         console.log(response)
-        if(response.status ==="success"){
+        if(response?.status ==="success"){
             return openSuccessNotification()
         }
-        openErrorNotification((response.error_message as string),response.status)
+        openErrorNotification((response?.message as string),response?.status)
     }
 
     return {

@@ -27,7 +27,7 @@ class Accounts {
             return res.data
         }
         catch (err: any) {
-            return (err as AxiosError<ApiResponse>).response?.data;
+            return (err as AxiosError<ApiResponse>).response?.data as any;
         }
     }
 
@@ -37,7 +37,7 @@ class Accounts {
             return res.data
         }
         catch (err: any) {
-            return (err as AxiosError<ApiResponse>).response?.data;
+            return (err as AxiosError<ApiResponse>).response?.data as any;
         }
 
     }
@@ -47,7 +47,7 @@ class Accounts {
             return res.data
         }
         catch (err: any) {
-            return (err as AxiosError<ApiResponse>).response?.data;
+            return (err as AxiosError<ApiResponse>).response?.data as any;
 
         }
     }
@@ -57,7 +57,7 @@ class Accounts {
             return res.data
         }
         catch (err: any) {
-            return (err as AxiosError<ApiResponse>).response?.data;
+            return (err as AxiosError<ApiResponse>).response?.data as any;
 
         }
     }
@@ -87,7 +87,7 @@ class Accounts {
             return data
         }
         catch (err) {
-            return (err as AxiosError<ApiResponse>).response?.data;
+            return (err as AxiosError<ApiResponse>).response?.data as ApiResponse;
 
         }
     }
@@ -97,7 +97,7 @@ class Accounts {
             return data
         }
         catch (err) {
-            return (err as AxiosError<ApiResponse>).response?.data;
+            return (err as AxiosError<ApiResponse>).response?.data as ApiResponse;
 
         }
     }

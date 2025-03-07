@@ -169,7 +169,16 @@ export function PageResizePreviewModal(props: Props) {
 						</div>
 						<div className="flex items-center gap-[14px]">
 							<p className="font-bold">N1,000</p>
-							<CircleCloseIcon className="cursor-pointer" />
+							<CircleCloseIcon
+								className="cursor-pointer hidden lg:block"
+								width={26}
+								height={26}
+							/>
+							<CircleCloseIcon
+								className="cursor-pointer lg:hidden"
+								width={20}
+								height={20}
+							/>
 						</div>
 					</li>
 					<div className="mt-[1px] lg:mt-0">

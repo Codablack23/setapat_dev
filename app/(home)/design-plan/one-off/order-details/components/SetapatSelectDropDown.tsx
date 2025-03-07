@@ -61,15 +61,15 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 							: "Select Resize Option"}
 					</p>
 				</div>
-				<button disabled={disabled} ref={btnRef} className="rotate-0">
+				<button disabled={disabled} ref={btnRef} className="rotate-0 lg:pr-1">
 					<ChevronDown
 						height={"10px"}
 						width={"12px"}
-						className="md:hidden"
+						className="lg:hidden"
 						fillColor={disabled ? "#A8A8A8" : ""}
 					/>
 					<ChevronDown
-						className="hidden md:inline-block"
+						className="hidden lg:inline-block"
 						fillColor={disabled ? "#A8A8A8" : ""}
 					/>
 				</button>

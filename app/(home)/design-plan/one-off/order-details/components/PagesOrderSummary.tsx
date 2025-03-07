@@ -18,7 +18,7 @@ interface ResizeSummaryItemProps {
 function ResizeSummaryItem({ extra }: ResizeSummaryItemProps) {
 	return (
 		<li
-			className="flex justify-between sm:text-base font-medium  py-2 lg:px-3 sm:border border-gray-200"
+			className="flex justify-between sm:text-base font-medium  py-2 lg:px-[28px] sm:border border-gray-200"
 			key={extra.value}>
 			<div className="flex items-center">
 				<p className="text-sm sm:text-base font-medium">Resize Cost - </p>
@@ -47,7 +47,7 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 
 	return (
 		<li
-			className={`flex text-sm sm:text-base justify-between font-medium py-3 lg:px-3 ${
+			className={`flex text-sm sm:text-base justify-between font-medium py-3 lg:px-[28px] ${
 				props.border && "border-y sm:border border-gray-200"
 			}`}>
 			<div className="flex items-center text-sm sm:text-base">

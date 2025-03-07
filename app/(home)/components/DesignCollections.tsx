@@ -42,8 +42,8 @@ function DesignCollection({ collection }: DCprops) {
 					/>
 				</div>
 				<div className="lg:pl-[28px] lg:flex lg:flex-col lg:gap-[8px] pl-[9px] lg:pb-[24px] pb-[7px] lg:pt-[19px] pt-[3px] capitalize font-normal">
-					<p className="text-xs lg:text-[20px]">{collection.designType}</p>
-					<p className="text-xs lg:text-[20px]">({collection.designPackage})</p>
+					<p className="text-xs lg:text-[18px]">{collection.designType}</p>
+					<p className="text-xs lg:text-[18px]">({collection.designPackage})</p>
 				</div>
 			</div>
 		</>
@@ -61,7 +61,7 @@ export default function DesignCollections(props: Props) {
 
 	return (
 		<div className="main-container w-full relative mt-[29px] lg:mt-[52px]">
-			<h3 className="lg:text-[32px] text-[16px] text-base leading-4 px-[17px] sm:leading-normal pb-2 font-normal text-black tracking-[0.15px] lg:font-bold">
+			<h3 className="lg:text-[24px] px-4 lg:px-0 text-[16px] text-base leading-4 sm:leading-normal pb-2 font-normal text-black tracking-[0.15px] lg:font-bold">
 				Design Collection
 			</h3>
 

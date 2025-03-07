@@ -1,7 +1,7 @@
 "use client";
 
 import Accounts from "@/services/Accounts";
-import { notification } from "antd";
+import { notification, message } from 'antd';
 import { ReactNode, useState, FormEvent, ChangeEvent, FormEventHandler } from "react";
 
 export default function useLoginForm(){
@@ -39,8 +39,8 @@ export default function useLoginForm(){
     const response = await Accounts.login(email,password)
     setLoading(false)
     console.log(response)
-    if(response.status !== "success"){
-      openNotification((response.error_code || "Login Failed"),(response.error_message || "An error occurred in our servers please try again later"))
+    if(response?.status !== "success"){
+      openNotification(("Login Failed"),(response?.message || "An error occurred in our servers please try again later"))
       return null
     }
     window.location.assign('/')

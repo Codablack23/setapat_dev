@@ -12,7 +12,7 @@ export default function Footer() {
 	const date = new Date();
 	const year = date.getFullYear();
 	return (
-		<div className="mt-40">
+		<div className="mt-[136px] sm:mt-40">
 			<div className="border-t mx-4 max-w-[1124px] md:mx-auto border-[#A8A8A8] mb-4 md:mb-9"></div>
 			<footer className="bg-[#333333] pt-12 sm:pt-8 pb-20 text-left text-[#E3E3E3] text-base md:text-lg w-full min-h-[520px] sm:min-h-[350px]">
 				<div className="main-container lg:pt-[67px]">
@@ -31,28 +31,28 @@ export default function Footer() {
 							<ul className="w-full text-right md:text-left">
 								<li className="mb-3 md:mb-0">
 									<Link href={"/about"}>
-										<p className="lg:text-[22px] text-[10px] sm:text-base">
+										<p className="lg:text-[18px] text-[10px] sm:text-base">
 											About Setapat
 										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/plans-pricing"}>
-										<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
+										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-base">
 											Plans & Pricing
 										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/design-types"}>
-										<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
+										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-base">
 											Design Types & Categories
 										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/help/font-and-image-license"}>
-										<p className="lg:text-[22px] lg:pt-[8px] text-[10px] sm:text-base">
+										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-base">
 											Font & Image License
 										</p>
 									</Link>
@@ -66,21 +66,21 @@ export default function Footer() {
 								<ul className="lg:flex lg:flex-col lg:gap-[8px]">
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/faqs"}>
-											<p className="lg:text-[22px] text-[10px] sm:text-base">
+											<p className="lg:text-[18px] text-[10px] sm:text-base">
 												FAQs
 											</p>
 										</Link>
 									</li>
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/privacy-policy"}>
-											<p className="lg:text-[22px] text-[10px] sm:text-base">
+											<p className="lg:text-[18px] text-[10px] sm:text-base">
 												Privacy Policy
 											</p>
 										</Link>
 									</li>
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/terms-of-service"}>
-											<p className="lg:text-[22px] text-[10px] sm:text-base">
+											<p className="lg:text-[18px] text-[10px] sm:text-base">
 												Terms of Service
 											</p>
 										</Link>
@@ -90,7 +90,7 @@ export default function Footer() {
 
 							{/*  */}
 							<div className="flex-[3] hidden md:flex items-center gap-8">
-								<p className="font-bold text-[12px] lg:text-[22px]">
+								<p className="font-bold text-[12px] lg:text-[18px]">
 									Connect with Us
 								</p>
 								<div className="flex gap-4 items-center">
@@ -151,7 +151,7 @@ export default function Footer() {
 							</Link>
 						</div>
 					</div>
-					<div className="text-[10px] lg:text-[22px] pt-10 text-center">
+					<div className="text-[10px] lg:text-[18px] pt-10 text-center">
 						<p className="">© Setapat {year} | All Rights Reserved</p>
 					</div>
 				</div>

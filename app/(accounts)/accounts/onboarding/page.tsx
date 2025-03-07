@@ -10,11 +10,12 @@ import Spinner from '@/app/(home)/components/Spinner';
 import Header from '@/app/(home)/profile/components/header';
 import Loader from '@/app/(home)/profile/components/Loader';
 import { useRouter } from 'next/navigation';
+import { SetapatDropDown } from '@/app/(home)/components/shared/SetapatDropDown';
 
 export default function Page(){
   const router = useRouter()
   const [isLoading,setIsLoading] = useState(false)
-  const [gender,setGender] = useState("")
+  const [gender,setGender] = useState("male")
   const [photoURL,setPhotoURL] = useState("")
   const {loading,userDetail} = useContext(AuthContext)
   const [firstName,setFirstName] = useState("")
@@ -74,17 +75,17 @@ const handleSave = async ()=>{
 
 
    }else{
-    openNotification(res.error_code,res.error_message)
+    openNotification("Updating Profile Failed",res.message)
    }
 
 }
   return(
     <section>
         {contextHolder}
-      <Header
+      {/* <Header
        title="Back"
-      />
-      <section className="mt-4 mb-8 mx-3 md:mx-auto">
+      /> */}
+      <section className="mt-16 mb-8 mx-3 md:mx-auto">
         {loading?
         <Loader/>:
          userDetail?
@@ -108,10 +109,11 @@ const handleSave = async ()=>{
           setEmail={setEmail}
           setTelegramHandle={setTelegramHandle}
           />
-          <Reason
-          value={reason}
-          setValue={setReason}
-          isEditing={isEditing}
+           <p className="text-lg font-semibold my-3 px-4">What are you using Setapat for? </p>
+         <SetapatDropDown
+          value={''}
+          onSelect={function (value, option) {} }
+          options={[]}
           />
          {isEditing
          ?<button onClick={handleSave} disabled={isLoading} className="my-5 disabled:cursor-not-allowed flex items-center justify-center text-center  w-full bg-dark text-white text-lg rounded-md py-2">

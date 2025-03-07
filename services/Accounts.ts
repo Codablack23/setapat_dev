@@ -1,203 +1,105 @@
 import axios, { AxiosError } from "axios"
 import { api, axiosHeaderConfig } from "./repo"
-
-interface APIResponse{
-    status:string,
-    error?:unknown,
-    error_message?:string,
-    data?:{
-        [key:string]:any
-    },
-    user?:{
-        [key:string]:any
-    },
-    message?:string
+import { ApiResponse, RegistrationResponse } from "./type"
+interface RegisterDetails {
+    email: string,
+    password: string,
+    phoneNumber: string,
+    firstName: string,
+    lastName: string,
+    [key: string]: any
 }
-interface RegisterDetails{
-    email:string,
-    password:string,
-    phoneNumber:string,
-    firstName:string,
-    lastName:string,
-    [key:string]:any
-}
-interface UpdateDetails{
-    email:string,
-    phoneNumber:string,
-    firstName:string,
-    lastName:string,
-    [key:string]:any
+interface UpdateDetails {
+    email: string,
+    phoneNumber: string,
+    firstName: string,
+    lastName: string,
+    [key: string]: any
 }
 
-class Accounts{
-    private api:string = api as string
+class Accounts {
+    private api: string = api as string
     private config = axiosHeaderConfig
 
-    async getAuthState(){
+    async getAuthState() {
         try {
-            const res = await axios.get(`${this.api}/accounts`,this.config)
-            return res.data as APIResponse
+            const res = await axios.get<ApiResponse>(`${this.api}/accounts`, this.config)
+            return res.data
         }
-        catch(err:any){
-            if(err instanceof AxiosError) return err.response?.data as APIResponse;
-            const errReponse:APIResponse = {
-                status:"failed",
-                message:(err as Error).message || "An error ocurred could not connect to server",
-                error_message:(err as Error).message || "An error ocurred could not connect to server",
-                data:undefined,
-            }
-            return errReponse
+        catch (err: any) {
+            return (err as AxiosError<ApiResponse>).response?.data as any;
         }
     }
 
-    async login(email:string,password:string){
-        const response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
-        }
+    async login(email: string, password: string) {
         try {
-         const res = await axios.post(`${this.api}/accounts/login`,{email,password},this.config).then((res)=>{
-          return res
-         }).catch((err)=>{
-           return err.response
-         })
-          return res.data
-         }
-        catch(err:any){
-         response.error = err
-         return response
-        }
-       
-    } 
-    async logout(){
-        let response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
-        }
-        try {
-         const res:any = await axios.post(`${this.api}/accounts/logout`,{},this.config).then((res)=>{
-            return res
-           }).catch((err)=>{
-             return err.response
-           })
+            const res = await axios.post<ApiResponse>(`${this.api}/accounts/login`, { email, password }, this.config)
             return res.data
-           }
-          catch(err:any){
-           response.error = err
-           return response
         }
-    }   
-    async getNotifications(){
-        let response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
+        catch (err: any) {
+            return (err as AxiosError<ApiResponse>).response?.data as any;
         }
+
+    }
+    async logout() {
         try {
-         const res:any = await axios.get(`${this.api}/accounts/notifications`,this.config).then((res)=>{
-            return res
-           }).catch((err)=>{
-             return err.response
-           })
+            const res = await axios.post<ApiResponse>(`${this.api}/accounts/logout`, {}, this.config)
             return res.data
-           }
-          catch(err:any){
-           response.error = err
-           return response
+        }
+        catch (err: any) {
+            return (err as AxiosError<ApiResponse>).response?.data as any;
+
         }
     }
-    async register(details:RegisterDetails){
-        const response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
-        }
+    async getNotifications() {
         try {
-         const res = await axios.post(`${this.api}/accounts/create`,details,this.config).then((res)=>{
-            return res
-           }).catch((err)=>{
-             return err.response
-           })
+            const res = await axios.get<ApiResponse>(`${this.api}/accounts/notifications`, this.config)
             return res.data
-           }
-          catch(err:any){
-            console.log(err)
-           response.error = err
-           return response
-          }
-    }  
-    async updateProfile(details:UpdateDetails){
-        const response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
         }
+        catch (err: any) {
+            return (err as AxiosError<ApiResponse>).response?.data as any;
+
+        }
+    }
+    async register(details: RegisterDetails) {
         try {
-         const res = await axios.post(`${this.api}/accounts/update-profile`,details,this.config).then((res)=>{
-            return res
-           }).catch((err)=>{
-             return err.response
-           })
-           console.log(res)
+            const res = await axios.post<RegistrationResponse>(`${this.api}/accounts/create`, details, this.config)
             return res.data
-           }
-          catch(err:any){
-            console.log(err)
-           response.error = err
-           return response
-          }
-    }  
-    async forgotPassword(email:string){
-        const response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
         }
+        catch (err: any) {
+            return (err as AxiosError<RegistrationResponse>).response?.data as RegistrationResponse;
+
+        }
+    }
+    async updateProfile(details: UpdateDetails) {
         try {
-         const {data} = await axios.post(`${this.api}/accounts/forgot-password`,{email},this.config)
-         .then((res)=>{
-          return res
-         }).catch((err:AxiosError)=>{
-            return  err.response
-            ?err.response
-            :{
-                data:{
-                    ...err,
-                    status:"failed",
-                },
-            }
-         })
-         response.status = data.status
-         response.error_message = data.error || data.error_message
-         response.message = data.message
-         }
-        catch(err){
-         response.error = err
+            const res = await axios.post<ApiResponse>(`${this.api}/accounts/update-profile`, details, this.config)
+            return res.data
         }
-        return response
-    }  
-    async resetPassword(id:string,password:string){
-        const response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
+        catch (err: any) {
+            return (err as AxiosError<ApiResponse>).response?.data as ApiResponse;
+
         }
+    }
+    async forgotPassword(email: string) {
         try {
-         const {data} = await axios.post(`${this.api}/accounts/reset-password/${id}`,{password},this.config).then((res)=>{
-          return res
-         }).catch((err:AxiosError)=>{
-            return  err.response
-            ?err.response
-            :{
-                data:{
-                    ...err,
-                    status:"failed",
-                },
-            }
-         })
-         response.status = data.status
-         response.error_message = data.error
-         response.message = data.message
-         }
-        catch(err){
-         response.error = err
+            const { data } = await axios.post<ApiResponse>(`${this.api}/accounts/forgot-password`, { email }, this.config)
+            return data
         }
-        return response
+        catch (err) {
+            return (err as AxiosError<ApiResponse>).response?.data as ApiResponse;
+
+        }
+    }
+    async resetPassword(id: string, password: string) {
+        try {
+            const { data } = await axios.post<ApiResponse>(`${this.api}/accounts/reset-password/${id}`, { password }, this.config)
+            return data
+        }
+        catch (err) {
+            return (err as AxiosError<ApiResponse>).response?.data as ApiResponse;
+
+        }
     }
 }
 

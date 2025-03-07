@@ -1,5 +1,5 @@
 import Accounts from "@/services/Accounts";
-import { notification } from "antd";
+import { notification, message } from 'antd';
 import { ChangeEventHandler, FormEventHandler, useState } from "react";
 
 export function useForm(){
@@ -26,7 +26,7 @@ export function useForm(){
         if(response.status === "success"){
             return window.location.assign("/accounts/forgot-password/success")
         }
-        return  openNotification((response.error_message as string),response.status)
+        return  openNotification((response.message as string),response.status)
     }
     return {email,handleEmailInput,handleSubmit,loading,contextHolder}
 }

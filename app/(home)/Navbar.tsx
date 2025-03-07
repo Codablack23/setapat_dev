@@ -98,7 +98,7 @@ export default function Navbar() {
 							</div>
 						</Link>
 					</div>
-					<div className="lg:w-[724px] lg:flex lg:flex-col items-center justify-center">
+					<div className="lg:w-[600px] px-1 lg:flex lg:flex-col items-center justify-center">
 						<SearchByDesignType togglePopUp={togglePopUp} />
 					</div>
 					<AuthUserNav isLoggedIn={getAuthStatus()} />

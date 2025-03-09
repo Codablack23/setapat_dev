@@ -52,7 +52,7 @@ export default function PageSetupModal(props: Props) {
 			)}
 			<div className="fixed pt-[60px] pb-12 sm:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
 				<div className="main-container px-4">
-					<div className="mt-[30px]">
+					<div className="mt-[30px] pl-2 sm:mt-0 md:mt-[10px]">
 						<BackHeader2 title="Page Setup" action={props.closeModal} />
 					</div>
 					{newOrder.class !== "A1" &&
@@ -64,7 +64,7 @@ export default function PageSetupModal(props: Props) {
 						))}
 					{newOrder.class === "A1" && <PageSetupForm pageNumber={1} />}
 
-					<div className="max-w-[650px] mx-auto">
+					<div className="max-w-[600px] mx-auto">
 						<div className="pl-2 sm:pl-3 flex my-[7px] mx-auto sm:my-[14px] items-center gap-4 text-sm sm:text-base font-bold">
 							<div className="flex-[5] md:flex-1">
 								<PagesField pages={pageSetup.length} addPage={addExtraPage} />

@@ -137,10 +137,11 @@ export default function PageSetupPreviewModal(props: Props) {
 	return (
 		<div className="fixed pt-[60px] pb-12 sm:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
 			<div className="main-container">
-				<div className="pr-[17px] lg:pr-0">
+				<div className="pr-[17px] pt-[10px] lg:pr-0">
 					<BackHeader2 title="Page Setup Preview" action={props.closeModal} />
 				</div>
-				<section className="max-w-[650px] mx-auto px-2">
+				<div className="pl-3">
+				<section className="max-w-[600px] mx-auto">
 					{pageSetup.map((page, pageIndex) => (
 						<PageSetupPreviewItem
 							key={""}
@@ -157,6 +158,7 @@ export default function PageSetupPreviewModal(props: Props) {
 						Apply
 					</button>
 				</section>
+				</div>
 			</div>
 		</div>
 	);

@@ -11,9 +11,9 @@ import StarIcon from "@/app/icons/star";
 
 export default function DesignSample(props: Favourite) {
 	const { liked, likes, handleReaction } = useReaction({
-		likes: props.likes,
-		likedUsers: props.likedUsers,
-		sampleId: props.sampleId,
+		likes: props.design_likes.length,
+		likedUsers: props.design_likes,
+		sampleId: props.id.toString(),
 	});
 	const [api, context] = message.useMessage();
 	const { removeFavourite } = useContext(FavouriteContext);
@@ -22,7 +22,7 @@ export default function DesignSample(props: Favourite) {
 	const onError = (error_message?: string) => api.error(error_message);
 
 	const handleRemoveFavourite = async () => {
-		await removeFavourite(props.sampleId, onSuccess, onError);
+		await removeFavourite(props.id.toString(), onSuccess, onError);
 	};
 	return (
 		<>

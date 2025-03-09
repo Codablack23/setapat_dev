@@ -4,13 +4,16 @@ import Favorites from "./components/Favorites";
 
 export default function Page(){
     return(
-        <section className="px-4">
+        <section className="px-4 pt-[10px]">
             <BackHeader2
             title="Favorite"
             />
-            <FavoriteSearch/>
-            <Favorites/>
-            <div className="border-b border-[#A8A8A8] pt-[170px]"></div>
+            <section className="pt-8">
+                <FavoriteSearch/>
+                <div className="mt-8">
+                    <Favorites/>
+                </div>
+            </section>
         </section>
     )
 }

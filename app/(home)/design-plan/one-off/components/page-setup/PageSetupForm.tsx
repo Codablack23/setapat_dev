@@ -42,7 +42,7 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 						onContinue={() => removePage(pageNumber)}
 					/>
 				)}
-				<header className="md:bg-black bg-[#333333] text-white mt-[25px] lg:m-[61px] justify-between rounded-t-[7px] lg:px-4 pl-[12px] lg:pl-0 pr-[8px] lg:pr-0 mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
+				<header className="md:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-4 lg:mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
 					<p className="uppercase text-[12px] md:text-[20px]">
 						Page {pageNumber}
 					</p>
@@ -106,7 +106,7 @@ export default function PageSetupForm(props: Props) {
 	const data = getDesignOptions();
 
 	return (
-		<div className="max-w-[650px]  lg:pt-14 mx-auto">
+		<div className="max-w-[600px]  lg:pt-14 mx-auto">
 			<PageSetupFormHeader pageNumber={pageNumber} />
 			<PageSetupFormDesignType
 				updateDesignType={updateDesignType}
@@ -128,14 +128,14 @@ export default function PageSetupForm(props: Props) {
 				<div className="text-sm sm:text-base font-bold">
 					<WidthField
 						paperType={paperType}
-						handleInput={orientation == "portrait" ? setWidth : setHeight}
-						value={orientation == "portrait" ? width : height}
+						handleInput={setWidth}
+						value={width}
 					/>
 					<div className="mb-[7px] sm:mb-[14px]"></div>
 					<HeightField
 						paperType={paperType}
-						handleInput={orientation == "landscape" ? setWidth : setHeight}
-						value={orientation == "landscape" ? width : height}
+						handleInput={setHeight}
+						value={height}
 					/>
 				</div>
 

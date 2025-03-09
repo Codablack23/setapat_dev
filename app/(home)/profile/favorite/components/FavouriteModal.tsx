@@ -9,11 +9,11 @@ import useReaction from "@/lib/hooks";
 import { Image } from "antd";
 import { useState } from "react";
 import { LikeButton } from "./LikeButton";
-import { Favourite } from "@/lib/interfaces";
+import { Favourite,UserFavourite } from "@/lib/interfaces";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 
 interface Props {
-	favourites: Favourite[];
+	favourites: UserFavourite[];
 	closeModal: () => void;
 	currentIndex: number;
 	title?: string;
@@ -22,7 +22,7 @@ interface Props {
 function ModalFavourite(props: Favourite) {
 	const { liked, likes, handleReaction } = useReaction({
 		likes: props.likes,
-		likedUsers: props.likedUsers,
+		likedUsers: props.design_likes,
 		sampleId: props.sampleId,
 	});
 
@@ -121,7 +121,7 @@ export default function FavouriteModal(props: Props) {
 							iconColor={index == favourites.length - 1 ? "#A8A8A8" : "#333333"}
 						/>
 					</button>
-					<ModalFavourite {...favourites[index]} />
+					<ModalFavourite {...favourites[index].design_samples} />
 				</section>
 			</div>
 		</div>

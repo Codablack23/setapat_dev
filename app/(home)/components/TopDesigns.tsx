@@ -49,17 +49,17 @@ function LikeButton(props: LikeButtonProps) {
 export function Design(props: TDprops) {
 	const { design } = props;
 	const { liked, likes, handleReaction } = useReaction({
-		likes: design.likes,
-		likedUsers: design.likedUsers,
-		sampleId: design.sampleId,
+		likes: design.design_likes.length,
+		likedUsers: design.design_likes,
+		sampleId: design.id.toString(),
 	});
 	//  console.log(props.design)
 	const [api, context] = message.useMessage();
 	const { addFavourite, favourites, removeFavourite } =
 		useContext(FavouriteContext);
 
-	const favouritesIds = favourites.map((fav) => fav.sampleId);
-	const isFavourite = favouritesIds.includes(design.sampleId);
+	const favouritesIds = favourites.map((fav) => fav.design_sample_id);
+	const isFavourite = favouritesIds.includes(design.id.toString());
 
 	const onSuccess = (successMessage?: string) => {};
 	const onError = (error_message?: string) => {};
@@ -68,7 +68,7 @@ export function Design(props: TDprops) {
 		await addFavourite(design, onSuccess, onError);
 	};
 	const handleRemoveFavourite = async () => {
-		await removeFavourite(design.sampleId, onSuccess, onError);
+		await removeFavourite(design.id.toString(), onSuccess, onError);
 	};
 	return (
 		<>
@@ -167,14 +167,14 @@ export default function TopDesigns(props: Props) {
 
 	return (
 		<>
-			{open && (
+			{/* {open && (
 				<FavouriteModal
 					title="top Designs"
 					currentIndex={index}
 					closeModal={closeModal}
 					favourites={props.dataList}
 				/>
-			)}
+			)} */}
 			<div className="main-container relative mt-[37px] lg:mt-[56px] mb-2 lg:mb-[48px] pr-0 lg:pr-0">
 				<header className="flex items-center justify-between px-[17px] lg:px-0">
 					<h3 className="text-[16px] text-base leading-3 lg:leading-normal lg:text-[24px] lg:font-bold mb-[17px]">
@@ -203,7 +203,7 @@ export default function TopDesigns(props: Props) {
 					</button>
 					{props.dataList.map((design, designIndex) => (
 						<Design
-							key={design.sampleId}
+							key={design.id}
 							design={design}
 							openModal={openModal(designIndex)}
 						/>

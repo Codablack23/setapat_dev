@@ -9,7 +9,7 @@ import "pure-react-carousel/dist/react-carousel.es.css";
 
 export const metadata = {
 	title: "Setapat",
-	description: "setapat systems",
+	description: "Design Faster and Better",
 };
 
 import { ConfigProvider, type ThemeConfig } from "antd";

@@ -161,6 +161,7 @@ export interface PageSummaryItemProps{
 }
 
 export interface PageSetupSummaryItemProps{
+  bg?:boolean,
   designType:string,
   border?:true,
   designPackage:string,
@@ -362,9 +363,9 @@ export interface TDprops{
   openModal?:()=>void
 }
 
+
 export interface Favourite{
   id: number,
-  sampleId: string,
   designType:string,
   designPackage: "premium" | "basic" | "standard",
   likes: number,
@@ -375,7 +376,13 @@ export interface Favourite{
   likedUsers: string[],
   [key:string]:any
 }
-
+export interface UserFavourite{
+    id?: string,
+    user_id?: string,
+    design_sample_id: string,
+    design_samples:Favourite
+    [key:string]:any
+}
 export type ResolveFunction = (message?:string)=>void
 export type RejectFunction = (error_message?:string)=>void
 
@@ -389,7 +396,7 @@ export interface FavouriteContextData{
     searchQuery:string,
     setSearchQuery:(query:string)=>void,
     loading:boolean,
-    favourites:Favourite[],
+    favourites:UserFavourite[],
     addFavourite:AddFavourite,
     removeFavourite:RemoveFavourite
 }

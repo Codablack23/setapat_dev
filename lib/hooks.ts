@@ -20,51 +20,39 @@ export default function useReaction(reactionData:ReactionParams){
     const [likes,setLikes] = useState<number>(reactionData.likes)
     const [likedUsers,setLikedUsers] = useState<string[]>(reactionData.likedUsers)
 
-    const handleStateReaction =(email:string)=>{
-      if(likedUsers.includes(email)){
+    const handleStateReaction =(userId:string)=>{
+      if(likedUsers.includes(userId)){
         setLikes(prev=>prev - 1)
         setLikedUsers(prev=>{
-          return prev.filter(u=>u !== email)
+          return prev.filter(u=>u !== user?.userId)
         })
         return;
       }
       setLikes(prev=>prev + 1)
-      setLikedUsers(prev=>[
-        ...prev,
-        email
-      ])
+      setLikedUsers(prev=>[...prev,userId])
     }
     const handleReaction = async()=>{
-      if(!user){
-        message.warning("You have to be logged in to like this design")
-        return;
-      }
-      handleStateReaction(user.email)
+      if(!user) return;
+      handleStateReaction(user.userId)
       try {
         const res = await DesignService.react(reactionData.sampleId)
-        console.log(res)
         if(res.status !== "success"){
           setLikes(prev=>prev - 1)
           setLikedUsers(prev=>{
-            return prev.filter(u=>u !== user.email)
+            return prev.filter(u=>u !== user.userId)
           })
           return;
         }
-        message.success(res.message)
       } catch (error) {
-        console.log(error)
         setLikes(prev=>prev - 1)
-        setLikedUsers(prev=>{
-          return prev.filter(u=>u !== user.email)
-        })
+        setLikedUsers(prev=>prev.filter(u=>u !== user.userId))
       }
     }
 
     return {
         likes,
-        liked:user?likedUsers.includes(user.email):false,
+        liked:user?likedUsers.includes(user.userId):false,
         handleReaction,
-
     }
 }
 

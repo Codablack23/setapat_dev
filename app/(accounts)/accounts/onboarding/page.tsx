@@ -17,7 +17,7 @@ export default function Page(){
   const [isLoading,setIsLoading] = useState(false)
   const [gender,setGender] = useState("male")
   const [photoURL,setPhotoURL] = useState("")
-  const {loading,userDetail} = useContext(AuthContext)
+  const {loading,user:userDetail} = useContext(AuthContext)
   const [firstName,setFirstName] = useState("")
   const [lastName,setLastName] = useState("")
   const [reason,setReason] = useState("")

@@ -34,11 +34,11 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 				<p className="font-medium">
 					{props.pageNumber}. {props.designType} Design
 				</p>
-				<p className="font-normal ml-1 text-sm capitalize">
+				<p className="font-light text-[10px] lg:text-[16px] ml-1 text-sm capitalize">
 					- {props.designPackage}
 				</p>
 			</div>
-			<p className="font-bold">
+			<p className="font-bold text-[12px] lg:text-[18px]">
 				N{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
@@ -68,7 +68,7 @@ function PageSetupSummary() {
 				quickDelivery={newOrder.quickDelivery}
 				quickDeliveryAmount={quickDeliveryCost}
 			/>
-			<div className="flex uppercase md:capitalize justify-between mb-2 sm:mt-8 text-[#333333] md:text-white bg-[#E3E3E3] md:bg-[#333333] text-sm sm:text-lg py-2 px-3 sm:px-6 border-2 border-gray-200">
+			<div className="flex uppercase lg:capitalize items-center justify-between mb-2 lg:mt-8 text-[#333333] lg:text-white bg-[#E3E3E3] lg:bg-[#333333] text-[10px] font-normal lg:text-lg h-[24px] lg:h-[44px] px-[10px] lg:px-[20px] border-2 border-gray-200">
 				<p className="">Total Cost</p>
 				<p className="font-bold">₦{orderTotal}</p>
 			</div>
@@ -99,7 +99,7 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 	const { pageSetup } = useContext(OneOffOrderContext);
 	return (
-		<div className="fixed pt-[60px] pb-12 sm:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
+		<div className="fixed pt-[60px] pb-12 lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
 			<div className="main-container">
 				<div className="mt-[10px]">
 					<BackHeader2 title="Page Setup View" action={props.closeModal} />
@@ -112,7 +112,7 @@ export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 							pageNumber={pageIndex + 1}
 						/>
 					))}
-					<section className="pt-20">
+					<section className="lg:pt-20 pt-[4px]">
 						<PageSetupSummary />
 					</section>
 				</section>

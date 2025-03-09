@@ -76,19 +76,18 @@ export default function PageSetupTerms(props: Props) {
 	}
 	return (
 		<>
-			<header className="lg:h-[51px] h-[24px] mt-8 lg:bg-black bg-setapat-black sm:h-12 rounded-t-[7px] flex items-center lg:px-4 px-[15px]">
+			<header className="lg:h-[51px] h-[24px] mt-8 lg:bg-black bg-setapat-black sm:h-12 rounded-t-[7px] flex items-center lg:px-[12.74px] px-[15px]">
 				<p className="text-white font-[400] text-[12px] lg:text-lg">
 					EXTRA PAGE TERMS
 				</p>
 			</header>
-			<div className="lg:my-6 pt-[7px] text-black text-xs sm:text-xl">
+			<div className="lg:my-0 pt-[7px] text-black text-xs sm:text-xl">
 				<p>
-					{" "}
 					<span className="capitalize">{newOrder.designType}</span> Design is
 					exclusive to one page (one sided design). Were more than one design
 					under the same order, use the <b>plus</b> icon button to add more
 					design pages <b>(Charges Apply)</b> and specify in the “Design Brief”
-					field.{" "}
+					field.
 				</p>
 				<p className="lg:mt-6 my-[14px]">
 					<b>NB:</b> Every extra page will add an six hour (6hrs) to the default
@@ -102,7 +101,7 @@ export default function PageSetupTerms(props: Props) {
 			</div>
 			<button
 				onClick={applySetup}
-				className="bg-setapat-black flex items-center justify-center w-full rounded-md text-base md:text-2xl  h-12 text-white">
+				className="bg-setapat-black flex items-center justify-center w-full rounded-md text-base lg:text-[24px]  h-12 lg:h-[51px] text-white">
 				Apply
 			</button>
 		</>

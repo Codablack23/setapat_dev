@@ -6,6 +6,7 @@ import { Orientation } from "../../interfaces";
 import { useState } from "react";
 import EditIcon from "@/app/icons/edit";
 import PlusIcon from "@/app/icons/plus";
+import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 
 interface HeaderProps {
 	action: () => void;
@@ -26,15 +27,17 @@ interface PagesFieldProps {
 	pages: number;
 }
 export const Header = (props: HeaderProps) => (
-	<header className="flex h-[56] items-center items center">
-		<button onClick={props.action}>
-			<ArrowLeftIcon />
-		</button>
-		<p className="text-base font-medium ml-4 md:hidden">Back</p>
-		<p className="text-base font-light sm:font-medium ml-auto md:ml-[136px]">
-			PAGE SETUP
-		</p>
-	</header>
+	<>
+		<header className="flex h-[56] items-center items center">
+			<button onClick={props.action}>
+				<ArrowLeftIcon />
+			</button>
+			<p className="text-base font-medium ml-4 md:hidden">Back</p>
+			<p className="text-base font-light sm:font-medium ml-auto md:ml-[136px]">
+				PAGE SETUP
+			</p>
+		</header>
+	</>
 );
 export const WidthField = (props: WidthFieldProps) => {
 	const [editable, setEditable] = useState(false);
@@ -42,17 +45,17 @@ export const WidthField = (props: WidthFieldProps) => {
 		<div className="flex-1 text-xs sm:text-sm md:text-lg">
 			<div className="flex gap-2 sm:gap-0 justify-between items-center">
 				<div className="sm:flex-1">
-					<p className="font-[400] lg:font-[500] text-[12px] lg:text-[18px]">
+					<p className="font-[400] lg:font-medium text-[12px] lg:text-[18px]">
 						Width
 					</p>
 				</div>
-				<div className="flex-1  max-w-[155px] ml-auto flex lg:min-h-[51px] min-h-[36px] items-center border rounded-md border-setapat-black p-2">
+				<div className="flex-1  max-w-[155px] px-[14px] flex lg:min-h-[51px] min-h-[36px] items-center border rounded-md border-setapat-black">
 					<input
 						onChange={(e) => props.handleInput(parseFloat(e.target.value))}
 						readOnly={props.paperType !== "custom" && !editable}
 						type="number"
 						value={props.value}
-						className="w-full rounded-md outline-0"
+						className="w-full rounded-md outline-0 font-bold lg:text-[18px]"
 					/>
 					{props.paperType === "custom" && (
 						<button onClick={() => setEditable((prev) => !prev)}>
@@ -70,17 +73,17 @@ export const HeightField = (props: WidthFieldProps) => {
 		<div className="flex-1 text-xs sm:text-sm md:text-lg">
 			<div className="flex gap-[4px] sm:gap-0 justify-between items-center">
 				<div className="sm:flex-1">
-					<p className="font-[400] lg:font-[500] text-[12px] lg:text-[18px]">
+					<p className="font-[400] lg:font-medium text-[12px] lg:text-[18px]">
 						Height
 					</p>
 				</div>
-				<div className="flex-1  max-w-[155px] ml-auto lg:min-h-[51px] min-h-[36px] flex items-center border rounded-md border-setapat-black p-2">
+				<div className="flex-1 max-w-[155px] px-[14px] lg:min-h-[51px] min-h-[36px] flex items-center border rounded-md border-setapat-black">
 					<input
 						type="number"
 						onChange={(e) => props.handleInput(parseFloat(e.target.value))}
 						readOnly={props.paperType !== "custom" || !editable}
 						value={props.value}
-						className="w-full outline-0"
+						className="w-full outline-0 font-bold lg:text-[18px]"
 					/>
 					{props.paperType === "custom" && (
 						<button onClick={() => setEditable((prev) => !prev)}>
@@ -121,12 +124,12 @@ export const OrientationField = (props: OrientationFieldProps) => (
 );
 
 export const PagesField = (props: PagesFieldProps) => (
-	<div className="flex text-xs sm:text-sm lg:text-lg gap-2 border-t border-[#A8A8A8] sm:gap-[16px] items-center min-h-[65px] pt-[14px]">
-		<div className="">
-			<p className="font-normal sm:font-medium">Number of Pages</p>
+	<div className="flex text-xs sm:text-sm lg:text-lg gap-2 border-t border-[#A8A8A8] lg:gap-[16px] items-center lg:min-h-[65px] min-h-[42px] pt-[14px] lg:w-[724px] lg:pl-2">
+		<div className="lg:w-[175px]">
+			<p className="font-normal sm:font-medium lg:w-full">Number of Pages</p>
 		</div>
-		<div className="flex-1 flex border pr-[14px] max-w-[155px] lg:min-h-[51px] min-h-[36px] border-setapat-black rounded-md items-center">
-			<p className="w-full p-2">{props.pages}</p>
+		<div className="flex-1 flex border pr-[14px] max-w-[123px] lg:max-w-[155px] lg:min-h-[51px] min-h-[36px] border-setapat-black rounded-md items-center">
+			<p className="w-full pl-[14px]">{props.pages}</p>
 			<button
 				onClick={props.addPage}
 				className="flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">

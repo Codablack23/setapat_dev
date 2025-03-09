@@ -27,12 +27,12 @@ function AssetOption({
 	icon,
 }: AssetOptionsProps) {
 	return (
-		<div className="flex items-center gap-[7px] sm:gap-4">
+		<div className="flex items-center gap-[7px] lg:gap-4">
 			<button
 				onClick={handleClick}
-				className="card-inner min-w-[175px] rounded-md text-left sm:text-center flex items-center flex-1 px-[7px] h-[34px] font-medium">
+				className="card-inner min-w-[175px] lg:min-w-[198px] rounded-md text-left sm:text-center flex items-center flex-1 px-[7px] lg:px-[14px] h-[34px] font-medium">
 				{icon}
-				<span className="ml-2 lg:text-[20px] text-[12px] sm:text-base font-normal">
+				<span className="ml-2 lg:text-[18px] text-[12px] sm:text-base font-normal">
 					{title}
 				</span>
 			</button>
@@ -46,9 +46,9 @@ function AssetOption({
 					</p>
 				</div>
 			) : (
-				<div className="flex-1">
-					<p className="text-[10px] lg:w-[70%] w-[80%] leading-[1.25] sm:text-base font-normal">
-						Upload images/pictures to be used in the design{" "}
+				<div className="flex-1 lg:pt-[12px]">
+					<p className="text-[10px] lg:w-[70%] w-[80%] leading-[1.25] lg:leading-[22px] sm:text-base font-normal my-[1px]">
+						Upload images/pictures to be used in the design
 					</p>
 				</div>
 			)}

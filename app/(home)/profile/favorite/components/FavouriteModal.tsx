@@ -103,7 +103,7 @@ export default function FavouriteModal(props: Props) {
 
 	return (
 		<div className="fixed top-0 pt-10 sm:pt-[60px] left-0 w-full h-full z-[100] bg-white">
-			<div className="main-container p-4 font-medium">
+			<div className="main-container p-4 font-medium lg:mt-[10px] lg:pb-[94px]">
 				<BackHeader2
 					action={props.closeModal}
 					title={props.title || "Favourite"}

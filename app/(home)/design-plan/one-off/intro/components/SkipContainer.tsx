@@ -7,7 +7,7 @@ export default function SkipContainer() {
 		<div className="mx-4">
 			<div>
 				<Link href={"/design-plan/one-off"}>
-					<button className="w-full flex justify-center items-center h-12 md:h-[51px] mt-2 text-base sm:text-lg rounded-md bg-primary">
+					<button className="w-full flex justify-center items-center hover:bg-transparent hover:border hover:border-black h-12 md:h-[51px] mt-2 text-base sm:text-lg rounded-md bg-primary">
 						Skip
 					</button>
 				</Link>

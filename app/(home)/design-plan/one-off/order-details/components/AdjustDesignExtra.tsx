@@ -40,7 +40,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 
 	return (
 		<div className="main-container">
-			<div className="max-w-xl mx-auto lg:mt-[102px] mt-[4px]">
+			<div className="max-w-xl lg:max-w-[724px] mx-auto lg:mt-[102px] mt-[4px]">
 				<header className="bg-dark rounded-t-md flex items-center px-4 min-h-[24px] md:min-h-[44px] text-white uppercase text-xs sm:text-lg">
 					PAGE 1
 				</header>
@@ -81,7 +81,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 								<p className="lg:flex-1 lg:text-[18px] text-[12px] font-[500]">
 									Height
 								</p>
-								<div className="flex items-center justify-between gap-4 border w-[123px] max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-[14px]">
+								<div className="flex items-center justify-between gap-4 border w-[123px] lg:w-full max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-[14px]">
 									<div>
 										<input
 											onChange={handleInput(setHeight)}

@@ -13,7 +13,7 @@ export default function ChevronDown(props: IconProps) {
 		<svg
 			className={className}
 			width={width || "18"}
-			height={height || "12"}
+			height={height || "14"}
 			viewBox="0 0 18 12"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">

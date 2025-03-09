@@ -57,10 +57,12 @@ export default function PageSetupModal(props: Props) {
 					</div>
 					{newOrder.class !== "A1" &&
 						pageSetup.map((page, pageNumber) => (
-							<PageSetupForm
-								pageNumber={pageNumber + 1}
-								key={`page-setup-${page}`}
-							/>
+							<div key={pageNumber} className="lg:max-w-[733px] mx-auto lg:pl-3">
+								<PageSetupForm
+									pageNumber={pageNumber + 1}
+									key={`page-setup-${page}`}
+								/>
+							</div>
 						))}
 					{newOrder.class === "A1" && <PageSetupForm pageNumber={1} />}
 

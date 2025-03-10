@@ -15,16 +15,22 @@ interface AuthUserNavProps {
 function AuthUserNav(props: AuthUserNavProps) {
 	if (props.isLoggedIn) {
 		return (
-			<div className="hidden lg:flex flex-1 items-center gap-[13px] justify-end">
-				<Link href={"/cart/"}>
-					<Cart height={36} width={36} />
-				</Link>
-				<Link href={"/help/"}>
-					<QuestionMarkIcon width={36} height={36} />
-				</Link>
-				<Link href={"/profile/"}>
-					<AvatarIcon width={40} height={40} />
-				</Link>
+			<div className="hidden lg:flex items-center flex-1 gap-[13px] justify-end">
+				<div className="flex items-center">
+					<Link href={"/cart/"}>
+						<Cart height={36} width={36} />
+					</Link>
+				</div>
+				<div className="flex items-center">
+					<Link href={"/help/"}>
+						<QuestionMarkIcon width={40} height={40} />
+					</Link>
+				</div>
+				<div className="flex items-center">
+					<Link href={"/profile/"}>
+						<AvatarIcon width={36} height={36} />
+					</Link>
+				</div>
 			</div>
 		);
 	}
@@ -66,8 +72,8 @@ export default function Navbar() {
 	return (
 		<>
 			<SideBar open={open} closeModal={closeSidebar} />
-			<nav className="md:shadow sticky top-0 bg-white z-[1000]">
-				<div className="flex shadow md:shadow-none px-4 py-[16px] items-center justify-center md:justify-between lg:px-[17px] main-container">
+			<nav className="lg:shadow sticky top-0 bg-white h-[73px] lg:h-[100px] z-[5000] lg:py-[20px] lg:px-[17px]">
+				<div className="flex shadow md:shadow-none py-[10.93px] items-center justify-center lg:justify-between lg:px-[17px] main-container">
 					{/*  */}
 					<div
 						className={`flex flex-1 items-center ${
@@ -90,7 +96,7 @@ export default function Navbar() {
 								<Image
 									src="/icons/logo.svg"
 									alt="menu"
-									width={"100%"}
+									width={"120px"}
 									height={"100%"}
 									className="mt-2"
 									preview={false}
@@ -98,7 +104,7 @@ export default function Navbar() {
 							</div>
 						</Link>
 					</div>
-					<div className="lg:w-[600px] px-1 lg:flex lg:flex-col items-center justify-center">
+					<div className="max-w-[600px] w-full hidden lg:flex lg:flex-col items-center justify-center">
 						<SearchByDesignType togglePopUp={togglePopUp} />
 					</div>
 					<AuthUserNav isLoggedIn={getAuthStatus()} />

@@ -19,8 +19,8 @@ export default function Page() {
 						Welcome to <br className="sm:hidden" />{" "}
 						<span className="font-black ">One-Off Plan</span>
 					</p>
-					<p className="text-sm leading-[15px] mt-[18px] sm:text-base md:text-4xl max-w-[200px] mx-auto lg:max-w-[65%] sm:font-light sm:leading-[1.0] sm:mt-2">
-						Let&apos;s help you get started with steps on how to use this plan
+					<p className="text-sm leading-[15px] mt-[18px] sm:text-base md:text-4xl max-w-[200px] mx-auto md:max-w-[100%] sm:font-light sm:leading-[1.0] sm:mt-2">
+						Let&apos;s help you get started with <br className="md:hidden" /> steps <br className="hidden md:block"/> on how to use this plan
 					</p>
 				</div>
 
@@ -33,16 +33,6 @@ export default function Page() {
 						<SkipContainer />
 					</div>
 				</div>
-				{/*
-                <div className="grid md:grid-cols-2 gap-16 sm:my-6">
-                
-                <div>
-                    <div className="w-full md:w-[90%] sm:ml-auto">
-                        <OneOffSteps/>
-                    </div>
-                </div>
-                </div>
-          </div> */}
 			</div>
 		</div>
 	);

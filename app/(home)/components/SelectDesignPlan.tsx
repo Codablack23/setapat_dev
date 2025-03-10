@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function SelectDesignPlan() {
 	return (
-		<div className="select-design-container my-2 mb-4 md:mt-3 md:mb-8 text-center">
+		<div className="select-design-container my-2 mb-4 md:mt-[40px] md:mb-8 text-center">
 			<p className="text-xl max-w-[242px] font-normal lg:font-light lg:max-w-[880px] lg:text-5xl mt-[22px] mb-4 leading-5 mx-auto">
 				{" "}
 				What are we <span className="font-black">designing</span> today?{" "}

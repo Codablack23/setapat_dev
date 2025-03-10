@@ -71,7 +71,6 @@ export default function usePageSetup(pageNumber:number){
                 ...currentPageSetup,
                 paperType:paper,
             }
-    
             setCurrentPageSetup(updatedPageSetup)
             updateCurrentPage(pageNumber,updatedPageSetup)
             return;
@@ -155,31 +154,92 @@ export default function usePageSetup(pageNumber:number){
         return getDesignTypeDetails(selectedDesignType)
     }
 
-    // useEffect(()=>{
-    //     const height = parseFloat(currentPageSetup.height.toString())
-    //     const width = parseFloat(currentPageSetup.width.toString())
-    //     if(width > height){
-    //         setCurrentPageSetup(prev=>({
-    //             ...prev,
-    //             orientation:"landscape"
-    //         }))
-    //     }else{
-    //         setCurrentPageSetup(prev=>({
-    //             ...prev,
-    //             orientation:"portrait"
-    //         }))
-    //     }
-    // },[currentPageSetup.height,currentPageSetup.width])
+
+    const setWidth = (width:number | string)=>{
+        handleUpdatePageSetup("width",width)
+    }
+    const setHeight =(height:number | string)=>{
+        handleUpdatePageSetup("height",height)
+    }
+    const  setOrientation = (orientation:Orientation)=>{
+        if(orientation == "portrait" && currentPageSetup.width > currentPageSetup.height){
+            setCurrentPageSetup(prev=>{
+                updateCurrentPage(pageNumber,{
+                    ...prev,
+                    orientation:orientation,
+                    height:currentPageSetup.width,
+                    width:currentPageSetup.height,
+                })
+                return {
+                    ...prev,
+                    orientation:orientation,
+                    height:currentPageSetup.width,
+                    width:currentPageSetup.height,
+                }
+            })
+            return;
+        }
+        if(orientation == "landscape" && currentPageSetup.height > currentPageSetup.width){
+            setCurrentPageSetup(prev=>{
+                updateCurrentPage(pageNumber,{
+                    ...prev,
+                    orientation:orientation,
+                    height:currentPageSetup.width,
+                    width:currentPageSetup.height,
+                })
+                return {
+                    ...prev,
+                    orientation:orientation,
+                    height:currentPageSetup.width,
+                    width:currentPageSetup.height,
+                }
+            })
+            return;
+        }
+        setCurrentPageSetup(prev=>{
+            return {
+                ...prev,
+                orientation:orientation,
+            }
+        })
+    }
+
+    useEffect(()=>{
+        if(currentPageSetup.height > currentPageSetup.width){
+            setCurrentPageSetup(prev=>{
+                updateCurrentPage(pageNumber,{
+                    ...prev,
+                    orientation:"portrait"
+                })
+                return({
+                ...prev,
+                orientation:"portrait"
+            })})
+           return;
+        }
+        setCurrentPageSetup(prev=>{
+            updateCurrentPage(pageNumber,{
+                ...prev,
+                orientation:"landscape"
+            })
+            return({
+                ...prev,
+                orientation:"landscape"
+            })
+        })
+
+
+    },[currentPageSetup.height,currentPageSetup.width,updateCurrentPage,pageNumber])
 
     return {
         ...currentPageSetup,
         updateDesignType,
         pageEdit,
-        setWidth:(width:number | string)=>handleUpdatePageSetup("width",width),
-        setHeight:(height:number | string)=>handleUpdatePageSetup("height",height),
+        setWidth,
+        setHeight,
         updateUnit,
         setPageEdit,
-        setOrientation:(orientation:Orientation)=>handleUpdatePageSetup("orientation",orientation),
+       setOrientation,
         updatePaperType,
         getDesignOptions,
     }

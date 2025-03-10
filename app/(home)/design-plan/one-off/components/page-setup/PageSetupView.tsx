@@ -27,11 +27,11 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 
 	return (
 		<li
-			className={`flex justify-between lg:h-[44px] h-[24px] px-3 lg:px-6 ${
+			className={`flex text-sm sm:text-base items-center justify-between font-medium h-6 md:h-11 px-3 sm:px-6 ${
 				props.border && "border-y sm:border border-gray-200"
-			}`}>
-			<div className="flex items-center">
-				<p className="lg:font-medium font-normal text-[12px] lg:text-[18px]">
+			} ${props.bg && ("bg-[#E3E3E3]")}`}>
+			<div className="flex items-center text-sm sm:text-base">
+				<p className="font-medium">
 					{props.pageNumber}. {props.designType} Design
 				</p>
 				<p className="font-light text-[10px] lg:text-[16px] ml-1 text-sm capitalize">
@@ -80,13 +80,14 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 	const { newOrder } = useContext(OneOffOrderContext);
 	const { pageSetup, pageNumber } = props;
 	return (
-		<div className="lg:pt-14 pt-[4px] pb-[30px] lg:pb-0 mx-auto">
-			<header className="h-6 lg:h-12 bg-black flex items-center px-4 rounded-t-[7px] mb-[7px] sm:mb-4 text-sm md:text-lg capitalize text-white">
+		<div className="pt-14 mx-auto">
+			<header className="h-6 md:h-12 bg-black flex items-center px-4 rounded-t-[7px] text-sm md:text-lg capitalize text-white">
 				page {pageNumber}
 			</header>
 			<PageSetupSummaryItem
 				pageNumber={pageNumber}
 				key={Math.random()}
+				bg
 				designType={pageSetup.designType}
 				designPackage={newOrder.designPackage}
 			/>
@@ -100,10 +101,10 @@ export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 	return (
 		<div className="fixed pt-[60px] pb-12 lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
 			<div className="main-container">
-				<div>
+				<div className="mt-[10px]">
 					<BackHeader2 title="Page Setup View" action={props.closeModal} />
 				</div>
-				<section className="max-w-[650px] lg:max-w-[734px] lg:pl-3 mx-auto px-[15px] lg:px-0">
+				<section className="max-w-[600px] mx-auto px-2">
 					{pageSetup.map((page, pageIndex) => (
 						<PageSetupPreviewItem
 							key={""}

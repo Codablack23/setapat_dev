@@ -21,9 +21,9 @@ interface FavouriteProps extends Favourite{
 
 function Favorite(props:FavouriteProps){
     const {liked,likes,handleReaction} = useReaction({
-      likes:props.likes,
-      likedUsers:props.likedUsers,
-      sampleId:props.sampleId,
+      likes:props.design_likes.length,
+      likedUsers:props.design_likes,
+      sampleId:props.id.toString(),
     })
     const [api,context] = message.useMessage()
     const {removeFavourite} = useContext(FavouriteContext)
@@ -110,12 +110,12 @@ export default function Favorites(){
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 gap-y-5">
             {
             favourites
-            .filter(fav=>fav.designType.toLowerCase().includes(searchQuery.trim().toLowerCase()))
-            .map((design,i)=>(
+            .filter(fav=>fav.design_samples.designType.toLowerCase().includes(searchQuery.trim().toLowerCase()))
+            .map((fav,i)=>(
               <Favorite
-                key={design.id}
+                key={fav.id}
                 showFavourite={()=>openModal(i)}
-                {...design}
+                {...fav.design_samples}
               />
               )
              ) }

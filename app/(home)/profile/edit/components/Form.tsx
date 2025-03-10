@@ -60,7 +60,7 @@ export default function EditProfileForm(props: FormProps) {
 				</div>
 			</div>
 
-			<div className="bg-[#F0F0F0] pl-[31px] lg:px-4 lg:h-[79px] gap-2 flex w-full mb-0.5 rounded-md py-[11px] lg:py-2">
+			<div className="bg-[#F0F0F0] pl-[31px] lg:px-4 lg:h-[79px] gap-2 flex w-full mb-0.5 rounded-md  lg:py-2">
 				<div className="lg:flex-1">
 					<input
 						readOnly={!isEditing}

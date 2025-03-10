@@ -27,7 +27,7 @@ export function SetapatDropDown(props: DropDownProps) {
 
 	const [open, setOpen] = useState(false);
 	const currentOption = options.find(
-		(option) => option.value === props.value.toLowerCase(),
+		(option) => option.value === props.value?.toLowerCase(),
 	);
 
 	function toggleDropDown() {

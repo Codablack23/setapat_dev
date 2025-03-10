@@ -51,47 +51,47 @@ const helpLinks = [
 
 export default function Page() {
 	return (
-		<section className="mx-4 md:mx-auto min-h-[80vh]">
+		<section className="mx-4 lg:mx-auto min-h-[80vh]">
 			<Header title="help" />
 			<section className="max-w-[580px] mx-auto">
-				<LinedTitle title="Get Help" />
-				<div className="">
-					<ul className="">
-						{helpLinks.map((link) => (
-							<Link key={link.id} href={link.href}>
-								<li className="flex px-[14px] sm:px-[14px] gap-[7px] sm:gap-3 h-9 sm:h-[51px] mb-[7px] lg:hover:bg-[#333333] lg:hover:text-white transition-all text-sm md:text-lg items-center bg-gray-100 font-bold">
-									<span className="inline-flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
-										<link.Icon
-											className="md:hidden"
-											height={"24px"}
-											width={"24px"}
-										/>
-										<link.Icon
-											className="hidden md:inline"
-											height={"36px"}
-											width={"36px"}
-										/>
-									</span>
-									<p className="flex items-center font-medium text-xs sm:text-lg">
-										{link.title}
-									</p>
-									<button className="ml-auto flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
-										<RightIcon
-											className="hidden md:inline"
-											height={"36px"}
-											width={"36px"}
-										/>
-										<RightIcon
-											className="md:hidden"
-											height={"24px"}
-											width={"24px"}
-										/>
-									</button>
-								</li>
-							</Link>
-						))}
-					</ul>
+				<div className="pt-[3px] lg:mt-0">
+					<LinedTitle title="Get Help" />
 				</div>
+				<ul className="">
+					{helpLinks.map((link) => (
+						<Link key={link.id} href={link.href}>
+							<li className="flex px-[14px] sm:px-[14px] gap-[7px] sm:gap-3 h-9 sm:h-[51px] mb-[7px] lg:hover:bg-[#333333] lg:hover:text-white transition-all text-sm md:text-lg items-center bg-gray-100 font-bold">
+								<span className="inline-flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
+									<link.Icon
+										className="md:hidden"
+										height={"24px"}
+										width={"24px"}
+									/>
+									<link.Icon
+										className="hidden md:inline"
+										height={"36px"}
+										width={"36px"}
+									/>
+								</span>
+								<p className="flex items-center font-medium text-xs sm:text-lg">
+									{link.title}
+								</p>
+								<button className="ml-auto flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
+									<RightIcon
+										className="hidden md:inline"
+										height={"36px"}
+										width={"36px"}
+									/>
+									<RightIcon
+										className="md:hidden"
+										height={"24px"}
+										width={"24px"}
+									/>
+								</button>
+							</li>
+						</Link>
+					))}
+				</ul>
 			</section>
 		</section>
 	);

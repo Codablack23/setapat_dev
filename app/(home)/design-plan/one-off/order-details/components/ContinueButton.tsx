@@ -90,8 +90,8 @@ export function PaymentContinueBtn(){
         if(response.status !== "success"){
             setLoading(false)
             api.error({
-                message:response.error_code,
-                description:response.error
+                message:"An Error Occured",
+                description:response.message
             })
             return;
         }

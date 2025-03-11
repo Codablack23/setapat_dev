@@ -86,7 +86,7 @@ export default function RateOrderForm(){
                 if(res.status !== "success"){
                     notificationAPI.error({
                         message:"Could not add Review",
-                        description:res.error_message || res.message || (res.error as string),
+                        description:res.message,
                     })
                     return;
                 }

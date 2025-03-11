@@ -64,12 +64,12 @@ export default function Page() {
 								communicate with Setapat in connection with an ordered Gig.
 								Orders are the formal agreements between a User and Setapat
 								after a payment was made from Setapat Gig Page. Country refers
-								to: Nigeria Company (referred to as either "the Company", "We",
-								"Us" or "Our" in this Agreement) refers to Setapat Systems, 27
+								to: Nigeria Company (referred to as either &quot;the Company&quot;, &quot;We&quot;,
+									&quot;Us&quot; or &quot;Our&quot; in this Agreement) refers to Setapat Systems, 27
 								Sars Road, Rukpokwu, Portharcourt . Device means any device that
 								can access the Service such as a computer, a cellphone or a
 								digital tablet. Service refers to the Website. Terms and
-								Conditions (also referred as "Terms") mean these Terms and
+								Conditions (also referred as &quot;Terms&quot;) mean these Terms and
 								Conditions that form the entire agreement between You and the
 								Company regarding the use of the Service. Third-party Social
 								Media Service means any services or content (including data,
@@ -180,7 +180,7 @@ export default function Page() {
 								liability of the Company and any of its suppliers under any
 								provision of this Terms and Your exclusive remedy for all of the
 								foregoing shall be limited to 25% of the amount actually paid by
-								You through the Service or a refund if You haven't purchased
+								You through the Service or a refund if You haven&quot;t purchased
 								anything through the Service. To the maximum extent permitted by
 								applicable law, in no event shall the Company be liable for any
 								special, incidental, indirect, or consequential damages
@@ -224,7 +224,7 @@ export default function Page() {
 								operate without interruption, meet any performance or
 								reliability standards or be error free or that any errors or
 								defects can or will be corrected. Without limiting the
-								foregoing, neither the Company nor any of the company's provider
+								foregoing, neither the Company nor any of the company&quot;s provider
 								makes any representation or warranty of any kind, express or
 								implied: (i) as to the operation or availability of the Service,
 								or the information, content, and materials or products included
@@ -284,7 +284,7 @@ export default function Page() {
 								You represent and warrant that (i) You are not located in a
 								country that is subject to the United States government embargo,
 								or that has been designated by the United States government as a
-								"terrorist supporting" country, and (ii) You are not listed on
+								&quot;terrorist supporting&quot; country, and (ii) You are not listed on
 								any United States government list of prohibited or restricted
 								parties.
 							</p>

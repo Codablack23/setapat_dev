@@ -35,7 +35,7 @@ export default function CompleteOrderButton(props: Props) {
 			if (res.status == "failed") {
 				notificationAPI.error({
 					message: "Could not Complete Order",
-					description: res.error_message ?? res.message,
+					description: res.message,
 				});
 				return;
 			}

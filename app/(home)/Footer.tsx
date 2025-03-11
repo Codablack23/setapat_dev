@@ -26,7 +26,7 @@ export default function Footer() {
 						/>
 					</div>
 
-					<div className="flex items-start justify-center lg:justify-normal gap-[32px] md:gap-10 mb-10">
+					<div className="flex items-start justify-center lg:justify-normal lg:gap-[32px] gap-[13px] md:gap-10 mb-10">
 						<div className="flex-1 lg:flex-[2]">
 							<ul className="w-full text-right md:text-left">
 								<li className="mb-3 md:mb-0">
@@ -61,7 +61,7 @@ export default function Footer() {
 						</div>
 
 						{/*  */}
-						<div className="lg:flex items-start flex-1 lg:flex-[3]">
+						<div className="lg:flex items-start flex-1 lg:flex-[4]">
 							<div className="flex-1 lg:flex-[2]">
 								<ul className="lg:flex lg:flex-col lg:gap-[8px]">
 									<li className="mb-3 md:mb-0">

@@ -32,8 +32,8 @@ export default function EditProfileForm(props: FormProps) {
 	} = props;
 	return (
 		<div className="my-8">
-			<div className="bg-[#F0F0F0] lg:px-4 px-[31px] lg:gap-2 mb-[1px] gap-[120px] h-[56px] lg:h-0 py-[11px] lg:pt-0 flex w-full lg:mb-0.5 rounded-md lg:py-2">
-				<div className="lg:flex-1">
+			<div className="bg-[#F0F0F0] lg:px-4 pl-[31px] lg:gap-2 mb-[1px] gap-[120px] lg:h-[79px] py-[11px] flex justify-between w-full lg:mb-0.5 rounded-md lg:py-2">
+				<div className="">
 					<input
 						readOnly={!isEditing}
 						disabled={!isEditing}
@@ -41,12 +41,12 @@ export default function EditProfileForm(props: FormProps) {
 						value={firstName}
 						onChange={(e) => setFirstName(e.target.value)}
 					/>
-					<p className="lg:text-sm leading-[14px] text-gray-200 text-[10px] font-light lg:px-2">
+					<p className="lg:text-sm leading-[14px] text-gray-400 text-[10px] font-light lg:px-2">
 						First Name
 					</p>
 				</div>
 
-				<div className="lg:flex-1">
+				<div className="">
 					<input
 						readOnly={!isEditing}
 						disabled={!isEditing}
@@ -54,13 +54,13 @@ export default function EditProfileForm(props: FormProps) {
 						value={lastName}
 						onChange={(e) => setLastName(e.target.value)}
 					/>
-					<p className="lg:text-sm leading-[14px] text-gray-200 text-[10px] font-light lg:px-2">
+					<p className="lg:text-sm leading-[14px] text-gray-400 text-[10px] font-light lg:px-2">
 						Last Name
 					</p>
 				</div>
 			</div>
 
-			<div className="bg-grey-100 px-[31px] lg:px-4 gap-2 flex w-full mb-0.5 rounded-md py-[11px] lg:py-2">
+			<div className="bg-[#F0F0F0] pl-[31px] lg:px-4 lg:h-[79px] gap-2 flex w-full mb-0.5 rounded-md  lg:py-2">
 				<div className="lg:flex-1">
 					<input
 						readOnly={!isEditing}
@@ -69,13 +69,13 @@ export default function EditProfileForm(props: FormProps) {
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 					/>
-					<p className="lg:text-sm leading-[14px] text-gray-200 text-[10px] font-light lg:px-2">
+					<p className="lg:text-sm lg:leading-[14px] text-gray-400 text-[10px] font-light lg:px-2">
 						Email
 					</p>
 				</div>
 			</div>
 
-			<div className="bg-gray-100 px-[31px] lg:px-4 gap-2 flex w-full mb-0.5 rounded-md py-[11px] lg:py-2">
+			<div className="bg-[#F0F0F0] px-[31px] lg:px-4 gap-2 flex w-full mb-0.5 rounded-md py-[11px] lg:py-2">
 				<div className="flex-1">
 					<input
 						readOnly={!isEditing}
@@ -84,13 +84,13 @@ export default function EditProfileForm(props: FormProps) {
 						value={telegramHandle ? `@${telegramHandle}` : "N/A"}
 						onChange={(e) => setTelegramHandle(`@${e.target.value}`)}
 					/>
-					<p className="lg:text-sm leading-[14px] text-gray-200 text-[10px] font-light lg:px-2">
+					<p className="lg:text-sm leading-[14px] text-gray-400 text-[10px] font-light lg:px-2">
 						TelegramHandle
 					</p>
 				</div>
 			</div>
 
-			<div className="bg-grey-100 lg:px-4 px-[31px] gap-2 flex w-full mb-0.5 rounded-md py-[11px] lg:py-2">
+			<div className="bg-[#F0F0F0] lg:px-4 px-[31px] gap-2 flex w-full mb-0.5 rounded-md py-[11px] lg:py-2">
 				<div className="flex-1">
 					<input
 						readOnly={!isEditing}
@@ -99,7 +99,7 @@ export default function EditProfileForm(props: FormProps) {
 						value={phoneNumber}
 						onChange={(e) => setPhoneNumber(e.target.value)}
 					/>
-					<p className="lg:text-sm leading-[14px] text-gray-200 text-[10px] font-light lg:px-2">
+					<p className="lg:text-sm leading-[14px] text-gray-400 text-[10px] font-light lg:px-2">
 						Whatsapp/Call contact
 					</p>
 				</div>

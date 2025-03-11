@@ -72,8 +72,8 @@ export default function Navbar() {
 	return (
 		<>
 			<SideBar open={open} closeModal={closeSidebar} />
-			<nav className="lg:shadow sticky top-0 bg-white h-[54px] lg:h-[100px] z-[1000] lg:py-[20px] lg:px-[17px]">
-				<div className="flex shadow md:shadow-none py-[10.93px] items-center justify-center md:justify-between lg:px-[17px] main-container">
+			<nav className="lg:shadow sticky top-0 bg-white h-[73px] lg:h-[100px] z-[5000] lg:py-[20px] lg:px-[17px]">
+				<div className="flex shadow md:shadow-none py-[10.93px] items-center justify-center lg:justify-between lg:px-[17px] main-container">
 					{/*  */}
 					<div
 						className={`flex flex-1 items-center ${
@@ -104,7 +104,7 @@ export default function Navbar() {
 							</div>
 						</Link>
 					</div>
-					<div className="max-w-[600px] w-full lg:flex lg:flex-col items-center justify-center">
+					<div className="max-w-[600px] w-full hidden lg:flex lg:flex-col items-center justify-center">
 						<SearchByDesignType togglePopUp={togglePopUp} />
 					</div>
 					<AuthUserNav isLoggedIn={getAuthStatus()} />

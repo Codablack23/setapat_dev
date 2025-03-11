@@ -1,5 +1,6 @@
 /** @format */
 
+import { SetapatDropDown } from "@/app/(home)/components/shared/SetapatDropDown";
 import { Select } from "antd";
 interface ReasonProps {
 	value: string;
@@ -7,7 +8,7 @@ interface ReasonProps {
 	isEditing: boolean;
 }
 const options = [
-	{ value: "", label: "Select Reason for Choosing Setapat" },
+	{ value: "", label: "Select Option" },
 	{ value: "small-scale-business", label: "Small Scale Business" },
 	{ value: "large-scale-business", label: "Large Scale Business" },
 	{ value: "medium-scale-business", label: "Medium Scale Business" },
@@ -19,14 +20,19 @@ const options = [
 export default function Reason(props: ReasonProps) {
 	return (
 		<div className="lg:my-8 mt-[22px] lg:mt-0">
-			<p className="lg:text-lg tex-[14px] lg:font-semibold pl-[32px] lg:pl-[14px] font-medium mb-[3px] lg:mb-0 lg:my-3">
+			<p className="lg:text-lg text-[14px] lg:font-semibold pl-[14px] font-medium mb-[3px] lg:mb-0 lg:my-3">
 				What are you using Setapat for?
 			</p>
-			<Select
+			{/* <Select
 				disabled={!props.isEditing}
 				style={{ width: "100%" }}
 				value={props.value}
 				options={options}
+				onSelect={props.setValue}
+			/> */}
+			<SetapatDropDown
+				options={options}
+				value={props.value}
 				onSelect={props.setValue}
 			/>
 		</div>

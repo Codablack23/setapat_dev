@@ -17,13 +17,13 @@ export default function EditProfileHeader(props: ProfileHeader) {
 			<div>
 				{props.photoURL ? (
 					<div className="h-28 flex items-center justify-center w-28 bg-grey-100 rounded-full">
-						{/* <Image
+						<Image
 							alt="some image"
 							height={"96px"}
 							width={"96px"}
 							className="rounded-full"
 							src="/icons/profile-icon.svg"
-						/> */}
+						/>
 					</div>
 				) : (
 					<div className="h-28 flex items-center justify-center w-28 bg-grey-100 rounded-full">
@@ -41,23 +41,23 @@ export default function EditProfileHeader(props: ProfileHeader) {
 			{/* ===>>===>>=== */}
 			<div>
 				<div className="flex items-center gap-[24px] lg:gap-0 justify-between">
-					<div className="flex gap-3 items-center">
+					<div className="flex lg:gap-3 gap-[5px] items-center">
 						<p>Male</p>
 						<button
 							onClick={() => props.setGender("male")}
-							className="h-6 w-6 border-2 flex items-center justify-center rounded-full border-black">
+							className="lg:h-[36px] lg:w-[36px] w-[24px] h-[24px] border-2 lg:border-7 flex items-center justify-center rounded-full bg-black">
 							{props.gender.toLowerCase() === "male" ? (
-								<span className="h-3 w-3 bg-dark rounded-full"></span>
+								<span className="h-3 w-3 bg-[#ffff] rounded-full"></span>
 							) : null}
 						</button>
 					</div>
-					<div className="flex gap-3 lg:mr-6 items-center">
+					<div className="flex gap-[5px] lg:gap-3 lg:mr-6 items-center">
 						<p>Female</p>
 						<button
 							onClick={() => props.setGender("female")}
-							className="h-6 w-6 border-2 flex items-center justify-center rounded-full border-black">
+							className="lg:h-[36px] lg:w-[36px] w-[24px] h-[24px] border-2 flex items-center justify-center rounded-full bg-black">
 							{props.gender.toLowerCase() === "female" ? (
-								<span className="h-3 w-3 bg-dark rounded-full"></span>
+								<span className="h-3 w-3 bg-[#ffff] rounded-full"></span>
 							) : null}
 						</button>
 					</div>
@@ -67,7 +67,7 @@ export default function EditProfileHeader(props: ProfileHeader) {
 					<span className="text-xs text-right cursor-pointer ">
 						Remove Photo
 					</span>
-					<button className="px-5 w-[170px] bg-black my-2 text-[14px] lg:text-[18px] rounded-md py-2 text-white">
+					<button className="lg:w-[169px] w-[115px] h-[24px] lg:h-[32px] bg-black my-2 text-[14px] lg:text-[18px] rounded-md  text-white">
 						Change Photo
 					</button>
 				</div>

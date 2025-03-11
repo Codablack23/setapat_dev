@@ -73,7 +73,7 @@ export function Design(props: TDprops) {
 	return (
 		<>
 			{context}
-			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[250px] rounded-b-md">
+			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[260px] rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
 					<Image
 						width={"100%"}
@@ -85,11 +85,11 @@ export function Design(props: TDprops) {
 						preview={false}
 					/>
 				</div>
-				<div className="p-[4px] h-[250px] hidden sm:block">
+				<div className="p-[4px] h-[260px] hidden sm:block">
 					<Image
 						onClick={props.openModal}
 						width={"100%"}
-						height={"250px"}
+						height={"260px"}
 						className="cursor-pointer object-contain flex-1"
 						src={props.design.assetURL}
 						alt={props.design.designType}

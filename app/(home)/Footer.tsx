@@ -26,8 +26,8 @@ export default function Footer() {
 						/>
 					</div>
 
-					<div className="flex items-start justify-center lg:justify-normal lg:gap-[32px] gap-[13px] md:gap-10 mb-10">
-						<div className="flex-1 lg:flex-[2]">
+					<div className="flex items-start justify-center lg:justify-normal gap-[13px] md:gap-10 mb-10">
+						<div className="flex-1">
 							<ul className="w-full text-right md:text-left">
 								<li className="mb-3 md:mb-0">
 									<Link href={"/about"}>
@@ -38,21 +38,21 @@ export default function Footer() {
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/plans-pricing"}>
-										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-base">
+										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-sm">
 											Plans & Pricing
 										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/design-types"}>
-										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-base">
+										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-sm">
 											Design Types & Categories
 										</p>
 									</Link>
 								</li>
 								<li className="mb-3 md:mb-0">
 									<Link href={"/help/font-and-image-license"}>
-										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-base">
+										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-sm">
 											Font & Image License
 										</p>
 									</Link>
@@ -62,7 +62,7 @@ export default function Footer() {
 
 						{/*  */}
 						<div className="lg:flex items-start flex-1 lg:flex-[4]">
-							<div className="flex-1 lg:flex-[2]">
+							<div className="flex-1 lg:pl-10 lg:pr-20">
 								<ul className="lg:flex lg:flex-col lg:gap-[8px]">
 									<li className="mb-3 md:mb-0">
 										<Link href={"/help/faqs"}>
@@ -151,7 +151,7 @@ export default function Footer() {
 							</Link>
 						</div>
 					</div>
-					<div className="text-[10px] lg:text-[18px] pt-10 text-center">
+					<div className="text-[10px] lg:text-[18px] pt-20 text-center">
 						<p className="">© Setapat {year} | All Rights Reserved</p>
 					</div>
 				</div>

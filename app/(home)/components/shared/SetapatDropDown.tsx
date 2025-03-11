@@ -87,7 +87,7 @@ export function SetapatDropDown(props: DropDownProps) {
 										: "cursor-pointer"
 								} ${props.optionsClassName} ${
 									i !== options.length - 1 ? "border-b " : ""
-								} hover:text-white hover:bg-[#A8A8A8] border-[#A8A8A8] px-3 lg:px-[14px] flex items-center`}
+								} hover:text-white hover:bg-[#A8A8A8] border-[#A8A8A8] h-[36px] lg:h-[51px] px-3 lg:px-[14px] flex items-center`}
 								key={option.value}>
 								<p className="text-[14px] lg:text-[18px]">{option.label}</p>
 							</li>

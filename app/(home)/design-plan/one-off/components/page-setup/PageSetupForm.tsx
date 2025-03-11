@@ -44,7 +44,7 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 						}}
 					/>
 				)}
-				<header className="md:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-4 lg:mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
+				<header className="lg:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-4 mb-4 h-[24px] lg:h-[44px] flex items-center text-lg mt-6">
 					<p className="uppercase text-[12px] md:text-[20px]">
 						Page {pageNumber}
 					</p>
@@ -57,7 +57,7 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	}
 	if (pages > 1) {
 		return (
-			<header className="md:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-[15px] lg:px-[14px] lg:mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
+			<header className="lg:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-[15px] lg:px-[14px] lg:mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
 				<p className="uppercase text-[12px] md:text-[20px]">
 					Page {pageNumber}
 				</p>
@@ -110,8 +110,10 @@ export default function PageSetupForm(props: Props) {
 	const data = getDesignOptions();
 
 	return (
-		<div className="max-w-[600px]  lg:pt-14 mx-auto">
-			<PageSetupFormHeader pageNumber={pageNumber} />
+		<div className="max-w-[600px] lg:pt-14 mx-auto">
+			<div className="">
+				<PageSetupFormHeader pageNumber={pageNumber} />
+			</div>
 
 			<PageSetupFormDesignType
 				updateDesignType={updateDesignType}

@@ -74,14 +74,16 @@ function DesignTypeOption(props: DesignTypeProps) {
 
 export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 	return (
-		<div className="fixed top-0 z-[900] px-[16px] md:px-0 pt-[28px] md:pt-32 left-0 w-full overflow-auto h-full">
+		<div className="fixed top-0 z-[900] px-[16px] lg:px-0 pt-[28px] lg:pt-32 left-0 w-full overflow-auto h-full">
 			<div className="bg-white fixed z-[899] top-0 left-0 w-full h-full"></div>
 			<div className="lg:w-[600px] lg:pl-[16px] flex flex-col justify-center items-center mx-auto">
 				<div className="relative mt-16 z-[900] w-full 2xl:max-w-xl mx-auto">
 					<header
 						onClick={props.togglePopUp}
 						className="border cursor-pointer h-[36px] lg:h-[51px] hover:bg-[#E3E3E3] border-[#333333] pl-3 pr-[14px] justify-between rounded-md flex items-center">
-						<p className="font-light text-sm sm:text-base">Select Design Type</p>
+						<p className="font-light text-sm sm:text-base">
+							Select Design Type
+						</p>
 						<button className="ml-auto rotate-180">
 							<ChevronDown height={11} width={18} />
 						</button>
@@ -134,7 +136,11 @@ export default function SearchByDesignType(props: DesignTypeModalProps) {
 						className="placeholder:text-[#737171] border-none focus:border-none focus:outline-none bg-[#f0f0f0]"
 					/>
 					<button className="">
-						<SearchIcon width={37} height={38} className="hidden md:inline-block" />
+						<SearchIcon
+							width={37}
+							height={38}
+							className="hidden md:inline-block"
+						/>
 						<SearchIcon width={24} height={24} className="md:hidden" />
 					</button>
 				</div>

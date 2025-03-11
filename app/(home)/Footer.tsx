@@ -29,28 +29,31 @@ export default function Footer() {
 					<div className="flex items-start justify-center lg:justify-normal gap-[13px] md:gap-10 mb-10">
 						<div className="flex-1">
 							<ul className="w-full text-right md:text-left">
-								<li className="mb-3 md:mb-0">
+								<li className="mb-3 md:mb-0 hover:text-primary">
 									<Link href={"/about"}>
 										<p className="lg:text-[18px] text-[10px] sm:text-base">
 											About Setapat
 										</p>
 									</Link>
 								</li>
-								<li className="mb-3 md:mb-0">
+
+								<li className="mb-3 md:mb-0 hover:text-primary">
 									<Link href={"/plans-pricing"}>
 										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-sm">
 											Plans & Pricing
 										</p>
 									</Link>
 								</li>
-								<li className="mb-3 md:mb-0">
+
+								<li className="mb-3 md:mb-0 hover:text-primary">
 									<Link href={"/design-types"}>
 										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-sm">
 											Design Types & Categories
 										</p>
 									</Link>
 								</li>
-								<li className="mb-3 md:mb-0">
+
+								<li className="mb-3 md:mb-0 hover:text-primary">
 									<Link href={"/help/font-and-image-license"}>
 										<p className="lg:text-[18px] lg:pt-[8px] text-[10px] sm:text-sm">
 											Font & Image License
@@ -64,21 +67,23 @@ export default function Footer() {
 						<div className="lg:flex items-start flex-1 lg:flex-[4]">
 							<div className="flex-1 lg:pl-10 lg:pr-20">
 								<ul className="lg:flex lg:flex-col lg:gap-[8px]">
-									<li className="mb-3 md:mb-0">
+									<li className="mb-3 md:mb-0 hover:text-primary">
 										<Link href={"/help/faqs"}>
 											<p className="lg:text-[18px] text-[10px] sm:text-base">
 												FAQs
 											</p>
 										</Link>
 									</li>
-									<li className="mb-3 md:mb-0">
+
+									<li className="mb-3 md:mb-0 hover:text-primary">
 										<Link href={"/help/privacy-policy"}>
 											<p className="lg:text-[18px] text-[10px] sm:text-base">
 												Privacy Policy
 											</p>
 										</Link>
 									</li>
-									<li className="mb-3 md:mb-0">
+
+									<li className="mb-3 md:mb-0 hover:text-primary">
 										<Link href={"/help/terms-of-service"}>
 											<p className="lg:text-[18px] text-[10px] sm:text-base">
 												Terms of Service
@@ -94,15 +99,18 @@ export default function Footer() {
 									Connect with Us
 								</p>
 								<div className="flex gap-4 items-center">
-									<Link href={"/"}>
-										<p className="">
+									<Link href={"/"} className="hover:text-primary">
+										<i className="hover:text-primary text-white">
 											<FacebookIcon />
-										</p>
+										</i>
 									</Link>
-									<Link href={"https://www.instagram.com/setapatofficial/"}>
-										<p>
+
+									<Link
+										href={"https://www.instagram.com/setapatofficial/"}
+										className="hover:text-primary">
+										<i className="hover:text-primary text-white">
 											<InstagramIcon />
-										</p>
+										</i>
 									</Link>
 									<Link
 										href={
@@ -113,9 +121,9 @@ export default function Footer() {
 										</p>
 									</Link>
 									<Link href={"https://www.linkedin.com/company/setapat/"}>
-										<p>
+										<i className="hover:text-primary text-white">
 											<LinkedinIcon />
-										</p>
+										</i>
 									</Link>
 								</div>
 							</div>

@@ -50,14 +50,16 @@ export default function PageSetupModal(props: Props) {
 					onContinue={() => setShowPageErr(false)}
 				/>
 			)}
-			<div className="fixed pt-[60px] pb-12 sm:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
+			<div className="fixed pt-[60px] pb-12 lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
 				<div className="main-container px-4">
-					<div className="mt-[30px] pl-2 sm:mt-0 md:mt-[10px]">
+					<div className="mt-[30px] lg:pl-2 lg:mt-[20px]">
 						<BackHeader2 title="Page Setup" action={props.closeModal} />
 					</div>
 					{newOrder.class !== "A1" &&
 						pageSetup.map((page, pageNumber) => (
-							<div key={pageNumber} className="lg:max-w-[733px] mx-auto lg:pl-3">
+							<div
+								key={pageNumber}
+								className="lg:max-w-[733px] mx-auto lg:pl-3">
 								<PageSetupForm
 									pageNumber={pageNumber + 1}
 									key={`page-setup-${page}`}

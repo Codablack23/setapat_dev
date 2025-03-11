@@ -35,17 +35,17 @@ export default async function Home() {
 					</Suspense>
 				</div>
 
-				<div className="my-4 px-[17px] hidden sm:block">
-					<hr />
+				<div className="my-2 px-[17px] hidden sm:block">
+					<div className="border-b border-[#707070]" />
 				</div>
 				<Suspense fallback={<DesignCollectionLoader title="Top Designs" />}>
 					<TopDesigns dataList={topDesign} />
 				</Suspense>
 
 				<div className="px-[17px] lg:px-0">
-					<hr />
+					<div className="border-b border-[#707070]" />
 					<Testimonial />
-					<hr />
+					<div className="border-b border-[#707070]" />
 					<div className="lg:mt-[56px] mt-37px">
 						<Sponsors />
 					</div>

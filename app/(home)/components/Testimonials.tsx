@@ -23,15 +23,15 @@ function RatingStars({ rating }: { rating: number }) {
 				<>
 					{/* ===>>==>>== PC SCREEN */}
 					<span
-						className="lg:inline-flex items-center w-6 h-8 justify-center hidden"
+						className="items-center w-6 h-8 justify-center lg:hidden"
 						key={`star-${item}-filled-${i}`}>
 						<StarIcon height={16} width={16} className="" fillColor="#ffcc00" />
 					</span>
 
 					<span
-						className="inline-flex items-center justify-center lg:hidden"
+						className="lg:inline-flex items-center w-6 h-8 justify-center hidden"
 						key={`star-${item}-filled-${i}`}>
-						<StarIcon height={24} width={24} className="" fillColor="#ffcc00" />
+						<StarIcon height={18} width={18} className="" fillColor="#ffcc00" />
 					</span>
 				</>
 			))}
@@ -39,15 +39,15 @@ function RatingStars({ rating }: { rating: number }) {
 				<>
 					{/* ===>>==>>== PC SCREEN */}
 					<span
-						className="lg:inline-flex items-center justify-center h-6 w-6 hidden"
+						className="items-center justify-center w-6 h-8 lg:hidden"
 						key={`star-${item}-outlined-${i}`}>
 						<StarIconOutlined height={16} width={16} key={`star-filled-${i}`} />
 					</span>
 
 					<span
-						className="inline-flex items-center justify-center h-6 w-6 lg:hidden"
+						className="lg:inline-flex items-center justify-center w-6 h-8 hidden"
 						key={`star-${item}-outlined-${i}`}>
-						<StarIconOutlined height={24} width={24} key={`star-filled-${i}`} />
+						<StarIconOutlined height={18} width={18} key={`star-filled-${i}`} />
 					</span>
 				</>
 			))}

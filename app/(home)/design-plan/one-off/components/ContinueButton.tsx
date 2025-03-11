@@ -30,7 +30,7 @@ export default function ContinueButton() {
 			);
 		}
 		setLoading(false);
-		openNotification(res.error_code, res.message);
+		openNotification("Error", res.message);
 	};
 
 	const orderTotal = getOrderTotal(newOrder, pageSetup.length);

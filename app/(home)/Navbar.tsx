@@ -72,7 +72,7 @@ export default function Navbar() {
 	return (
 		<>
 			<SideBar open={open} closeModal={closeSidebar} />
-			<nav className="shadow sticky top-0 bg-white h-[73px] flex items-center lg:h-[100px] z-[5000]">
+			<nav className="shadow sticky top-0 bg-white h-[73px] flex items-center lg:h-[100px] z-[1000]">
 				<div className="flex-1">
 				<div className="flex shadow-none items-center justify-center lg:justify-between lg:px-[17px] main-container">
 					{/*  */}

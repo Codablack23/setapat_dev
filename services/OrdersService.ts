@@ -11,13 +11,7 @@ interface RateFormData{
 }
 interface APIResponse {
   status: "failed" | "success",
-  error?: any,
-  error_code?: string
-  error_message?: string,
   data?: {
-    [key: string]: any
-  },
-  user?: {
     [key: string]: any
   },
   message?: string
@@ -28,7 +22,7 @@ class OrdersService {
   private api: string = api as string
   private defaultResponse: APIResponse = {
     status: "failed",
-    error_message: "could connect to server please check your internet and try again"
+    message: "could connect to server please check your internet and try again"
   }
   async getOrders() {
     try {
@@ -49,17 +43,22 @@ class OrdersService {
       return res.data
     }
     catch (err: any) {
-      apiResponse.error = err
-      return apiResponse
+      if(err instanceof AxiosError) {
+        return err.response?.data as APIResponse
+      }
+      return this.defaultResponse;
     }
   }
   async deleteOrder(id: string) {
     try {
       const res = await axios.delete<APIResponse>(`${this.api}/orders/${id}`, axiosHeaderConfig)
-      return [res.data, null]
+      return res.data
     }
     catch (err: any) {
-      return [null, err.response?.data]
+      if(err instanceof AxiosError) {
+        return err.response?.data as APIResponse
+      }
+      return this.defaultResponse;
     }
   }
   async createOrder(data: OrderData) {

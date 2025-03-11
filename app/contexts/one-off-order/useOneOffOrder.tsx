@@ -2,7 +2,7 @@ import { designPlans, designTypes, } from "@/app/constants";
 import { useState } from "react";
 import { DesignPackage,} from "./interface";
 import { getDefaultDesignType, getDesignTypeDetails } from "@/app/constants/designTypes";
-import { NewOrderData, NewOrderDesignPackage, NewOrderPageSetUp, OrderDetailData, PageSetUp, PageSetupUpdateData } from "@/lib/interfaces";
+import { NewOrderData, NewOrderDesignPackage, NewOrderPageSetUp,PageSetupUpdateData } from "@/lib/interfaces";
 import { transformOrderData } from "@/app/(home)/design-plan/one-off/lib/utils";
 import OrdersService from "@/services/OrdersService";
 
@@ -57,7 +57,11 @@ export default function useOneOffOrder(){
     }
 
     const removePage =(pageNumber:string | number)=>{
-        setPageSetup(prev=> prev.filter((page,pageIndex)=>(pageIndex + 1) !== pageNumber))
+        setPageSetup(prev=> {
+            return prev.filter((page,pageIndex)=>{
+                return (pageIndex + 1) != pageNumber
+            })
+        })
     }
 
     function getExtraDeliveryTime(extraPages:number,quickDelivery = false){

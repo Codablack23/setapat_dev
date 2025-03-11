@@ -26,8 +26,7 @@ interface PageSetupFormDesignTypeProps {
 function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	const [isOpen, setIsOpen] = useState(false);
 	const { pageNumber } = props;
-	const { removePage, pageSetup: allPagesSetup } =
-		useContext(OneOffOrderContext);
+	const { removePage, pageSetup: allPagesSetup } = useContext(OneOffOrderContext);
 	const pages = allPagesSetup.length;
 	if (pageNumber > 1) {
 		return (
@@ -39,7 +38,10 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 						onCancel={() => {
 							setIsOpen(false);
 						}}
-						onContinue={() => removePage(pageNumber)}
+						onContinue={() => {
+							removePage(pageNumber)
+							setIsOpen(false);
+						}}
 					/>
 				)}
 				<header className="lg:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-4 mb-4 h-[24px] lg:h-[44px] flex items-center text-lg mt-6">

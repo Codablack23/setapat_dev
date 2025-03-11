@@ -17,8 +17,8 @@ interface SampleCardProps{
 
 export function SampleCard({sample}:SampleCardProps){
     const {liked,likes,handleReaction} = useReaction({
-        likes:sample.likes,
-        likedUsers:sample.likedUsers,
+        likes:sample.design_likes.length,
+        likedUsers:sample.design_likes,
         sampleId:sample.sampleId,
       })
     const {removeFavourite,favourites,addFavourite} = useContext(FavouriteContext)

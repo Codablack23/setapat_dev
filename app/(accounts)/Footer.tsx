@@ -80,7 +80,7 @@ export default function Footer() {
 							<div className="flex gap-4 items-center">
 								<Link href={"/"} className="hover:text-primary">
 									<p className="hover:text-primary">
-										<FacebookIcon className="hover:bg-primary" />
+										<FacebookIcon />
 									</p>
 								</Link>
 								<Link href={"https://www.instagram.com/setapatofficial/"}>

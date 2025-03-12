@@ -12,7 +12,7 @@ interface Props {
 export default function ConfidentialButton(props: Props) {
 	return (
 		// ====>====>====> CONFIDENTIAL COMPONENTS ====>===>===>
-		<div className="bg-[#E3E3E3] pl-[14px] pr-3 flex h-6 sm:h-12 justify-between items-center">
+		<div className="bg-[#E3E3E3] px-2 lg:px-[28px] flex h-6 sm:h-12 justify-between items-center">
 			<div className="flex items-center justify-between w-full ">
 				<div className="flex items-center gap-2 ">
 					<SetapatCheckBox

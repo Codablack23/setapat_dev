@@ -51,20 +51,20 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 	return (
 		<>
 			<li
-				className={`flex text-sm ${
+				className={`flex lg:text-sm ${
 					props.bg && "bg-[#F0F0F0]"
-				} sm:text-base justify-between font-medium py-3 px-3 sm:px-6 ${
+				} sm:text-base items-center justify-between font-medium h-[24px] lg:h-[44px] px-3 lg:px-6 ${
 					props.border && "border-y sm:border border-gray-200"
 				}`}>
-				<div className="flex items-center text-sm sm:text-base">
+				<div className="flex items-center text-[10px] lg:text-[18px]">
 					<p className="font-medium">
 						{props.pageNumber}. {props.designType} Design
 					</p>
-					<p className="font-normal ml-1 text-sm capitalize">
+					<p className="font-normal ml-1 lg:text-sm capitalize">
 						- {props.designPackage}
 					</p>
 				</div>
-				<p className="font-black">
+				<p className="font-black text-[12px] lg:text-[18px]">
 					N{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>
 			</li>
@@ -99,10 +99,10 @@ function PageSetupSummary() {
 					/>
 				);
 			})}
-			<div className="flex uppercase md:capitalize justify-between mb-2 sm:mt-8 text-[#333333] md:text-white bg-[#E3E3E3] md:bg-[#333333] text-sm sm:text-lg py-2 px-3 sm:px-6 border-2 border-gray-200">
+			<div className="flex items-center uppercase lg:capitalize justify-between text-[#333333] md:text-white bg-[#E3E3E3] lg:bg-[#333333] text-[10px] lg:text-lg h-[24px] lg:h-[44px] px-3 lg:px-6 border-2 border-gray-200">
 				<p className="">Total Cost</p>
 				{/* <p className="hidden md:block">Total</p> */}
-				<p className="font-black">
+				<p className="font-black text-[12px] lg:text-[18px]">
 					N{getTotal().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>
 			</div>
@@ -137,27 +137,27 @@ export default function PageSetupPreviewModal(props: Props) {
 	return (
 		<div className="fixed pt-[60px] pb-12 sm:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
 			<div className="main-container">
-				<div className="pr-[17px] pt-[10px] lg:pr-0">
+				<div className=" pt-[10px] pr-0">
 					<BackHeader2 title="Page Setup Preview" action={props.closeModal} />
 				</div>
-				<div className="pl-3">
-				<section className="max-w-[600px] mx-auto">
-					{pageSetup.map((page, pageIndex) => (
-						<PageSetupPreviewItem
-							key={""}
-							pageSetup={page}
-							pageNumber={pageIndex + 1}
-						/>
-					))}
-					<section className="pt-[14px]">
-						<PageSetupSummary />
+				<div className="lg:pl-3 px-[12px]">
+					<section className="max-w-[600px] mx-auto">
+						{pageSetup.map((page, pageIndex) => (
+							<PageSetupPreviewItem
+								key={""}
+								pageSetup={page}
+								pageNumber={pageIndex + 1}
+							/>
+						))}
+						<section className="pt-[14px]">
+							<PageSetupSummary />
+						</section>
+						<button
+							onClick={props.appyChange}
+							className="bg-setapat-black lg:mt-20 mt-[33px] flex items-center justify-center w-full rounded-md text-base lg:text-[20px]  h-12 text-white">
+							Apply
+						</button>
 					</section>
-					<button
-						onClick={props.appyChange}
-						className="bg-setapat-black lg:mt-20 mt-[33px] flex items-center justify-center w-full rounded-md text-base md:text-2xl  h-12 text-white">
-						Apply
-					</button>
-				</section>
 				</div>
 			</div>
 		</div>

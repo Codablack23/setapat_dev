@@ -57,11 +57,11 @@ export function DesignReviewContinueBtn(){
         {contextHolder}
         <button
         onClick={handleSubmit}
-        disabled={submitting} className={"flex items-center justify-center my-4 w-full bg-[#FFCC00] disabled:cursor-not-allowed sm:text-xl text-base py-[15px] rounded-md"}>
+        disabled={submitting} className={"flex items-center justify-center my-4 w-full bg-[#FFCC00] disabled:cursor-not-allowed lg:text-xl text-base py-[15px] rounded-md"}>
             {submitting
             ?<Spinner height={24} width={24}/>
             :<span className="">
-                <span>Proceed to Pay</span>
+                <span className="">Proceed to Pay</span>
                 <span className="pl-2 font-black">₦{total.toLocaleString(undefined,{maximumFractionDigits:4})}</span>
             </span>
             }

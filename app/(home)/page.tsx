@@ -36,16 +36,16 @@ export default async function Home() {
 				</div>
 
 				<div className="my-2 px-[17px] hidden sm:block">
-					<div className="border-b border-[#707070]" />
+					<div className="border-b border-gray-300" />
 				</div>
 				<Suspense fallback={<DesignCollectionLoader title="Top Designs" />}>
 					<TopDesigns dataList={topDesign} />
 				</Suspense>
 
 				<div className="px-[17px] lg:px-0">
-					<div className="border-b border-[#707070]" />
+					<div className="border-b border-gray-300" />
 					<Testimonial />
-					<div className="border-b border-[#707070]" />
+					<div className="border-b border-gray-300" />
 					<div className="lg:mt-[56px] mt-37px">
 						<Sponsors />
 					</div>

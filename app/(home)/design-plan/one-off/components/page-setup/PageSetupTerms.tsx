@@ -75,8 +75,8 @@ export default function PageSetupTerms(props: Props) {
 		);
 	}
 	return (
-		<>
-			<header className="lg:h-[51px] h-[24px] mt-8 lg:bg-black bg-setapat-black sm:h-12 rounded-t-[7px] flex items-center lg:px-[12.74px] px-[15px]">
+		<div className="">
+			<header className="lg:h-[51px] h-[24px] mt-8 lg:bg-black bg-setapat-black rounded-t-[7px] flex items-center lg:px-[12.74px] px-[15px]">
 				<p className="text-white font-[400] text-[12px] lg:text-lg">
 					EXTRA PAGE TERMS
 				</p>
@@ -101,9 +101,9 @@ export default function PageSetupTerms(props: Props) {
 			</div>
 			<button
 				onClick={applySetup}
-				className="bg-setapat-black flex items-center justify-center w-full rounded-md text-base lg:text-[24px]  h-12 lg:h-[51px] text-white">
+				className="bg-setapat-black flex items-center justify-center w-full rounded-md text-base lg:text-[18px]  h-12 lg:h-[51px] text-white">
 				Apply
 			</button>
-		</>
+		</div>
 	);
 }

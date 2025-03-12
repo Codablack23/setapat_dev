@@ -98,7 +98,9 @@ export const HeightField = (props: WidthFieldProps) => {
 
 export const OrientationField = (props: OrientationFieldProps) => (
 	<div className="flex gap-2 items-center">
-		<p className="md:hidden font-normal sm:font-medium">Orientation</p>
+		<p className="lg:hidden font-[400] lg:font-medium text-[12px] lg:text-[18px]">
+			Orientation
+		</p>
 		<button
 			onClick={() => props.changeOrientation("portrait")}
 			className="p-1 flex items-center h-[36px] w-[36px] lg:h-[51px] lg:w-[51px] justify-center rounded-md border border-[#A8A8A8]">
@@ -117,7 +119,7 @@ export const OrientationField = (props: OrientationFieldProps) => (
 						: "bg-[#A8A8A8]"
 				} `}></span>
 		</button>
-		<p className="hidden md:block text-[12px] font-[400] lg:text-[18px] lg:font-[500]">
+		<p className="hidden lg:block text-[12px] font-[400] lg:text-[18px] lg:font-[500]">
 			Orientation
 		</p>
 	</div>

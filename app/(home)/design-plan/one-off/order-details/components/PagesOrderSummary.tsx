@@ -47,7 +47,7 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 
 	return (
 		<li
-			className={`flex text-sm sm:text-base justify-between font-medium py-3 lg:px-[28px] ${
+			className={`flex text-sm sm:text-base justify-between font-medium py-3 px-2 lg:px-[28px] ${
 				props.border && "border-y sm:border border-gray-200"
 			}`}>
 			<div className="flex items-center text-sm sm:text-base">

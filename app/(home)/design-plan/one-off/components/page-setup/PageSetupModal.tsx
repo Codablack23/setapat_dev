@@ -59,7 +59,7 @@ export default function PageSetupModal(props: Props) {
 						pageSetup.map((page, pageNumber) => (
 							<div
 								key={pageNumber}
-								className="lg:max-w-[733px] mx-auto lg:pl-3">
+								className="lg:max-w-[600px] mx-auto lg:pl-3">
 								<PageSetupForm
 									pageNumber={pageNumber + 1}
 									key={`page-setup-${page}`}
@@ -68,8 +68,8 @@ export default function PageSetupModal(props: Props) {
 						))}
 					{newOrder.class === "A1" && <PageSetupForm pageNumber={1} />}
 
-					<div className="max-w-[600px] mx-auto">
-						<div className="pl-2 sm:pl-3 flex my-[7px] mx-auto sm:my-[14px] items-center gap-4 text-sm sm:text-base font-bold">
+					<div className="max-w-[600px] mx-auto pl-2 lg:pl-3">
+						<div className=" flex my-[7px] mx-auto sm:my-[14px] items-center gap-4 text-sm sm:text-base font-bold">
 							<div className="flex-[5] md:flex-1">
 								<PagesField pages={pageSetup.length} addPage={addExtraPage} />
 							</div>
@@ -82,11 +82,13 @@ export default function PageSetupModal(props: Props) {
 								</div>
 							)}
 						</div>
-						<PageSetupTerms
-							pages={pageSetup.length}
-							applySetup={applySizeChanges}
-							seePreview={() => setPreviewOpen(true)}
-						/>
+						<div className="">
+							<PageSetupTerms
+								pages={pageSetup.length}
+								applySetup={applySizeChanges}
+								seePreview={() => setPreviewOpen(true)}
+							/>
+						</div>
 					</div>
 				</div>
 			</div>

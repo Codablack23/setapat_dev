@@ -5,14 +5,14 @@ import Link from "next/link";
 export default function SelectDesignPlan() {
 	return (
 		<div className="my-2 mb-4 md:mt-[70px] max-w-[800px] mx-auto md:mb-8 text-center">
-			<p className="text-xl max-w-[242px] font-normal lg:font-light lg:max-w-[880px] lg:text-[46px] mt-[22px] -tracking-[0.25px] mb-4 md:leading-[50px] mx-auto">
+			<p className="text-xl max-w-[242px] font-normal lg:font-light lg:max-w-[880px] lg:text-[46px] lg:mt-[22px] -tracking-[0.25px] mb-4 leading-[20px] lg:leading-[50px] mx-auto">
 				{" "}
 				What are we <span className="font-black">designing</span> today?{" "}
 				<br className="hidden lg:block" /> Pick a{" "}
 				<span className="font-black lg:font-light">design type,</span>{" "}
 				<span className="font-normal sm:font-black">let’s do this!</span>
 			</p>
-			<div className="md:flex gap-4 w-full justify-center items-center">
+			<div className="lg:flex gap-4 w-full justify-center items-center">
 				<div className="flex-1 mb-4 sm:mb-0">
 					<Link href={"/design-plan/one-off/intro/"}>
 						<button className="font-regular h-12  w-full text-base sm:text-lg cursor-pointer hover:border hover:bg-white hover:border-setapat-black hover:shadow-md rounded-md bg-[#ffcc00] text-setapat-black">

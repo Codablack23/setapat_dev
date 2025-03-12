@@ -20,7 +20,7 @@ export function QuickDelivery(props:QuickDeliveryCostProps){
     if(!props.quickDelivery) return null;
     return (
        <div className="border-t pt-[14px] border-[#A8A8A8]">
-         <li className="flex text-sm md:text-base justify-between font-medium h-6 md:h-[44px] items-center pl-[14px] pr-3 md:px-4 border-y bg-[#f0f0f0]">
+         <li className="flex text-sm md:text-base justify-between font-medium h-6 md:h-[44px] items-center pl-[14px] lg:pr-3 lg:px-4 border-y bg-[#f0f0f0]">
             <p className="text-xs lg:text-lg font-medium">Quick Delivery</p>
             <p className="font-black text-xs sm:text-base">₦{props.quickDeliveryAmount.toLocaleString(undefined,{maximumFractionDigits:2})}</p>
         </li>

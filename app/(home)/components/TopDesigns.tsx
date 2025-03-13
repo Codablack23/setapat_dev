@@ -124,7 +124,7 @@ export function Design(props: TDprops) {
 							)}
 							<button>
 								<span className="block lg:hidden">
-									<ShareIcon width={20} height={20} />
+									<ShareIcon width={18} height={18} />
 								</span>
 								<span className="hidden lg:block">
 									<ShareIcon />
@@ -186,7 +186,7 @@ export default function TopDesigns(props: Props) {
 				</header>
 
 				<div
-					className="flex design-collection-container pl-[17px] lg:pl-0 gap-[5px] flex-nowrap overflow-x-auto md:overflow-x-hidden"
+					className="flex design-collection-container pl-[17px] pr-[22px] lg:pr-0 lg:pl-0 gap-[5px] flex-nowrap overflow-x-auto md:overflow-x-hidden"
 					ref={designRef}>
 					<button
 						onClick={scroll(-450)}

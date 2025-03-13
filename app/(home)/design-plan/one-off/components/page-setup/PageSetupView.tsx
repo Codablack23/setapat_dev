@@ -29,7 +29,7 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 		<li
 			className={`flex text-sm sm:text-base items-center justify-between font-medium h-6 md:h-11 px-3 sm:px-6 ${
 				props.border && "border-y sm:border border-gray-200"
-			} ${props.bg && ("bg-[#E3E3E3]")}`}>
+			} ${props.bg && "bg-[#E3E3E3]"}`}>
 			<div className="flex items-center text-[10px] lg:text-base">
 				<p className="font-medium">
 					{props.pageNumber}. {props.designType} Design
@@ -80,7 +80,7 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 	const { newOrder } = useContext(OneOffOrderContext);
 	const { pageSetup, pageNumber } = props;
 	return (
-		<div className="pt-14 mx-auto">
+		<div className="lg:pt-14 pb-[30px] lg:pb-0 mx-auto lg:max-w-[600px]">
 			<header className="h-6 md:h-12 bg-black flex items-center px-4 rounded-t-[7px] text-sm md:text-lg capitalize text-white">
 				page {pageNumber}
 			</header>
@@ -100,11 +100,11 @@ export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 	const { pageSetup } = useContext(OneOffOrderContext);
 	return (
 		<div className="fixed pt-[60px] pb-12 lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
-			<div className="main-container">
-				<div className="mt-[10px]">
+			<div className="main-container px-[px]">
+				<div className="mt-[13px] pr-[14px] lg:pr-0">
 					<BackHeader2 title="Page Setup View" action={props.closeModal} />
 				</div>
-				<section className="max-w-[600px] mx-auto px-2">
+				<section className="max-w-[630px] mx-auto px-[14px] lg:px-[0px] lg:pl-3">
 					{pageSetup.map((page, pageIndex) => (
 						<PageSetupPreviewItem
 							key={""}

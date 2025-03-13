@@ -55,11 +55,12 @@ export const WidthField = (props: WidthFieldProps) => {
 						readOnly={props.paperType !== "custom" && !editable}
 						type="number"
 						value={props.value}
-						className="w-full rounded-md outline-0 font-bold lg:text-[18px]"
+						className="w-full rounded-md outline-0 text-xs lg:font-bold font-normal lg:text-[18px]"
 					/>
 					{props.paperType === "custom" && (
 						<button onClick={() => setEditable((prev) => !prev)}>
-							<Pencil height={32} width={32} />
+							<Pencil height={32} width={32} className="hidden lg:block" />
+							<Pencil height={24} width={24} className="lg:hidden" />
 						</button>
 					)}
 				</div>
@@ -77,17 +78,18 @@ export const HeightField = (props: WidthFieldProps) => {
 						Height
 					</p>
 				</div>
-				<div className="flex-1 max-w-[155px] px-[14px] lg:min-h-[51px] min-h-[36px] flex items-center border rounded-md border-setapat-black">
+				<div className="flex-1 max-w-[155px] px-[14px] lg:px-[14px] lg:min-h-[51px] min-h-[36px] flex items-center border rounded-md border-setapat-black">
 					<input
 						type="number"
 						onChange={(e) => props.handleInput(parseFloat(e.target.value))}
 						readOnly={props.paperType !== "custom" || !editable}
 						value={props.value}
-						className="w-full outline-0 font-bold lg:text-[18px]"
+						className="w-full outline-0 font-normal lg:font-bold text-xs lg:text-[18px]"
 					/>
 					{props.paperType === "custom" && (
 						<button onClick={() => setEditable((prev) => !prev)}>
-							<Pencil height={32} width={32} />
+							<Pencil height={32} width={32} className="hidden lg:block" />
+							<Pencil height={24} width={24} className="lg:hidden" />
 						</button>
 					)}
 				</div>
@@ -126,11 +128,11 @@ export const OrientationField = (props: OrientationFieldProps) => (
 );
 
 export const PagesField = (props: PagesFieldProps) => (
-	<div className="flex text-xs sm:text-sm lg:text-lg gap-2 border-t border-[#A8A8A8] lg:gap-[16px] items-center lg:min-h-[65px] min-h-[42px] pt-[14px] lg:w-[724px] lg:pl-2">
+	<div className="flex text-xs  lg:text-lg gap-2  lg:gap-[16px] items-center lg:min-h-[65px] min-h-[42px] pt-[14px]">
 		<div className="lg:w-[175px]">
-			<p className="font-normal sm:font-medium lg:w-full">Number of Pages</p>
+			<p className="font-normal lg:font-medium lg:w-full">Number of Pages</p>
 		</div>
-		<div className="flex-1 flex border pr-[14px] max-w-[123px] lg:max-w-[155px] lg:min-h-[51px] min-h-[36px] border-setapat-black rounded-md items-center">
+		<div className="flex-1 flex border pr-[14px] max-w-[123px] lg:max-w-[155px] lg:min-h-[51px] min-h-[36px] border-setapat-black rounded-md items-center font-normal lg:font-bold">
 			<p className="w-full pl-[14px]">{props.pages}</p>
 			<button
 				onClick={props.addPage}

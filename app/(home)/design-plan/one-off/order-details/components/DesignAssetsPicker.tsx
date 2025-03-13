@@ -37,11 +37,11 @@ function AssetOption({
 				</span>
 			</button>
 			{designUploads > 0 ? (
-				<div className="flex-1">
-					<p className="text-[10px] leading-[1.25] sm:text-base font-normal sm:font-medium">
+				<div className="flex-1 lg:pt-[12px]">
+					<p className="text-[10px] leading-[1.25] lg:leading-[22px] lg:text-base font-normal">
 						Uploaded
 					</p>
-					<p className="text-[10px] leading-[1.25] sm:text-base font-normal sm:font-medium">
+					<p className="text-[10px] leading-[1.25] lg:leading-[22px] lg:text-base font-normal">
 						({designUploads} Item{designUploads > 1 && "s"})
 					</p>
 				</div>

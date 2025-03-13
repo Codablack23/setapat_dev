@@ -37,12 +37,12 @@ export default function Page() {
 								<li className="flex px-[14px] sm:px-[14px] gap-[7px] sm:gap-3 h-9 sm:h-[51px] mb-[7px] hover:bg-[#333333] hover:text-white transition-all text-sm md:text-lg items-center bg-gray-100 font-bold">
 									<span className="inline-flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
 										<link.Icon
-											className="md:hidden"
+											className="lg:hidden"
 											height={"24px"}
 											width={"24px"}
 										/>
 										<link.Icon
-											className="hidden md:inline"
+											className="hidden lg:inline"
 											height={"36px"}
 											width={"36px"}
 										/>

@@ -46,10 +46,11 @@ export default function OrderSummary() {
 					</div>
 				)}
 			</ul>
-			<div className="flex uppercase items-center justify-between mb-2 lg:mt-8 text-[#333333] md:text-white bg-[#E3E3E3] lg:bg-[#333333] text-[10px] lg:text-lg h-[24px] lg:h-[44px] px-2 lg:px-[28px] border-2 border-gray-200">
-				<p className="uppercase">Total Cost</p>
-				<p className="font-bold">
-					₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
+
+			<div className="flex items-center uppercase md:capitalize justify-between mb-2 lg:mt-8 text-[#333333] lg:text-white bg-[#E3E3E3] lg:bg-[#333333] h-[24px] lg:h-[44px] border-2 border-gray-200 px-[8px] lg:px-[28px]">
+				<p className="uppercase text-xs lg:text-lg">Total Cost</p>
+				<p className="font-black text-xs lg:text-lg">
+					N{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>
 			</div>
 		</div>

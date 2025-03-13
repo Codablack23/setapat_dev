@@ -63,7 +63,7 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 	};
 
 	return (
-		<div className="pt-14 mx-auto">
+		<div className="lg:pt-14 pb-[30px] lg:pb-0 mx-auto">
 			<header className="h-6 lg:h-[51px] bg-black flex items-center px-4 rounded-t-[7px]  text-sm md:text-lg capitalize text-white">
 				PAGE {pageNumber}
 			</header>
@@ -140,7 +140,7 @@ export function PageResizePreviewModal(props: Props) {
 			isOpen
 			theme="light"
 			closeModal={props.closeModal}>
-			<section className="max-w-[724px] mx-auto">
+			<section className="max-w-[615px] lg:pl-3 mx-auto">
 				{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
 					<PageResizePreviewItem
 						handleSelect={props.handleSelect}
@@ -187,7 +187,7 @@ export function PageResizePreviewModal(props: Props) {
 
 					{/* ===>====>===> APPLY BUTTON ===>===>====>====> */}
 					<div className="w-full pt-[14px]">
-						<button className="w-full h-[51px] bg-[#333333] text-[#ffff] md:text-[24px] font-[400] rounded-[7px]">
+						<button className="w-full h-[51px] bg-[#333333] text-[#ffff] text-[20px] font-[400] rounded-[7px]">
 							Apply
 						</button>
 					</div>

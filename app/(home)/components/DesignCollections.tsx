@@ -67,12 +67,12 @@ export default function DesignCollections(props: Props) {
 
 			<div
 				onDrag={scroll(450)}
-				className="flex gap-[11px] design-collection-container w-full px-[17px] lg:px-0 overflow-x-scroll lg:overflow-x-hidden "
+				className="flex lg:gap-[11px] gap-0 design-collection-container w-full px-[17px] lg:px-0 overflow-x-scroll lg:overflow-x-hidden "
 				ref={collectionRef}>
 				<button
 					onClick={scroll(-450)}
 					className="hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-[21px] bg-yellow-400 absolute top-1/2 text-black">
-					<ArrowLeftIcon iconColor="#d1d5db" className="text-gray-300" />
+					<ArrowLeftIcon iconColor="#A8A8A8" className="text-[#A8A8A8]" />
 				</button>
 				<button
 					onClick={scroll(2559 - 1096)}

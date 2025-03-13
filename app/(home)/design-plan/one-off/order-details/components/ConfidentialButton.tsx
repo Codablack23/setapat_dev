@@ -12,14 +12,16 @@ interface Props {
 export default function ConfidentialButton(props: Props) {
 	return (
 		// ====>====>====> CONFIDENTIAL COMPONENTS ====>===>===>
-		<div className="bg-[#E3E3E3] px-2 lg:px-[28px] flex h-6 sm:h-12 justify-between items-center">
+		<div className="bg-[#E3E3E3] px-[10px] lg:px-[28px] flex h-6 sm:h-12 justify-between items-center">
 			<div className="flex items-center justify-between w-full ">
 				<div className="flex items-center gap-2 ">
 					<SetapatCheckBox
 						onClick={() => props.setConfidential(!props.confidential)}
 						checked={props.confidential}
 					/>
-					<p className="text-xs sm:text-base">Mark as Confidential</p>
+					<p className="font-normal lg:font-medium text-xs lg:text-base">
+						Mark as Confidential
+					</p>
 				</div>
 
 				{/* ===>===>===>====> MENU ACTION BUTTON ====>===>====> */}

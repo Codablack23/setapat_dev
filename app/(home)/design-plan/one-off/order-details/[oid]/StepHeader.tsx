@@ -36,7 +36,7 @@ export default function StepHeader() {
 								currentStep === step.step || completedStep.includes(step.step)
 									? "text-black"
 									: "text-[#A8A8A8]"
-							}1 sm:font-semibold`}>
+							} sm:font-semibold`}>
 							{step.title}
 						</p>
 					</div>

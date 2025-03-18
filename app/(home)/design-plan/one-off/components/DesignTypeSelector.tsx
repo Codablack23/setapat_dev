@@ -33,7 +33,7 @@ function DesignTypeModal(props: DesignTypeModalProps) {
 			<div className="main-container mt-[130px] lg:mt-[155px]">
 				<div className="lg:flex lg:gap-4 sm:my-8">
 					<div className="w-full">
-						<div className="relative mx-auto lg:px-0 lg:pr-0 pl-[14.5px] md:pl-0 lg:ml-[24px] md:mx-0 mt-8 sm:my-8 z-[900] w-[100%] lg:w-[540px] lg:mt-[40px]">
+						<div className="relative mx-auto lg:px-0 lg:pr-0 pl-[14.5px] md:pl-0 lg:ml-[24px] md:mx-0 mt-8 sm:my-8 z-[900] w-[100%] lg:w-[540px] lg:mt-[30px]">
 							{/*  */}
 							<header
 								onClick={props.togglePopUp}

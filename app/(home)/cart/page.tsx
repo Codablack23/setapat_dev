@@ -26,9 +26,9 @@ const helpLinks = [
 
 export default function Page() {
 	return (
-		<section className="px-4 md:mx-auto min-h-[80vh]">
+		<section className="px-4 lg:px-1 md:mx-auto min-h-[80vh]">
 			<Header title="Cart" />
-			<section className="max-w-[580px] mx-0 md:mx-auto">
+			<section className="max-w-[600px] mx-0 md:mx-auto">
 				<LinedTitle title={"My Cart"} />
 				<div>
 					<ul className="">
@@ -37,9 +37,10 @@ export default function Page() {
 								<li className="flex px-[14px] sm:px-[14px] gap-[7px] sm:gap-3 h-9 sm:h-[51px] mb-[7px] hover:bg-[#333333] hover:text-white transition-all text-sm md:text-lg items-center bg-gray-100 font-bold">
 									<span className="inline-flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
 										<link.Icon
-											className="lg:hidden"
+											className="lg:hidden hover:text-gray-100"
 											height={"24px"}
 											width={"24px"}
+											fillColor="hover:"
 										/>
 										<link.Icon
 											className="hidden lg:inline"

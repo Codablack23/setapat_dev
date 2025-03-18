@@ -13,8 +13,8 @@ export default function ShareIcon(props: IconProps) {
 	return (
 		<svg
 			className={className}
-			width={width || "28"}
-			height={height || "28"}
+			width={width || "22"}
+			height={height || "22"}
 			viewBox="0 0 36 40"
 			fill="currentColor"
 			xmlns="http://www.w3.org/2000/svg">

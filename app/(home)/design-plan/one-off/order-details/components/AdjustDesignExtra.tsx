@@ -137,7 +137,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 							</div>
 						</div>
 					</div>
-					<button className="bg-setapat-black mt-5 w-full h-[48px] font-normal text-[16px] lg:text-[24px] rounded-md my-2 text-white">
+					<button className="bg-setapat-black mt-5 w-full h-[48px] lg:h-[51px] font-normal text-[16px] lg:text-[22px] rounded-md my-2 text-white">
 						Add
 					</button>
 				</form>

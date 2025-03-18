@@ -104,7 +104,7 @@ export default function PageResizeModal(props: Props) {
 			isOpen
 			theme="light"
 			closeModal={props.closeModal}>
-			<section className="max-w-[724px] mx-auto">
+			<section className="max-w-[615px] pl-3 mx-auto">
 				{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
 					<PageResizePreviewItem
 						handleSelect={props.handleSelect}

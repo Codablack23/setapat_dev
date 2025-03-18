@@ -11,7 +11,7 @@ export default function Page() {
 		<section className="">
 			<BackHeader2 title="Privacy Policy" />
 			<div className="mx-[12px] lg:mx-4">
-				<div className="lg:my-6 mt-0 lg:mx-auto mb-32 ">
+				<div className="lg:my-0 mt-0 lg:mx-auto mb-32 ">
 					<LinedTitle title="Our Privacy Policy" />
 					<div className="my-3">
 						<h3 className="font-bold text-base md:text-lg">Introduction</h3>

@@ -22,8 +22,8 @@ export default function Page() {
 						Flyer, Poster, Invitation Card,{" "}
 						<span className="font-black">Social Media</span>: Facebook,
 						Instagram, Twitter, YouTube, Pinterest, LinkedIn, Business Card,
-						Letterhead, Envelop, Flex Banner, Web Banner, Brochure, Programme,
-						Jotter, Newsletter, Proposal, Invoice.
+						Letterhead, Envelop, Flex Banner, Web Banner, Newsletter, Proposal,
+						Invoice.
 					</p>
 					<RateCard basic={"₦5,000"} standard={"₦10,000"} premium={"₦20,000"} />
 					<Hr />

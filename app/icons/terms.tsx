@@ -12,14 +12,14 @@ export default function TermsIcon(props: IconProps) {
 			viewBox="0 0 24 24"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">
-			<g opacity="0.7">
+			<g opacity="1">
 				<path
 					d="M3 18H15V16H3V18ZM3 6V8H21V6H3ZM3 13H21V11H3V13Z"
-					fill="black"
+					fill="currentColor"
 				/>
 				<path
 					d="M3 18H15V16H3V18ZM3 6V8H21V6H3ZM3 13H21V11H3V13Z"
-					fill="black"
+					fill="currentColor"
 					fill-opacity="0.2"
 				/>
 			</g>

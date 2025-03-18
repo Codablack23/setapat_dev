@@ -11,7 +11,7 @@ export default function Page() {
 			<BackHeader2 title="Font and Image License" />
 
 			<div className="mx-4 lg:mx-auto">
-				<div className="lg:my-6 pt-0 mb-32">
+				<div className="lg:my-[5px] pt-0 mb-32">
 					<LinedTitle
 						title={<p className="font-medium">Font and Image Licenses</p>}
 					/>

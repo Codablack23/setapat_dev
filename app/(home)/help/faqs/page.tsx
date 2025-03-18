@@ -38,7 +38,7 @@ export default function Page() {
 							<FaqIcon />
 						</p>
 
-						<p className="text-sm md:text-18px font-bold">
+						<p className="text-sm md:text-[18px] font-bold">
 							Frequently Asked Questions
 						</p>
 					</header>

@@ -33,7 +33,7 @@ export function BackHeader2({ title, action }: HeaderProps) {
 		router.back();
 	};
 	return (
-		<div className="flex justify-between lg:justify-normal items-center mt-[0px] lg:mt-[10px] w-full h-14 lg:h-[51px] ">
+		<div className="flex justify-between lg:justify-normal items-center w-full h-14 lg:h-[51px] ">
 			<div className="flex items-center gap-[15px]">
 				<button
 					onClick={handleAction}

@@ -137,7 +137,7 @@ export default function PageSetupPreviewModal(props: Props) {
 	return (
 		<div className="fixed pt-[60px] pb-12 sm:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
 			<div className="main-container">
-				<div className="pt-[13px] pr-[14px] lg:pr-0">
+				<div className="pt-[13px] lg:pt-[5px] lg:mt-3  pr-[14px] lg:pr-0">
 					<BackHeader2 title="Page Setup Preview" action={props.closeModal} />
 				</div>
 				<div className="px-[12px]">

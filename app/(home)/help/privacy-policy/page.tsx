@@ -11,11 +11,11 @@ export default function Page() {
 		<section className="">
 			<BackHeader2 title="Privacy Policy" />
 			<div className="mx-[12px] lg:mx-4">
-				<div className="lg:my-0 mt-0 lg:mx-auto mb-32 ">
+				<div className="lg:mt-[5px] mt-0 lg:mx-auto mb-32 ">
 					<LinedTitle title="Our Privacy Policy" />
 					<div className="my-3">
 						<h3 className="font-bold text-base md:text-lg">Introduction</h3>
-						<p className="sm:font-normal font-light text-sm  md:text-lg">
+						<p className="font-light text-sm  md:text-lg">
 							At Setapat, we are committed to protecting the privacy of our
 							customers and users of our design services. This Privacy Policy
 							outlines how we collect, use, and disclose personal information
@@ -29,7 +29,7 @@ export default function Page() {
 						<h3 className="font-bold text-base md:text-lg">
 							Information Collection
 						</h3>
-						<p className="sm:font-normal font-light text-sm md:text-lg">
+						<p className="font-light text-sm md:text-lg">
 							{" "}
 							We may collect personal information from you when you use our
 							services, register an account with us, or interact with our
@@ -47,7 +47,7 @@ export default function Page() {
 						<h3 className="font-bold text-base md:text-lg">
 							Use Of Information
 						</h3>
-						<p className="sm:font-normal font-light text-sm md:text-lg">
+						<p className="font-light text-sm md:text-lg">
 							We use the personal information we collect to provide our design
 							services to you, to communicate with you about our services, to
 							process your orders, to fulfill your requests, and to improve our
@@ -66,7 +66,7 @@ export default function Page() {
 						<h3 className="font-bold text-base md:text-lg">
 							Disclosure of Information
 						</h3>
-						<p className="sm:font-normal font-light text-sm md:text-lg">
+						<p className="font-light text-sm md:text-lg">
 							We do not sell or rent your personal information to third parties.
 							However, we may share your personal information with our service
 							providers who help us provide our services, such as payment
@@ -80,7 +80,7 @@ export default function Page() {
 					</div>
 					<div className="my-3">
 						<h3 className="font-bold text-base md:text-lg">Data Security</h3>
-						<p className="sm:font-normal font-light text-sm md:text-lg">
+						<p className="font-light text-sm md:text-lg">
 							We take reasonable measures to protect your personal information
 							from unauthorized access, use, or disclosure. We use
 							industry-standard encryption to protect your data during
@@ -95,7 +95,7 @@ export default function Page() {
 						<h3 className="font-bold text-base md:text-lg">
 							Changes to the Privacy Policy
 						</h3>
-						<p className="sm:font-normal font-light text-sm md:text-lg">
+						<p className="font-light text-sm md:text-lg">
 							We may update this Privacy Policy from time to time by posting a
 							new version on our website. We encourage you to review this
 							Privacy Policy periodically to stay informed about our information
@@ -105,7 +105,7 @@ export default function Page() {
 					</div>
 					<div className="my-3">
 						<h3 className="font-bold text-base md:text-lg">Contact Us</h3>
-						<p className="sm:font-normal font-light text-sm md:text-lg">
+						<p className="font-light text-sm md:text-lg">
 							If you have any questions or concerns about this Privacy Policy,
 							please contact us at setapatsystems@gmail.com
 						</p>

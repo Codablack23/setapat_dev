@@ -11,7 +11,7 @@ export function FavouriteButton(props:FavouriteButtonProps){
         <span className="sm:hidden">
           <StarIcon height={18} width={18} fillColor={props.isFavourite?"#ffcc00":"#333333"}/>
         </span>
-        <span className="hidden sm:inline-block">
+        <span className="hidden lg:inline-block">
           <StarIcon height={24} width={24} fillColor={props.isFavourite?"#ffcc00":"#333333"}/>
         </span>
       </button>

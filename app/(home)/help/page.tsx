@@ -51,7 +51,7 @@ const helpLinks = [
 
 export default function Page() {
 	return (
-		<section className="mx-4 lg:mx-auto min-h-[80vh]">
+		<section className="px-4 lg:px-0 lg:mx-auto min-h-[80vh]">
 			<Header title="help" />
 			<section className="max-w-[600px] mx-auto">
 				<div className="pt-[3px] lg:pt-0">

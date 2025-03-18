@@ -2,7 +2,7 @@
 
 "use client";
 import { Image, message } from "antd";
-import React, { useContext, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import FavouriteContext from "@/app/contexts/favourite/FavouriteContext";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
@@ -141,13 +141,41 @@ export function Design(props: TDprops) {
 export default function TopDesigns(props: Props) {
 	const [open, setOpen] = useState(false);
 	const [index, setIndex] = useState(0);
-	const [length, currentLength] = useState(props.currentLength);
+	const [scrollLeft, setScrollLeft] = useState(0);
+	const [maxScroll, setMaxScroll] = useState(0);
 
 	const designRef = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		if (designRef.current) {
+			setMaxScroll(
+				designRef.current.scrollWidth - designRef.current.clientWidth,
+			);
+		}
+	}, []);
+
+	const handleScroll = () => {
+		if (designRef.current) {
+			setScrollLeft(designRef.current.scrollLeft);
+		}
+	};
+
+	useEffect(() => {
+		if (designRef.current) {
+			designRef.current.addEventListener("scroll", handleScroll);
+			return () =>
+				designRef.current?.removeEventListener("scroll", handleScroll);
+		}
+	}, []);
+
 	function scroll(x: number) {
 		return () => {
 			console.log(designRef.current?.scrollWidth);
-			designRef.current?.scrollBy(x, 0);
+			if (designRef.current) {
+				designRef.current.scrollBy({ left: x, behavior: "smooth" });
+				setTimeout(handleScroll, 300);
+			}
+			// designRef.current?.scrollBy(x, 0);
 		};
 	}
 
@@ -162,8 +190,6 @@ export default function TopDesigns(props: Props) {
 		setIndex(0);
 		setOpen(false);
 	}
-
-	// ===> ACTIVE AND INACTIVE FUNCTIONS
 
 	return (
 		<>
@@ -190,16 +216,19 @@ export default function TopDesigns(props: Props) {
 					ref={designRef}>
 					<button
 						onClick={scroll(-450)}
+						disabled={scrollLeft === 0}
 						className="hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-4 bg-yellow-400 absolute top-1/2 text-black">
 						<ArrowLeftIcon
-							iconColor={index === scroll.length - 1 ? "#A8A8A8" : "#333333"}
+							iconColor={scrollLeft === 0 ? "#A8A8A8" : "#000000"}
 						/>
 					</button>
 
 					<button
 						onClick={scroll(2559 - 1096)}
 						className="hidden lg:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-[18px] text-black">
-						<ArrowRightIcon />
+						<ArrowRightIcon
+							iconColor={scrollLeft >= maxScroll ? "#A8A8A8" : "#000000"}
+						/>
 					</button>
 					{props.dataList.map((design, designIndex) => (
 						<Design

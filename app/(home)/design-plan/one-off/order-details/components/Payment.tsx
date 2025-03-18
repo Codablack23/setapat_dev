@@ -23,7 +23,6 @@ export default function Payment() {
 					<PaymentContinueBtn />
 				</div>
 			</div>
-			<hr className="bg-gray-400" />
 		</div>
 	);
 }

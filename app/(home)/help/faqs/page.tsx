@@ -33,7 +33,7 @@ export default function Page() {
 			</header>
 			<div className="sm:my-8 max-w-[560px] md:mx-auto">
 				<div>
-					<header className="px-[14px] h-14 sm:h-[51px] mx-4 md:mx-auto my-2 flex gap-[7px] lg:gap-[14px] items-center bg-gray-300">
+					<header className="px-[14px] h-14 sm:h-[51px] mx-4 md:mx-auto my-2 flex gap-[7px] lg:gap-[14px] items-center bg-gray-200">
 						<p className="">
 							<FaqIcon />
 						</p>

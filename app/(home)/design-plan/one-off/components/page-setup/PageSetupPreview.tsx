@@ -99,7 +99,7 @@ function PageSetupSummary() {
 					/>
 				);
 			})}
-			<div className="flex items-center uppercase lg:capitalize justify-between text-[#333333] md:text-white bg-[#E3E3E3] lg:bg-[#333333] text-[10px] lg:text-lg h-[24px] lg:h-[44px] px-3 lg:px-6 border-2 border-gray-200">
+			<div className="flex items-center uppercase lg:capitalize justify-between text-[#333333] md:text-white bg-[#E3E3E3] lg:bg-[#333333] text-[10px] lg:text-lg h-[24px] lg:h-[44px] px-[10px] lg:px-6 border-2 border-gray-200">
 				<p className="">Total Cost</p>
 				{/* <p className="hidden md:block">Total</p> */}
 				<p className="font-black text-[12px] lg:text-[18px]">
@@ -137,11 +137,11 @@ export default function PageSetupPreviewModal(props: Props) {
 	return (
 		<div className="fixed pt-[60px] pb-12 sm:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
 			<div className="main-container">
-				<div className=" pt-[10px] pr-0">
+				<div className="pt-[13px] pr-[14px] lg:pr-0">
 					<BackHeader2 title="Page Setup Preview" action={props.closeModal} />
 				</div>
-				<div className="lg:pl-3 px-[12px]">
-					<section className="max-w-[600px] mx-auto">
+				<div className="px-[12px]">
+					<section className="max-w-[615px] lg:pl-4 mx-auto">
 						{pageSetup.map((page, pageIndex) => (
 							<PageSetupPreviewItem
 								key={""}

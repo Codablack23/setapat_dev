@@ -65,10 +65,10 @@ export default function PageSetupTerms(props: Props) {
 
 	if (pages > 1) {
 		return (
-			<div className="mt-8">
+			<div className="mt-8 w-full">
 				<button
 					onClick={seePreview}
-					className="bg-setapat-black h-12 flex items-center justify-center mt-8 w-full rounded-md text-base md:text-2xl  py-[11px] text-white">
+					className="bg-setapat-black h-12 flex items-center justify-center mt-8 w-full rounded-md text-base lg:text-2xl py-[11px] text-white">
 					Preview
 				</button>
 			</div>

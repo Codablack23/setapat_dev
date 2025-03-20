@@ -40,7 +40,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 
 	return (
 		<div className="main-container">
-			<div className="max-w-xl lg:max-w-[615px] mx-auto lg:mt-[102px] mt-[4px] lg:pl-3">
+			<div className="lg:max-w-[615px] mx-auto lg:mt-[102px] mt-[4px] lg:pl-3">
 				<header className="bg-dark rounded-t-md flex items-center px-4 min-h-[24px] md:min-h-[44px] text-white uppercase text-xs sm:text-lg">
 					PAGE 1
 				</header>

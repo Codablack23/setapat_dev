@@ -30,7 +30,7 @@ function ResizeSummaryItem({ extra }: ResizeSummaryItemProps) {
 				</p>
 			</div>
 			<p className="text-xs lg:text-base font-bold">
-				N{extra.price.toLocaleString(undefined, { maximumFractionDigits: 4 })}
+				₦{extra.price.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
 	);
@@ -62,7 +62,7 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 				</p>
 			</div>
 			<p className="font-bold text-xs lg:text-base">
-				N{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
+				₦{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
 	);

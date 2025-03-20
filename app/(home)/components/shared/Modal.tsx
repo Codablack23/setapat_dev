@@ -27,7 +27,7 @@ export default function SetapatModal({
 		<div
 			className={`modal ${
 				isOpen ? "" : "hidden"
-			} overflow-y-auto px-4 lg:px-0 left-0 fixed w-full h-full pt-[80px] lg:pt-[100px] top-0 z-[900] ${bg}`}>
+			} overflow-y-auto px-[14px] lg:px-0 left-0 fixed w-full h-full pt-[80px] lg:pt-[100px] top-0 z-[900] ${bg}`}>
 			<div className="main-container">
 				<BackHeader2 title={title || "Design Samples"} action={closeModal} />
 			</div>

@@ -35,8 +35,8 @@ export default function DesignOrderSummary() {
 			<ul className="lg:mt-8 min-h-[100px]">
 				<PagesOrderSummary />
 				{orderDetails?.quickDelivery && (
-					<div className="flex text-sm sm:text-base justify-between font-medium border-b sm:border border-gray-200  py-3 px-3 lg:px-[28px]">
-						<p className="font-medium">
+					<div className="flex text-xs lg:text-base justify-between border-b sm:border border-gray-200  py-3 px-3 lg:px-[28px]">
+						<p className="lg:font-medium font-normal">
 							Quick Delivery Cost ({pageSetup.length > 1 && pageSetup.length})
 						</p>
 						<p className="font-bold">

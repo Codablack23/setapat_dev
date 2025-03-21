@@ -33,11 +33,6 @@ export default function AddDesignBrief() {
 	);
 	const [modalOpen, setModalOpen] = useState(false);
 
-	//function for selecting which design extra option a user wants to add to his design order and pop up a modal for adding details for the specific extra
-	const handleSelect = (extraDetails: Data) => {
-		const unit = extraDetails.defaultUnit;
-		const id = designExtras.length + 1;
-
     //function for selecting which design extra option a user wants to add to his design order and pop up a modal for adding details for the specific extra
     const handleSelect=(extraDetails:Data)=>{
         const unit = extraDetails.defaultUnit
@@ -59,29 +54,9 @@ export default function AddDesignBrief() {
 
     const isValid = designBrief.trim().length > 1  && designBrief.length > 80
 
-    return(
-        <>
-        {submitting && (<SetapatLoader/>)}
-        <div className="grid lg:grid-cols-8 gap-8 my-2 sm:my-8">
-		setCurrentDesignExtra({ ...extraDetails, id, unit });
-		updateDesignExtras([...designExtras, { ...extraDetails, id, unit }]);
-		setModalOpen(true);
-	};
-
-	//for updating the global design extras and the currently choosen design extras
-	const updateDesignExtra = (designExtra: Data) => {
-		console.log(designExtra);
-		setCurrentDesignExtra(designExtra);
-		const updatedDesignExtra = designExtras.map((extra) => {
-			if (extra.id !== designExtra.id) return extra;
-			return designExtra;
-		});
-		updateDesignExtras(updatedDesignExtra);
-	};
-
-	const isValid = designBrief.trim().length > 1 && designBrief.length > 80;
-
 	return (
+		<>
+		  {submitting && (<SetapatLoader/>)}
 		<div className="grid lg:grid-cols-8 gap-8 my-2 sm:my-8">
 			{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
 			<div className="w-full col-span-4">

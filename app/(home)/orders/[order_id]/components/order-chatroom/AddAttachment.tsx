@@ -9,6 +9,7 @@ import Firebase from "@/services/Firebase"
 import { Image, message } from "antd"
 import { useParams } from "next/navigation"
 import { useContext, useState } from "react"
+import { Data } from "../../interfaces"
 
 export function AttachmentButton(props:AttachmentButtonProps){
     return (
@@ -22,22 +23,17 @@ export function AttachmentButton(props:AttachmentButtonProps){
     )
 }
 
+
+
 export function AttachmentModal(props:AttachmentModalProps){
-    const params = useParams()
-    const orderId = params.order_id as string;
-    const {user} = useContext(AuthContext)
     const {order} = useOrderDetail()
     const {setMessage,message:caption,sendMessage,asset} = useContext(ChatContext)
 
-    const handleSubmit = (assets:string)=>{
+    const handleSubmit = (assets:Data[])=>{
         sendMessage({
             message:caption,
-            assets,
-            name:user?.firstName,
-            reciever:order?.designer as string,
-            sender:user?.email,
-            senderId:user?.userId,
-            orderId,
+            attachments:assets,
+            orderId:order?.id.toString() as string,
             sent:false,
             loading:true,
         })
@@ -56,12 +52,12 @@ export function AttachmentModal(props:AttachmentModalProps){
 
         const fileType = asset?.file.type as string
 
-        handleSubmit(JSON.stringify({
+        handleSubmit([{
             name:asset?.name as string,
             size:asset?.size as number,
             type:fileType.slice(fileType.indexOf("/")+1),
             fileURL:assetURL
-        }))
+        }])
 
     }
     return (

@@ -1,5 +1,7 @@
 import axios from "axios"
 import { api, axiosHeaderConfig } from "./repo"
+import { Data } from "@/app/(home)/design-plan/one-off/interfaces"
+
 
 export interface Error{
     error?:unknown,
@@ -21,26 +23,22 @@ interface APIResponse{
 
 export interface ChatData{
     message:string,
-    name:string,
-    reciever:string,
     read?:boolean,
     sent?:boolean,
     chatId?:string,
     orderId:string,
-    sender?:string,
-    senderId?:string,
     isSubmission?:boolean,
-    assets?:string,
+    attachments?:{
+        [key:string]:any,
+    }[],
     createdAt?:string,
     [key:string]:any
 }
 
 interface ChatPayload{
     message:string,
-    name:string,
-    reciever:string,
     orderId:string,
-    assets?:string
+    attachment?:Data[]
 }
 
 class ChatService{

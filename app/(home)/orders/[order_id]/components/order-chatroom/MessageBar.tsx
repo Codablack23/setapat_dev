@@ -46,7 +46,7 @@ function useRecording(){
 export default function MessageBar(){
     const {hookData,stopRecord,recordingMinutes,recordingSeconds} = useRecording()
     const params = useParams()
-    const orderId = params.order_id as string;
+    // const orderId = params.order_id as string;
     const {user} = useContext(AuthContext)
     const {order} = useOrderDetail()
     const {message,setMessage,sendMessage} = useContext(ChatContext)
@@ -56,10 +56,7 @@ export default function MessageBar(){
         sendMessage({
             message,
             name:user?.firstName,
-            reciever:order?.designer as string,
-            sender:user?.email,
-            senderId:user?.userId,
-            orderId,
+            orderId:order?.id.toString() as string,
             sent:false,
             loading:true,
         })

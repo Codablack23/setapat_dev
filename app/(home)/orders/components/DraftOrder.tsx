@@ -29,7 +29,7 @@ export default function DraftOrder(props: Props) {
 				</header>
 				<div className="flex p-3 gap-2 sm:gap-4 px-[14px] lg:px-[20px]">
 					<div className="flex-[2]">
-						<Link href={`/orders/${order.order_id}`}>
+						<Link href={`/design-plan/one-off/order-details/${order.order_id}`}>
 							<div className="p-2 relative w-full border rounded-md bg-white border-[#A8A8A8] h-[156px] md:h-[340px]">
 								<Image
 									className="object-scale-down max-w-full"

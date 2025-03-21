@@ -20,7 +20,7 @@ export default function AllOrders(props: Props) {
                 ))}
             </div>
             <OrderTotal
-                totalPrice={totalPrice}
+                totalPrice={totalPrice.toLocaleString(undefined,{maximumFractionDigits: 2})}
                 totalOrders={props.orders.length}
             />
         </section>

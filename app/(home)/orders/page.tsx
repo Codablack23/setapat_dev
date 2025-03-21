@@ -20,6 +20,7 @@ export default function Page() {
     const [activeTab, setActiveTab] = useState("pending")
     const [searchQuery, setSearchQuery] = useState("")
 
+
     useEffect(() => {
         function getOrders() {
             if (activeTab === "pending") return orders.filter((order: OrderData) => order.orderStatus === activeTab && !order.completed);

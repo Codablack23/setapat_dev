@@ -8,11 +8,10 @@ import DesignAssetPicker from "./DesignAssetsPicker";
 import DesignExtraSelector from "./DesignExtraSelector";
 import DesignOrderSummary from "./DesignOrderSummary";
 import ContinueButton from "./ContinueButton";
-import { Modal as AntdModal } from "antd";
-import Spinner from "@/app/(home)/components/Spinner";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
-import SetapatLogo from "@/app/icons/logo";
+import SetapatLoader from "@/app/setapat-components/SetapatLoader";
+
 
 interface Data{
     [key:string]:any
@@ -35,7 +34,6 @@ export default function AddDesignBrief(){
     const handleSelect=(extraDetails:Data)=>{
         const unit = extraDetails.defaultUnit
         const id = designExtras.length + 1
-
         setCurrentDesignExtra({...extraDetails,id,unit})
         updateDesignExtras([...designExtras,{...extraDetails,id,unit}])
         setModalOpen(true)
@@ -43,7 +41,6 @@ export default function AddDesignBrief(){
 
     //for updating the global design extras and the currently choosen design extras
     const updateDesignExtra=(designExtra:Data)=>{
-        console.log(designExtra)
         setCurrentDesignExtra(designExtra)
         const updatedDesignExtra = designExtras.map(extra=>{
             if(extra.id !== designExtra.id) return extra
@@ -55,6 +52,8 @@ export default function AddDesignBrief(){
     const isValid = designBrief.trim().length > 1  && designBrief.length > 80
 
     return(
+        <>
+        {submitting && (<SetapatLoader/>)}
         <div className="grid lg:grid-cols-8 gap-8 my-2 sm:my-8">
 
 			{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
@@ -90,5 +89,6 @@ export default function AddDesignBrief(){
 				<DesignOrderSummary />
 			</div>
 		</div>
+        </>
 	);
 }

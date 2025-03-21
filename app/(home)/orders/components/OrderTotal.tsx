@@ -1,6 +1,6 @@
 interface Props{
     totalOrders:number,
-    totalPrice:number
+    totalPrice:string
 }
 
 export default function OrderTotal(props: Props) {

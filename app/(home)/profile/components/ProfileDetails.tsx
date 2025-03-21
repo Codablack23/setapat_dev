@@ -48,10 +48,9 @@ export default function ProfileDetails() {
 	};
 	return user ? (
 		<section className="min-h-[80vh] sm:min-h-[100vh]">
-			
 			<Header title="Profile" />
 			<section className="text-[#333333]">
-				<div className="max-w-xl mx-auto">
+				<div className="max-w-[600px] mx-auto">
 					<div className="flex text-sm items-center h-[56px] sm:h-[79px] px-[14px]  bg-[#E3E3E3] font-semibold justify-between">
 						<div className="flex items-center gap-[6px]">
 							<div>

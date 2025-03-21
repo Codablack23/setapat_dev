@@ -26,7 +26,8 @@ interface PageSetupFormDesignTypeProps {
 function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	const [isOpen, setIsOpen] = useState(false);
 	const { pageNumber } = props;
-	const { removePage, pageSetup: allPagesSetup } = useContext(OneOffOrderContext);
+	const { removePage, pageSetup: allPagesSetup } =
+		useContext(OneOffOrderContext);
 	const pages = allPagesSetup.length;
 	if (pageNumber > 1) {
 		return (
@@ -39,13 +40,13 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 							setIsOpen(false);
 						}}
 						onContinue={() => {
-							removePage(pageNumber)
+							removePage(pageNumber);
 							setIsOpen(false);
 						}}
 					/>
 				)}
 				<header className="lg:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-4 mb-4 h-[24px] lg:h-[44px] flex items-center text-lg mt-6">
-					<p className="uppercase text-[12px] md:text-[20px]">
+					<p className="uppercase text-[12px] lg:text-[20px]">
 						Page {pageNumber}
 					</p>
 					<button onClick={() => setIsOpen(true)} className="">
@@ -57,7 +58,7 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	}
 	if (pages > 1) {
 		return (
-			<header className="lg:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-[15px] lg:px-[14px] lg:mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
+			<header className="lg:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-[14px] lg:mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
 				<p className="uppercase text-[12px] md:text-[20px]">
 					Page {pageNumber}
 				</p>
@@ -124,7 +125,7 @@ export default function PageSetupForm(props: Props) {
 			<div className="pb-4 lg:py-[30px] lg:ml-2">
 				<SetapatDropDown
 					value={paperType}
-					containerClass="text-sm sm:text-xl"
+					containerClass="text-xs lg:text-xl"
 					onSelect={updatePaperType}
 					options={[
 						...data?._paperSizesOptions,
@@ -149,7 +150,7 @@ export default function PageSetupForm(props: Props) {
 				</div>
 
 				<div className="text-xs lg:text-lg ">
-					<div className="flex-1 font-bold">
+					<div className="flex-1 font-normal lg:font-bold">
 						<SetapatDropDown
 							value={unit}
 							containerClass="text-xs lg:text-[18px]"

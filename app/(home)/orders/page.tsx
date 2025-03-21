@@ -36,7 +36,7 @@ export default function Page() {
 
     return (
         <>
-            <div className="px-4">
+            <div className="px-4 lg:px-1">
                 <Header title="Order Summary" />
             </div>
             <section className="order-container">

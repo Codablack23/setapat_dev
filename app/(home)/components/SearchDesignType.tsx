@@ -103,15 +103,6 @@ export function DesignTypeList() {
 		<div className="h-full">
 			<div className="main-container">
 				<div className="relative mt-9 sm:mt-[112px] z-[900] max-w-xl mx-auto">
-					{/* <header onClick={props.togglePopUp} className="border cursor-pointer hover:bg-[#E3E3E3] border-[#333333] px-3 p-2 justify-between rounded-md flex items-center">
-                        <p className="font-light text-base">Select Design Type</p>
-                        <button className="ml-auto rotate-180">
-                        <ChevronDown
-                            height={12}
-                            width={14}
-                        />
-                        </button>
-                    </header> */}
 					<ul className="mt-1 bg-[#F0F0F0] card">
 						{designTypes.map((designType) => (
 							<DesignTypeOption key={designType.id} designType={designType} />

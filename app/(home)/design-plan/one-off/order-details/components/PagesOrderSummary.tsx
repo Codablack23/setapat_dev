@@ -18,17 +18,19 @@ interface ResizeSummaryItemProps {
 function ResizeSummaryItem({ extra }: ResizeSummaryItemProps) {
 	return (
 		<li
-			className="flex justify-between sm:text-base font-medium  py-2 lg:px-[28px] sm:border border-gray-200"
+			className="flex items-center justify-between h-[24px] lg:h-[44px] sm:text-base lg:py-2 px-[10px] lg:px-[28px] sm:border border-gray-200"
 			key={extra.value}>
 			<div className="flex items-center">
-				<p className="text-sm sm:text-base font-medium">Resize Cost - </p>
-				<p className="font-normal ml-1 text-xs sm:text-sm">
+				<p className="text-xs lg:text-base font-normal lg:font-medium">
+					Resize Cost -{" "}
+				</p>
+				<p className="font-light ml-1 text-[10px] lg:text-sm">
 					{extra.label} ({extra.height}x{extra.width}
 					<span className="lowercase">{generateFullUnit(extra.unit)}</span>)
 				</p>
 			</div>
-			<p className="text-sm sm:text-base font-bold">
-				N{extra.price.toLocaleString(undefined, { maximumFractionDigits: 4 })}
+			<p className="text-xs lg:text-base font-bold">
+				₦{extra.price.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
 	);
@@ -47,20 +49,20 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 
 	return (
 		<li
-			className={`flex text-sm sm:text-base justify-between font-medium py-3 px-2 lg:px-[28px] ${
+			className={`flex items-center text-sm sm:text-base justify-between font-medium h-[24px] lg:h-[44px] lg:py-3 px-[10px] lg:px-[28px] ${
 				props.border && "border-y sm:border border-gray-200"
 			}`}>
-			<div className="flex items-center text-sm sm:text-base">
-				<p className="font-medium">
+			<div className="flex items-center">
+				<p className=" font-normal lg:font-medium text-xs lg:text-[18px]">
 					{props.pageNumber}. {props.designType}{" "}
 					{props.pages && <span>({props.pages})</span>}
 				</p>
-				<p className="font-normal ml-1 text-sm capitalize">
+				<p className=" font-light lg:font-normal text-[10px] lg:text-base ml-1 capitalize">
 					- {props.designPackage}
 				</p>
 			</div>
-			<p className="font-bold">
-				N{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
+			<p className="font-bold text-xs lg:text-base">
+				₦{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
 	);

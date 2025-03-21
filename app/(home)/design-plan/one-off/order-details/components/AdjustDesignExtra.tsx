@@ -40,7 +40,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 
 	return (
 		<div className="main-container">
-			<div className="max-w-xl lg:max-w-[724px] mx-auto lg:mt-[102px] mt-[4px]">
+			<div className="lg:max-w-[615px] mx-auto lg:mt-[102px] mt-[4px] lg:pl-3">
 				<header className="bg-dark rounded-t-md flex items-center px-4 min-h-[24px] md:min-h-[44px] text-white uppercase text-xs sm:text-lg">
 					PAGE 1
 				</header>
@@ -59,7 +59,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 								<p className="lg:flex-1 text-[12px] lg:text-[18px] font-[500]">
 									Width
 								</p>
-								<div className="flex flex-1 items-center justify-between gap-4 border w-full max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-[14px]">
+								<div className="flex items-center justify-between gap-4 border w-[123px] lg:w-full max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-[14px]">
 									<input
 										onChange={handleInput(setWidth)}
 										type="number"
@@ -137,7 +137,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 							</div>
 						</div>
 					</div>
-					<button className="bg-setapat-black mt-5 w-full h-[48px] font-normal text-[16px] lg:text-[24px] rounded-md my-2 text-white">
+					<button className="bg-setapat-black mt-5 w-full h-[48px] lg:h-[51px] font-normal text-[16px] lg:text-[22px] rounded-md my-2 text-white">
 						Add
 					</button>
 				</form>

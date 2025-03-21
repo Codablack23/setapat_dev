@@ -293,7 +293,7 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 								preview={false}
 								height={24}
 								width={24}
-								src="/icons/google-drive.png"
+								src="/icons/documents.svg"
 								alt="gallery-image"
 							/>
 						}

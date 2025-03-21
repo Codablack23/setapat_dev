@@ -30,29 +30,29 @@ function DesignTypeModal(props: DesignTypeModalProps) {
 		<div className="fixed top-0 z-[900] mx-auto lg:mx-0 px-0 left-0 w-full overflow-auto h-full">
 			<div className="bg-white fixed z-[899] top-0 left-0 w-full h-full"></div>
 
-			<div className="main-container mt-[115px] lg:mt-[155px]">
+			<div className="main-container mt-[130px] lg:mt-[155px]">
 				<div className="lg:flex lg:gap-4 sm:my-8">
 					<div className="w-full">
-						<div className="relative mx-auto lg:px-0 lg:pr-0 pl-[14.5px] md:pl-0 lg:ml-[24px] md:mx-0 mt-8 sm:my-8 z-[900] w-[100%] lg:w-[540px] lg:mt-[40px]">
+						<div className="relative mx-auto lg:px-0 lg:pr-0 pl-[14.5px] md:pl-0 lg:ml-[24px] md:mx-0 mt-8 sm:my-8 z-[900] w-[100%] lg:w-[548px] lg:mt-[30px]">
 							{/*  */}
 							<header
 								onClick={props.togglePopUp}
-								className="border cursor-pointer mx-auto lg:mx-0 h-9 sm:h-12 pl-[14px] pr-[6px] md:hover:bg-[#E3E3E3] border-[#333333] lg:px-[14px] justify-between rounded-md flex items-center ">
+								className="border cursor-pointer mx-auto lg:mx-0 h-9 sm:h-12 pl-[14px] pr-[6px] md:hover:bg-[#E3E3E3] border-[#333333] lg:pl-[14px] lg:pr-[20px] justify-between rounded-md flex items-center ">
 								<p className="lg:font-light font-[400] text-[14px] lg:text-[18px]">
 									Select Design Type
 								</p>
 
 								{/* ===>===>====> CHEVRONDOWN ICON FOR MOBILE SCREEN  */}
-								<button className="ml-auto rotate-180 md:hidden ">
+								<button className="ml-auto mr-[7px] rotate-180 lg:hidden ">
 									<ChevronDownIconMobile />
 								</button>
 
 								{/* ===>===>===> CHEVRONDOWN ICON FOR BIGGER SCREEN */}
-								<button className="ml-auto rotate-180 hidden md:block">
-									<ChevronDown height={12} width={14} />
+								<button className="ml-auto rotate-180 hidden lg:block">
+									<ChevronDown />
 								</button>
 							</header>
-							<ul className="bg-[#F0F0F0] card">
+							<ul className="bg-[#F0F0F0] card pl-[14px] lg:pl-0">
 								{designTypes.map((designType) => (
 									<DesignTypeOption
 										handleSelectDesignType={props.handleSelectDesignType}
@@ -106,7 +106,7 @@ export default function DesignTypeSelector(props: Props) {
 				</button>
 				{/* ===>===>===> CHEVRONDOWN ICON FOR BIGGER SCREEN */}
 				<button className="ml-auto p-2 hidden md:block">
-					<ChevronDown  />
+					<ChevronDown />
 				</button>
 			</div>
 		</div>

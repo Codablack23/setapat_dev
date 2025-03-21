@@ -33,12 +33,12 @@ export default function OrderSummary() {
 			<ul className="sm:my-8 min-h-[100px]">
 				<PagesOrderSummary />
 				{orderDetails?.quickDelivery && (
-					<div className="flex text-sm sm:text-base justify-between font-medium border-b sm:border border-gray-200  py-3 lg:px-[28px] px-2">
-						<p className="font-medium">
+					<div className="flex text-xs lg:text-base justify-between  border-b sm:border border-gray-200 h-[24px] lg:h-[44px] lg:py-3 lg:px-[28px] px-[10px]">
+						<p className="font-normal lg:font-medium">
 							Quick Delivery Cost ({pageSetup.length > 1 && pageSetup.length})
 						</p>
 						<p className="font-bold">
-							N
+							₦
 							{quickDeliveryAmount.toLocaleString(undefined, {
 								maximumFractionDigits: 4,
 							})}
@@ -46,9 +46,10 @@ export default function OrderSummary() {
 					</div>
 				)}
 			</ul>
-			<div className="flex uppercase items-center justify-between mb-2 lg:mt-8 text-[#333333] md:text-white bg-[#E3E3E3] lg:bg-[#333333] text-[10px] lg:text-lg h-[24px] lg:h-[44px] px-2 lg:px-[28px] border-2 border-gray-200">
-				<p className="uppercase">Total Cost</p>
-				<p className="font-bold">
+
+			<div className="flex items-center uppercase md:capitalize justify-between mb-2 lg:mt-8 text-[#000] lg:text-white bg-[#E3E3E3] lg:bg-[#333333] h-[24px] lg:h-[44px] border-2 border-gray-200 px-[8px] lg:px-[28px]">
+				<p className="uppercase text-xs lg:text-lg">Total Cost</p>
+				<p className="font-black  text-xs lg:text-lg">
 					₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>
 			</div>

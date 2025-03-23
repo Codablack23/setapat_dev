@@ -28,6 +28,7 @@ export interface ChatData{
     chatId?:string,
     orderId:string,
     isSubmission?:boolean,
+    senderRole?:"user"|"designer"
     attachments?:{
         [key:string]:any,
     }[],

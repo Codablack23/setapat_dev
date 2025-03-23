@@ -1,11 +1,14 @@
 "use client";
 
+import { AuthContext } from "@/app/contexts/AuthContext";
 import Accounts from "@/services/Accounts";
-import { notification, message } from 'antd';
-import { ReactNode, useState, FormEvent, ChangeEvent, FormEventHandler } from "react";
+import { notification } from 'antd';
+import { useRouter } from "next/navigation";
+import { ReactNode, useState, ChangeEvent, FormEventHandler, useContext } from "react";
 
 export default function useLoginForm(){
-    
+  const {setUser} = useContext(AuthContext)
+  const router = useRouter();
   const [api, contextHolder] = notification.useNotification();
 
   const openNotification = (message:ReactNode,description:ReactNode) => {
@@ -37,13 +40,13 @@ export default function useLoginForm(){
     e.preventDefault()
     setLoading(true)
     const response = await Accounts.login(email,password)
-    setLoading(false)
-    console.log(response)
     if(response?.status !== "success"){
       openNotification(("Login Failed"),(response?.message || "An error occurred in our servers please try again later"))
+      setLoading(false)
       return null
     }
-    window.location.assign('/')
+    setUser(response.data.user)
+    router.push('/')
   }
 
   return{

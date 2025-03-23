@@ -4,7 +4,6 @@ import { useContext, useEffect, useMemo, useState } from "react";
 import { Asset } from "./interfaces";
 import { useParams } from "next/navigation";
 import SocketProvider from "@/services/Socket";
-import { useOrderDetail } from "./hooks";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 
 
@@ -50,9 +49,11 @@ export default function useChat(){
     },[getChats])
 
     const sendMessage = async(data:ChatData)=>{
-        const chatId = (chats.length + 1).toString()
+        const chatId = (chats.length).toString()
         const message:ChatData = {
             ...data,
+            senderRole:"user",
+            createdAt: new Date().toDateString(),
             chatId
         }
         setChats(prev=>[...prev,message])

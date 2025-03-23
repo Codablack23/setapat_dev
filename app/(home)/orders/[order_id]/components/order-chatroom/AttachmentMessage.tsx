@@ -5,13 +5,25 @@ import MessageErrorIcon from "@/app/icons/error"
 import { ChatMessageProps } from "@/lib/interfaces"
 import { convertByte,parseJSON } from "@/utils/helpers"
 import { Image } from "antd"
+import { DateTime } from "luxon"
 
 export default function AttachmentMessage(props:ChatMessageProps){
-    const attachment = parseJSON("",{fileURL:"",size:0,name:""})
+    if(!props.attachments) return null
 
-    console.log(props)
+    const jsDate = new Date(props.createdAt as string)
+    const luxonDate = DateTime.fromJSDate(jsDate)
 
-    if(props.senderId === props.user?.userId){
+    const luxonHour = luxonDate.hour > 12 ? (luxonDate.hour - 12) : luxonDate.hour
+    const hour = luxonHour > 10 ? `${luxonHour}` : `0${luxonHour}`
+
+    const timestamp =  `${hour}:${luxonDate.minute}`
+    const timeofDay:"am"| "pm" = luxonDate.hour > 12 ? "pm" : "am"
+
+    const messageTime = timestamp + timeofDay
+
+    const attachment = props.attachments[0]
+
+    if(props.senderRole === "user"){
         return (
             <li key={props.chatId} className="relative flex justify-end my-2">
                 <div className="chat-angle-right"></div>
@@ -38,7 +50,7 @@ export default function AttachmentMessage(props:ChatMessageProps){
                                     <p className="text-xs">{convertByte(attachment.size)}</p>
                             </div>
                             <div className="flex justify-end mt-8 items-center">
-                                { props.loading ? <Spinner height={12} width={12}/> : props.sent && (<p className="text-xs text-white ml-auto font-medium">9:45pm</p>)}
+                                { props.loading ? <Spinner height={12} width={12}/> : props.sent && (<p className="text-xs text-white ml-auto font-medium">{messageTime}</p>)}
                             </div>
                         </div>
                     </div>
@@ -76,7 +88,7 @@ export default function AttachmentMessage(props:ChatMessageProps){
                                 <p className="text-xs">{convertByte(attachment.size)}</p>
                         </div>
                         <div className="flex justify-end mt-8 items-center">
-                            { props.loading ? <Spinner height={12} width={12}/> : props.sent && (<p className="text-xs text-white ml-auto font-medium">9:45pm</p>)}
+                            { props.loading ? <Spinner height={12} width={12}/> : props.sent && (<p className="text-xs text-white ml-auto font-medium">{messageTime}</p>)}
                         </div>
                     </div>
                 </div>

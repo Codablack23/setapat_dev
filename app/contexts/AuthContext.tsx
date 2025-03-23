@@ -12,12 +12,14 @@ interface UserData{
 interface AuthContext{
     user:null | UserData,
     userDetail:null | UserData,
+    setUser:(user:UserData)=>void;
     loading:boolean
 }
 
 export const AuthContext = createContext<AuthContext>({
     user:null,
     loading:true,
+    setUser:(user:UserData)=>{},
     userDetail:null
 })
 
@@ -47,7 +49,7 @@ export default function AuthContextProvider(props:{children:ReactNode}){
       },[user,getMessageNotication,getNotification])
 
   return (
-    <AuthContext.Provider value={{user,loading,userDetail}}>
+    <AuthContext.Provider value={{user,loading,userDetail,setUser}}>
         {context}
       {props.children}
     </AuthContext.Provider>

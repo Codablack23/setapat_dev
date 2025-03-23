@@ -27,7 +27,7 @@ export default function DeleteOrderButton(props:Props){
         setLoading(true);
         const data = await OrdersService.deleteOrder(props.order.order_id);
         setLoading(false)
-        if(data.status == "success"){
+        if(data.status !== "success"){
             return messageApi.error(data.message);
         }
         await fetchOrders()

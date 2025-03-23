@@ -30,11 +30,9 @@ export default function RootLayout({
       <body className="bg-white text-lg">
         <ConfigProvider theme={theme}>
            <Navbar/>
-           <AuthContextProvider>
             <main className="main-container mb-20 mt-6">
               <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
               </main>
-           </AuthContextProvider>
         </ConfigProvider>
       </body>
     </html>

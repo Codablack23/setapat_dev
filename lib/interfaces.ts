@@ -212,7 +212,8 @@ interface Data{
 }
 
 export interface ChatMessageProps extends ChatData{
-  user:Data | null
+  user:Data | null,
+  senderRole?:"user"|"designer"
 }
 
 export interface NotificationData{

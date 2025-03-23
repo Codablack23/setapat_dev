@@ -1,14 +1,16 @@
 "use client";
 import ChatService,{ ChatData } from "@/services/Chat";
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { Asset } from "./interfaces";
 import { useParams } from "next/navigation";
 import SocketProvider from "@/services/Socket";
+import { useOrderDetail } from "./hooks";
+import { OrderDetailContext } from "@/app/contexts/OrderContext";
 
 
 export default function useChat(){
     const params = useParams()
-    const orderId = params.order_id as string;
+    const {order} = useContext(OrderDetailContext)
     const [asset,setAsset] = useState<Asset | null>(null);
     const [loadingChats,setLoadingChats] = useState(true);
     const [chats,setChats] = useState<ChatData[]>([]);
@@ -17,7 +19,7 @@ export default function useChat(){
     const getChats = useMemo(()=>{
         return async function(){
             setLoadingChats(false);
-            const res = await ChatService.getMessageByOrderId(orderId);
+            const res = await ChatService.getMessageByOrderId(order?.id.toString() as string);
             setLoadingChats(false);
             if(res.status === "success"){
                 const data =  res.data;
@@ -34,7 +36,7 @@ export default function useChat(){
                 setChats(sortedMessage);
             }
         }
-    },[orderId])
+    },[order])
 
     useEffect(()=>{
         getChats();
@@ -42,6 +44,7 @@ export default function useChat(){
 
     useEffect(()=>{
         SocketProvider.listenToMessage((data)=>{
+            console.log(data)
             getChats();
         })
     },[getChats])

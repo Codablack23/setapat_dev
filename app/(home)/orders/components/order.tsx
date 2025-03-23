@@ -15,7 +15,7 @@ export function Order(props:{order:OrderDetailData}){
   const {order} = props
 
   if(order.completed) return <CompletedOrder order={order} />
-  if(!order.deliveryDate) return <DraftOrder order={order}/>;
+  if(!order.deliveryDate || order.isDraft) return <DraftOrder order={order}/>;
   if(order.designer === null) return <PendingOrder order={order}/>;
   return <ProgressOrder order={order}/>
 }

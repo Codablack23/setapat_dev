@@ -7,7 +7,10 @@ import { convertByte,parseJSON } from "@/utils/helpers"
 import { Image } from "antd"
 
 export default function AttachmentMessage(props:ChatMessageProps){
-    const attachment = parseJSON(props.assets as string,{fileURL:"",size:0,name:""})
+    const attachment = parseJSON("",{fileURL:"",size:0,name:""})
+
+    console.log(props)
+
     if(props.senderId === props.user?.userId){
         return (
             <li key={props.chatId} className="relative flex justify-end my-2">

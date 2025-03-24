@@ -6,7 +6,7 @@ import { OrderDetailsContext } from "../context/OrderDetailsContext";
 
 export default function OrderCompleted() {
 	const { orderDetail } = useContext(OrderDetailsContext);
-	console.log(orderDetail);
+
 	return (
 		<div className="my-12">
 			<div className="max-w-sm mx-auto">

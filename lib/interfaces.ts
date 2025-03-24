@@ -213,7 +213,17 @@ interface Data{
 
 export interface ChatMessageProps extends ChatData{
   user:Data | null,
-  senderRole?:"user"|"designer"
+  senderRole?:"user"|"designer",
+  submissionAttachments?:{
+    page:number,
+    files:{
+      [key:string]:{
+        url:string,
+        name:string,
+        size:number,
+      }
+    }
+  }[]
 }
 
 export interface NotificationData{

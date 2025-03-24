@@ -5,6 +5,8 @@ import { Asset } from "./interfaces";
 import { useParams } from "next/navigation";
 import SocketProvider from "@/services/Socket";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
+import {message as Message} from "antd";
+import { DateTime } from "luxon";
 
 
 export default function useChat(){
@@ -53,7 +55,7 @@ export default function useChat(){
         const message:ChatData = {
             ...data,
             senderRole:"user",
-            createdAt: new Date().toDateString(),
+            createdAt: DateTime.now().toString(),
             chatId
         }
         setChats(prev=>[...prev,message])

@@ -81,11 +81,16 @@ export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 					<header
 						onClick={props.togglePopUp}
 						className="border cursor-pointer h-[36px] lg:h-[51px] hover:bg-[#E3E3E3] border-[#333333] pl-3 pr-[14px] justify-between rounded-md flex items-center">
-						<p className="font-light text-sm sm:text-base">
+						<p className="font-normal lg:font-light text-sm lg:text-base">
 							Select Design Type
 						</p>
 						<button className="ml-auto rotate-180">
-							<ChevronDown height={11} width={18} />
+							<ChevronDown
+								height={11}
+								width={18}
+								className=" hidden lg:block"
+							/>
+							<ChevronDown height={12} width={13} className=" lg:hidden" />
 						</button>
 					</header>
 					<ul className="mt-1 bg-[#F0F0F0] card">

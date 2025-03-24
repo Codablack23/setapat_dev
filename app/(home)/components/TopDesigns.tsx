@@ -146,6 +146,7 @@ export default function TopDesigns(props: Props) {
 
 	const designRef = useRef<HTMLDivElement>(null);
 
+	// INACTIVE AND ACTIVE SCROLL FUNCTIONS
 	useEffect(() => {
 		if (designRef.current) {
 			setMaxScroll(
@@ -168,16 +169,23 @@ export default function TopDesigns(props: Props) {
 		}
 	}, []);
 
-	function scroll(x: number) {
+	function scroll(direction: "left" | "right") {
 		return () => {
 			console.log(designRef.current?.scrollWidth);
 			if (designRef.current) {
+				const cardWidth = designRef.current.scrollWidth / props.dataList.length;
+				const scrollAmount = cardWidth * 4;
+
+				const x = direction === "left" ? -scrollAmount : scrollAmount;
 				designRef.current.scrollBy({ left: x, behavior: "smooth" });
+
 				setTimeout(handleScroll, 300);
 			}
 			// designRef.current?.scrollBy(x, 0);
 		};
 	}
+
+	// SCROLLS BY FOUR CARDS
 
 	function openModal(designIndex: number) {
 		return () => {
@@ -193,20 +201,20 @@ export default function TopDesigns(props: Props) {
 
 	return (
 		<>
-			{/* {open && (
+			{open && (
 				<FavouriteModal
 					title="top Designs"
 					currentIndex={index}
 					closeModal={closeModal}
 					favourites={props.dataList}
 				/>
-			)} */}
+			)}
 			<div className="main-container relative mt-[37px] lg:mt-[56px] mb-2 lg:mb-[48px] pr-0 lg:pr-0">
 				<header className="flex items-center justify-between px-[17px] lg:px-0">
-					<h3 className="text-[16px] text-base leading-3 lg:leading-normal lg:text-[24px] lg:font-bold mb-[17px]">
+					<h3 className="text-[16px]  text-base lg:leading-normal lg:text-[24px] lg:font-bold lg:mb-[17px]">
 						Top Designs
 					</h3>
-					<button className="p-4 sm:hidden">
+					<button className="lg:p-4 sm:hidden">
 						<ArrowRightIcon iconColor="#A8A8A8" />
 					</button>
 				</header>
@@ -215,7 +223,7 @@ export default function TopDesigns(props: Props) {
 					className="flex design-collection-container pl-[17px] pr-[22px] lg:pr-0 lg:pl-0 gap-[5px] flex-nowrap overflow-x-auto md:overflow-x-hidden"
 					ref={designRef}>
 					<button
-						onClick={scroll(-450)}
+						onClick={scroll("left")}
 						disabled={scrollLeft === 0}
 						className="hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-4 bg-yellow-400 absolute top-1/2 text-black">
 						<ArrowLeftIcon
@@ -224,7 +232,8 @@ export default function TopDesigns(props: Props) {
 					</button>
 
 					<button
-						onClick={scroll(2559 - 1096)}
+						onClick={scroll("right")}
+						disabled={scrollLeft >= maxScroll}
 						className="hidden lg:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-[18px] text-black">
 						<ArrowRightIcon
 							iconColor={scrollLeft >= maxScroll ? "#A8A8A8" : "#000000"}

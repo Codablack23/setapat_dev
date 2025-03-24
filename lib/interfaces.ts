@@ -360,7 +360,7 @@ export interface PageSetUp{
 }
 
 export interface TDprops{
-  design:Favourite,
+  design:UserFavourite,
   openModal?:()=>void
 }
 

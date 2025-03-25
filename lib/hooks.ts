@@ -66,8 +66,6 @@ export function useOrderDetail(){
       if(order){
         setOrder({
           ...order,
-          orderStatus:"completed",
-          completed:true,
         })
       }
     }

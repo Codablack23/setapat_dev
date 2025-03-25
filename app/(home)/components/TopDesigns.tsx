@@ -10,12 +10,12 @@ import LikeIcon from "../../icons/like";
 import useReaction from "@/lib/hooks";
 import ShareIcon from "@/app/icons/share";
 import { FavouriteButton } from "./FavouriteButton";
-import { Favourite, TDprops } from "@/lib/interfaces";
+import { Favourite, TDprops, UserFavourite } from "@/lib/interfaces";
 import SetapatModal from "./shared/Modal";
 import FavouriteModal from "../profile/favorite/components/FavouriteModal";
 
 interface Props {
-	dataList: Favourite[];
+	dataList: UserFavourite[];
 	currentLength?: number;
 }
 
@@ -51,7 +51,7 @@ export function Design(props: TDprops) {
 	const { liked, likes, handleReaction } = useReaction({
 		likes: design.design_likes.length,
 		likedUsers: design.design_likes,
-		sampleId: design.id.toString(),
+		sampleId: design?.id?.toString() as string,
 	});
 	//  console.log(props.design)
 	const [api, context] = message.useMessage();
@@ -59,16 +59,16 @@ export function Design(props: TDprops) {
 		useContext(FavouriteContext);
 
 	const favouritesIds = favourites.map((fav) => fav.design_sample_id);
-	const isFavourite = favouritesIds.includes(design.id.toString());
+	const isFavourite = favouritesIds.includes((design.id?.toString()) as any);
 
 	const onSuccess = (successMessage?: string) => {};
 	const onError = (error_message?: string) => {};
 
 	const handleAddFavourite = async () => {
-		await addFavourite(design, onSuccess, onError);
+		await addFavourite(design as any, onSuccess, onError);
 	};
 	const handleRemoveFavourite = async () => {
-		await removeFavourite(design.id.toString(), onSuccess, onError);
+		await removeFavourite((design.id as any).toString(), onSuccess, onError);
 	};
 	return (
 		<>
@@ -162,10 +162,11 @@ export default function TopDesigns(props: Props) {
 	};
 
 	useEffect(() => {
+		const designRefCurrent = designRef.current
 		if (designRef.current) {
 			designRef.current.addEventListener("scroll", handleScroll);
 			return () =>
-				designRef.current?.removeEventListener("scroll", handleScroll);
+				designRefCurrent?.removeEventListener("scroll", handleScroll);
 		}
 	}, []);
 
@@ -250,4 +251,4 @@ export default function TopDesigns(props: Props) {
 			</div>
 		</>
 	);
-}
+}1

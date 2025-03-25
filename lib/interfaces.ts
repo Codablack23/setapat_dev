@@ -212,7 +212,18 @@ interface Data{
 }
 
 export interface ChatMessageProps extends ChatData{
-  user:Data | null
+  user:Data | null,
+  senderRole?:"user"|"designer",
+  submissionAttachments?:{
+    page:number,
+    files:{
+      [key:string]:{
+        url:string,
+        name:string,
+        size:number,
+      }
+    }
+  }[]
 }
 
 export interface NotificationData{
@@ -359,7 +370,7 @@ export interface PageSetUp{
 }
 
 export interface TDprops{
-  design:Favourite,
+  design:UserFavourite,
   openModal?:()=>void
 }
 

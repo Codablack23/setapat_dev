@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, createContext, useEffect, useState } from "react";
+import { ReactNode, createContext, useEffect, useMemo, useState } from "react";
 import OrdersService from "@/services/OrdersService";
 import { OrderDetailData } from "@/lib/interfaces";
 
@@ -22,27 +22,22 @@ export default function OrdersContextProvider(props:{children:ReactNode}){
     const [orders,setOrders] = useState<OrderDetailData[]>([])
     const [loading,setLoading] = useState(true)
 
-    async function fetchOrders(){
+   const fetchOrders = useMemo(()=> async function fetchOrders(){
+     try {
         const res  = await OrdersService.getOrders()
         if(res.status !== "success") return;
         if(res.data == null) return;
         if(res.data?.orders){
             setOrders(res.data.orders)
         }
-    }
+     } finally{
+        setLoading(false)
+     }
+    },[])
 
     useEffect(()=>{
-        async function getOrders(){
-            const res  = await OrdersService.getOrders()
-            setLoading(false)
-            if(res.status !== "success") return;
-            if(res.data == null) return;
-            if(res.data.orders){
-                setOrders(res.data.orders)
-            }
-        }
-        getOrders()
-    },[])
+      fetchOrders()
+    },[fetchOrders])
     return(
         <OrdersContext.Provider value={{orders,loading,fetchOrders}}>
             {props.children}

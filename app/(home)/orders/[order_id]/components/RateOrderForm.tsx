@@ -98,12 +98,12 @@ export default function RateOrderForm(){
         }
     }
 
-    if(!order?.completed){
-        return null
-    }
-    if(order.orderReviews.length > 0){
-        return null;
-    }
+    // if(!order?.completed){
+    //     return null
+    // }
+    // if(order.orderReviews.length > 0){
+    //     return null;
+    // }
 
     return (
         <>

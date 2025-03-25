@@ -46,7 +46,7 @@ export function SetapatDropDown(props: DropDownProps) {
 				<header
 					onClick={toggleDropDown}
 					className={`hover:border-0 hover:bg-[#F0F0F0] ${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[14px] h-[36px] lg:h-[51px] items-center border-black`}>
-					<p className="font-bold text-sm sm:text-base capitalize">
+					<p className="font-bold text-sm lg:text-base capitalize">
 						{props.value}
 					</p>
 				</header>
@@ -56,7 +56,7 @@ export function SetapatDropDown(props: DropDownProps) {
 				<header
 					onClick={toggleDropDown}
 					className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[14px] min-h-[36px] lg:min-h-[51px] items-center border-black`}>
-					<p className="lg:font-bold font-[400] text-xs lg:text-base">
+					<p className="lg:font-bold font-[400] text-sm lg:text-base">
 						{currentOption ? currentOption.label : "Select Options"}
 					</p>
 					<button

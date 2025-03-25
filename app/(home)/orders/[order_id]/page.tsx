@@ -13,7 +13,7 @@ function OrderDetailPage(){
   if(loading || order === null){
     return <OrderDetailLoader/>
   }
-  if(order.completed && order.orderReviews.length > 0){
+  if(order.completed){
     return(
       <section className="px-4 pb-20">
         <BackHeader2 title="Order History"/>

@@ -153,7 +153,7 @@ export default function PageSetupForm(props: Props) {
 					<div className="flex-1 font-normal lg:font-bold">
 						<SetapatDropDown
 							value={unit}
-							containerClass="text-xs lg:text-[18px]"
+							containerClass="text-[14px] lg:text-[18px]"
 							onSelect={(value, option) => {
 								if (option?.disabled) return false;
 								updateUnit(value);

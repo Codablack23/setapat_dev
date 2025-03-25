@@ -30,7 +30,6 @@ export default function RootLayout({
 		<html lang="en">
 			<body className="bg-white text-lg">
 				<ConfigProvider theme={theme}>
-					<AuthContextProvider>
 						<FavouriteContextProvider>
 							<DesignSamplesContextProvider>
 								<OrdersContextProvider>
@@ -46,7 +45,6 @@ export default function RootLayout({
 								</OrdersContextProvider>
 							</DesignSamplesContextProvider>
 						</FavouriteContextProvider>
-					</AuthContextProvider>
 				</ConfigProvider>
 			</body>
 		</html>

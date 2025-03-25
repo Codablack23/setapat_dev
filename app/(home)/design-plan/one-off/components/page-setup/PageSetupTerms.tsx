@@ -46,9 +46,9 @@ export default function PageSetupTerms(props: Props) {
 						{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 					</p>
 				</li>
-				<div className="flex uppercase md:capitalize justify-between mb-2 text-[#333333] md:text-white bg-[#E3E3E3] md:bg-[#333333] text-sm sm:text-lg py-2 px-3 lg:px-[20px] border-2 border-gray-200">
+				<div className="flex uppercase md:capitalize justify-between mb-2 text-[#000] md:text-white bg-[#E3E3E3] md:bg-[#333333] text-sm sm:text-lg py-2 px-3 lg:px-[20px] border-2 border-gray-200">
 					<p className="uppercase">Total Cost</p>
-					<p className="font-bold">
+					<p className="font-black">
 						₦
 						{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 					</p>

@@ -99,28 +99,32 @@ export const HeightField = (props: WidthFieldProps) => {
 };
 
 export const OrientationField = (props: OrientationFieldProps) => (
-	<div className="flex gap-2 items-center">
+	<div className="flex lg:gap-2 items-center justify-between lg:justify-normal">
 		<p className="lg:hidden font-[400] lg:font-medium text-[12px] lg:text-[18px]">
 			Orientation
 		</p>
-		<button
-			onClick={() => props.changeOrientation("portrait")}
-			className="p-1 flex items-center h-[36px] w-[36px] lg:h-[51px] lg:w-[51px] justify-center rounded-md border border-[#A8A8A8]">
-			<span
-				className={`inline-block h-6 w-4 lg:h-[33px] lg:w-[24px] ${
-					props.orientation === "portrait" ? "bg-setapat-black" : "bg-[#A8A8A8]"
-				} `}></span>
-		</button>
-		<button
-			onClick={() => props.changeOrientation("landscape")}
-			className="p-1 flex items-center h-9 w-9 sm:h-[51px] sm:w-[51px] justify-center rounded-md border border-[#A8A8A8]">
-			<span
-				className={`inline-block h-4 w-6 sm:h-6 sm:w-[33px]  ${
-					props.orientation === "landscape"
-						? "bg-setapat-black"
-						: "bg-[#A8A8A8]"
-				} `}></span>
-		</button>
+		<div className="flex gap-[7px]">
+			<button
+				onClick={() => props.changeOrientation("portrait")}
+				className="p-1 flex items-center h-[36px] w-[36px] lg:h-[51px] lg:w-[51px] justify-center rounded-md border border-[#A8A8A8]">
+				<span
+					className={`inline-block h-6 w-4 lg:h-[33px] lg:w-[24px] ${
+						props.orientation === "portrait"
+							? "bg-setapat-black"
+							: "bg-[#A8A8A8]"
+					} `}></span>
+			</button>
+			<button
+				onClick={() => props.changeOrientation("landscape")}
+				className="p-1 flex items-center h-9 w-9 sm:h-[51px] sm:w-[51px] justify-center rounded-md border border-[#A8A8A8]">
+				<span
+					className={`inline-block h-4 w-6 sm:h-6 sm:w-[33px]  ${
+						props.orientation === "landscape"
+							? "bg-setapat-black"
+							: "bg-[#A8A8A8]"
+					} `}></span>
+			</button>
+		</div>
 		<p className="hidden lg:block text-[12px] font-[400] lg:text-[18px] lg:font-[500]">
 			Orientation
 		</p>

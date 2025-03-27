@@ -40,7 +40,7 @@ export default function DesignOrderSummary() {
 							Quick Delivery Cost ({pageSetup.length > 1 && pageSetup.length})
 						</p>
 						<p className="font-bold">
-							N
+							₦
 							{quickDeliveryAmount.toLocaleString(undefined, {
 								maximumFractionDigits: 4,
 							})}
@@ -49,10 +49,10 @@ export default function DesignOrderSummary() {
 				)}
 			</ul>
 
-			<div className="flex items-center uppercase md:capitalize justify-between mb-2 sm:mt-8 text-[#333333] lg:text-white bg-[#E3E3E3] lg:bg-[#333333] h-[24px] lg:h-[44px] border-2 border-gray-200 lg:px-[28px]">
+			<div className="flex items-center uppercase md:capitalize justify-between mb-2 text-[#333333] lg:text-white bg-[#E3E3E3] lg:bg-[#333333] h-[24px] lg:h-[44px] border-2 border-gray-200 lg:px-[28px]">
 				<p className="uppercase text-xs lg:text-lg">Total Cost</p>
 				<p className="font-bold text-sm lg:text-lg">
-					N{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
+					₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>
 			</div>
 			<ContinueButton

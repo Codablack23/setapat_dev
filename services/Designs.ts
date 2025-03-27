@@ -26,7 +26,9 @@ class DesignService {
 				axiosHeaderConfig,
 			);
 			return res.data;
+			
 		} catch (err: any) {
+			console.log({err});
 			return (err as AxiosError<APIResponse>).response?.data;
 		}
 	}

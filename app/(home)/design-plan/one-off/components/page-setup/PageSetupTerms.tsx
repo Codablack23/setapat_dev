@@ -29,26 +29,26 @@ export default function PageSetupTerms(props: Props) {
 	if (newOrder.class === "A1") {
 		return (
 			<div className="my-4">
+				{/* <li
+					className={`flex text-sm sm:text-base justify-between font-medium h-6 sm:h-12 px-3 lg:px-6 border-y border-b-[0.5px] border-gray-200`}></li> */}
 				<li
-					className={`flex text-sm sm:text-base justify-between font-medium h-6 sm:h-12 px-3 lg:px-6 border-y border-b-[0.5px] border-gray-200`}></li>
-				<li
-					className={`flex text-sm sm:text-base justify-between font-medium py-3 px-3 lg:px-6 border-y border-t-[0.5px] border-gray-200`}>
-					<div className="flex items-center text-sm sm:text-base">
-						<p className="font-medium">
+					className={`flex items-center text-sm sm:text-base justify-between h-[24px] lg:h-[44px] px-[12px] lg:px-6 border-y border-t-[0.5px] border-gray-200`}>
+					<div className="flex items-center">
+						<p className=" font-normal lg:font-medium text-[12px] lg:text-base">
 							1. {newOrder.designType} ({pageSetup.length})
 						</p>
-						<p className="font-normal ml-1 text-sm capitalize">
+						<p className="font-normal text-[10px] lg:text-base ml-1 capitalize">
 							- {newOrder.designPackage}
 						</p>
 					</div>
-					<p className="font-bold">
+					<p className="font-bold text-xs lg:text-lg">
 						₦
 						{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 					</p>
 				</li>
-				<div className="flex uppercase md:capitalize justify-between mb-2 text-[#000] md:text-white bg-[#E3E3E3] md:bg-[#333333] text-sm sm:text-lg py-2 px-3 lg:px-[20px] border-2 border-gray-200">
-					<p className="uppercase">Total Cost</p>
-					<p className="font-black">
+				<div className="flex items-center uppercase md:capitalize justify-between mb-2 text-black lg:text-white bg-[#E3E3E3] h-[24px] lg:h-[44px] lg:bg-[#333333]  px-[10px] lg:px-[20px] border-2 border-gray-200">
+					<p className="uppercase text-[10px] lg:text-lg">Total Cost</p>
+					<p className="font-bold text-xs sm:text-lg lg:pr-[3px]">
 						₦
 						{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 					</p>

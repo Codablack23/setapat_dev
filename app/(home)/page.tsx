@@ -13,6 +13,7 @@ import BottomBar from "./BottomBar";
 
 export default async function Home() {
 	const res = await Designs.getDesignSamples();
+	console.log(res)
 	if (res?.status === "success" && res.data && res.data.designSamples) {
 		const designCollection = res.data.designSamples.filter(
 			(design: any) => design.category === "design-collection",

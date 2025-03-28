@@ -8,6 +8,7 @@ import PageSetupTerms from "./PageSetupTerms";
 import PageSetupPreviewModal from "./PageSetupPreview";
 import PageSetupForm from "./PageSetupForm";
 import ConfirmationModal from "../PackageModal";
+import Footer from "@/app/(home)/Footer";
 
 interface Props {
 	closeModal: () => void;
@@ -89,6 +90,7 @@ export default function PageSetupModal(props: Props) {
 						</div>
 					</div>
 				</div>
+				<Footer />
 			</div>
 			<PageSetupPreviewModal
 				appyChange={applySizeChanges}

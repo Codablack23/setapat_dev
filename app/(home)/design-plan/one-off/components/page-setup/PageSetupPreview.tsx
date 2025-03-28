@@ -17,6 +17,7 @@ import { generateFullUnit } from "@/utils/helpers";
 import { designPlans, designTypes } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
+import Footer from "@/app/(home)/Footer";
 
 interface Props {
 	isOpen: boolean;
@@ -114,7 +115,7 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 	const { pageSetup, pageNumber } = props;
 	return (
 		<div className="lg:pt-14 pb-[30px] lg:pb-[0px] mx-auto">
-			<header className="h-6 md:h-12 uppercase bg-black flex items-center px-4 rounded-t-[7px]  text-xs md:text-lg  text-white">
+			<header className="h-6 md:h-12 uppercase bg-[#333333] lg:bg-black flex items-center px-4 rounded-t-[7px]  text-xs lg:text-lg  text-white">
 				page {pageNumber}
 			</header>
 			<PageSetupSummaryItem
@@ -158,6 +159,7 @@ export default function PageSetupPreviewModal(props: Props) {
 						</button>
 					</section>
 				</div>
+				<Footer />
 			</div>
 		</div>
 	);

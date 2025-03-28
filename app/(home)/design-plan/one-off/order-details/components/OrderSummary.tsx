@@ -48,7 +48,7 @@ export default function OrderSummary() {
 			</ul>
 
 			<div className="flex items-center uppercase md:capitalize justify-between mb-2 text-[#000] lg:text-white bg-[#E3E3E3] lg:bg-[#333333] h-[24px] lg:h-[44px] border-2 border-gray-200 px-[8px] lg:px-[28px]">
-				<p className="uppercase text-xs lg:text-lg">Total Cost</p>
+				<p className="uppercase text-[10px] lg:text-lg">Total Cost</p>
 				<p className="font-black  text-xs lg:text-lg">
 					₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>

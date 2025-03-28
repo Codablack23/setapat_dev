@@ -42,8 +42,16 @@ function DesignExtraItem({
 						<button
 							onClick={() => removeDesignExtra(index)}
 							className="h-6 w-6 flex items-center justify-center">
-							<CircleCloseIcon height={26} width={26} className="hidden lg:block" />
-							<CircleCloseIcon height={19} width={19} className="block lg:hidden" />
+							<CircleCloseIcon
+								height={26}
+								width={26}
+								className="hidden lg:block"
+							/>
+							<CircleCloseIcon
+								height={19}
+								width={19}
+								className="block lg:hidden"
+							/>
 						</button>
 					</div>
 				</div>
@@ -88,8 +96,8 @@ export default function DesignExtraSelector(props: Props) {
 	};
 	return (
 		<div className="my-4 mt-[55px] lg:mt-20">
-			<header className="lg:bg-[#000] bg-[#333333] lg:px-4 px-[15px] rounded-t-md h-[24px] lg:h-[44px] flex items-center  text-white text-[12px] lg:text-lg uppercase">
-				<p>ADD DESIGN EXTRAS</p>
+			<header className="bg-[#333333] lg:px-4 px-[15px] rounded-t-md h-[24px] lg:h-[44px] flex items-center  text-white text-[12px] lg:text-lg uppercase">
+				<p className="font-normal">ADD DESIGN EXTRAS</p>
 			</header>
 			<p className="text-xs pl-[15px] lg:pl-0 lg:text-lg uppercase my-2">
 				Resize design for multipurpose use

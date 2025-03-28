@@ -33,19 +33,19 @@ function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 
 	return (
 		<li
-			className={`flex text-sm sm:text-base bg-[#F0F0F0] justify-between font-medium py-3 px-3 sm:px-6 ${
+			className={`flex items-center text-sm sm:text-base bg-[#F0F0F0] justify-between font-medium h-[24px] lg:h-[44px] px-3 lg:px-6 ${
 				props.border && "border-y sm:border border-gray-200"
 			}`}>
-			<div className="flex items-center text-sm sm:text-base">
-				<p className="font-medium">
+			<div className="flex items-center ">
+				<p className="font-medium text-xs sm:text-lg">
 					{props.pageNumber}. {props.designType}
 				</p>
-				<p className="font-normal ml-1 text-sm capitalize">
+				<p className="font-light ml-1 text-[10px] capitalize">
 					- {props.designPackage}
 				</p>
 			</div>
-			<p className="font-bold">
-				N{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
+			<p className="font-black text-xs lg:text-lg">
+				₦{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
 	);
@@ -63,8 +63,8 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 	};
 
 	return (
-		<div className="lg:pt-14 pb-[30px] lg:pb-0 mx-auto">
-			<header className="h-6 lg:h-[51px] bg-black flex items-center px-4 rounded-t-[7px]  text-sm md:text-lg capitalize text-white">
+		<div className="lg:py-14 pb-[30px]  mx-auto">
+			<header className="h-6 lg:h-[51px] bg-[#333333] flex items-center px-4 rounded-t-[7px] text-xs lg:text-lg text-white">
 				PAGE {pageNumber}
 			</header>
 			<PageResizeSummaryItem
@@ -82,7 +82,7 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 						render() {
 							return (
 								<div className="flex items-center justify-between">
-									<p>{option.label}</p>
+									<p className="font-normal lg:font-bold">{option.label}</p>
 									<p>₦{option.price.toLocaleString()}</p>
 								</div>
 							);
@@ -104,7 +104,7 @@ export default function PageResizeModal(props: Props) {
 			isOpen
 			theme="light"
 			closeModal={props.closeModal}>
-			<section className="max-w-[615px] pl-3 mx-auto">
+			<section className="max-w-[615px] lg:pl-3 mx-auto">
 				{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
 					<PageResizePreviewItem
 						handleSelect={props.handleSelect}
@@ -161,14 +161,14 @@ export function PageResizePreviewModal(props: Props) {
 				)}
 
 				{/* ===>===>===>===>BANNER===>===>===> */}
-				<div className="py-[14px]">
+				<div className="lg:py-[14px]">
 					<li
 						className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
-						<div className="flex items-center text-sm sm:text-base">
-							<p className="font-medium">Flex Banner</p>
+						<div className="flex items-center ">
+							<p className="font-medium text-xs lg:text-lg">Flex Banner</p>
 						</div>
 						<div className="flex items-center gap-[14px]">
-							<p className="font-bold">N1,000</p>
+							<p className="font-black text-xs lg:text-lg">N1,000</p>
 							<CircleCloseIcon
 								className="cursor-pointer hidden lg:block"
 								width={26}
@@ -187,7 +187,7 @@ export function PageResizePreviewModal(props: Props) {
 
 					{/* ===>====>===> APPLY BUTTON ===>===>====>====> */}
 					<div className="w-full pt-[14px]">
-						<button className="w-full h-[51px] bg-[#333333] text-[#ffff] text-[20px] font-[400] rounded-[7px]">
+						<button className="w-full h-[44px] lg:h-[51px] bg-[#333333] text-[#ffff] text-[16px] lg:text-[20px] font-[400] rounded-[7px]">
 							Apply
 						</button>
 					</div>

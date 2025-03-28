@@ -45,7 +45,7 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 						}}
 					/>
 				)}
-				<header className="lg:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-4 mb-4 h-[24px] lg:h-[44px] flex items-center text-lg mt-6">
+				<header className="bg-[#333333] text-white justify-between rounded-t-[7px] px-4 mb-4 h-[24px] lg:h-[44px] flex items-center text-lg mt-6">
 					<p className="uppercase text-[12px] lg:text-[20px]">
 						Page {pageNumber}
 					</p>
@@ -58,8 +58,8 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	}
 	if (pages > 1) {
 		return (
-			<header className="lg:bg-black bg-[#333333] text-white justify-between rounded-t-[7px] px-[14px] lg:mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
-				<p className="uppercase text-[12px] md:text-[20px]">
+			<header className="bg-[#333333] text-white justify-between rounded-t-[7px] px-[14px] lg:mb-4 h-[24px] lg:h-[44px] flex items-center text-lg">
+				<p className="uppercase text-[12px] lg:text-[20px]">
 					Page {pageNumber}
 				</p>
 			</header>
@@ -82,7 +82,7 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 	}
 	return (
 		<header className="flex items-center justify-between pt-[7px] lg:pt-0">
-			<p className="text-[14px] pl-2 mb-[10px] lg:mb-[13px] sm:pl-0 lg:text-[48px] sm:font-light md:text-black lg:text-setapat-black">
+			<p className="text-[14px] pl-2 mb-[10px] lg:mb-[13px] sm:pl-0 lg:text-[48px] sm:font-light text-black lg:text-setapat-black">
 				{props.designType}
 			</p>
 			{/* <p className="text-[14px] lg:text-[28px] font-light italic">Default</p> */}

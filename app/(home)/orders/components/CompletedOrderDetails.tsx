@@ -1,7 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
-
-import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import OrdersTabHeader from "./OrdersTabHeader";
 import UploadContainer from "./Uploads";
 import EditIcon from "@/app/icons/edit";
@@ -10,6 +8,8 @@ import OrderReciept from "./OrderReciept";
 import { useContext, useState } from "react";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { DateTime } from "luxon";
+import RateOrderForm from "../[order_id]/components/RateOrderForm";
+import { BackHeader2 } from "../../components/shared/BackHeader";
 // import { useRouter } from "next/navigation";
 
 export default function CompletedOrderDetails() {
@@ -34,9 +34,16 @@ export default function CompletedOrderDetails() {
 
     const orderTime = DateTime.fromJSDate(new Date(order?.dateAssigned as string)).toFormat("dd LLL yyyy | hh:mm")
     const getReadyDate = (date: string) => DateTime.fromJSDate(new Date(date)).toFormat("dd LLL yyyy | hh:mm",)
+
+    if(open){
+        return (
+            <OrderReciept closeModal={closeModal} />
+        )
+    }
+
     return (
         <>
-            {open && <OrderReciept closeModal={closeModal} />}
+             <BackHeader2 title="Order History"/>
             <section className="px-4">
                 <header className="max-w-[800px] mx-auto">
                     <OrdersTabHeader
@@ -91,6 +98,11 @@ export default function CompletedOrderDetails() {
                         <div className="mt-20 sm:mt-34 text-center">
                             <button onClick={openModal} className="bg-primary min-w-[156px] h-6 sm:h-[51px] sm:w-full text-sm sm:text-xl px-6 rounded-[7px] text-setapat-black">View Reciept</button>
                         </div>
+                        {
+                            (order?.orderReviews?.length as number) === 0 && (
+                                <RateOrderForm/>
+                            )
+                        }
                     </div>
                 </div>
                 <div className="border-b mt-[107px] sm:mt-[214px] border-[#A8A8A8] mb-6"></div>

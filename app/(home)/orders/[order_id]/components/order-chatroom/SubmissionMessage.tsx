@@ -5,8 +5,12 @@ import { Image } from "antd";
 import { v4 } from "uuid";
 import { DateTime } from 'luxon';
 import ThreeDotsHorizontalIcon from "@/app/icons/three-dots";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
+import { DownloadContext } from "@/app/contexts/DownloadsContext";
+import DownloadButtton from "@/app/setapat-components/DownloadBtn";
+import ArrowLeftIcon from "@/app/icons/arrow-left";
+import ArrowRightIcon from "@/app/icons/arrow-right";
 
 
 interface FileInfo {
@@ -30,7 +34,67 @@ const defaultAsset: SubmissionAssetFormat = {
         files: {}
     }
 }
+interface ImageHolderProps {
+    fileInfo:{
+        url: string;
+        name: string;
+        size: number;
+    }
+}
+export function ImageHolder({fileInfo}:ImageHolderProps){
+    const [fullscreenOpen,setFullscreenOpen] = useState(false)
+    const { downloadedFiles } = useContext(DownloadContext)
 
+    if(!downloadedFiles.includes(fileInfo.url)){
+        return(<div className="h-16 w-16 relative">
+            <div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
+                <DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
+                    <DownloadIcon height={24} width={24} fillColor="#ffffff" />
+                </DownloadButtton>
+            </div>
+            <Image
+                className="rounded-md w-full"
+                src={fileInfo.url}
+                height={"100%"}
+                alt={fileInfo.name}
+            />
+        </div>)
+        }
+        return(
+            <>
+           {fullscreenOpen && (
+             <div onClick={()=>setFullscreenOpen(false)} className="h-full w-full fixed  flex items-center justify-center top-0 left-0 bg-[rgba(240,240,240,0.75)] z-[10000] p-4">
+             <div className="max-w-[90vw] md:h-[80vh] relative max-h-[90vh] md:max-w-[80vw] flex items-center justify-center flex-1">
+                 <div className="relative max-w-[70vw] max-h-[70vh]">
+                    <Image src={fileInfo.url} className="w-full max-h-[70vh] object-contain" preview={false} alt={fileInfo.url}/>
+                    <button className="absolute -bottom-2 -right-10">
+                        <DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
+                            <DownloadIcon height={24} width={24}/>
+                        </DownloadButtton>
+                    </button>
+                 </div>
+                 <button className="absolute top-[50%] bg-[#A8A8A8] left-0 h-10 w-10 rounded-full flex items-center justify-center">
+                    <ArrowLeftIcon/>
+                </button>
+                <button className="absolute top-[50%] bg-primary right-0 h-10 w-10 rounded-full flex items-center justify-center">
+                    <ArrowRightIcon/>
+                </button>
+             </div>
+             
+         </div>
+           )}
+            <div onClick={()=>setFullscreenOpen(true)} className="h-16 w-16 cursor-pointer relative">
+                    <Image
+                        className="rounded-md w-full"
+                        src={fileInfo.url}
+                        height={"100%"}
+                        alt={fileInfo.name}
+                        preview={false}
+                    />
+            </div>
+        </>
+        )
+}
 
 export default function SubmissionMessage(props: ChatMessageProps) {
     const { submissionAttachments } = props
@@ -72,20 +136,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
                         return (
                             <div key={v4()} className="flex gap-5 relative my-1 mr-2">
                                 <div className="">
-                                    <div className="h-16 w-16 relative">
-                                        <div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
-                                            <button>
-                                                <DownloadIcon height={24} width={24} fillColor="#ffffff" />
-                                            </button>
-                                        </div>
-                                        <Image
-                                            className="rounded-md w-full"
-                                            src={fileInfo.url}
-                                            height={"100%"}
-                                            alt={fileInfo.name}
-                                        />
-                                    </div>
-
+                                    <ImageHolder fileInfo={fileInfo}/>
                                 </div>
                                 <div className="text-white text-sm">
                                     <p>{fileInfo.name}</p>

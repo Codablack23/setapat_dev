@@ -8,6 +8,7 @@ export const metadata = {
 
 import { ConfigProvider, type ThemeConfig } from 'antd'
 import AuthContextProvider from './contexts/AuthContext'
+import AuthSocketProvider from "./(home)/components/AuthSocketProvider"
 const theme: ThemeConfig = {
   token: {
     fontSize: 16,
@@ -26,7 +27,11 @@ export default function RootLayout({
       <body className="bg-white text-lg">
         <ConfigProvider theme={theme}>
            <AuthContextProvider>
-              <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
+              <StyledComponentsRegistry>
+                <AuthSocketProvider>
+                {children}
+                </AuthSocketProvider>
+              </StyledComponentsRegistry>
            </AuthContextProvider>
         </ConfigProvider>
       </body>

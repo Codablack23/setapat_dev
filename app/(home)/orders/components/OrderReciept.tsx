@@ -152,7 +152,7 @@ export default function OrderReciept(props:OrderRecieptProps) {
         <section className="main-container">
 
         </section>
-        <div className="top-[48px] sm:top-[75px] left-0 fixed overflow-y-auto pb-[200px] bg-white px-4 z-10 w-full h-full">
+        <div className="">
             <div className="main-container">
                 <BackHeader2 title="ORDER RECEIPT" action={props.closeModal}/>
                 <div className="max-w-[539px] mx-auto">

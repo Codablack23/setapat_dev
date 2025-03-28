@@ -6,6 +6,7 @@ import { ChatMessageProps } from "@/lib/interfaces"
 import { convertByte,parseJSON } from "@/utils/helpers"
 import { Image } from "antd"
 import { DateTime } from "luxon"
+import { ImageHolder } from "./SubmissionMessage"
 
 export default function AttachmentMessage(props:ChatMessageProps){
     if(!props.attachments) return null
@@ -30,19 +31,13 @@ export default function AttachmentMessage(props:ChatMessageProps){
                 <div className={`bg-black items-center inline-block p-2 py-2 max-w-[400px] mr-2 rounded-md `}>
                     <div className="flex gap-5 mr-2">
                         <div className="flex-1">
-                            <div className="h-full w-full relative">
-                                <div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
-                                    <button>
-                                        <DownloadIcon height={24} width={24} fillColor="#ffffff"/>
-                                    </button>
-                                </div>
-                            <Image
-                                className="rounded-md w-full object-cover"
-                                src={attachment.fileURL}
-                                height={"100%"}
-                                alt={attachment.name}
-                            />
-                            </div>
+                           <ImageHolder
+                            fileInfo={{
+                                url: attachment.fileURL,
+                                name: attachment.name,
+                                size: attachment.size,
+                            }}
+                           />
                         </div>
                         <div className="flex-[2]">
                             <div className="text-white text-sm ml-auto">

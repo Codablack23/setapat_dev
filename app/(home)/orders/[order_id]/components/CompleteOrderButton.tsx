@@ -17,7 +17,6 @@ interface Props {
 
 export default function CompleteOrderButton(props: Props) {
 	const [isComplete,setIsComplete] = useState(false);
-	const [reviewsShown, setReviewsShown] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [notificationAPI, contextHolder] = notification.useNotification();
 
@@ -43,7 +42,6 @@ export default function CompleteOrderButton(props: Props) {
 			}
 			completeOrder();
 			closeModal();
-			setReviewsShown(true);
 			setIsComplete(true);
 		} finally {
 			setLoading(false);
@@ -145,9 +143,6 @@ export default function CompleteOrderButton(props: Props) {
 			<p className="font-bold text-[10px] leading-3 sm:text-base mt-[7px]">
 				Automatically completes order after time elapse
 			</p>
-			{reviewsShown && (
-				<RateOrderForm />
-			)}
 		</>
 	);
 }

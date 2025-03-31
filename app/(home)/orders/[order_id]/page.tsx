@@ -16,7 +16,6 @@ function OrderDetailPage(){
   if(order.completed){
     return(
       <section className="px-4 pb-20">
-        <BackHeader2 title="Order History"/>
         <CompletedOrderDetails/>
       </section>
     )

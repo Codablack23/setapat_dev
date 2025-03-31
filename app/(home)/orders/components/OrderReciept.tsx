@@ -10,6 +10,8 @@ import { MouseEventHandler, ReactNode, useContext, useState } from "react"
 import { v4 } from "uuid"
 import { getPagePrice } from '../../design-plan/one-off/lib/utils';
 import { DesignPlanKeys } from "@/app/constants/design-plans"
+import Spinner from "../../components/Spinner"
+import useDownloadReceipt from "@/app/hooks/useDownloadReceipt"
 
 interface OrderRecieptProps{
     closeModal:()=>void
@@ -28,6 +30,7 @@ interface DownloadRecieptOptionProps{
     option:string,
     Icon:ReactNode,
     rounded?:RoundedOption,
+    loading?:boolean,
     galleryAction:()=>void
 }
 
@@ -54,9 +57,19 @@ function DownloadRecieptOption(props:DownloadRecieptOptionProps){
                     <div className="h-[34px] flex items-center">
                         <p className="text-sm sm:text-lg text-[#A8A8A8] tracking-[0px]">{title}</p>
                     </div>
-                    <div className="h-[34px] sm:h-12 gap-[7px] bg-[#e3e3e3] px-[14px] flex items-center rounded-t-[7px]">
+                    <div
+                    onClick={async(e)=>{
+                        await galleryAction()
+                        closeActions(e)
+                    }}
+                    className="h-[34px] sm:h-12 gap-[7px] bg-[#e3e3e3] px-[14px] flex items-center rounded-t-[7px]">
                         <ImageHolder height={24} width={24}/>
                         <p className="text-xs tracking-tight sm:text-xl">To Gallery</p>
+                        {props.loading && (
+                             <label className="ml-auto">
+                             <Spinner/>
+                         </label>
+                        )}
                     </div>
                     <div className="h-[34px] sm:h-12 gap-[7px] bg-[#e3e3e3] px-[14px] flex items-center my-[1px] sm:my-[7px]">
                         <GoogleDriveIcon height={24} width={24}/>
@@ -78,11 +91,20 @@ function DownloadRecieptOption(props:DownloadRecieptOptionProps){
 }
 
 function RecieptActionModal(props:RecieptActionModalProps) {
+    const { order } = useContext(OrderDetailContext)
+    const {handleDownload,loading} = useDownloadReceipt({orderId:order?.order_id as string})
+
+
+    if(!order) {
+        return null
+    }
+
     const {open,closeModal,galleryAction,title,label} = props;
     const handleCloseModal:MouseEventHandler = (e) => {
         if(e.currentTarget !== e.target) return;
         closeModal();
     }
+
     return (
         <>
         <div style={{transition:"all ease 0.4s"}} className={`${open?"-translate-y-[0%]":"translate-y-[150%]"} fixed z-[1001] left-0 bottom-0 w-full sm:pb-10`}>
@@ -94,8 +116,9 @@ function RecieptActionModal(props:RecieptActionModalProps) {
                 title={`${label || "Download"} Image`}
                 Icon={<ImageHolder height={24} width={24}/>}
                 option="As Image"
+                loading={loading}
                 rounded="top"
-                galleryAction={galleryAction}
+                galleryAction={handleDownload}
                 />
                 <DownloadRecieptOption
                 title={`${label || "Download"} PDF`}
@@ -113,9 +136,6 @@ function RecieptActionModal(props:RecieptActionModalProps) {
 
 export default function OrderReciept(props:OrderRecieptProps) {
 
-    
-
-
     const { order } = useContext(OrderDetailContext)
     const [downloadOpened,setDownloadOpened] = useState(false)
     const [shareOpened,setShareOpened] = useState(false)
@@ -129,9 +149,7 @@ export default function OrderReciept(props:OrderRecieptProps) {
             const time = DateTime.fromISO(rawDate)
             return time.hour < 12 ? "am" : "pm"
         }
-    
         const orderTime = DateTime.fromJSDate(new Date(order?.dateAssigned as string)).toFormat("dd LLL yyyy | hh:mm")
-    
 
     return (
         <>
@@ -152,7 +170,7 @@ export default function OrderReciept(props:OrderRecieptProps) {
         <section className="main-container">
 
         </section>
-        <div className="top-[48px] sm:top-[75px] left-0 fixed overflow-y-auto pb-[200px] bg-white px-4 z-10 w-full h-full">
+        <div className="">
             <div className="main-container">
                 <BackHeader2 title="ORDER RECEIPT" action={props.closeModal}/>
                 <div className="max-w-[539px] mx-auto">
@@ -180,7 +198,7 @@ export default function OrderReciept(props:OrderRecieptProps) {
                         </div>
                         <div className="flex items-center mt-[6px] justify-between px-[14px]">
                             <p className="text-xs sm:text-lg">Delivery Time</p>
-                            <p className="leading-3 text-[10px] sm:text-lg sm:tracking-normal tracking-tighter">6hrs or less</p>
+                            <p className="leading-3 text-[10px] sm:text-lg sm:tracking-normal tracking-tighter">{order?.deliveryTime}hrs or less</p>
                         </div>
                     </div>
                     <div className="mb-[7px]">

@@ -18,6 +18,7 @@ import OrdersContextProvider from "../contexts/OrdersContext";
 import DesignSamplesContextProvider from "../contexts/DesignSamplesContext";
 import FavouriteContextProvider from "../contexts/favourite/FavouriteContextProvider";
 import SidebarContextProvider from "../contexts/SidebarContext";
+import DownloadsContextProvider from "../contexts/DownloadsContext";
 
 const theme: ThemeConfig = {};
 
@@ -30,7 +31,8 @@ export default function RootLayout({
 		<html lang="en">
 			<body className="bg-white text-lg">
 				<ConfigProvider theme={theme}>
-						<FavouriteContextProvider>
+					   <DownloadsContextProvider>
+					   <FavouriteContextProvider>
 							<DesignSamplesContextProvider>
 								<OrdersContextProvider>
 									<SidebarContextProvider>
@@ -45,6 +47,7 @@ export default function RootLayout({
 								</OrdersContextProvider>
 							</DesignSamplesContextProvider>
 						</FavouriteContextProvider>
+					   </DownloadsContextProvider>
 				</ConfigProvider>
 			</body>
 		</html>

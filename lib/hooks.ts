@@ -66,6 +66,8 @@ export function useOrderDetail(){
       if(order){
         setOrder({
           ...order,
+          completed:true,
+          orderStatus:"COMPLETED"
         })
       }
     }
@@ -92,6 +94,7 @@ export function useOrderDetail(){
       loading,
       order,
       completeOrder,
+      refetch:getOrders
     }
 }
 

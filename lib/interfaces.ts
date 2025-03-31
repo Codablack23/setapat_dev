@@ -17,7 +17,16 @@ export interface Review{
 }
 
 interface OrderSubmissions{
-  design:string
+  design:{
+    pageNumber:number,
+    files:{
+      [key:string]:{
+        url: string,
+        name: string,
+        size: 98229
+      },
+    }
+  }[]
 }
 export interface OrderDetailData{
     order_id:string,
@@ -45,8 +54,9 @@ export interface OrderDetailData{
     orderStarted:boolean
     orderStatus:string,
     pageSetup:PageSetUp[],
+    order_receipts:Data[],
     quickDelivery:boolean,
-    orderReviews:Review[],
+    order_reviews:Review[],
     order_submissions:OrderSubmissions[]
 }
 

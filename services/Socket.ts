@@ -1,4 +1,5 @@
 "use client"
+import { message } from "antd";
 import { io, Socket } from "socket.io-client";
 import { DefaultEventsMap } from "socket.io/dist/typed-events";
 
@@ -31,9 +32,15 @@ class SocketService implements SocketServiceInterface{
     }
     eventListener(event:string,listenerCallback:SocketListenerFunction){
         this.socket.on(event,listenerCallback)
+        return ()=>{
+            this.socket.off(event,listenerCallback)
+        }
     }
     listenToMessage(callback:SocketListenerFunction){
         this.socket.on("message",callback)
+        return ()=>{
+            this.socket.off("message",callback)
+        }
     }
 
 

@@ -96,7 +96,11 @@ export default function Favorites(){
     return <Loading/>
   }
   if(favourites.length === 0){
-    return <Empty/>
+    return (
+      <div className="p-4">
+        <Empty/>
+      </div>
+    )
   }
   return(
     <>

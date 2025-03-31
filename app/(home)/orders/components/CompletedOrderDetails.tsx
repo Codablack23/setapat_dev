@@ -1,42 +1,129 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
-
-import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import OrdersTabHeader from "./OrdersTabHeader";
 import UploadContainer from "./Uploads";
 import EditIcon from "@/app/icons/edit";
 import CopyIcon from "@/app/icons/copy";
 import OrderReciept from "./OrderReciept";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { DateTime } from "luxon";
+import RateOrderForm from "../[order_id]/components/RateOrderForm";
+import { BackHeader2 } from "../../components/shared/BackHeader";
+import Spinner from "../../components/Spinner";
+import OrdersService from "@/services/OrdersService";
+import { notification } from "antd";
 // import { useRouter } from "next/navigation";
 
+
+interface ReceiptButtonProps {
+    isReceiptGenerated: boolean,
+    orderId: string,
+    openReceiptPage: () => void
+}
+function ReceiptButton(props: ReceiptButtonProps) {
+    const { refetch } = useContext(OrderDetailContext)
+
+    const [api,context] = notification.useNotification()
+
+    const [generated,setGenerated] = useState(false);
+
+    const [generating,setGenerating] = useState(false);
+
+    const generateReceipt = async()=>{
+        setGenerating(true);
+        try {
+            const response = await OrdersService.generateReceipt(props.orderId);
+            if(response.status !== "success"){
+                api.error({
+                    message: "Could not generate Receipt",
+                    description: response.message,
+                })
+                return;
+            }
+            setGenerated(true);
+            refetch()
+        } finally{
+            setGenerating(false);
+        }
+    }
+
+    if (props.isReceiptGenerated) {
+        return (
+            <div className="mt-20 sm:mt-34 text-center">
+                <button onClick={props.openReceiptPage} className="bg-primary flex items-center justify-center min-w-[156px] h-6 sm:h-[51px] sm:w-full text-sm sm:text-xl px-6 rounded-[7px] text-setapat-black">View Reciept</button>
+            </div>
+        )
+    }
+    return (
+        <>
+        {context}
+        <div className="mt-20 sm:mt-34 text-center">
+            <button onClick={generateReceipt} disabled={generating} className="bg-setapat-black flex items-center justify-center min-w-[156px] disabled:opacity-60 h-6 sm:h-[51px] sm:w-full text-sm sm:text-xl px-6 rounded-[7px] text-white">
+                {generating
+                ?<Spinner/>
+                :<span>Generate Receipt</span>
+                }
+            </button>
+        </div>
+        </>
+    )
+}
+
 export default function CompletedOrderDetails() {
+    const [uploads,setUploads] = useState<string[]>([])
     const { order } = useContext(OrderDetailContext)
     const [open, setOpen] = useState(false)
+
+    useEffect(()=>{
+        if(order){
+            const orderDesigns = order?.order_submissions[1].design
+            const designs = orderDesigns.reduce((acc,design)=>{
+                const allFormats = [...acc]
+                const formats = Object.keys(design.files).map(format => design.files[format])
+
+                return [...allFormats, ...formats]
+
+            },[] as any[])
+
+            setUploads(designs.map(item=>item.url))
+        }
+    },[order])
+
+    if (!order) {
+        return null
+    }
+
+
+   
+
 
     const closeModal = () => {
         setOpen(false)
     }
     const openModal = () => {
+        window.scrollTo(0, 0)
         setOpen(true)
     }
-    const uploads = [
-        "/images/grayspringclean.jpg",
-        "/images/grayspringclean.jpg",
-        "/images/grayspringclean.jpg"
-    ]
+  
     const getMeridian = (rawDate: string) => {
         const time = DateTime.fromISO(rawDate)
         return time.hour < 12 ? "am" : "pm"
     }
 
+
     const orderTime = DateTime.fromJSDate(new Date(order?.dateAssigned as string)).toFormat("dd LLL yyyy | hh:mm")
     const getReadyDate = (date: string) => DateTime.fromJSDate(new Date(date)).toFormat("dd LLL yyyy | hh:mm",)
+
+    if (open) {
+        return (
+            <OrderReciept closeModal={closeModal} />
+        )
+    }
+
     return (
         <>
-            {open && <OrderReciept closeModal={closeModal} />}
+            <BackHeader2 title="Order History" />
             <section className="px-4">
                 <header className="max-w-[800px] mx-auto">
                     <OrdersTabHeader
@@ -88,12 +175,18 @@ export default function CompletedOrderDetails() {
                                 </div>
                             </div>
                         </div>
-                        <div className="mt-20 sm:mt-34 text-center">
-                            <button onClick={openModal} className="bg-primary min-w-[156px] h-6 sm:h-[51px] sm:w-full text-sm sm:text-xl px-6 rounded-[7px] text-setapat-black">View Reciept</button>
-                        </div>
+                        <ReceiptButton
+                            isReceiptGenerated={order?.order_receipts?.length > 0}
+                            openReceiptPage={openModal}
+                            orderId={order.order_id}
+                        />
+                        {
+                            (order?.order_reviews?.length as number) === 0 && (
+                                <RateOrderForm />
+                            )
+                        }
                     </div>
                 </div>
-                <div className="border-b mt-[107px] sm:mt-[214px] border-[#A8A8A8] mb-6"></div>
             </section>
         </>
     )

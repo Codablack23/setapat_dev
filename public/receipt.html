@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Receipt</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+
+        * {
+            font-family: "Roboto", sans-serif;
+            word-wrap: break-word;
+            text-wrap: wrap;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        .receipt-container {
+            max-width: 500px;
+            margin-top: 50px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .receipt-header {
+            display: flex;
+            padding: 16px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .receipt-details-header{
+            background: #333333;
+            border-radius: 7px 7px 0 0;
+            min-height: 28px;
+            font-size: 14px;
+            color: #fff;
+            padding:0px 16px ;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .receipt-details{
+            padding-top: 16px;
+        }
+        .receipt-time-details{
+            padding: 16px;
+            margin-top: 16px;
+            border-top:1px solid #E3E3E3;
+        }
+        .receipt-order-details{
+            padding:0 16px 0px 16px;
+        }
+        .receipt-detail{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .receipt-detail .label{
+            font-size: 14px;
+            line-height: 24px;
+        }
+        .receipt-detail .value{
+            font-size: 12px;
+            line-height: 24px;
+        }
+        .receipt-summary-item{
+            padding-left: 16px;
+            padding-right: 16px;
+            font-size: 14px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top:1px solid #E3E3E3;
+        }
+        .bg-gray{
+            background: #E3E3E3;
+        }
+        footer{
+            background: #ffcc00;
+            border-radius: 0 0 16px 16px;
+            padding: 16px;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="receipt-container">
+        <header class="receipt-header">
+            <p><b>Design Order Receipt</b></p>
+            <img src="/icons/logo.svg" />
+        </header>
+        <div>
+            <header class="receipt-details-header">
+                <p>ONE - TIME OFF PLAN</p>
+                <p>12 June 2022 | 09:45am</p>
+            </header>
+            <section class="receipt-details">
+                <div class="receipt-order-details">
+                    <div class="receipt-detail">
+                        <p class="label"><b>Order Number</b></p>
+                        <p class="value">SAOPBS1707230001</p>
+                    </div>
+                    <div class="receipt-detail">
+                        <p class="label"><b>Design Type/Package</b></p>
+                        <p class="value">Flyer Design / Basic</p>
+                    </div>
+                </div>
+                <div class="receipt-time-details">
+                    <div class="receipt-detail">
+                        <p class="label">Order Time</p>
+                        <p class="value">12 June 2022 | 09:45am</p>
+                    </div>
+                    <div class="receipt-detail">
+                        <p class="label">Delivery Time</p>
+                        <p class="value">12 June 2022 | 09:45am</p>
+                    </div>
+                </div>
+                <ul class="receipt-order-summary">
+                   <li class="receipt-summary-item">
+                        <p>1. Flyer - <small>Basic</small></p>
+                        <p><b>₦5,000</b></p>
+                   </li>
+                   <li class="receipt-summary-item bg-gray">
+                        <p>TOTAL COST</p>
+                        <p><b>₦5,000</b></p>
+                   </li>
+                </ul>
+            </section>
+            <footer>
+                <p><b>Disclaimer:</b></p>
+                <p>This is a reminder that any design order you place with us are subject to our terms and conditions, please do ready our terms and conditions for more information. If you have any questions or concerns about your order, please contact us immediately. Thank you for choosing our design services.</p>
+            </footer>
+        </div>
+    </div>
+</body>
+
+</html>

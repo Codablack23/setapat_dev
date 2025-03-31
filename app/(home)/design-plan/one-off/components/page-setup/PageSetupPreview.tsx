@@ -17,6 +17,7 @@ import { generateFullUnit } from "@/utils/helpers";
 import { designPlans, designTypes } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
+import Footer from "@/app/(home)/Footer";
 
 interface Props {
 	isOpen: boolean;
@@ -56,16 +57,16 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 				} sm:text-base items-center justify-between font-medium h-[24px] lg:h-[44px] px-3 lg:px-6 ${
 					props.border && "border-y sm:border border-gray-200"
 				}`}>
-				<div className="flex items-center text-[10px] lg:text-[18px]">
-					<p className="font-medium">
+				<div className="flex items-center ">
+					<p className="font-normal text-[12px] lg:text-[18px]">
 						{props.pageNumber}. {props.designType} Design
 					</p>
-					<p className="font-normal ml-1 lg:text-sm capitalize">
+					<p className="font-light ml-1 text-[10px] lg:text-[18px] capitalize">
 						- {props.designPackage}
 					</p>
 				</div>
 				<p className="font-black text-[12px] lg:text-[18px]">
-					N{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
+					₦{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>
 			</li>
 		</>
@@ -99,11 +100,10 @@ function PageSetupSummary() {
 					/>
 				);
 			})}
-			<div className="flex items-center uppercase lg:capitalize justify-between text-[#333333] md:text-white bg-[#E3E3E3] lg:bg-[#333333] text-[10px] lg:text-lg h-[24px] lg:h-[44px] px-[10px] lg:px-6 border-2 border-gray-200">
-				<p className="">Total Cost</p>
-				{/* <p className="hidden md:block">Total</p> */}
+			<div className="flex lg:max-w-[630px] items-center uppercase lg:capitalize justify-between text-black lg:text-white bg-[#E3E3E3] lg:bg-[#333333]  h-[24px] lg:h-[44px] px-[10px] lg:px-6">
+				<p className="uppercase text-[10px] lg:text-lg">Total Cost</p>
 				<p className="font-black text-[12px] lg:text-[18px]">
-					N{getTotal().toLocaleString(undefined, { maximumFractionDigits: 4 })}
+					₦{getTotal().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>
 			</div>
 		</div>
@@ -115,7 +115,7 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 	const { pageSetup, pageNumber } = props;
 	return (
 		<div className="lg:pt-14 pb-[30px] lg:pb-[0px] mx-auto">
-			<header className="h-6 md:h-12 uppercase bg-black flex items-center px-4 rounded-t-[7px]  text-sm md:text-lg  text-white">
+			<header className="h-6 md:h-12 uppercase bg-[#333333] lg:bg-black flex items-center px-4 rounded-t-[7px]  text-xs lg:text-lg  text-white">
 				page {pageNumber}
 			</header>
 			<PageSetupSummaryItem
@@ -159,6 +159,7 @@ export default function PageSetupPreviewModal(props: Props) {
 						</button>
 					</section>
 				</div>
+				<Footer />
 			</div>
 		</div>
 	);

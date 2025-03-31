@@ -13,6 +13,7 @@ import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 import { getOrderTotal, getQuickDeliveryCost } from "../../lib/utils";
 import { QuickDeliveryCost } from "../QuickDelivery";
+import Footer from "@/app/(home)/Footer";
 
 function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 	const getPrice = () => {
@@ -27,7 +28,7 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 
 	return (
 		<li
-			className={`flex text-sm sm:text-base items-center justify-between font-medium h-6 md:h-11 px-3 sm:px-6 ${
+			className={`flex text-sm sm:text-base items-center justify-between font-medium h-6 md:h-11 px-3 lg:px-6 ${
 				props.border && "border-y sm:border border-gray-200"
 			} ${props.bg && "bg-[#E3E3E3]"}`}>
 			<div className="flex items-center text-[10px] lg:text-base">
@@ -54,13 +55,15 @@ function PageSetupSummary() {
 		<div>
 			{pageSetup.map((page, pageNumber) => {
 				return (
-					<PageSetupSummaryItem
-						border
-						pageNumber={pageNumber + 1}
-						key={Math.random()}
-						designType={page.designType}
-						designPackage={newOrder.designPackage}
-					/>
+					<div className="lg:max-w-[630px] lg:px-1">
+						<PageSetupSummaryItem
+							border
+							pageNumber={pageNumber + 1}
+							key={Math.random()}
+							designType={page.designType}
+							designPackage={newOrder.designPackage}
+						/>
+					</div>
 				);
 			})}
 			<QuickDeliveryCost
@@ -68,8 +71,8 @@ function PageSetupSummary() {
 				quickDelivery={newOrder.quickDelivery}
 				quickDeliveryAmount={quickDeliveryCost}
 			/>
-			<div className="flex uppercase lg:capitalize items-center justify-between mb-2 lg:mt-8 text-[#333333] lg:text-white bg-[#E3E3E3] lg:bg-[#333333] text-[10px] font-normal lg:text-lg h-[24px] lg:h-[44px] px-[10px] lg:px-[20px] border-2 border-gray-200">
-				<p className="">Total Cost</p>
+			<div className="flex uppercase lg:capitalize items-center justify-between mb-2 text-black lg:text-white bg-[#E3E3E3] lg:bg-[#333333]  font-normal  h-[24px] lg:h-[44px] px-[10px] lg:px-6 border-2 border-gray-200">
+				<p className="uppercase text-[10px] lg:text-lg">Total Cost</p>
 				<p className="font-black text-[12px] lg:text-[18px]">₦{orderTotal}</p>
 			</div>
 		</div>
@@ -81,8 +84,8 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 	const { pageSetup, pageNumber } = props;
 	return (
 		<div className="lg:pt-14 pb-[30px] lg:pb-0 mx-auto lg:max-w-[600px]">
-			<header className="h-6 md:h-12 bg-black flex items-center px-4 rounded-t-[7px] text-sm md:text-lg capitalize text-white">
-				page {pageNumber}
+			<header className="h-6 md:h-12 bg-[#333333] flex items-center px-4 rounded-t-[7px] capitalize text-white">
+				<p className="text-xs uppercase lg:text-lg">page {pageNumber}</p>
 			</header>
 			<PageSetupSummaryItem
 				pageNumber={pageNumber}
@@ -104,7 +107,7 @@ export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 				<div className="pt-[13px] lg:pt-[5px] lg:mt-3  pr-[14px] lg:pr-0">
 					<BackHeader2 title="Page Setup View" action={props.closeModal} />
 				</div>
-				<section className="max-w-[630px] mx-auto px-[14px] lg:px-[0px] lg:pl-3">
+				<section className="max-w-[630px] mx-auto px-[14px] lg:px-0 lg:pl-3">
 					{pageSetup.map((page, pageIndex) => (
 						<PageSetupPreviewItem
 							key={""}
@@ -116,6 +119,7 @@ export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 						<PageSetupSummary />
 					</section>
 				</section>
+				<Footer />
 			</div>
 		</div>
 	);

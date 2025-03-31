@@ -55,7 +55,7 @@ export const WidthField = (props: WidthFieldProps) => {
 						readOnly={props.paperType !== "custom" && !editable}
 						type="number"
 						value={props.value}
-						className="w-full rounded-md outline-0 text-sm lg:font-bold font-normal lg:text-[18px]"
+						className="w-full rounded-md outline-0 text-xs lg:font-bold font-normal lg:text-[18px]"
 					/>
 					{props.paperType === "custom" && (
 						<button onClick={() => setEditable((prev) => !prev)}>
@@ -84,7 +84,7 @@ export const HeightField = (props: WidthFieldProps) => {
 						onChange={(e) => props.handleInput(parseFloat(e.target.value))}
 						readOnly={props.paperType !== "custom" || !editable}
 						value={props.value}
-						className="w-full outline-0 font-normal lg:font-bold text-sm lg:text-[18px]"
+						className="w-full outline-0 font-normal lg:font-bold text-xs lg:text-[18px]"
 					/>
 					{props.paperType === "custom" && (
 						<button onClick={() => setEditable((prev) => !prev)}>
@@ -137,7 +137,7 @@ export const PagesField = (props: PagesFieldProps) => (
 			<p className="font-normal lg:font-medium lg:w-full">Number of Pages</p>
 		</div>
 		<div className="flex-1 flex border pr-[14px] max-w-[123px] lg:max-w-[155px] lg:min-h-[51px] min-h-[36px] border-setapat-black rounded-md items-center font-normal lg:font-bold">
-			<p className="w-full pl-[14px] text-[14px] lg:text-[18px]">
+			<p className="w-full pl-[14px] text-[12px] lg:text-[18px]">
 				{props.pages}
 			</p>
 			<button

@@ -75,7 +75,7 @@ export default function PageSetupTerms(props: Props) {
 	}
 	return (
 		<div className="">
-			<header className="lg:h-[51px] h-[24px] mt-8 lg:bg-black bg-setapat-black rounded-t-[7px] flex items-center lg:px-[12.74px] px-[15px]">
+			<header className="lg:h-[51px] h-[24px] mt-8 bg-setapat-black rounded-t-[7px] flex items-center lg:px-[12.74px] px-[15px]">
 				<p className="text-white font-[400] text-[12px] lg:text-lg">
 					EXTRA PAGE TERMS
 				</p>

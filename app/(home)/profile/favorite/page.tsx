@@ -9,6 +9,7 @@ export default function Page() {
 		<section className="">
 			<BackHeader2 title="Favorite" />
 			<div className="lg:px-4 px-[12px]">
+				{/* <FavoriteSearch /> */}
 				<Favorites />
 			</div>
 			{/* <div className="border-b border-[#A8A8A8] pt-[170px]"></div> */}

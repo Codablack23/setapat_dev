@@ -18,7 +18,7 @@ export default function AuthSocketProvider(props: Props) {
     useEffect(() => {
         if (user) {
             SocketProvider.connectUser(user.email, user.userId)
-            SocketProvider.eventListener("connected user", (data) => console.log(data))
+            SocketProvider.eventListener("connected user", (data) => {})
             const unsubscribeFromNotification = SocketProvider.eventListener("notify-user", notifyUsers)
             const unsubscribeFromMessageNotification = SocketProvider.eventListener("message", listenforMessage)
 

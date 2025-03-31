@@ -8,12 +8,14 @@ interface OrderDetailContext{
     order:OrderDetailData | null,
     loading:boolean,
     completeOrder:()=>void,
+    refetch:()=>void,
 }
 
 export const OrderDetailContext = createContext<OrderDetailContext>({
     order:null,
     loading:true,
-    completeOrder:()=>{}
+    completeOrder:()=>{},
+    refetch:()=>{}
 })
 
 export default function OrderDetailContextProvider(props:{children:ReactNode}){

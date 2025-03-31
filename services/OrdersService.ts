@@ -11,6 +11,7 @@ interface RateFormData{
 }
 interface APIResponse {
   status: "failed" | "success",
+  blob?:Blob,
   data?: {
     [key: string]: any
   },
@@ -65,6 +66,34 @@ class OrdersService {
     try {
       const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/`, data, axiosHeaderConfig)
       return res.data
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return err.response?.data as APIResponse
+      }
+      return this.defaultResponse
+    }
+  }
+  async generateReceipt(order_id:string) {
+    try {
+      const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/${order_id}/`,{}, axiosHeaderConfig)
+      return res.data as APIResponse
+    } catch (err) {
+      if (err instanceof AxiosError) {
+        return err.response?.data as APIResponse
+      }
+      return this.defaultResponse as APIResponse
+    }
+  } 
+  async downloadReceipt(order_id:string,receiptType : "image" | "pdf" ="image") {
+    try {
+      const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/${order_id}/downloads`,{receiptType}, {
+        ...axiosHeaderConfig,
+        responseType:"blob"
+      })
+      return {
+        blob: res.data as Blob,
+        status:"success"
+      } as APIResponse
     } catch (err) {
       if (err instanceof AxiosError) {
         return err.response?.data as APIResponse

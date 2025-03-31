@@ -106,6 +106,7 @@ export default function Footer() {
 									</Link>
 
 									<Link
+										target="_blank"
 										href={"https://www.instagram.com/setapatofficial/"}
 										className="hover:text-primary">
 										<i className="hover:text-primary text-white">
@@ -113,6 +114,7 @@ export default function Footer() {
 										</i>
 									</Link>
 									<Link
+										target="_blank"
 										href={
 											"https://x.com/setapatofficial?t=oLCG5vCNcdO78rFR8Wb47Q&s=35"
 										}>
@@ -120,7 +122,9 @@ export default function Footer() {
 											<i className="text-xl cursor-pointer bi bi-twitter"></i>
 										</p>
 									</Link>
-									<Link href={"https://www.linkedin.com/company/setapat/"}>
+									<Link
+									target="_blank"
+									href={"https://www.linkedin.com/company/setapat/"}>
 										<i className="hover:text-primary text-white">
 											<LinkedinIcon />
 										</i>
@@ -139,17 +143,22 @@ export default function Footer() {
 									<FacebookIcon />
 								</p>
 							</Link>
-							<Link href={"https://www.linkedin.com/company/setapat/"}>
+							<Link
+							target="_blank"
+							href={"https://www.linkedin.com/company/setapat/"}>
 								<p className="mr-4">
 									<LinkedinIcon />
 								</p>
 							</Link>
-							<Link href={"https://www.instagram.com/setapatofficial/"}>
+							<Link
+							target="_blank"
+							href={"https://www.instagram.com/setapatofficial/"}>
 								<p className="mr-4">
 									<InstagramIcon />
 								</p>
 							</Link>
 							<Link
+								target="_blank"
 								href={
 									"https://x.com/setapatofficial?t=oLCG5vCNcdO78rFR8Wb47Q&s=35"
 								}>

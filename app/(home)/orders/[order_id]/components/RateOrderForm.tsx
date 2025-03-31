@@ -61,7 +61,7 @@ function Stars(props: StarsForm) {
 export default function RateOrderForm() {
 	const [notificationAPI, contextHolder] = notification.useNotification();
 	const router = useRouter();
-	const { order } = useContext(OrderDetailContext);
+	const { order,refetch } = useContext(OrderDetailContext);
 
 	const [loading, setLoading] = useState(false);
 
@@ -96,7 +96,7 @@ export default function RateOrderForm() {
 					});
 					return;
 				}
-				router.push(`/orders/completed/${order.order_id}`);
+				refetch()
 			} finally {
 				setLoading(false);
 			}

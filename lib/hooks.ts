@@ -94,6 +94,7 @@ export function useOrderDetail(){
       loading,
       order,
       completeOrder,
+      refetch:getOrders
     }
 }
 

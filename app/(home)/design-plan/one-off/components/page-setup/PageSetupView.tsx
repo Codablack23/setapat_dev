@@ -14,6 +14,7 @@ import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard
 import { getOrderTotal, getQuickDeliveryCost } from "../../lib/utils";
 import { QuickDeliveryCost } from "../QuickDelivery";
 import Footer from "@/app/(home)/Footer";
+import { v4 } from "uuid";
 
 function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 	const getPrice = () => {
@@ -55,7 +56,7 @@ function PageSetupSummary() {
 		<div>
 			{pageSetup.map((page, pageNumber) => {
 				return (
-					<div className="lg:max-w-[630px] lg:px-1">
+					<div className="lg:max-w-[630px] lg:px-1" key={v4()}>
 						<PageSetupSummaryItem
 							border
 							pageNumber={pageNumber + 1}

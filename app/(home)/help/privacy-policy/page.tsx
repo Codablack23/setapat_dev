@@ -22,7 +22,7 @@ export default function Page() {
 							that we receive from our customers or users of our website or
 							services. By using our website or services, you acknowledge that
 							you have read, understood, and agreed to the terms of this Privacy
-							Policy.{" "}
+							Policy.
 						</p>
 					</div>
 					<div className="my-3">
@@ -59,7 +59,7 @@ export default function Page() {
 							marketing communications about our services, promotions, and
 							events. You may opt-out of receiving marketing communications at
 							any time by following the instructions provided in the
-							communication.{" "}
+							communication.
 						</p>
 					</div>
 					<div className="my-3">
@@ -75,7 +75,7 @@ export default function Page() {
 							do so by law or in response to a court order or subpoena, or if we
 							believe that such disclosure is necessary to protect our rights or
 							the rights of others, to investigate fraud or other illegal
-							activities, or to prevent harm.{" "}
+							activities, or to prevent harm.
 						</p>
 					</div>
 					<div className="my-3">
@@ -88,7 +88,7 @@ export default function Page() {
 							no method of transmission over the internet or electronic storage
 							is completely secure, and we cannot guarantee absolute security of
 							your data. If you have any concerns about the security of your
-							data, please contact us at setapatsystems@gmail.com{" "}
+							data, please contact us at setapatsystems@gmail.com
 						</p>
 					</div>
 					<div className="my-3">

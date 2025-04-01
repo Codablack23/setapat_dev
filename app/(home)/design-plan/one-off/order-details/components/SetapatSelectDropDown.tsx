@@ -83,7 +83,7 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 				}>
 				{options.map((option) => (
 					<li
-						className="py-3 cursor-pointer text-sm lg:text-[18px] font-bold border-b border-b-[#BDBDBD]"
+						className="py-2 lg:py-3cursor-pointer text-sm lg:text-[18px] font-bold border-b border-b-[#BDBDBD]"
 						onClick={handleSelect(option)}
 						key={option.value}>
 						{option.render ? option.render(option) : option.label}

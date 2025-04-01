@@ -48,16 +48,16 @@ export default function ConfidentialButton(props: Props) {
 						{/* ===>====>====> POP-UP CLOSE BUTTON ICON ====>====>===> */}
 						<button
 							onClick={props.togglePrompt}
-							className="ml-auto h-6 w-6 sm:h-8 sm:w-8 bg-black text-white rounded-full my-2 flex items-center justify-center">
+							className="ml-auto h-6 w-6 sm:h-8 sm:w-8 bg-setapat-black text-white rounded-full my-2 flex items-center justify-center">
 							<i className="bi bi-x"></i>
 						</button>
 
 						{/* ====>====>===> POP-UP ITEMS ===>====>====> */}
-						<div className="lg:bg-black bg-[#333333] text-[20px] font-[400] md:h-[166px] lg:w-[539px] lg:h-[180px] p-2 text-white rounded-md px-[32px] lg:pt-[31px] md:pt-[18px]">
+						<div className="bg-[#333333] text-[20px] font-[400] h-[166px] lg:w-[539px] lg:h-[180px] p-2 text-white rounded-md px-[32px] lg:pt-[31px] md:pt-[18px]">
 							<p className="my-2 py-2 w-10/12 border-b border-gray-100 text-[14px] lg:text-[20px] sm:text-base">
 								Mark as Confidential
 							</p>
-							<p className="text-[14px] lg:text-[20px]">
+							<p className="text-[14px] lg:text-[20px] leading-[18px] lg:leading-[26px]">
 								Confidential Orders are classified design files that users
 								restrict us permission to share on our site
 							</p>

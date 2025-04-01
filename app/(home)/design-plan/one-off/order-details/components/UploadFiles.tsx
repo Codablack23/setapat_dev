@@ -304,7 +304,7 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 			</div>
 			<div
 				onClick={props.closeModal}
-				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
+				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
 		</div>
 	);
 }

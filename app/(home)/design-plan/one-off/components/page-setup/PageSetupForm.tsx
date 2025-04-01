@@ -125,7 +125,7 @@ export default function PageSetupForm(props: Props) {
 			<div className="pb-4 lg:py-[30px] lg:ml-2">
 				<SetapatDropDown
 					value={paperType}
-					containerClass="text-xs lg:text-xl"
+					containerClass="text-sm lg:text-xl"
 					onSelect={updatePaperType}
 					options={[
 						...data?._paperSizesOptions,
@@ -153,7 +153,7 @@ export default function PageSetupForm(props: Props) {
 					<div className="flex-1 font-normal lg:font-bold">
 						<SetapatDropDown
 							value={unit}
-							containerClass="text-[14px] lg:text-[18px]"
+							containerClass="text-[12px] lg:text-[18px]"
 							onSelect={(value, option) => {
 								if (option?.disabled) return false;
 								updateUnit(value);

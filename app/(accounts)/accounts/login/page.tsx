@@ -43,7 +43,7 @@ export default function LoginPage() {
 								required
 								onChange={handleEmailInput}
 								type="email"
-								className="w-full focus:bg-transparent px-4 h-12 rounded-md focus:outline-none text-[#707070] border text-xl font-light border-gray-200"
+								className="w-full focus:bg-transparent px-4 h-12 rounded-md focus:outline-none text-[#707070] border text-base lg:text-xl font-light border-gray-200"
 								placeholder="Enter email"
 							/>
 						</div>
@@ -63,7 +63,7 @@ export default function LoginPage() {
 									value={password}
 									onChange={handlePasswordInput}
 									type={!passwordShown ? "password" : "text"}
-									className="outline-none text-[#707070] focus:bg-transparent w-10/12 text-xl font-light"
+									className="outline-none text-[#707070] focus:bg-transparent w-10/12 text-base lg:text-xl font-light"
 									placeholder="Password"
 								/>
 								<button

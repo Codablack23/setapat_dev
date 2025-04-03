@@ -42,9 +42,9 @@ export function PageSetupDetailCard({
 			</div>
 			<div className="px-[5px] h-4 sm:h-8 flex items-center">
 				{orientation === "portrait" ? (
-					<div className="flex items-center h-[16px] w-[11px] sm:h-[30px] sm:w-[22px] bg-[#A8A8A8]"></div>
+					<div className="flex items-center h-[16px] w-[11px] lg:h-[30px] lg:w-[22px] bg-[#A8A8A8]"></div>
 				) : (
-					<div className="flex items-center h-[11px] w-[16px] sm:h-[30px] sm:w-[40px] bg-[#A8A8A8]"></div>
+					<div className="flex items-center h-[11px] w-[16px] lg:h-[22px] sm:w-[40px] bg-[#A8A8A8]"></div>
 				)}
 			</div>
 			<div className="flex items-center h-4 sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] sm:text-base">

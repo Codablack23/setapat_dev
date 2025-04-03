@@ -69,8 +69,8 @@ export default function MessageBar(){
     return (
         <>
             {open && <AttachmentModal closeModal={closeModal} />}
-            <form onSubmit={handleSendMessage} className="h-[70px] w-full left-0">
-                <div className="flex items-center bg-[#F0F0F0] gap-3 p-4 rounded-sm">
+            <form onSubmit={handleSendMessage} className="lg:h-[70px] w-full left-0">
+                <div className="flex items-center bg-[#F0F0F0] gap-3 h-[48px] px-[14px] lg:h-[79px] rounded-sm">
                     {!hookData.isRecording
                         ?(
                             <div className="flex-[2]">
@@ -78,7 +78,7 @@ export default function MessageBar(){
                                         value={message}
                                         onChange={(e)=>setMessage(e.target.value)}
                                         type="text"
-                                        className="text-xs bg-transparent w-full outline-0 placeholder:text-[#A8A8A8] sm:text-base"
+                                        className="text-sm bg-transparent w-full outline-0 placeholder:text-[#A8A8A8] sm:text-base"
                                         placeholder="Type your message here"
                                     />
                             </div>

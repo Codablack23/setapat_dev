@@ -126,11 +126,11 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 									<button
 										type="button"
 										onClick={changeOrientation("landscape")}
-										className="lg:h-[51px] h-[36px] lg:w-[51px] w-[36px] flex items-center justify-center border rounded-lg border-gray-400">
+										className="p-1 flex items-center h-9 w-9 sm:h-[51px] sm:w-[51px] justify-center rounded-md border border-[#A8A8A8]">
 										<span
-											className={`inline-block ${
+											className={`inline-block h-4 w-6 sm:h-6 sm:w-[33px] ${
 												orientation === "landscape" ? "bg-dark" : "bg-gray-300"
-											}  w-6 h-4`}></span>
+											} `}></span>
 									</button>
 								</div>
 								<p className="text-xs sm:text-lg sm:font-medium">Orientation</p>

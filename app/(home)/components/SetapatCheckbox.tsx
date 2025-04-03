@@ -13,7 +13,7 @@ export default function SetapatCheckBox(props: SetapatCheckBoxProps) {
     const {checked, onClick} = props
     return (
       <>
-      <button disabled={props.disabled} type="button" onClick={onClick} className={`h-[24px] w-[24px]  flex items-center justify-center lg:hidden`}>
+      <button disabled={props.disabled} type="button" onClick={onClick} className={`h-[24px] w-[24px] flex items-center justify-center lg:hidden`}>
           {checked
           ?<CheckedIconFilled height={"16px"} width={"16px"}/>
           :<UnCheckedIcon height={"16px"} width={"16px"}/>

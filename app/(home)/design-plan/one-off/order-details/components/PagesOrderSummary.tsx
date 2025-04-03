@@ -54,10 +54,10 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 			}`}>
 			<div className="flex items-center">
 				<p className=" font-normal lg:font-medium text-xs lg:text-[18px]">
-					{props.pageNumber}. {props.designType}{" "}
+					{props.pageNumber}. {props.designType}
 					{props.pages && <span>({props.pages})</span>}
 				</p>
-				<p className=" font-light lg:font-normal text-[10px] lg:text-base ml-1 capitalize">
+				<p className=" font-light text-[10px] lg:text-base ml-1 capitalize">
 					- {props.designPackage}
 				</p>
 			</div>

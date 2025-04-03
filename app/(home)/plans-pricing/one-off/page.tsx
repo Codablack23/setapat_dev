@@ -32,7 +32,7 @@ export default function Page() {
 					<p className="mt-2 sm:mt-4 md:text-base text-sm">
 						Brochure, Programme, Jotter,{" "}
 					</p>
-					<RateCard basic={"₦7,500"} standard={"₦15,000"} premium={"₦30,000"} />
+					<RateCard basic={"₦3,500"} standard={"₦7,000"} premium={"₦14,000"} />
 					<Hr />
 				</div>
 				<div>

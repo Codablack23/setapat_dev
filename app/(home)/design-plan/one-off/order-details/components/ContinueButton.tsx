@@ -44,7 +44,8 @@ export default function ContinueButton(props: Props) {
 				{!isValid ? null : (
 					<span className="font-black pl-1 text-black">
 						{" "}
-						₦{total.toLocaleString(undefined, {
+						₦
+						{total.toLocaleString(undefined, {
 							maximumFractionDigits: 4,
 						})}{" "}
 					</span>
@@ -144,7 +145,7 @@ export function PaymentContinueBtn() {
 				onClick={handleSubmit}
 				disabled={loading}
 				className={
-					" my-4 flex items-center justify-center w-full bg-[#FFCC00] disabled:cursor-not-allowed lg:text-xl h-[48px] lg:h-[51px] rounded-md"
+					" my-4 flex items-center justify-center w-full bg-[#FFCC00] disabled:cursor-not-allowed text-[16px] lg:text-xl h-[48px] lg:h-[51px] rounded-md"
 				}>
 				{loading ? (
 					<Spinner />
@@ -152,7 +153,7 @@ export function PaymentContinueBtn() {
 					<span className="">
 						<span>Pay</span>
 						<span className="font-black pl-2">
-							₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}{" "}
+							₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 						</span>
 					</span>
 				)}

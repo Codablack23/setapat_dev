@@ -23,13 +23,15 @@ export function OrderHistoryDetailedCard() {
 
 			<div className="flex items-center lg:pr-[10px]">
 				<div className="flex items-end text-right cursor-pointer capitalize text-[9px] sm:text-base">
-					<ArrowLeftIcon />
+					<ArrowLeftIcon className="hidden lg:block" width={20} height={20} />
+					<ArrowLeftIcon className="lg:hidden" />
 				</div>
 				<div className="w-[68px] lg:w-[140px] text-center">
-					<p className="text-[10px] lg:text-[18px]">Page 1</p>
+					<p className="text-[10px] lg:text-[18px] text-[#707070]">Page 1</p>
 				</div>
 				<div className="flex items-center cursor-pointer capitalize text-[9px] sm:text-base">
-					<ArrowRightIcon />
+					<ArrowRightIcon className="hidden lg:block" width={20} height={20} />
+					<ArrowRightIcon className="lg:hidden" />
 				</div>
 			</div>
 		</section>

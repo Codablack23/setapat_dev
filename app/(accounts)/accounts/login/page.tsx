@@ -83,7 +83,7 @@ export default function LoginPage() {
 									checked={checked}
 									onClick={() => setChecked((prev) => !prev)}
 								/>
-								<p className="text-[#737171] sm:text-[#333333] font-semibold">
+								<p className="text-[#737171] sm:text-[#333333] font-normal">
 									Remember Me
 								</p>
 							</div>

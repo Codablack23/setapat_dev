@@ -16,7 +16,7 @@ interface Props {
 }
 
 export default function CompleteOrderButton(props: Props) {
-	const [isComplete,setIsComplete] = useState(false);
+	const [isComplete, setIsComplete] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [notificationAPI, contextHolder] = notification.useNotification();
 
@@ -81,7 +81,7 @@ export default function CompleteOrderButton(props: Props) {
 				/>
 			)}
 			<div
-				className={`${getCompleteOrderButtonClass()} px-4 mt-[7px] sm:mt-4 flex gap-[7px] lg:gap-[20px] items-center h-6 md:h-11 capitalize md:font-semibold`}>
+				className={`${getCompleteOrderButtonClass()} px-4 lg:px-0 lg:pl-4 mt-[10px] lg:mt-4 flex gap-[7px] lg:gap-[20px] items-center h-6 lg:h-11 capitalize lg:font-semibold`}>
 				<SetapatCheckBox
 					fillColor="#333333"
 					checkColor="#333333"
@@ -89,9 +89,13 @@ export default function CompleteOrderButton(props: Props) {
 					onClick={handleMarkAsCompleted}
 				/>
 				{isComplete ? (
-					<p className="text-[12px] lg:text-base">Marked as Completed</p>
+					<p className="text-[12px] lg:text-base font-normal">
+						Marked as Completed
+					</p>
 				) : (
-					<p className="text-[12px] lg:text-base">Mark as Completed</p>
+					<p className="text-[12px] lg:text-base font-normal">
+						Mark as Completed
+					</p>
 				)}
 				<button className="ml-auto" onClick={props.togglePrompt}>
 					<ThreeDotsHorizontalIcon

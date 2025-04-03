@@ -1,16 +1,18 @@
 /** @format */
 
 interface IconProps {
+	className?: string;
 	height?: string | number;
 	width?: string | number;
 	iconColor?: string;
 }
 
 export default function ArrowRightIcon(props: IconProps) {
-	const { height, width, iconColor } = props;
+	const { height, width, iconColor, className } = props;
 	// width={width || "18"} height={height || "12"}
 	return (
 		<svg
+			className={className}
 			width={width || "16"}
 			height={height || "16"}
 			viewBox="0 0 16 16"

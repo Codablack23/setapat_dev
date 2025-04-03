@@ -69,7 +69,7 @@ export default function OrderDetails() {
 					designAssets={designAssets}
 				/>
 			<div className="mt-[7px] sm:mt-4 sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
-				<p className="uppercase sm:font-bold text-[10px] lg:text-lg text-[#333333]">
+				<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
 					total Cost
 				</p>
 				<p className="uppercase text-xs sm:text-lg font-bold">

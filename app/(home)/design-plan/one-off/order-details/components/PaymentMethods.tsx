@@ -5,10 +5,13 @@ import { Image, Space, Input } from "antd";
 export default function PaymentMethods() {
 	return (
 		<>
-			<div className="mb-4 max-w-[242px] sm:max-w-[100%] mx-auto">
-				<p className="my-2 text-xs sm:text-base">Use A Voucher</p>
+			<div className="mb-4 max-w-full px-[14px] lg:max-w-[100%] mx-auto">
+				<p className="my-2 text-xs lg:text-base">Use A Voucher</p>
 				<Space.Compact style={{ width: "100%" }}>
-					<Input placeholder="Enter Voucher Code" />
+					<Input
+						placeholder="Enter Voucher Code"
+						className="text-[10px] lg:text-lg"
+					/>
 					<button className="bg-gray-300 text-white text-sm sm:text-base px-8 rounded-r-md py-1">
 						Apply
 					</button>

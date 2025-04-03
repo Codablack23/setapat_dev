@@ -9,7 +9,7 @@ export default function Page() {
   return (
     <section className="px-4">
         <Header title="PLANS & PRICING"/>
-        <section className="max-w-[724px] mx-auto min-h-screen">
+        <section className="max-w-[600px] mx-auto min-h-screen">
           {plans.map((plan)=>(
             <div key={plan.title}>
               <Link href={plan.url}>

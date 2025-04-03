@@ -61,7 +61,7 @@ function Stars(props: StarsForm) {
 export default function RateOrderForm() {
 	const [notificationAPI, contextHolder] = notification.useNotification();
 	const router = useRouter();
-	const { order,refetch } = useContext(OrderDetailContext);
+	const { order, refetch } = useContext(OrderDetailContext);
 
 	const [loading, setLoading] = useState(false);
 
@@ -96,7 +96,7 @@ export default function RateOrderForm() {
 					});
 					return;
 				}
-				refetch()
+				refetch();
 			} finally {
 				setLoading(false);
 			}
@@ -122,7 +122,7 @@ export default function RateOrderForm() {
 					</div>
 				</div>
 			)}
-			<form className="mt-[60px]" onSubmit={handleSubmit}>
+			<form className="" onSubmit={handleSubmit}>
 				<p className="text-xs lg:text-lg font-bold">
 					Please review our design service
 				</p>
@@ -137,7 +137,7 @@ export default function RateOrderForm() {
 				/>
 				<button
 					type="submit"
-					className="h-[51px] w-full rounded-lg text-white bg-setapat-black text-lg">
+					className="lg:h-[51px] h-[44px] w-full rounded-lg text-white bg-setapat-black text-[16px] lg:text-[20px]">
 					<span>Submit</span>
 				</button>
 			</form>

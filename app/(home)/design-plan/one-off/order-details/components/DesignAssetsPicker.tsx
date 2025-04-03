@@ -115,8 +115,8 @@ export default function DesignAssetPicker(props: Props) {
 					handleClick={handleOpenUploadImage}
 					icon={
 						<>
-							<UploadIcon className="hidden md:inline-block" />
-							<UploadIcon className="md:hidden" width={16} height={16} />
+							<UploadIcon className="hidden lg:inline-block" />
+							<UploadIcon className="lg:hidden" width={16} height={16} />
 						</>
 					}
 					designUploads={designUploads.length}
@@ -126,8 +126,8 @@ export default function DesignAssetPicker(props: Props) {
 					handleClick={handleOpenPreference}
 					icon={
 						<>
-							<UploadIcon className="hidden md:inline-block" />
-							<UploadIcon className="md:hidden" width={16} height={16} />
+							<UploadIcon className="hidden lg:inline-block" />
+							<UploadIcon className="lg:hidden" width={16} height={16} />
 						</>
 					}
 					designUploads={designPreference.length}

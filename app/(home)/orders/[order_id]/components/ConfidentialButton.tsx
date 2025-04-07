@@ -10,15 +10,20 @@ interface Props {
 export default function ConfidentialButton(props: Props) {
 	if (props.confidential) {
 		return (
-			<div className="bg-[#FC0101] px-4  my-[7px] flex gap-4 items-center h-6 sm:h-12 text-white capitalize sm:font-semibold">
-				<button className=" h-[18px] w-[18px] sm:h-6 flex items-center justify-center sm:w-6 rounded sm:rounded-[5px] border-2 bg-white border-white">
-					<CheckIconFilled fillColor="#FC0101" />
+			<div className="bg-[#FC0101] px-4  my-[7px] flex gap-3 items-center h-6 sm:h-12 text-white capitalize sm:font-semibold">
+				<button className="flex items-center justify-center rounded">
+					<CheckIconFilled className="hidden lg:block" />
+					<CheckIconFilled className="lg:hidden" width={24} height={24} />
 				</button>
 				<p className="text-xs leading-6 sm:text-base">Marked as Confidential</p>
 				<button className="ml-auto">
-					<ThreeDotsHorizontalIcon width={"20"} className="lg:hidden" fillColor="#ffffff" />
 					<ThreeDotsHorizontalIcon
-                        width={"26"}
+						width={"20"}
+						className="lg:hidden"
+						fillColor="#ffffff"
+					/>
+					<ThreeDotsHorizontalIcon
+						width={"26"}
 						className="lg:block hidden"
 						fillColor="#ffffff"
 					/>

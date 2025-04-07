@@ -14,7 +14,7 @@ export function OrderHistoryDetailedCard() {
 			className={`px-2 h-6 sm:h-11 text-gray-400 bg-[#F0F0F0] flex items-center justify-between gap-[1px]`}>
 			<div className="flex gap-[1px]">
 				<div className="h-4 flex w-[70px] lg:w-[127px] items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] lg:text-base">
-					<p className="font-normal">JPEG</p>
+					<p className="font-normal text-black">JPEG</p>
 				</div>
 				<div className="h-4 flex w-[68px] lg:w-[110px] items-center sm:h-8 pl-[7px] sm:pl-[14px] bg-white text-[9px] sm:text-base">
 					<p></p>
@@ -27,7 +27,7 @@ export function OrderHistoryDetailedCard() {
 					<ArrowLeftIcon className="lg:hidden" />
 				</div>
 				<div className="w-[68px] lg:w-[140px] text-center">
-					<p className="text-[10px] lg:text-[18px] text-[#707070]">Page 1</p>
+					<p className="text-[10px] lg:text-[18px] text-[#0000]">Page 1</p>
 				</div>
 				<div className="flex items-center cursor-pointer capitalize text-[9px] sm:text-base">
 					<ArrowRightIcon className="hidden lg:block" width={20} height={20} />

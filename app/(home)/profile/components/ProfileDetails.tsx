@@ -20,19 +20,44 @@ import EditIcon from "@/app/icons/edit";
 import ItemLink from "../../components/shared/ItemLink";
 
 const AccountLinks = [
-	{ id: 1, href: "/orders", title: "Order Summary", Icon: CartIcon },
-	{ id: 2, href: "/profile/favorite", title: "Favourite", Icon: FavIcon },
+	{
+		id: 1,
+		href: "/orders",
+		title: "Order Summary",
+		Icon: CartIcon,
+		badge: true,
+	},
+	{
+		id: 2,
+		href: "/profile/favorite",
+		title: "Favourite",
+		Icon: FavIcon,
+		badge: false,
+	},
 	{
 		id: 3,
 		href: "/profile/notifications",
 		title: "Notifications",
 		Icon: BellIcon,
+		badge: true,
 	},
 ];
 
 const SettingsLinks = [
-	{ id: 1, href: "/profile/edit", title: "Change Password", Icon: LockIcon },
-	{ id: 2, href: "/profile/payment-method", title: "Payment", Icon: CardIcon },
+	{
+		id: 1,
+		href: "/profile/edit",
+		title: "Change Password",
+		Icon: LockIcon,
+		badge: false,
+	},
+	{
+		id: 2,
+		href: "/profile/payment-method",
+		title: "Payment",
+		Icon: CardIcon,
+		badge: false,
+	},
 ];
 
 export default function ProfileDetails() {
@@ -84,7 +109,7 @@ export default function ProfileDetails() {
 					{/* ===>>===>>=== MY ACCOUNT */}
 					<div className="pt-[16px] lg:pt-[20px]">
 						<LinedTitle title="My Account" />
-						<ul className="">
+						<ul className="relative">
 							{AccountLinks.map((link) => (
 								<Link key={link.id} href={link.href}>
 									<ItemLink {...link} />

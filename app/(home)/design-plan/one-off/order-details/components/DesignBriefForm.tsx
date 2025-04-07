@@ -83,6 +83,7 @@ export default function DesignBriefForm(props: Props) {
 			<div className="text-gray-400 sm:mb-2">
 				<p className="text-base sm:text-3xl">Design Brief</p>
 			</div>
+
 			{!readOnly && (
 				<div className="text-sm leading-5 sm:text-lg my-1 sm:my-4 font-[400]">
 					<p>
@@ -92,10 +93,15 @@ export default function DesignBriefForm(props: Props) {
 				</div>
 			)}
 			<div className="bg-[#F0F0F0] rounded-t-md px-4">
+				<div className="max-h-[300px] overflow-y-auto lg:hidden">
+					{briefAttachment.map((attachment, id) => {
+						return <BriefAttachmentItem id={id} item={attachment} key={v4()} />;
+					})}
+				</div>
 				{designBrief && (
 					<p className="pt-4 text-xs md:text-lg">{designBrief}</p>
 				)}
-				<div className="max-h-[300px] overflow-y-auto">
+				<div className="max-h-[300px] overflow-y-auto hidden lg:block">
 					{briefAttachment.map((attachment, id) => {
 						return <BriefAttachmentItem id={id} item={attachment} key={v4()} />;
 					})}

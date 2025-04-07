@@ -16,20 +16,29 @@ function AuthUserNav(props: AuthUserNavProps) {
 	if (props.isLoggedIn) {
 		return (
 			<div className="hidden lg:flex items-center flex-1 gap-[13px] justify-end">
-				<div className="flex items-center">
-					<Link href={"/cart/"}>
+				<div className="relative">
+					<Link href={"/cart/"} className="">
 						<Cart height={36} width={36} />
 					</Link>
+					<div className="absolute -top-1 -right-2 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
+						<p className="text-[16px] font-black text-white">1</p>
+					</div>
 				</div>
-				<div className="flex items-center">
+				<div className="relative">
 					<Link href={"/help/"}>
 						<QuestionMarkIcon width={40} height={40} />
 					</Link>
+					<div className="absolute -top-1 -right-1 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
+						<p className="text-[16px] font-black text-white">1</p>
+					</div>
 				</div>
-				<div className="flex items-center">
+				<div className="relative">
 					<Link href={"/profile/"}>
 						<AvatarIcon width={36} height={36} />
 					</Link>
+					<div className="absolute -top-1 -right-2 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
+						<p className="text-[16px] font-black text-white">1</p>
+					</div>
 				</div>
 			</div>
 		);
@@ -74,57 +83,57 @@ export default function Navbar() {
 			<SideBar open={open} closeModal={closeSidebar} />
 			<nav className="shadow sticky top-0 bg-white h-[73px] flex items-center lg:h-[100px] z-[1000]">
 				<div className="flex-1">
-				<div className="flex shadow-none items-center justify-center lg:justify-between px-[17px] lg:px-[17px] main-container">
-					{/*  */}
-					<div
-						className={`flex flex-1 items-center ${
-							user ? "justify-center" : null
-						} md:justify-start`}>
-						<button
-							onClick={openSidebar}
-							className="lg:inline-flex items-center hidden mr-4">
-							<Image
-								src="/icons/menu.svg"
-								alt="menu"
-								width={24}
-								height={24}
-								preview={false}
-							/>
-						</button>
+					<div className="flex shadow-none items-center justify-center lg:justify-between px-[17px] lg:px-[17px] main-container">
 						{/*  */}
-						<Link href={"/"}>
-							<div className="max-w-[500px]">
+						<div
+							className={`flex flex-1 items-center ${
+								user ? "justify-center" : null
+							} md:justify-start`}>
+							<button
+								onClick={openSidebar}
+								className="lg:inline-flex items-center hidden mr-4">
 								<Image
-									src="/icons/logo.svg"
+									src="/icons/menu.svg"
 									alt="menu"
-									width={"120px"}
-									height={"100%"}
-									className="mt-2"
+									width={24}
+									height={24}
 									preview={false}
 								/>
-							</div>
-						</Link>
-					</div>
-					<div className="max-w-[600px] w-full hidden lg:flex lg:flex-col items-center justify-center">
-						<SearchByDesignType togglePopUp={togglePopUp} />
-					</div>
-					<AuthUserNav isLoggedIn={getAuthStatus()} />
-				</div>
-
-				<div className="main-container hidden">
-					<div className="flex items-center w-full mx-auto">
-						<div className="flex 100 bg-gray-200 p-2 w-full rounded-md  items-center">
-							<input
-								type="text"
-								placeholder="Search for Design Type"
-								className="bg-gray-200"
-							/>
-							<button className="ml-auto">
-								<i className="bi bi-search"></i>
 							</button>
+							{/*  */}
+							<Link href={"/"}>
+								<div className="max-w-[500px]">
+									<Image
+										src="/icons/logo.svg"
+										alt="menu"
+										width={"120px"}
+										height={"100%"}
+										className="mt-2"
+										preview={false}
+									/>
+								</div>
+							</Link>
+						</div>
+						<div className="max-w-[600px] w-full hidden lg:flex lg:flex-col items-center justify-center">
+							<SearchByDesignType togglePopUp={togglePopUp} />
+						</div>
+						<AuthUserNav isLoggedIn={getAuthStatus()} />
+					</div>
+
+					<div className="main-container hidden">
+						<div className="flex items-center w-full mx-auto">
+							<div className="flex 100 bg-gray-200 p-2 w-full rounded-md  items-center">
+								<input
+									type="text"
+									placeholder="Search for Design Type"
+									className="bg-gray-200"
+								/>
+								<button className="ml-auto">
+									<i className="bi bi-search"></i>
+								</button>
+							</div>
 						</div>
 					</div>
-				</div>
 				</div>
 			</nav>
 			{shown ? <SearchDesignTypeModal togglePopUp={togglePopUp} /> : null}

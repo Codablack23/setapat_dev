@@ -82,7 +82,7 @@ export default function UploadContainer(props: UploadsContainerProps) {
 		}
 	};
 	return (
-		<div className="lg:mt-8 relative">
+		<div className="relative">
 			<UploadModal
 				open={open}
 				designAssets={designAssets}

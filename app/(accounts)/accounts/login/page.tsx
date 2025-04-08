@@ -83,7 +83,7 @@ export default function LoginPage() {
 									checked={checked}
 									onClick={() => setChecked((prev) => !prev)}
 								/>
-								<p className="text-[#737171] sm:text-[#333333] font-normal">
+								<p className="text-[#737171] sm:text-[#333333] font-normal lg:font-medium">
 									Remember Me
 								</p>
 							</div>
@@ -95,7 +95,7 @@ export default function LoginPage() {
 								<Spinner />
 							</button>
 						) : (
-							<button className="w-full rounded-md p-2 bg-[#333333] text-white">
+							<button className="w-full rounded-md lg:text-[18px] text-[16px] lg:h-[51px] h-[44px] bg-[#333333] text-white">
 								Login
 							</button>
 						)}

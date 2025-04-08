@@ -11,9 +11,6 @@ import PageDesignExtraSelector from "./PageDesignExtraSelector";
 interface Data {
 	[key: string]: any;
 }
-interface Props {
-	handleSelect: (extra: Data) => void;
-}
 
 interface DesignExtraItemProps {
 	index: number;
@@ -85,8 +82,7 @@ function DesignExtraItem({
 	);
 }
 
-export default function DesignExtraSelector(props: Props) {
-	const { handleSelect } = props;
+export default function DesignExtraSelector() {
 	const { designExtras, updateDesignExtras, designBrief } =
 		useContext(OrderDetailsContext);
 
@@ -104,7 +100,6 @@ export default function DesignExtraSelector(props: Props) {
 			</p>
 			<div className="my-2">
 				<PageDesignExtraSelector
-					handleSelect={handleSelect}
 					disabled={designBrief.length < 10}
 				/>
 			</div>

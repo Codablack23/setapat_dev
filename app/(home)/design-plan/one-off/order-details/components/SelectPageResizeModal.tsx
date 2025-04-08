@@ -20,6 +20,10 @@ interface Props {
 	handleSelect: (extra: Data) => void;
 	closeModal: () => void;
 }
+
+interface PageResizePreviewModalProps extends Props{
+	applyChanges:()=>void
+}
 function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 	const getPrice = () => {
 		const designObjectType = designTypes.find(
@@ -131,7 +135,7 @@ export default function PageResizeModal(props: Props) {
 // =================================================================
 // ====>====>====>====> PAGE PREVIEW ITEMS ====>====>===>===>
 // =================================================================
-export function PageResizePreviewModal(props: Props) {
+export function PageResizePreviewModal(props: PageResizePreviewModalProps) {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
 
 	return (

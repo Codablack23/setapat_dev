@@ -20,7 +20,7 @@ export default function ImageBrief(props:BriefAttachmentItemProps){
                 />
             </div>
             <div className="text-white">
-                <p className="text-lg">{item.name}</p>
+                <p className="text-lg" style={{ wordBreak: "break-word" }}>{item.name}</p>
                 <p className="text-sm font-light">{size} <span className="uppercase">{item.extension}</span></p>
             </div>
             <div className="ml-auto">

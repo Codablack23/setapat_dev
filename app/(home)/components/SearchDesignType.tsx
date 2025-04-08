@@ -76,11 +76,11 @@ export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 	return (
 		<div className="fixed top-0 z-[900] pl-[16px] lg:pl-0 pt-[28px] lg:pt-32 left-0 w-full overflow-auto h-full">
 			<div className="bg-white fixed z-[899] top-0 left-0 w-full h-full"></div>
-			<div className="lg:w-[600px] w-full lg:pl-[16px] flex flex-col justify-center items-center mx-auto">
-				<div className="relative mt-16 z-[900] w-full 2xl:max-w-xl mx-auto">
+			<div className="lg:max-w-[615px] w-full lg:pl-[16px] flex flex-col justify-center items-center mx-auto pr-[14px] lg:pr-0">
+				<div className="relative mt-16 z-[900] w-full 2xl:max-w-xl mx-auto ">
 					<header
 						onClick={props.togglePopUp}
-						className="border cursor-pointer h-[36px] lg:h-[51px] hover:bg-[#E3E3E3] border-[#333333] pl-3 pr-[14px] justify-between rounded-md flex items-center">
+						className="border cursor-pointer h-[36px] lg:h-[51px] hover:bg-[#E3E3E3] border-[#333333] pl-3 pr-[14px] lg:pr-[20px] justify-between rounded-md flex items-center">
 						<p className="font-normal lg:font-light text-sm lg:text-base">
 							Select Design Type
 						</p>

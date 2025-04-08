@@ -26,7 +26,7 @@ interface UploadProps {
 const UploadItem = (props: UploadProps) => {
 	return (
 		<div className="w-full">
-			<div className="h-[308px] card p-1 flex bg-white relative">
+			<div className="h-[308px] rounded-md lg:rounded-none card p-1 flex bg-white relative">
 				<Image
 					height={"100%"}
 					width={"100%"}

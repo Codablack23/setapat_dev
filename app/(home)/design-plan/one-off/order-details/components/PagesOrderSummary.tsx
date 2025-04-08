@@ -61,7 +61,7 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 					- {props.designPackage}
 				</p>
 			</div>
-			<p className="font-bold text-xs lg:text-base">
+			<p className="font-bold text-xs lg:text-lg">
 				₦{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>

@@ -30,7 +30,7 @@ export default function DraftOrder(props: Props) {
 				<div className="flex p-3 gap-2 sm:gap-4 px-[14px] lg:px-[20px]">
 					<div className="flex-[2]">
 						<Link href={`/design-plan/one-off/order-details/${order.order_id}`}>
-							<div className="p-2 relative w-full border rounded-md bg-white border-[#A8A8A8] h-[156px] md:h-[340px]">
+							<div className="p-2 relative w-full border rounded-md bg-white border-[#A8A8A8] lg:w-[334px] h-[156px] lg:h-[320px]">
 								<Image
 									className="object-scale-down max-w-full"
 									height={"100%"}
@@ -46,7 +46,7 @@ export default function DraftOrder(props: Props) {
 						</Link>
 					</div>
 					<div className="flex-1 sm:flex-[3]">
-						<div className="w-full">
+						<div className="w-full lg:pt-[25px]">
 							<p className="text-[#A8A8A8] font-bold text-[10px] sm:text-sm">
 								Order Number
 							</p>

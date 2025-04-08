@@ -45,7 +45,7 @@ export default function CompletedOrder(props: Props) {
 	// order.order_submissions.forEach((submission)=>{
 	const acceptedSumission =
 		order.order_submissions[order.order_submissions.length - 1];
-	const designData:any[] = [];
+	const designData: any[] = [];
 	designData.forEach((item) => {
 		const files = item.files;
 		const fileKeys = Object.keys(files);
@@ -68,7 +68,7 @@ export default function CompletedOrder(props: Props) {
 				<div className="flex p-3 gap-2 sm:gap-4 px-[14px] lg:px-[20px]">
 					<div className="flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
-							<div className="relative border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] md:h-[340px] md:w-[340px]">
+							<div className="relative border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[334px] lg:h-[320px]">
 								<Image
 									className="object-contain max-w-full"
 									height={"100%"}
@@ -86,7 +86,7 @@ export default function CompletedOrder(props: Props) {
 						</Link>
 					</div>
 					<div className="flex-1 sm:flex-[3]">
-						<div className="w-full">
+						<div className="w-full lg:pt-[25px]">
 							<p className="text-[#A8A8A8] font-bold text-[10px] sm:text-base">
 								Order Number
 							</p>

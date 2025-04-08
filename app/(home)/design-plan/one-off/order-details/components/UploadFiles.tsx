@@ -151,13 +151,28 @@ export function UploadImage(props: UploadProps) {
 						rounded="top"
 						title={"From Gallery"}
 						icon={
-							<Image
-								preview={false}
-								height={24}
-								width={24}
-								src="/icons/image-icon-2.png"
-								alt="gallery-image"
-							/>
+							<>
+								<div className="flex items-center lg:hidden">
+									<Image
+										preview={false}
+										height={20}
+										width={20}
+										className="lg:hidden"
+										src="/icons/image-icon-2.png"
+										alt="gallery-image"
+									/>
+								</div>
+								<div className="hidden lg:flex items-center">
+									<Image
+										preview={false}
+										width={28}
+										height={28}
+										className="hidden lg:block"
+										src="/icons/image-icon-2.png"
+										alt="gallery-image"
+									/>
+								</div>
+							</>
 						}
 						loading={loading}
 						htmlFor="image-upload"
@@ -166,13 +181,28 @@ export function UploadImage(props: UploadProps) {
 						title={"From Google Drive"}
 						
 						icon={
-							<Image
-								preview={false}
-								height={24}
-								width={24}
-								src="/icons/google-drive.png"
-								alt="gallery-image"
-							/>
+							<div className="flex items-center">
+								<div className=" flex items-center lg:hidden">
+									<Image
+										preview={false}
+										height={20}
+										width={20}
+										className="lg:hidden"
+										src="/icons/google-drive.png"
+										alt="google-drive image"
+									/>
+								</div>
+
+								<div className="hidden lg:flex items-center">
+									<Image
+										preview={false}
+										height={28}
+										width={28}
+										src="/icons/google-drive.png"
+										alt="google-drive image"
+									/>
+								</div>
+							</div>
 						}
 						loading={false}
 						disabled
@@ -180,13 +210,28 @@ export function UploadImage(props: UploadProps) {
 					<UploadOption
 						title={"From DropBox"}
 						icon={
-							<Image
-								preview={false}
-								height={24}
-								width={24}
-								src="/icons/dropbox.png"
-								alt="gallery-image"
-							/>
+							<>
+								<div className="lg:hidden flex items-center">
+									<Image
+										preview={false}
+										height={20}
+										width={20}
+										className="lg:hidden"
+										src="/icons/dropbox.png"
+										alt="dropbox-image"
+									/>
+								</div>
+
+								<div className="hidden lg:flex items-center">
+									<Image
+										preview={false}
+										height={28}
+										width={28}
+										src="/icons/dropbox.png"
+										alt="dropbox-image"
+									/>
+								</div>
+							</>
 						}
 						loading={false}
 						disabled
@@ -251,7 +296,7 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 			className={`${
 				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
 			} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
-			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full sm:max-w-lg sm:ml-14 p-4 py-6 mt-5">
+			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full lg:max-w-lg lg:mx-auto sm:ml-14 p-4 py-6 mt-5">
 				<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
 					Attachment
 				</p>
@@ -276,13 +321,28 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 						rounded="top"
 						title={"As Photo or Video"}
 						icon={
-							<Image
-								preview={false}
-								height={24}
-								width={24}
-								src="/icons/image-icon-2.png"
-								alt="gallery-image"
-							/>
+							<>
+								<div className="flex items-center lg:hidden">
+									<Image
+										preview={false}
+										height={20}
+										width={20}
+										className="lg:hidden"
+										src="/icons/image-icon-2.png"
+										alt="gallery-image"
+									/>
+								</div>
+								<div className="hidden lg:flex items-center">
+									<Image
+										preview={false}
+										width={28}
+										height={28}
+										className="hidden lg:block"
+										src="/icons/image-icon-2.png"
+										alt="gallery-image"
+									/>
+								</div>
+							</>
 						}
 						loading={processingImage}
 						htmlFor="image-brief-upload"
@@ -290,13 +350,28 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 					<UploadOption
 						title={"As Document"}
 						icon={
-							<Image
-								preview={false}
-								height={24}
-								width={24}
-								src="/icons/documents.svg"
-								alt="gallery-image"
-							/>
+							<>
+								<div className="flex items-center lg:hidden">
+									<Image
+										preview={false}
+										height={20}
+										width={20}
+										className="lg:hidden"
+										src="/icons/documents.svg"
+										alt="documents image"
+									/>
+								</div>
+								<div className="hidden lg:flex items-center">
+									<Image
+										preview={false}
+										width={28}
+										height={28}
+										className="hidden lg:block"
+										src="/icons/documents.svg"
+										alt="documents image"
+									/>
+								</div>
+							</>
 						}
 						loading={processingDocument}
 						htmlFor="document-brief-upload"
@@ -305,7 +380,7 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 			</div>
 			<div
 				onClick={props.closeModal}
-				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
+				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
 		</div>
 	);
 }
@@ -336,13 +411,28 @@ export function UploadPreference(props: UploadProps) {
 						rounded="top"
 						title={"From Gallery"}
 						icon={
-							<Image
-								preview={false}
-								height={24}
-								width={24}
-								src="/icons/image-icon-2.png"
-								alt="gallery-image"
-							/>
+							<>
+								<div className="flex items-center lg:hidden">
+									<Image
+										preview={false}
+										height={20}
+										width={20}
+										className="lg:hidden"
+										src="/icons/image-icon-2.png"
+										alt="gallery-image"
+									/>
+								</div>
+								<div className="hidden lg:flex items-center">
+									<Image
+										preview={false}
+										width={28}
+										height={28}
+										className="hidden lg:block"
+										src="/icons/image-icon-2.png"
+										alt="gallery-image"
+									/>
+								</div>
+							</>
 						}
 						loading={loading}
 						htmlFor="image-preference"
@@ -350,13 +440,28 @@ export function UploadPreference(props: UploadProps) {
 					<UploadOption
 						title={"From Google Drive"}
 						icon={
-							<Image
-								preview={false}
-								height={24}
-								width={24}
-								src="/icons/google-drive.png"
-								alt="gallery-image"
-							/>
+							<div className="flex items-center">
+								<div className=" flex items-center lg:hidden">
+									<Image
+										preview={false}
+										height={20}
+										width={20}
+										className="lg:hidden"
+										src="/icons/google-drive.png"
+										alt="google-drive image"
+									/>
+								</div>
+
+								<div className="hidden lg:flex items-center">
+									<Image
+										preview={false}
+										height={28}
+										width={28}
+										src="/icons/google-drive.png"
+										alt="google-drive image"
+									/>
+								</div>
+							</div>
 						}
 						loading={false}
 						disabled
@@ -364,20 +469,45 @@ export function UploadPreference(props: UploadProps) {
 					<UploadOption
 						title={"From DropBox"}
 						icon={
-							<Image
-								preview={false}
-								height={24}
-								width={24}
-								src="/icons/dropbox.png"
-								alt="gallery-image"
-							/>
+							<>
+								<div className="lg:hidden flex items-center">
+									<Image
+										preview={false}
+										height={20}
+										width={20}
+										className="lg:hidden"
+										src="/icons/dropbox.png"
+										alt="dropbox-image"
+									/>
+								</div>
+
+								<div className="hidden lg:flex items-center">
+									<Image
+										preview={false}
+										height={28}
+										width={28}
+										src="/icons/dropbox.png"
+										alt="dropbox-image"
+									/>
+								</div>
+							</>
 						}
 						loading={false}
 						disabled
 					/>
 					<UploadOption
 						title={"From Favorites"}
-						icon={<StarIcon height={24} width={24} />}
+						icon={
+							<>
+								<div className="lg:hidden flex items-center">
+									<StarIcon width={20} height={20} />
+								</div>
+
+								<div className="hidden lg:flex items-center">
+									<StarIcon width={28} height={28} />
+								</div>
+							</>
+						}
 						loading={false}
 						disabled
 					/>

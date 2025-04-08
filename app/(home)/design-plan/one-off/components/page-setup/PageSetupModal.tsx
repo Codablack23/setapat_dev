@@ -51,7 +51,7 @@ export default function PageSetupModal(props: Props) {
 					onContinue={() => setShowPageErr(false)}
 				/>
 			)}
-			<div className="fixed pt-[60px] pb-12 lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
+			<div className="fixed pt-[60px] lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
 				<div className="main-container px-4 lg:px-0 w-full">
 					<div className="mt-[13px]  lg:mt-[20px]">
 						<BackHeader2 title="Page Setup" action={props.closeModal} />

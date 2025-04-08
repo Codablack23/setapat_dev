@@ -1,3 +1,5 @@
+/** @format */
+
 import { Image } from "antd";
 import { convertByte } from "@/utils/helpers";
 import { BriefAttachmentItemProps } from "../../interfaces";

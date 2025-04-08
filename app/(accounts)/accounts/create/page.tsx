@@ -13,7 +13,7 @@ export default function RegisterPage() {
   return (
     <section className="my-4 mx-4 max-w-[550px] sm:mx-auto gap-3">
       {contextHolder}
-      <section className="max-w-[400px] mx-auto">
+      <section className="max-w-[400px] mx-auto px-6">
         <button className="w-full flex items-center gap-x-[7px] justify-center border border-[#707070] h-[51px] text-base md:text-lg font-medium sm:font-bold rounded-[7px]">
           <GoogleIcon />
           <span>Sign up With Google</span>

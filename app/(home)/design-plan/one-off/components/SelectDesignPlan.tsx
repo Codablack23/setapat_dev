@@ -18,12 +18,12 @@ function QuickDeliveryCard(props: QuickDelivery) {
 	const { quickDelivery, handleSetQuickDelivery, quickDeliveryPrice } = props;
 	return (
 		<li className="flex px-4 lg:px-[28px] mt-[7px] bg-[#E3E3E3] h-6 py-[3px] sm:h-11 lg:py-[10px] justify-between items-center">
-			<div className="flex gap-[7px] accent-gray-300 items-center">
+			<div className="flex gap-[4px] lg:gap-[8px] accent-gray-300 items-center">
 				<SetapatCheckBox
 					checked={quickDelivery}
 					onClick={handleSetQuickDelivery}
 				/>
-				<p className="ml-1 text-xs sm:text-base font-normal sm:font-medium">
+				<p className="lg:ml-1 text-xs sm:text-base font-normal sm:font-medium">
 					Quick Delivery (6hrs or Less)
 				</p>
 			</div>

@@ -115,7 +115,7 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 	const { pageSetup, pageNumber } = props;
 	return (
 		<div className="lg:pt-14 pb-[30px] lg:pb-[0px] mx-auto">
-			<header className="h-6 md:h-12 uppercase bg-[#333333] lg:bg-black flex items-center px-4 rounded-t-[7px]  text-xs lg:text-lg  text-white">
+			<header className="h-6 md:h-12 uppercase bg-[#333333] flex items-center px-4 rounded-t-[7px]  text-xs lg:text-lg  text-white">
 				page {pageNumber}
 			</header>
 			<PageSetupSummaryItem
@@ -135,29 +135,31 @@ export default function PageSetupPreviewModal(props: Props) {
 	const { pageSetup } = useContext(OneOffOrderContext);
 	if (!props.isOpen) return null;
 	return (
-		<div className="fixed pt-[60px] pb-12 sm:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
-			<div className="main-container">
-				<div className="pt-[13px] lg:pt-[5px] lg:mt-3  pr-[14px] lg:pr-0">
-					<BackHeader2 title="Page Setup Preview" action={props.closeModal} />
-				</div>
-				<div className="px-[12px]">
-					<section className="max-w-[615px] lg:pl-4 mx-auto">
-						{pageSetup.map((page, pageIndex) => (
-							<PageSetupPreviewItem
-								key={""}
-								pageSetup={page}
-								pageNumber={pageIndex + 1}
-							/>
-						))}
-						<section className="pt-[14px]">
-							<PageSetupSummary />
+		<div>
+			<div className="fixed pt-[60px] lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
+				<div className="main-container">
+					<div className="pt-[13px] lg:pt-[5px] lg:mt-3  pr-[14px] lg:pr-0">
+						<BackHeader2 title="Page Setup Preview" action={props.closeModal} />
+					</div>
+					<div className="px-[12px]">
+						<section className="max-w-[615px] lg:pl-4 mx-auto">
+							{pageSetup.map((page, pageIndex) => (
+								<PageSetupPreviewItem
+									key={""}
+									pageSetup={page}
+									pageNumber={pageIndex + 1}
+								/>
+							))}
+							<section className="pt-[14px]">
+								<PageSetupSummary />
+							</section>
+							<button
+								onClick={props.appyChange}
+								className="bg-setapat-black lg:mt-20 mt-[33px] flex items-center justify-center w-full rounded-md text-base lg:text-[20px]  h-12 text-white">
+								Apply
+							</button>
 						</section>
-						<button
-							onClick={props.appyChange}
-							className="bg-setapat-black lg:mt-20 mt-[33px] flex items-center justify-center w-full rounded-md text-base lg:text-[20px]  h-12 text-white">
-							Apply
-						</button>
-					</section>
+					</div>
 				</div>
 				<Footer />
 			</div>

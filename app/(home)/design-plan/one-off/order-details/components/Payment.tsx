@@ -22,6 +22,27 @@ export default function Payment() {
 					<OrderSummary />
 					<PaymentContinueBtn />
 				</div>
+
+				{/* PAYMENT SECURED FOR MOBILE */}
+				<div className="mx-auto mt-[14px] lg:hidden">
+					<div className="flex items-center my-4 gap-4 w-full mx-auto">
+						<div className="h-16 rounded-md flex items-center justify-center gap-[15px] mx-auto">
+							<div className="w-[52px] h-[34px] shadow-md mx-auto flex items-center justify-center rounded-[7px]">
+								<Image
+									alt="flutterwave"
+									height={"34px"}
+									width={"35px"}
+									preview={false}
+									className="rounded-md object-cover"
+									src="/flutterwave-logo.svg"
+								/>
+							</div>
+							<p className="text-[#A8A8A8] italic ml-auto text-xs">
+								Payment secured by Flutterwave
+							</p>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	);

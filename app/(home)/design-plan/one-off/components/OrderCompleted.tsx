@@ -11,7 +11,7 @@ export default function OrderCompleted() {
 		<div className="my-12">
 			<div className="max-w-sm mx-auto">
 				<div className="p-2 text-center text-white rounded-md min-h-[274px] bg-[#333333] px-12">
-					<p className="text-base sm:text-2xl py-2 border-b border-gray-500">
+					<p className="text-base sm:text-2xl py-2 border-b border-[#FFFCFC]">
 						{orderDetail?.order_id}
 					</p>
 					<p className="lg:my-4 my-[8px] text-sm sm:text-base">

@@ -131,7 +131,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 		<li key={props.chatId} className="relative lg:ml-2 my-2">
 			<div className="chat-angle-left"></div>
 			<div
-				className={`bg-[#000] items-center inline-block w-full lg:w-9/12 mr-2 rounded-lg `}>
+				className={`bg-[#000] items-center inline-block w-full lg:w-full mr-2 rounded-lg `}>
 				<div className="bg-primary h-6 md:h-12 rounded-t-lg flex items-center justify-between px-[14px] lg:px-4">
 					<p className="text-setapat-black text-xs font-medium lg:text-base">
 						EXPORT FORMATS

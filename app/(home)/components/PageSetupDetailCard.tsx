@@ -37,17 +37,19 @@ export function PageSetupDetailCard({
 					{width} x {height}
 				</p>
 			</div>
-			<div className="h-4 flex items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] sm:text-base">
+			<div className="h-4 lg:w-[100px] flex items-center flex-1 lg:flex-none sm:h-8 pl-[7px] sm:pl-[14px] bg-white capitalize text-[9px] sm:text-base">
 				<p>{generateFullUnit(unit)}</p>
 			</div>
 			<div className="px-[5px] h-4 sm:h-8 flex items-center">
 				{orientation === "portrait" ? (
-					<div className="flex items-center h-[16px] w-[11px] lg:h-[30px] lg:w-[22px] bg-[#A8A8A8]"></div>
+					<div className="flex items-center justify-center h-[16px] w-[11px] lg:h-[30px] lg:w-[40px]">
+						<div className="bg-[#A8A8A8] h-4 w-4 lg:h-[33px] lg:w-[24px]"></div>
+					</div>
 				) : (
-					<div className="flex items-center h-[11px] w-[16px] lg:h-[22px] sm:w-[40px] bg-[#A8A8A8]"></div>
+					<div className="flex items-center h-[11px] w-[16px] lg:h-[22px] sm:w-[35px] bg-[#A8A8A8]"></div>
 				)}
 			</div>
-			<div className="flex items-center h-4 sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] sm:text-base">
+			<div className="flex flex-1 lg:flex-none items-center h-4 sm:h-8 pl-[7px] sm:pl-[14px] lg:w-[95px] bg-white capitalize text-[9px] sm:text-base">
 				<p>page {pages} </p>
 			</div>
 		</section>

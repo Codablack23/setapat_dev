@@ -18,6 +18,7 @@ import { OrderDetailContext } from "@/app/contexts/OrderContext";
 
 export default function OrderDetails() {
 	const [open, setOpen] = useState(false);
+	const [promptShown, setPromptShown] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
 	const pageSetup = order.pageSetup[0];
@@ -68,14 +69,14 @@ export default function OrderDetails() {
 					openModal={() => setOpen(true)}
 					designAssets={designAssets}
 				/>
-			<div className="mt-[7px] sm:mt-4 sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
-				<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
-					total Cost
-				</p>
-				<p className="uppercase text-xs sm:text-lg font-bold">
-					₦{order.amount.toLocaleString()}
-				</p>
-			</div>
+				<div className="mt-[7px] sm:mt-4 sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
+					<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
+						total Cost
+					</p>
+					<p className="uppercase text-xs sm:text-lg font-bold">
+						₦{order.amount.toLocaleString()}
+					</p>
+				</div>
 			</div>
 
 			<div></div>
@@ -86,7 +87,7 @@ export default function OrderDetails() {
 						<ConfidentialButton confidential={order.confidential} />
 					)}
 				</div>
-					{/* ====>====>====> VIEW ORDER FOR LARGE SCREEN ====>====>====> */}
+				{/* ====>====>====> VIEW ORDER FOR LARGE SCREEN ====>====>====> */}
 				<div className="hidden md:block">
 					<OrderNumber order={order} copyId={copyOrderId} />
 				</div>
@@ -98,7 +99,10 @@ export default function OrderDetails() {
 					)}
 				</div>
 				<OrderChatRoom />
-				<CompleteOrderButton togglePrompt={() => {}} />
+				<CompleteOrderButton
+					promptShown={promptShown}
+					togglePrompt={() => setPromptShown((prev) => !prev)}
+				/>
 			</div>
 		</div>
 	);

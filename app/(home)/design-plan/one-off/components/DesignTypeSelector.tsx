@@ -25,7 +25,7 @@ function DesignTypeOption(props: DesignTypeProps) {
 	);
 }
 
-function DesignTypeModal(props: DesignTypeModalProps) {
+export function DesignTypeModal(props: DesignTypeModalProps) {
 	return (
 		<div className="fixed top-0 z-[900] mx-auto lg:mx-0 px-0 left-0 w-full overflow-auto h-full">
 			<div className="bg-white fixed z-[899] top-0 left-0 w-full h-full"></div>
@@ -33,7 +33,7 @@ function DesignTypeModal(props: DesignTypeModalProps) {
 			<div className="main-container mt-[130px] lg:mt-[155px]">
 				<div className="lg:flex lg:gap-4 sm:my-8">
 					<div className="w-full">
-						<div className="relative mx-auto lg:px-0 lg:pr-0 pl-[15px] md:pl-0 lg:ml-[24px] md:mx-0 mt-8 sm:my-8 z-[900] w-[100%] lg:w-[548px] lg:mt-[30px]">
+						<div className="relative mx-auto lg:px-0 px-[14px] lg:ml-[24px] md:mx-0 mt-8 sm:my-8 z-[900] w-full lg:w-[548px] lg:mt-[30px]">
 							{/*  */}
 							<header
 								onClick={props.togglePopUp}
@@ -93,7 +93,7 @@ export default function DesignTypeSelector(props: Props) {
 			)}
 			<div
 				onClick={togglePopUp}
-				className="bg-[#E3E3E3] h-9 lg:h-[51px] lg:px-[14px] px-[14px] mb-[10px] justify-between cursor-pointer rounded-md flex items-center">
+				className="bg-[#E3E3E3] h-9 lg:h-[51px] px-[14px] mb-[10px] justify-between cursor-pointer rounded-md flex items-center">
 				<p className="lg:font-light font-[400] text-[14px] md:text-lg">
 					{titleShown
 						? currentDesignType || "Select Design Type"

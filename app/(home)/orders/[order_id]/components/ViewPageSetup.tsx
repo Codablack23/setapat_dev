@@ -44,14 +44,16 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 
 	return (
 		<li
-			className={`flex text-sm sm:text-base justify-between bg-[#f0f0f0] font-medium py-3 px-2 lg:px-4`}>
+			className={`flex items-center justify-between bg-[#f0f0f0] font-medium h-[24px] lg:h-[44px] px-3 lg:px-4`}>
 			<div className="flex items-center text-sm sm:text-base">
-				<p className="font-medium">
+				<p className="font-medium text-xs">
 					{props.pageNumber}. {orderDesignType}
 				</p>
-				<p className="font-normal ml-1 text-sm capitalize">- {designPackage}</p>
+				<p className="font-light text-[10px] lg:text-base ml-1 capitalize">
+					- {designPackage}
+				</p>
 			</div>
-			<p className="font-black text-xs lg:text-base">
+			<p className="font-black text-xs lg:text-lg">
 				₦{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
@@ -158,7 +160,7 @@ function Total() {
 	const { amount } = order as OrderDetailData;
 
 	return (
-		<div className="flex uppercase md:capitalize justify-between mb-2 mt-7 sm:mt-8 text-[#333333] bg-[#E3E3E3] text-sm sm:text-lg items-center h-6 lg:h-11  pl-[14px] pr-3 lg:px-4 border-2 border-gray-200">
+		<div className="flex uppercase md:capitalize justify-between mt-2 mb-2 text-[#333333] bg-[#f0f0f0] text-sm sm:text-lg items-center h-6 lg:h-11  pl-[14px] pr-3 lg:px-4 border-2 border-gray-200">
 			<p className="uppercase leading-tight text-[10px] lg:text-lg">
 				Total Cost
 			</p>
@@ -198,7 +200,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 
 	return (
 		<SetapatModal {...modalProps}>
-			<section className="max-w-[724px] pt-10 mx-auto pb-[200px]">
+			<section className="max-w-[724px] lg:pt-10 mx-auto pb-[200px]">
 				{!isA1Design ? (
 					pageSetup.map((page, pageNumber) => (
 						<PageSetupViewItem
@@ -242,7 +244,7 @@ function ExtraPageTerms() {
 						(6hrs) to the default <b>delivery time</b> across this plan&apos;s
 						packages. That is <b>6 hours per</b> extra page.
 					</p>
-					<p className="mt-8 text-xs lg:text-lg">
+					<p className="mt-4 lg:mt-8 text-xs lg:text-lg">
 						Same goes for the <b>quick delivery</b> option, <b>3 hours</b> extra
 						per page.
 					</p>

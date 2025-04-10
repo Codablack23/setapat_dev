@@ -21,8 +21,8 @@ interface Props {
 	closeModal: () => void;
 }
 
-interface PageResizePreviewModalProps extends Props{
-	applyChanges:()=>void
+interface PageResizePreviewModalProps extends Props {
+	applyChanges: () => void;
 }
 function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 	const getPrice = () => {
@@ -87,7 +87,7 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 							return (
 								<div className="flex items-center justify-between">
 									<p className="font-normal lg:font-bold">{option.label}</p>
-									<p>₦{option.price.toLocaleString()}</p>
+									<p className="text-right">₦{option.price.toLocaleString()}</p>
 								</div>
 							);
 						},

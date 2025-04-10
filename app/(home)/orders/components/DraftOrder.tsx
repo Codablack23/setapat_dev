@@ -21,7 +21,7 @@ export default function DraftOrder(props: Props) {
 		messageApi.success("order number copied to your clipboard");
 	};
 	return (
-		<div className="w-full">
+		<div className="w-full lg:px-4">
 			{contextProvider}
 			<section className="bg-[#F0F0F0] rounded-t-lg">
 				<header className="bg-[#A8A8A8] text-white h-6 md:h-11 flex items-center justify-center rounded-t-lg text-center uppercase text-xs sm:text-base">
@@ -30,7 +30,7 @@ export default function DraftOrder(props: Props) {
 				<div className="flex p-3 gap-2 sm:gap-4 px-[14px] lg:px-[20px]">
 					<div className="flex-[2]">
 						<Link href={`/design-plan/one-off/order-details/${order.order_id}`}>
-							<div className="p-2 relative w-full border rounded-md bg-white border-[#A8A8A8] lg:w-[334px] h-[156px] lg:h-[320px]">
+							<div className="p-2 relative w-full border rounded-md bg-white border-[#A8A8A8] lg:w-[324px] h-[156px] lg:h-[300px]">
 								<Image
 									className="object-scale-down max-w-full"
 									height={"100%"}

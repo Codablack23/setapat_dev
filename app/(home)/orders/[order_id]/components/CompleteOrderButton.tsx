@@ -81,7 +81,7 @@ export default function CompleteOrderButton(props: Props) {
 				/>
 			)}
 			<div
-				className={`${getCompleteOrderButtonClass()} px-4 lg:px-0 lg:pl-4 mt-[10px] lg:mt-4 flex gap-[7px] lg:gap-[20px] items-center h-6 lg:h-11 capitalize lg:font-semibold`}>
+				className={`${getCompleteOrderButtonClass()} px-4 lg:px-0 lg:pl-4 mt-[10px] flex gap-[7px] lg:gap-[20px] items-center h-6 lg:h-11 capitalize lg:font-semibold`}>
 				<SetapatCheckBox
 					fillColor="#333333"
 					checkColor="#333333"
@@ -125,16 +125,16 @@ export default function CompleteOrderButton(props: Props) {
 							{/* ===>====>====> POP-UP CLOSE BUTTON ICON ====>====>===> */}
 							<button
 								onClick={props.togglePrompt}
-								className="ml-auto h-6 w-6 sm:h-8 sm:w-8 bg-black text-white rounded-full my-2 flex items-center justify-center">
+								className="ml-auto h-6 w-6 sm:h-8 sm:w-8 bg-setapat-black text-white rounded-full my-2 flex items-center justify-center">
 								<i className="bi bi-x"></i>
 							</button>
 
 							{/* ====>====>===> POP-UP ITEMS ===>====>====> */}
-							<div className="lg:bg-black bg-[#333333] text-[20px] font-[400] md:h-[166px] lg:w-[539px] lg:h-[180px] p-2 text-white rounded-md px-[32px] lg:pt-[31px] md:pt-[18px]">
+							<div className="bg-[#333333] text-[20px] font-[400] h-[166px] lg:w-[539px] lg:h-[200px] p-2 text-white rounded-md px-[32px] lg:pt-[31px] md:pt-[18px]">
 								<p className="my-2 py-2 w-10/12 border-b border-gray-100 text-[14px] lg:text-[20px] sm:text-base">
 									Mark as Completed
 								</p>
-								<p className="text-[14px] lg:text-[20px]">
+								<p className="text-[14px] lg:text-[18px] leading-[18px] lg:leading-[26px]">
 									Completed orders are design orders that users mark to indicate
 									the end of the design order session, once marked, the order
 									session, is closed.

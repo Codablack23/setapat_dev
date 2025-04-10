@@ -6,8 +6,8 @@ import usePageSetup from "../../hooks/usePageSetup";
 import { OneOffOrderContext } from "@/app/contexts/one-off-order/OneOffOrderContext";
 import { useContext, useEffect, useState } from "react";
 import CircleCloseIcon from "@/app/icons/close-circle";
-import DesignTypeSelector from "../DesignTypeSelector";
 import ConfirmationModal from "../PackageModal";
+import PageSetupDesignType from "./PageSetupDesignType";
 
 interface Props {
 	pageNumber: number;
@@ -71,13 +71,13 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 	if (props.pageNumber > 1) {
 		return (
-			<>
-				<DesignTypeSelector
+			<div className="">
+				<PageSetupDesignType
 					titleShown
 					currentDesignType={props.designType}
 					handleSelectDesignType={props.updateDesignType}
 				/>
-			</>
+			</div>
 		);
 	}
 	return (
@@ -85,7 +85,6 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 			<p className="text-[14px] pl-2 mb-[10px] lg:mb-[13px] sm:pl-0 lg:text-[48px] sm:font-light text-black lg:text-setapat-black">
 				{props.designType}
 			</p>
-			{/* <p className="text-[14px] lg:text-[28px] font-light italic">Default</p> */}
 		</header>
 	);
 }

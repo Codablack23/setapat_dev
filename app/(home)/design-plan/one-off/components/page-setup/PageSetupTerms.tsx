@@ -67,7 +67,7 @@ export default function PageSetupTerms(props: Props) {
 			<div className="mt-8 w-full">
 				<button
 					onClick={seePreview}
-					className="bg-setapat-black h-12 flex items-center justify-center mt-8 w-full rounded-md text-base lg:text-2xl py-[11px] text-white">
+					className="bg-setapat-black h-12 lg:h-[51px] flex items-center justify-center mt-8 w-full rounded-md text-base lg:text-[20px] py-[11px] text-white">
 					Preview
 				</button>
 			</div>

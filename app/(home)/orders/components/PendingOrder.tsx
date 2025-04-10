@@ -21,7 +21,7 @@ export default function PendingOrder(props: Props) {
 	};
 
 	return (
-		<div className="w-full">
+		<div className="w-full lg:px-4">
 			{contextProvider}
 			<section className="bg-[#F0F0F0] rounded-t-lg">
 				<header className="bg-[#333333] text-white h-6 justify-center md:h-11 flex items-center rounded-t-lg text-center uppercase text-xs sm:text-base">
@@ -30,7 +30,7 @@ export default function PendingOrder(props: Props) {
 				<div className="flex p-3 gap-2 sm:gap-4 px-[14px] lg:px-[20px]">
 					<div className="flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
-							<div className="p-2 relative w-full border rounded-md lg:w-[334px] bg-white border-[#A8A8A8] h-[156px] lg:h-[320px]">
+							<div className="p-2 lg:mt-[10px] relative w-full border rounded-md lg:w-[324px] bg-white border-[#A8A8A8] h-[156px] lg:h-[300px]">
 								<Image
 									className="object-scale-down max-w-full"
 									height={"100%"}

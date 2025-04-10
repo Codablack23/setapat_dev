@@ -33,11 +33,11 @@ export default function OrderSummary() {
 			<ul className="sm:mt-8 lg:min-h-[100px]">
 				<PagesOrderSummary />
 				{orderDetails?.quickDelivery && (
-					<div className="flex text-xs lg:text-base justify-between  border-b sm:border border-gray-200 h-[24px] lg:h-[44px] lg:pt-3 lg:px-[28px] px-[10px]">
-						<p className="font-normal lg:font-medium">
+					<div className="flex items-center text-xs lg:text-base justify-between border-b sm:border border-gray-200 h-[24px] lg:h-[44px] lg:px-[28px] px-[10px]">
+						<p className="font-normal lg:font-medium text-xs lg:text-[18px]">
 							Quick Delivery Cost ({pageSetup.length > 1 && pageSetup.length})
 						</p>
-						<p className="font-bold">
+						<p className="font-bold text-xs lg:text-lg">
 							₦
 							{quickDeliveryAmount.toLocaleString(undefined, {
 								maximumFractionDigits: 4,

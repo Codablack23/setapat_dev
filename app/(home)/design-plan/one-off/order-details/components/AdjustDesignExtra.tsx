@@ -109,8 +109,8 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 									options={unitOptions}
 								/>
 							</div>
-							<div className="relative flex flex-row-reverse sm:flex-row gap-1 sm:gap-2 items-center justify-end sm:justify-normal">
-								<div className="flex gap-1 sm:gap-2">
+							<div className="relative flex flex-row-reverse lg:flex-row gap-1 lg:gap-2 items-center justify-end sm:justify-normal">
+								<div className="flex gap-2 sm:gap-2">
 									<button
 										type="button"
 										onClick={changeOrientation("portrait")}

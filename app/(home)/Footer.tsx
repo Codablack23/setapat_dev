@@ -13,7 +13,7 @@ export default function Footer() {
 	const year = date.getFullYear();
 	return (
 		<div className="mt-[136px] sm:mt-40">
-			<div className="border-t mx-4 max-w-[1124px] md:mx-auto border-[#A8A8A8] mb-4 md:mb-9"></div>
+			<div className="border-t border-[#A8A8A8] mb-4 md:mb-9"></div>
 			<footer className="bg-[#333333] pt-12 sm:pt-8 pb-20 text-left text-[#E3E3E3] text-base md:text-lg w-full min-h-[520px] sm:min-h-[350px]">
 				<div className="main-container lg:pt-[67px]">
 					<div className="mb-4">

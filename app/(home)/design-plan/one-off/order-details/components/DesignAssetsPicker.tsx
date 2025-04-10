@@ -8,7 +8,6 @@ import { UploadImage, UploadPreference } from "./UploadFiles";
 import DesignSamplesPicker from "./DesignSamplesPicker";
 import useDesignSamples from "../hooks/useDesignSamples";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
-import { DesignSamplesContext } from "@/app/contexts/DesignSamplesContext";
 
 interface Props {
 	readonly?: boolean;

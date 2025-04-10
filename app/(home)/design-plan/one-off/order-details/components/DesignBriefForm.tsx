@@ -7,7 +7,6 @@ import AddAudioBrief from "./AddAudioBrief";
 import BriefAttachmentItem from "./BriefAttachmentItem";
 import SendIcon from "@/app/icons/send";
 import { useAudioRecord } from "@/hooks/useAudioRecord";
-import Firebase from "@/services/Firebase";
 import { getformattedRecordingTime } from "@/utils/helpers";
 import { BriefAttachment } from "../../interfaces";
 import { v4 } from "uuid";

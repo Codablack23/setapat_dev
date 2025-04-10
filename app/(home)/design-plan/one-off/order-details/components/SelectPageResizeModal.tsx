@@ -20,6 +20,10 @@ interface Props {
 	handleSelect: (extra: Data) => void;
 	closeModal: () => void;
 }
+
+interface PageResizePreviewModalProps extends Props {
+	applyChanges: () => void;
+}
 function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 	const getPrice = () => {
 		const designObjectType = designTypes.find(
@@ -83,7 +87,7 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 							return (
 								<div className="flex items-center justify-between">
 									<p className="font-normal lg:font-bold">{option.label}</p>
-									<p>₦{option.price.toLocaleString()}</p>
+									<p className="text-right">₦{option.price.toLocaleString()}</p>
 								</div>
 							);
 						},
@@ -131,7 +135,7 @@ export default function PageResizeModal(props: Props) {
 // =================================================================
 // ====>====>====>====> PAGE PREVIEW ITEMS ====>====>===>===>
 // =================================================================
-export function PageResizePreviewModal(props: Props) {
+export function PageResizePreviewModal(props: PageResizePreviewModalProps) {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
 
 	return (

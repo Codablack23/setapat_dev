@@ -108,7 +108,7 @@ function UploadOption(props: UploadOptionProps) {
 		<label htmlFor={htmlFor}>
 			<div
 				className={`bg-[#E3E3E3] items-center ${getRoundedCorners()} ${
-					disabled ? "cursor-not-allowed" : "cursor-pointer"
+					disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
 				} h-[34px] lg:h-12 mb-[1px] lg:my-1 flex gap-2 text-left px-[14px] w-full`}>
 				{icon}
 				<p className="text-sm lg:text-lg">{title}</p>
@@ -179,6 +179,7 @@ export function UploadImage(props: UploadProps) {
 					/>
 					<UploadOption
 						title={"From Google Drive"}
+						
 						icon={
 							<div className="flex items-center">
 								<div className=" flex items-center lg:hidden">

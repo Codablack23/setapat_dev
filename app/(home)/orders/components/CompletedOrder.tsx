@@ -59,7 +59,7 @@ export default function CompletedOrder(props: Props) {
 	console.log(submissions);
 
 	return (
-		<div className="w-full">
+		<div className="w-full lg:px-4">
 			{contextProvider}
 			<section className="bg-[#F0F0F0] rounded-t-lg">
 				<header className="bg-[#333333] text-white flex items-center justify-center h-6 md:h-11 rounded-t-lg text-center uppercase text-xs sm:text-base">
@@ -68,7 +68,7 @@ export default function CompletedOrder(props: Props) {
 				<div className="flex p-3 gap-2 sm:gap-4 px-[14px] lg:px-[20px]">
 					<div className="flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
-							<div className="relative border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[334px] lg:h-[320px]">
+							<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[324px] lg:h-[300px]">
 								<Image
 									className="object-contain max-w-full"
 									height={"100%"}

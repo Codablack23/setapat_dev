@@ -199,22 +199,22 @@ export default function OrderReciept(props: OrderRecieptProps) {
 			<div className="">
 				<div className="main-container">
 					<BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
-					<div className="max-w-[539px] mx-auto lg:pt-[32px]">
-						<header className="flex justify-between mb-4">
+					<div className="lg:max-w-[600px] mx-auto lg:pt-[32px]">
+						<header className="flex justify-between mb-4 pr-3">
 							<p className="text-xs sm:text-base font-black leading-6">
 								Design Order Reciept
 							</p>
 							<SetatpatLogoFull />
 						</header>
-						<header className="h-6 sm:h-[45px] px-[15px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
+						<header className="h-6 sm:h-[45px] pl-[15px] lg:pr-[42px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
 							<p className="text-xs sm:text-lg">ONE - TIME OFF PLAN</p>
 							<p className="text-[10px] sm:text-lg leading-5">
 								{orderTime}
 								{getMeridian(order?.dateAssigned as string)}
 							</p>
 						</header>
-						<div className="pb-4 pt-[14px] border-0 border-[#E3E3E3] sm:border">
-							<div className="flex items-center justify-between px-[14px]">
+						<div className="pb-4 pt-[14px] lg:pl-[22px] lg:pr-[25px] border-0 border-[#E3E3E3] sm:border">
+							<div className="flex items-center justify-between">
 								<p className="font-bold leading-6 text-xs sm:text-lg">
 									Order Number:
 								</p>
@@ -222,23 +222,23 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									{order?.order_id}
 								</p>
 							</div>
-							<div className="flex items-center pb-[8px] border-b sm:my-5 justify-between px-[14px]">
-								<p className="font-bold leading-6 text-xs sm:text-lg">
+							<div className="flex items-center pb-[8px] border-b sm:my-5 justify-between">
+								<p className="font-bold leading-6 text-xs lg:text-lg">
 									Design Type/Package:
 								</p>
-								<p className="leading-6 text-[10px] sm:text-base tracking-tighter sm:tracking-normal capitalize">
+								<p className="leading-6 text-[10px] lg:text-lg font-normal tracking-tighter lg:tracking-normal capitalize">
 									{order?.designType} Design /{order?.designPackage}
 								</p>
 							</div>
 
-							<div className="flex items-center mt-[6px] sm:my-5 justify-between px-[14px]">
+							<div className="flex items-center mt-[6px] sm:my-5 justify-between">
 								<p className="text-xs sm:text-lg">Order Time</p>
 								<p className="leading-3 text-[10px] tracking-tighter sm:tracking-normal sm:text-lg">
 									{orderTime}
 									{getMeridian(order?.dateAssigned as string)}
 								</p>
 							</div>
-							<div className="flex items-center mt-[6px] justify-between px-[14px]">
+							<div className="flex items-center mt-[6px] justify-between">
 								<p className="text-xs sm:text-lg">Delivery Time</p>
 								<p className="leading-3 text-[10px] sm:text-lg sm:tracking-normal tracking-tighter">
 									{order?.deliveryTime}hrs or less
@@ -254,7 +254,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								return (
 									<div
 										key={v4()}
-										className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between px-[14px] sm:h-11">
+										className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between px-[28px] sm:h-11">
 										<p className="leading-6 text-xs sm:text-lg">
 											1. {setup.designType} Design -{" "}
 											<span className="text-[10px] sm:text-sm font-light capitalize">
@@ -269,7 +269,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							})}
 							{/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
 							<div className="border-y sm:border md:border-y-0 border-[#e3e3e3] h-6 sm:h-11"></div> */}
-							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[14px]">
+							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[28px]">
 								<p className="leading-3 text-[10px] tracking-tighter sm:tracking-normal sm:text-lg">
 									TOTAL COST
 								</p>
@@ -281,7 +281,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								</p>
 							</div>
 						</div>
-						<div className="bg-primary text-black px-[14px] pb-[14px] rounded-b-[7px] sm:pt-3">
+						<div className="bg-primary text-black px-[28px] pb-[14px] rounded-b-[7px] sm:pt-3">
 							<header className="flex items-center justify-between">
 								<p className="font-bold text-xs sm:text-lg leading-6">
 									Disclaimer:

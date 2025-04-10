@@ -50,10 +50,10 @@ export const useOrderDetails:UseOrderDetailFunction =()=>{
         setDesignSamples(_samples)
     }
     const updateDesignPreference = (_preferences:string[])=>{
-        setDesignPreferences(_preferences)
+        setDesignPreferences(prev=>[...prev,..._preferences])
     }
     const updateDesignUploads = (_uploads:string[])=>{
-        setDesignUploads(_uploads)
+        setDesignUploads(prev=>[...prev,..._uploads])
     }
     const updateDesignExtras = (_extras:Data[])=>{
         setDesignExtras(_extras)

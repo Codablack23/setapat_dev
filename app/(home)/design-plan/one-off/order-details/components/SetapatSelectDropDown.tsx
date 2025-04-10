@@ -79,14 +79,16 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 			<ul
 				ref={dropdownRef}
 				className={
-					"absolute z-[500] bg-[#E3E3E3] card w-full px-[14px] max-h-0 overflow-hidden rounded left-0 top-[41px] lg:top-[52px]"
+					"absolute z-[500] bg-[#E3E3E3] card w-full  max-h-0 overflow-hidden rounded left-0 top-[41px] lg:top-[52px]"
 				}>
 				{options.map((option) => (
 					<li
-						className="py-2 lg:py-3cursor-pointer text-sm lg:text-[18px] font-bold border-b border-b-[#BDBDBD]"
+						className="h-[24px] py-[3px] lg:h-[44px] cursor-pointer text-sm lg:text-[18px] font-bold border-b border-b-[#BDBDBD]"
 						onClick={handleSelect(option)}
 						key={option.value}>
-						{option.render ? option.render(option) : option.label}
+						<p className="px-[14px]">
+							{option.render ? option.render(option) : option.label}
+						</p>
 					</li>
 				))}
 			</ul>

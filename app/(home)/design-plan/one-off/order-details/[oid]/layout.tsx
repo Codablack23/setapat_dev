@@ -14,9 +14,6 @@ import { BackHeader2 } from '@/app/(home)/components/shared/BackHeader';
 
   return (
     <main className="px-4">
-      <BackHeader2
-        title="One - Off PLan"
-      />
       <OrderDetailsContextProvider>
           {children}
       </OrderDetailsContextProvider>

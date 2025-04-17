@@ -4,21 +4,34 @@
 import SearchIcon from "@/app/icons/search";
 import ChevronDown from "@/app/icons/chevron-down";
 import { DesignType, designTypes } from "../../constants";
-import { useState } from "react";
+import { MouseEventHandler, useState } from "react";
+import { useRouter } from "next/navigation";
 
 interface DesignTypeProps {
 	designType: DesignType;
+	togglePopUp: () => void;
 }
 interface DesignTypeModalProps {
 	togglePopUp: () => void;
 }
 function DesignTypeOption(props: DesignTypeProps) {
+
+	const router  = useRouter()
+
 	const [shown, setShown] = useState(false);
 	const { designType } = props;
+
+	const goToDesignType:MouseEventHandler<HTMLElement> = (e)=>{
+		e.stopPropagation()
+		router.push(`/design-plan/one-off/?design_type=${designType.name.toLowerCase()}`);
+		props.togglePopUp();
+	}
+
+
 	return (
 		<li>
 			<div
-				onClick={() => setShown(!shown)}
+				onClick={goToDesignType}
 				className={`px-[14px] h-9 lg:h-[51px] cursor-pointer border-y flex ${
 					designType.subtypes.length > 0
 						? shown
@@ -95,7 +108,11 @@ export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 					</header>
 					<ul className="mt-1 bg-[#F0F0F0] card">
 						{designTypes.map((designType) => (
-							<DesignTypeOption key={designType.id} designType={designType} />
+							<DesignTypeOption
+							 	togglePopUp={props.togglePopUp}
+								key={designType.id}
+								designType={designType}
+							/>
 						))}
 					</ul>
 				</div>
@@ -110,7 +127,7 @@ export function DesignTypeList() {
 				<div className="relative mt-9 sm:mt-[112px] z-[900] max-w-xl mx-auto">
 					<ul className="mt-1 bg-[#F0F0F0] card">
 						{designTypes.map((designType) => (
-							<DesignTypeOption key={designType.id} designType={designType} />
+							<DesignTypeOption togglePopUp={()=>{}} key={designType.id} designType={designType} />
 						))}
 					</ul>
 				</div>

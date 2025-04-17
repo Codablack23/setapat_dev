@@ -27,7 +27,6 @@ export default  function Page() {
       <AuthCheck Loader={<OrderDetailLoader/>}>
         <section>
             <PageLoader loading={loading || orderDetail === null}>
-                <StepHeader/>
                 <CurrentStep/>
             </PageLoader>
           </section>

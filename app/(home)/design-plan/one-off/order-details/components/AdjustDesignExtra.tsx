@@ -2,15 +2,11 @@
 
 "use client";
 import { Data } from "../../interfaces";
-import useAdjustDesign from "../hooks/useAdjustDesignExtra";
+import useAdjustDesign, { AdjustDesignExtraProps } from "../hooks/useAdjustDesignExtra";
 import EditIcon from "@/app/icons/edit";
 import { SetapatDropDown } from "@/app/(home)/components/shared/SetapatDropDown";
 import { convertDimensions } from "../../lib/utils";
-interface AdjustDesignExtraProps {
-	designExtra: Data;
-	updateDesignExtra: (designExtra: Data) => void;
-	closeModal: () => void;
-}
+
 
 export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 	const unitOptions = [
@@ -37,6 +33,8 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 		setHeight,
 		setWidth,
 	} = useAdjustDesign(props);
+
+	if(!props.designExtra) return null;
 
 	return (
 		<div className="main-container">

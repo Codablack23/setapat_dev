@@ -3,10 +3,11 @@ import { Orientation, Data } from "../../interfaces"
 import { convertDimensions } from "../../lib/utils"
 
 
-interface AdjustDesignExtraProps{
+export interface AdjustDesignExtraProps{
     designExtra:Data,
     updateDesignExtra:(designExtra:Data)=>void,
     closeModal:()=>void
+    next:()=>void
 }
 type setStateHandler = (value:string)=>void
 
@@ -47,7 +48,7 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
             orientation,
             unit
         })
-        props.closeModal()
+        props.next()
 
     }
 

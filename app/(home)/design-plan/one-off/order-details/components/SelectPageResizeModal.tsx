@@ -103,12 +103,7 @@ export default function PageResizeModal(props: Props) {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
 
 	return (
-		<CustomModal
-			title={<p className="lg:font-medium">RESIZE PAGE SETUP</p>}
-			isOpen
-			theme="light"
-			closeModal={props.closeModal}>
-			<section className="max-w-[615px] lg:pl-3 mx-auto">
+			<section className="max-w-[615px] mx-auto">
 				{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
 					<PageResizePreviewItem
 						handleSelect={props.handleSelect}
@@ -128,7 +123,6 @@ export default function PageResizeModal(props: Props) {
 					))
 				)}
 			</section>
-		</CustomModal>
 	);
 }
 
@@ -139,11 +133,6 @@ export function PageResizePreviewModal(props: PageResizePreviewModalProps) {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
 
 	return (
-		<CustomModal
-			title={<p className="lg:font-medium">RESIZE PAGE PREVIEW</p>}
-			isOpen
-			theme="light"
-			closeModal={props.closeModal}>
 			<section className="max-w-[615px] lg:pl-3 mx-auto">
 				{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
 					<PageResizePreviewItem
@@ -186,17 +175,16 @@ export function PageResizePreviewModal(props: PageResizePreviewModalProps) {
 						</div>
 					</li>
 					<div className="mt-[1px] lg:mt-0">
-						<PagePreviewDetailCard />
+						{/* <PagePreviewDetailCard /> */}
 					</div>
 
 					{/* ===>====>===> APPLY BUTTON ===>===>====>====> */}
-					<div className="w-full pt-[14px]">
+					<div onClick={props.applyChanges} className="w-full pt-[14px]">
 						<button className="w-full h-[44px] lg:h-[51px] bg-[#333333] text-[#ffff] text-[16px] lg:text-[20px] font-[400] rounded-[7px]">
 							Apply
 						</button>
 					</div>
 				</div>
 			</section>
-		</CustomModal>
 	);
 }

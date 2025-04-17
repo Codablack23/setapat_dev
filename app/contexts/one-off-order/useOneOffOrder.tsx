@@ -1,14 +1,24 @@
 import { designPlans, designTypes, } from "@/app/constants";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DesignPackage,} from "./interface";
-import { getDefaultDesignType, getDesignTypeDetails } from "@/app/constants/designTypes";
+import { getDefaultDesignType, getDesignTypeDetails, getDesignTypeDetailsByName } from "@/app/constants/designTypes";
 import { NewOrderData, NewOrderDesignPackage, NewOrderPageSetUp,PageSetupUpdateData } from "@/lib/interfaces";
 import { transformOrderData } from "@/app/(home)/design-plan/one-off/lib/utils";
 import OrdersService from "@/services/OrdersService";
+import { useSearchParams } from "next/navigation";
 
 
 export default function useOneOffOrder(){
+
+    const searchParams = useSearchParams()
+
+    const design_type = searchParams.get("design_type")
+
+    const designTypeFromParams = getDesignTypeDetailsByName(design_type)
+    const defaultDesignType = getDefaultDesignType()
+
     const [showPageErr,setShowPageErr] = useState(false)
+
     const {
         _name,
         _unit,
@@ -16,7 +26,7 @@ export default function useOneOffOrder(){
         _height,
         _paperType,
         _class,
-    } = getDefaultDesignType()
+    } = designTypeFromParams ?? defaultDesignType
 
     const defaultPageSetup:NewOrderPageSetUp = {
         unit:_unit,
@@ -45,6 +55,42 @@ export default function useOneOffOrder(){
         quality:designPlans.basic.quality,
         exportResolution:designPlans.basic.exportResolution,
     })
+
+    useEffect(()=>{
+        const designTypeFromParams = getDesignTypeDetailsByName(design_type)
+        if(designTypeFromParams){
+            setNewOrder(prev=>{
+                return {
+                    ...prev,
+                    designType:designTypeFromParams._name,
+                    amount:designPlans.basic.price[designTypeFromParams._class]
+                }
+            })
+            const designFromParamsPageSetup:NewOrderPageSetUp = {
+                unit:designTypeFromParams._unit,
+                designType:designTypeFromParams._name,
+                width: designTypeFromParams._width,
+                height:designTypeFromParams._height,
+                paperType:designTypeFromParams._paperType,
+                orientation:designTypeFromParams._width > designTypeFromParams._height ? "landscape" : "portrait",
+            }
+
+            console.log({class:designTypeFromParams._class})
+
+            if(designTypeFromParams._class === "A1"){
+                setPageSetup([
+                    designFromParamsPageSetup,
+                    designFromParamsPageSetup,
+                    designFromParamsPageSetup,
+                    designFromParamsPageSetup,
+                ])
+                return;
+            }
+            setPageSetup([designFromParamsPageSetup])
+        }
+
+
+    },[searchParams,design_type])
 
     function updateCurrentPage(id:string | number,data:PageSetupUpdateData){
         setPageSetup(prev=>{
@@ -161,6 +207,8 @@ export default function useOneOffOrder(){
         const requestData = transformOrderData(newOrder,pageSetup)
         return await OrdersService.createOrder(requestData)
     }
+
+   
 
     return {
         newOrder,

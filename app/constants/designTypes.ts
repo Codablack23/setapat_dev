@@ -434,8 +434,8 @@ export const getDesignTypeDetails =(designType:DesignType)=>{
         _paperSizesOptions,
     }
 }
-export const getDesignTypeDetailsByName =(design:string)=>{
-    const designType = designTypes.find(type => type.name === design)
+export const getDesignTypeDetailsByName =(design:string | null)=>{
+    const designType = designTypes.find(type => type.name.toLowerCase() === design?.toLowerCase())
     if(!designType) return null
     const defaultDesign = designType
     const _name = defaultDesign.name

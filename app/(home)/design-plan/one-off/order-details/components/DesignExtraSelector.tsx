@@ -17,6 +17,10 @@ interface DesignExtraItemProps {
 	extra: Data;
 	removeDesignExtra: (id: number) => void;
 }
+interface DesignExtraSelectorProps{
+	openExtraSelector:()=>void;
+}
+
 
 function DesignExtraItem({
 	index,
@@ -82,14 +86,14 @@ function DesignExtraItem({
 	);
 }
 
-export default function DesignExtraSelector() {
-	const { designExtras, updateDesignExtras, designBrief } =
-		useContext(OrderDetailsContext);
+export default function DesignExtraSelector(props:DesignExtraSelectorProps) {
+	const { designExtras, updateDesignExtras, designBrief } = useContext(OrderDetailsContext);
 
 	const removeDesignExtras = (id: number) => {
 		const updatedExtras = designExtras.filter((extra, index) => index !== id);
 		updateDesignExtras(updatedExtras);
 	};
+
 	return (
 		<div className="my-4 mt-[55px] lg:mt-20">
 			<header className="bg-[#333333] lg:px-4 px-[15px] rounded-t-md h-[24px] lg:h-[44px] flex items-center  text-white text-[12px] lg:text-lg uppercase">
@@ -101,6 +105,7 @@ export default function DesignExtraSelector() {
 			<div className="my-2">
 				<PageDesignExtraSelector
 					disabled={designBrief.length < 10}
+					openSelector={props.openExtraSelector}
 				/>
 			</div>
 			{designExtras.length > 0 &&

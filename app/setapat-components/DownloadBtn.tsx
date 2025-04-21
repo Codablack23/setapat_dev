@@ -51,7 +51,9 @@ export default function DownloadButtton(props:DownloadButttonProps){
 
 
     if(loading){
-        return <Spinner/>
+        return <button {...props}>
+            <Spinner/>
+        </button>
     }
 
     return (<button {...props} onClick={handleClick}>{props.children}</button>)

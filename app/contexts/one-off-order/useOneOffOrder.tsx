@@ -34,7 +34,7 @@ export default function useOneOffOrder(){
         width: _width,
         height:_height,
         paperType:_paperType,
-        orientation:"portrait"
+        orientation:_width > _height ? "landscape" : "portrait",
     }
 
     const [newOrder,setNewOrder] = useState<NewOrderData>({
@@ -75,7 +75,6 @@ export default function useOneOffOrder(){
                 orientation:designTypeFromParams._width > designTypeFromParams._height ? "landscape" : "portrait",
             }
 
-            console.log({class:designTypeFromParams._class})
 
             if(designTypeFromParams._class === "A1"){
                 setPageSetup([
@@ -146,7 +145,7 @@ export default function useOneOffOrder(){
                     paperType: _paperType,
                     height: _height,
                     width: _width,
-                    orientation: "portrait",
+                    orientation: _width > _height ? "landscape" : "portrait",
                     designType: designType.name,
                 })
                 const singlePageSetup:NewOrderPageSetUp[]  = [
@@ -155,7 +154,7 @@ export default function useOneOffOrder(){
                         paperType: _paperType,
                         height: _height,
                         width: _width,
-                        orientation: "portrait",
+                        orientation: _width > _height ? "landscape" : "portrait",
                         designType: designType.name,
                     }
                 ]
@@ -208,7 +207,6 @@ export default function useOneOffOrder(){
         return await OrdersService.createOrder(requestData)
     }
 
-   
 
     return {
         newOrder,

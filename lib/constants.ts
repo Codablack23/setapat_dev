@@ -25,6 +25,7 @@ export const DESIGN_EXTRAS_OPTIONS = [
         value:"tags",
         label:"Tags",
         baseUnit:"ft",
+        disabled:true,
         width:6,
         height:4,
         price:1000

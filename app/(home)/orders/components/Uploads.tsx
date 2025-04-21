@@ -15,6 +15,7 @@ import { OrderHistoryDetailedCard } from "./OrderHistoryDetailedCard";
 
 interface UploadsContainerProps {
 	uploads: string[];
+	openUploads:()=>void
 }
 
 interface UploadProps {
@@ -30,8 +31,8 @@ const UploadItem = (props: UploadProps) => {
 				<Image
 					height={"100%"}
 					width={"100%"}
-					className="object-cover rounded-md h-[341px] sm:h-[308px]"
-					src={props.src}
+					className="object-contain rounded-md h-[341px] sm:h-[308px]"
+					src={props.total > 0 ? props.src : "/images/image-holder.png"}
 					alt="empty-upload"
 					preview={false}
 				/>
@@ -60,8 +61,7 @@ const UploadItem = (props: UploadProps) => {
 };
 
 export default function UploadContainer(props: UploadsContainerProps) {
-	const [currentItem, setCurrentItem] = useState(0);
-	const [open, setOpen] = useState(false);
+	const [currentItem, setCurrentItem] = useState(0);;
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
 	const designAssets = parseJSON<DesignAssets>(order?.designAssets as string, {
@@ -83,13 +83,6 @@ export default function UploadContainer(props: UploadsContainerProps) {
 	};
 	return (
 		<div className="relative">
-			<UploadModal
-				open={open}
-				designAssets={designAssets}
-				onClose={() => {
-					setOpen(false);
-				}}
-			/>
 			<div className="">
 				<OrderHistoryDetailedCard />
 			</div>
@@ -110,7 +103,7 @@ export default function UploadContainer(props: UploadsContainerProps) {
 			<div className="lg:w-full mx-auto">
 				<UploadItem
 					src={uploads[currentItem]}
-					index={currentItem + 1}
+					index={uploads.length > 0 ? currentItem + 1 : 0}
 					total={uploads.length}
 				/>
 			</div>
@@ -119,7 +112,7 @@ export default function UploadContainer(props: UploadsContainerProps) {
 				<div className="h-[1px] bg-[#A8A8A8] my-2" />
 				<ViewPageSetup />
 				<ViewUploads
-					openModal={() => setOpen(true)}
+					openModal={props.openUploads}
 					designAssets={designAssets}
 				/>
 				<div className="mt-[7px] sm:mt-4 lg:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">

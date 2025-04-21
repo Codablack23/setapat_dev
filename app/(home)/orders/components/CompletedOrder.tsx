@@ -10,6 +10,7 @@ import EditIcon from "@/app/icons/edit";
 import ShareIcon from "@/app/icons/share";
 import { parseJSON } from "@/utils/helpers";
 import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 interface Props {
 	order: OrderDetailData;
@@ -29,8 +30,7 @@ interface DesignSubmissionsDesignObject {
 
 export default function CompletedOrder(props: Props) {
 	const params = useParams();
-
-	console.log(params);
+	const [uploads,setUploads] = useState<string[]>([]);
 
 	const [messageApi, contextProvider] = message.useMessage();
 	const { order } = props;
@@ -40,23 +40,23 @@ export default function CompletedOrder(props: Props) {
 		messageApi.success("order number copied to your clipboard");
 	};
 
-	const submissions: string[] = [];
+useEffect(() => {
+		if (order) {
+			if(!order?.order_submissions || order.order_submissions.length === 0) return;
+			const orderDesigns =
+				order?.order_submissions[order.order_submissions.length - 1].design;
+			const designs = orderDesigns.reduce((acc, design) => {
+				const allFormats = [...acc];
+				const formats = Object.keys(design.files).map(
+					(format) => design.files[format],
+				);
 
-	// order.order_submissions.forEach((submission)=>{
-	const acceptedSumission =
-		order.order_submissions[order.order_submissions.length - 1];
-	const designData: any[] = [];
-	designData.forEach((item) => {
-		const files = item.files;
-		const fileKeys = Object.keys(files);
-		fileKeys.forEach((key) => {
-			submissions.push(files[key].fileURL);
-		});
-	});
+				return [...allFormats, ...formats];
+			}, [] as any[]);
 
-	// })
-
-	console.log(submissions);
+			setUploads(designs.map((item) => item.url));
+		}
+	}, [order]);
 
 	return (
 		<div className="w-full lg:px-4">
@@ -74,12 +74,12 @@ export default function CompletedOrder(props: Props) {
 									height={"100%"}
 									width={"100%"}
 									preview={false}
-									src={submissions[1]}
+									src={uploads.length > 0 ? uploads[1] : "/images/image-holder.png"}
 									alt="order-image-placeholder"
 								/>
 								<div className="absolute  bottom-2 left-2 bg-black rounded text-white w-[28px] h-[14px] sm:w-[53px] sm:h-[36px] flex items-center justify-center">
 									<span className="text-[10px] sm:text-base">
-										1/{submissions.length}
+										{uploads.length > 0 ? 1 : 0}/{uploads.length}
 									</span>
 								</div>
 							</div>

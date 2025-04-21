@@ -139,6 +139,7 @@ export interface DesignType{
     id: string | number;
     subtypes:DesignSubType[];
     sizes: Size[];
+    defaultSize:Size;
 }
 export interface DesignAssets{
     images:string[],

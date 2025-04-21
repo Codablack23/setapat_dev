@@ -85,7 +85,8 @@ function ReceiptButton(props: ReceiptButtonProps) {
 export default function CompletedOrderDetails() {
 	const [uploads, setUploads] = useState<string[]>([]);
 	const { order } = useContext(OrderDetailContext);
-	const [open, setOpen] = useState(false);
+	const [uploadOpen, setUploadOpen] = useState(false);
+	const [receiptOpen, setRecieptOpen] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const uploadorder = orderDetail as OrderDetailData;
 	const designAssets = parseJSON<DesignAssets>(
@@ -99,6 +100,7 @@ export default function CompletedOrderDetails() {
 
 	useEffect(() => {
 		if (order) {
+			if(!order?.order_submissions || order.order_submissions.length === 0) return;
 			const orderDesigns =
 				order?.order_submissions[order.order_submissions.length - 1].design;
 			const designs = orderDesigns.reduce((acc, design) => {
@@ -119,11 +121,15 @@ export default function CompletedOrderDetails() {
 	}
 
 	const closeModal = () => {
-		setOpen(false);
+		setRecieptOpen(false);
 	};
 	const openModal = () => {
 		window.scrollTo(0, 0);
-		setOpen(true);
+		setRecieptOpen(true);
+	};
+	const openUploadModal = () => {
+		window.scrollTo(0, 0);
+		setUploadOpen(true);
 	};
 
 	const getMeridian = (rawDate: string) => {
@@ -137,27 +143,34 @@ export default function CompletedOrderDetails() {
 	const getReadyDate = (date: string) =>
 		DateTime.fromJSDate(new Date(date)).toFormat("dd LLL yyyy | hh:mm");
 
-	if (open) {
+	if (receiptOpen) {
 		return <OrderReciept closeModal={closeModal} />;
+	}
+	if(uploadOpen){
+		return (
+			<UploadModal
+				open={uploadOpen}
+				designAssets={designAssets}
+				onClose={() => {
+					setUploadOpen(false);
+				}}
+			/>
+		)
 	}
 
 	return (
 		<>
 			<BackHeader2 title="Order History" />
-			<UploadModal
-				open={open}
-				designAssets={designAssets}
-				onClose={() => {
-					setOpen(false);
-				}}
-			/>
 			<section className="lg:px-4">
 				<header className="max-w-[800px] mx-auto">
 					<OrdersTabHeader setActiveTab={() => {}} activeTab="design history" />
 				</header>
 				<div className="grid grid-cols-1 lg:grid-cols-8  mt-[36px] lg:mt-7">
 					<div className="sm:col-span-4">
-						<UploadContainer uploads={uploads} />
+						<UploadContainer 
+							uploads={uploads}
+							openUploads={openUploadModal}
+						/>
 					</div>
 					<div></div>
 					<div className="sm:col-span-3 mt-[38px] lg:mt-0 lg:w-full">
@@ -204,7 +217,7 @@ export default function CompletedOrderDetails() {
 							<div className="h-[1px] bg-[#A8A8A8] my-2" />
 							<ViewPageSetup />
 							<ViewUploads
-								openModal={() => setOpen(true)}
+								openModal={openUploadModal}
 								designAssets={designAssets}
 							/>
 							<div className="mt-[7px] sm:mt-4 lg:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">

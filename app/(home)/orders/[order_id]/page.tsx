@@ -22,7 +22,6 @@ function OrderDetailPage(){
   }
   return (
     <section className="px-4 pb-20">
-      <BackHeader2 title="Order Summary"/>
       <OrderDetails/>
     </section>
   )

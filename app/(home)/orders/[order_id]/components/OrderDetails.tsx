@@ -15,6 +15,7 @@ import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard
 import ViewPageSetup from "./ViewPageSetup";
 import { Data } from "../interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
+import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 
 export default function OrderDetails() {
 	const [open, setOpen] = useState(false);
@@ -31,8 +32,9 @@ export default function OrderDetails() {
 	async function copyOrderId() {
 		await navigator.clipboard.writeText(order.order_id);
 	}
-	return (
-		<div className="lg:grid lg:grid-cols-8 lg:mt-7">
+
+	if (open) {
+		return (
 			<UploadModal
 				open={open}
 				designAssets={designAssets}
@@ -40,70 +42,78 @@ export default function OrderDetails() {
 					setOpen(false);
 				}}
 			/>
-			<div className="lg:col-span-4">
-				<header className="lg:my-[10px] flex items-center justify-between">
-					<div className="lg:min-w-[148px]">
-						<p className="sm:text-[#A8A8A8] text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
-							{order.designType} Design - {order.designPackage}
+		)
+	}
+
+	return (
+		<>
+			<BackHeader2 title="Order Summary" />
+			<div className="lg:grid lg:grid-cols-8 lg:mt-7">
+				<div className="lg:col-span-4">
+					<header className="lg:my-[10px] flex items-center justify-between">
+						<div className="lg:min-w-[148px]">
+							<p className="sm:text-[#A8A8A8] text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
+								{order.designType} Design - {order.designPackage}
+							</p>
+						</div>
+						{/* ====>====>====> ORDERID FOR MOBILE SCREEN ====>====>====> */}
+						<div className="flex items-center md:hidden">
+							<OrderNumber order={order} copyId={copyOrderId} />
+						</div>
+					</header>
+					<div className="mt-4 rounded-md ">
+						<div className="sm:border bg-[#F0F0F0] px-4 py-6 rounded-md">
+							<p
+								className="text-xs leading-[18px] sm:text-base"
+								style={{ wordBreak: "break-all" }}>
+								{order.designBrief}
+							</p>
+						</div>
+						<PageSetupDetailCard {...pageSetup} />
+					</div>
+
+					<div className="h-[1px] bg-[#A8A8A8] my-2" />
+					<ViewPageSetup />
+					<ViewUploads
+						openModal={() => setOpen(true)}
+						designAssets={designAssets}
+					/>
+					<div className="mt-[7px] sm:mt-4 sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
+						<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
+							total Cost
+						</p>
+						<p className="uppercase text-xs sm:text-lg font-bold">
+							₦{order.amount.toLocaleString()}
 						</p>
 					</div>
-					{/* ====>====>====> ORDERID FOR MOBILE SCREEN ====>====>====> */}
-					<div className="flex items-center md:hidden">
+				</div>
+
+				<div></div>
+
+				<div className="col-span-3">
+					<div className="md:hidden">
+						{order.confidential && (
+							<ConfidentialButton confidential={order.confidential} />
+						)}
+					</div>
+					{/* ====>====>====> VIEW ORDER FOR LARGE SCREEN ====>====>====> */}
+					<div className="hidden md:block">
 						<OrderNumber order={order} copyId={copyOrderId} />
 					</div>
-				</header>
-				<div className="mt-4 rounded-md ">
-					<div className="sm:border bg-[#F0F0F0] px-4 py-6 rounded-md">
-						<p
-							className="text-xs leading-[18px] sm:text-base"
-							style={{ wordBreak: "break-all" }}>
-							{order.designBrief}
-						</p>
+					<div className="h-[1px] sm:hidden bg-[#A8A8A8] my-2"></div>
+					<OrderDateDetails order={order} />
+					<div className="hidden md:block">
+						{order.confidential && (
+							<ConfidentialButton confidential={order.confidential} />
+						)}
 					</div>
-					<PageSetupDetailCard {...pageSetup} />
-				</div>
-
-				<div className="h-[1px] bg-[#A8A8A8] my-2" />
-				<ViewPageSetup />
-				<ViewUploads
-					openModal={() => setOpen(true)}
-					designAssets={designAssets}
-				/>
-				<div className="mt-[7px] sm:mt-4 sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
-					<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
-						total Cost
-					</p>
-					<p className="uppercase text-xs sm:text-lg font-bold">
-						₦{order.amount.toLocaleString()}
-					</p>
+					<OrderChatRoom />
+					<CompleteOrderButton
+						promptShown={promptShown}
+						togglePrompt={() => setPromptShown((prev) => !prev)}
+					/>
 				</div>
 			</div>
-
-			<div></div>
-
-			<div className="col-span-3">
-				<div className="md:hidden">
-					{order.confidential && (
-						<ConfidentialButton confidential={order.confidential} />
-					)}
-				</div>
-				{/* ====>====>====> VIEW ORDER FOR LARGE SCREEN ====>====>====> */}
-				<div className="hidden md:block">
-					<OrderNumber order={order} copyId={copyOrderId} />
-				</div>
-				<div className="h-[1px] sm:hidden bg-[#A8A8A8] my-2"></div>
-				<OrderDateDetails order={order} />
-				<div className="hidden md:block">
-					{order.confidential && (
-						<ConfidentialButton confidential={order.confidential} />
-					)}
-				</div>
-				<OrderChatRoom />
-				<CompleteOrderButton
-					promptShown={promptShown}
-					togglePrompt={() => setPromptShown((prev) => !prev)}
-				/>
-			</div>
-		</div>
+		</>
 	);
 }

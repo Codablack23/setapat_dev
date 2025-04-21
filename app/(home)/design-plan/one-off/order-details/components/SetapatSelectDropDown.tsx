@@ -83,12 +83,12 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 				}>
 				{options.map((option) => (
 					<li
-						className="h-[24px] py-[3px] lg:h-[44px] cursor-pointer text-sm lg:text-[18px] font-bold border-b border-b-[#BDBDBD]"
-						onClick={handleSelect(option)}
+						className={`h-[24px] flex items-center justify-center py-[3px] lg:h-[44px] ${option.disabled?"opacity-50 cursor-not-allowed":""} cursor-pointer text-sm lg:text-[18px] font-bold border-b border-b-[#BDBDBD]`}
+						onClick={option.disabled?undefined:handleSelect(option)}
 						key={option.value}>
-						<p className="px-[14px]">
+						<div className="px-[14px] flex-1">
 							{option.render ? option.render(option) : option.label}
-						</p>
+						</div>
 					</li>
 				))}
 			</ul>

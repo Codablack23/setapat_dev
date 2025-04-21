@@ -14,10 +14,6 @@ export default function usePageSetup(pageNumber:number){
         return pageSetup[0]
     }
 
-    const getOrientation = ():Orientation=>{
-        return "portrait"
-    }
-
     const currentPage = getPageSetupDetails()
 
     const [currentPageSetup,setCurrentPageSetup] = useState(currentPage)

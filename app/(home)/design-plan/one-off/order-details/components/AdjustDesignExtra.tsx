@@ -45,7 +45,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 
 				<header className="flex items-center min-h-[24px] md:min-h-[44px] bg-[#E3E3E3] px-4 justify-between">
 					<p className="text-xs sm:text-lg">{props.designExtra.label}</p>
-					<p className="text-sm sm:text-lg font-black">
+					<p className="text-xs sm:text-lg font-black">
 						₦{props.designExtra.price.toLocaleString(undefined)}
 					</p>
 				</header>

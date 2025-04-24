@@ -10,6 +10,8 @@ import PageSetupDetails from "./PageSetupDetails";
 import DesignBriefForm from "./DesignBriefForm";
 import OrderSummary from "./OrderSummary";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
+import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
+import StepHeader from "../[oid]/StepHeader";
 
 export default function ReviewDesignBrief() {
 	const { setConfidential, confidential, pageSetup } =
@@ -17,6 +19,9 @@ export default function ReviewDesignBrief() {
 	const [promptshown, setPromptShown] = useState(false);
 
 	return (
+		<>
+			<BackHeader2 title="One - Off PLan" />
+			<StepHeader />
 		<div className="grid lg:grid-cols-8 my-2 sm:my-8">
 			<div className="lg:col-span-4">
 				<DesignBriefForm readOnly />
@@ -41,5 +46,6 @@ export default function ReviewDesignBrief() {
 				</div>
 			</div>
 		</div>
+		</>
 	);
 }

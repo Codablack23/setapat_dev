@@ -17,7 +17,7 @@ function DesignTypeOption(props: DesignTypeProps) {
 	return (
 		<div
 			onClick={handleSelect}
-			className={`lg:h-[51px] h-[36px] lg:px-[14px] cursor-pointer border-y flex border-[#E3E3E3] hover:bg-[#A8A8A8] hover:text-white items-center justify-between  text-sm font-bold`}>
+			className={`lg:h-[51px] h-[36px] px-[14px] cursor-pointer border-y flex border-[#E3E3E3] hover:bg-[#A8A8A8] hover:text-white items-center justify-between  text-sm font-bold`}>
 			<p className="font-[400] text-[14px] lg:font-bold lg:text-[18px]">
 				{designType.name}
 			</p>
@@ -52,7 +52,7 @@ export function DesignTypeModal(props: DesignTypeModalProps) {
 									<ChevronDown />
 								</button>
 							</header>
-							<ul className="bg-[#F0F0F0] card pl-[14px] lg:pl-0">
+							<ul className="bg-[#F0F0F0] card lg:pl-0">
 								{designTypes.map((designType) => (
 									<DesignTypeOption
 										handleSelectDesignType={props.handleSelectDesignType}

@@ -10,7 +10,7 @@ export default function OrderChatRoom() {
 
 	return (
 		<div className="lg:mt-6 mt-[39px]">
-			<p className="lg:text-base px-4 lg:px-0 text-[14px] mb-[0px] lg:mb-[10px] sm:text-base font-bold">
+			<p className="lg:text-base px-4 lg:px-0 text-[14px] mb-[0px] lg:mb-[10px] text-xs font-bold">
 				Order Chat Room Here
 			</p>
 			<MessageBox />

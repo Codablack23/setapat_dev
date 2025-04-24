@@ -23,50 +23,50 @@ function ResizeOptionCard({ extra, handleDeleteExtra }: ResizeOptionCardProps) {
     const [openConfirmation, setOpenConfirmation] = useState(false)
 
     return (
-        <>
-            {openConfirmation && (
-                <ConfirmationModal
-                    onCancel={() => { setOpenConfirmation(false) }}
-                    onContinue={handleDeleteExtra}
-                    title="Delete Resize Option"
-                    description="Are you sure you want to remove this resize extra"
-                />
-            )}
-            <div>
-
-                <li
-
-                    className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
-                    <div className="flex items-center ">
-                        <p className="font-medium text-xs lg:text-lg">{extra.label}</p>
-                    </div>
-                    <div className="flex items-center gap-[14px]">
-                        <p className="font-black text-xs lg:text-lg">N{extra.price}</p>
-                        <button onClick={() => setOpenConfirmation(true)}>
-                            <CircleCloseIcon
-                                className="cursor-pointer hidden lg:block"
-                                width={26}
-                                height={26}
-                            />
-                            <CircleCloseIcon
-                                className="cursor-pointer lg:hidden"
-                                width={20}
-                                height={20}
-                            />
-                        </button>
-                    </div>
-                </li>
-                <PageSetupDetailCard
-                    width={extra.height}
-                    height={extra.width}
-                    paperType={extra.label}
-                    orientation={extra.height > extra.width ? "portrait" : "landscape"}
-                    unit={extra.baseUnit}
-                    pages={extra.page}
-                />
-            </div>
-        </>
-    )
+			<>
+				{openConfirmation && (
+					<ConfirmationModal
+						onCancel={() => {
+							setOpenConfirmation(false);
+						}}
+						onContinue={handleDeleteExtra}
+						title="Delete Resize Option"
+						description="Are you sure you want to remove this resize extra"
+					/>
+				)}
+				<div>
+					<li
+						className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
+						<div className="flex items-center ">
+							<p className="font-medium text-xs lg:text-lg">{extra.label}</p>
+						</div>
+						<div className="flex items-center gap-[14px]">
+							<p className="font-black text-xs lg:text-lg">₦{extra.price}</p>
+							<button onClick={() => setOpenConfirmation(true)}>
+								<CircleCloseIcon
+									className="cursor-pointer hidden lg:block"
+									width={26}
+									height={26}
+								/>
+								<CircleCloseIcon
+									className="cursor-pointer lg:hidden"
+									width={20}
+									height={20}
+								/>
+							</button>
+						</div>
+					</li>
+					<PageSetupDetailCard
+						width={extra.height}
+						height={extra.width}
+						paperType={extra.label}
+						orientation={extra.height > extra.width ? "portrait" : "landscape"}
+						unit={extra.baseUnit}
+						pages={extra.page}
+					/>
+				</div>
+			</>
+		);
 }
 
 export default function SelectDesignExtra(props: SelectDesignExtraProps) {

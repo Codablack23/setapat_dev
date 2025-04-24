@@ -81,7 +81,7 @@ export default function CompleteOrderButton(props: Props) {
 				/>
 			)}
 			<div
-				className={`${getCompleteOrderButtonClass()} px-4 lg:px-0 lg:pl-4 mt-[10px] flex gap-[7px] lg:gap-[20px] items-center h-6 lg:h-11 capitalize lg:font-semibold`}>
+				className={`${getCompleteOrderButtonClass()} px-[14px] lg:px-0 lg:pl-4 mt-[10px] flex gap-[7px] lg:gap-[20px] items-center h-6 lg:h-11 capitalize lg:font-semibold`}>
 				<SetapatCheckBox
 					fillColor="#333333"
 					checkColor="#333333"
@@ -144,7 +144,7 @@ export default function CompleteOrderButton(props: Props) {
 					</div>
 				</div>
 			</div>
-			<p className="font-bold text-[10px] leading-3 sm:text-base mt-[7px]">
+			<p className="font-bold text-[10px] leading-3 sm:text-base mt-[7px] px-[14px] lg:px-0">
 				Automatically completes order after time elapse
 			</p>
 		</>

@@ -42,7 +42,7 @@ export default function OrderDetails() {
 					setOpen(false);
 				}}
 			/>
-		)
+		);
 	}
 
 	return (
@@ -50,17 +50,19 @@ export default function OrderDetails() {
 			<BackHeader2 title="Order Summary" />
 			<div className="lg:grid lg:grid-cols-8 lg:mt-7">
 				<div className="lg:col-span-4">
+
 					<header className="lg:my-[10px] flex items-center justify-between">
 						<div className="lg:min-w-[148px]">
-							<p className="sm:text-[#A8A8A8] text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
+							<p className="sm:text-[#A8A8A8] lg:font-bold text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
 								{order.designType} Design - {order.designPackage}
 							</p>
 						</div>
 						{/* ====>====>====> ORDERID FOR MOBILE SCREEN ====>====>====> */}
-						<div className="flex items-center md:hidden">
+						<div className="md:hidden">
 							<OrderNumber order={order} copyId={copyOrderId} />
 						</div>
 					</header>
+					
 					<div className="mt-4 rounded-md ">
 						<div className="sm:border bg-[#F0F0F0] px-4 py-6 rounded-md">
 							<p
@@ -72,12 +74,13 @@ export default function OrderDetails() {
 						<PageSetupDetailCard {...pageSetup} />
 					</div>
 
-					<div className="h-[1px] bg-[#A8A8A8] my-2" />
-					<ViewPageSetup />
-					<ViewUploads
-						openModal={() => setOpen(true)}
-						designAssets={designAssets}
-					/>
+					<div className="mt-[7px] lg:mt-[14px]">
+						<ViewPageSetup />
+						<ViewUploads
+							openModal={() => setOpen(true)}
+							designAssets={designAssets}
+						/>
+					</div>
 					<div className="mt-[7px] sm:mt-4 sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
 						<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
 							total Cost

@@ -114,7 +114,7 @@ function BottomBarButton(props: BottomBarButtonProps) {
 				<div className="relative text-center h-6 w-6 mx-auto items-center flex justify-center">
 					<link.Icon />
 					{link.badge && (
-						<div className="absolute -top-1 -right-0.5 lg:-top-1 lg:-right-2 w-3 h-3 lg:h-6 lg:w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
+						<div className="absolute -top-0 -right-0 lg:-top-1 lg:-right-2 w-3 h-3 lg:h-6 lg:w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
 							<p className="text-[8px] lg:text-[16px] font-black text-white">
 								1
 							</p>

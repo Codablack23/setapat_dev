@@ -11,7 +11,7 @@ interface Props {
 export default function OrderNumber(props: Props) {
 	const { order } = props;
 	return (
-		<div className="lg:flex items-center gap-4">
+		<div className="lg:flex items-center lg:gap-4">
 			<div className="min-w-[148px]">
 				<p className="lg:font-semibold font-normal text-[10px] text-right sm:text-left sm:text-base">
 					Order Number

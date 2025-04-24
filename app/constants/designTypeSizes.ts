@@ -16,32 +16,32 @@ export const paperSizes:DesignSize = {
         label:"A1",
         slug:"a1",
         dimensions:{
-            mm:[148,210],
-            cm:[14.8,21.0],
+            mm:[594,841],
+            cm:[59.4,84.1],
         }
     },
     a2: {
         label:"A2",
         slug:"a2",
         dimensions:{
-            mm:[594 ,841],
-            cm:[59.4,84.1],
+            mm:[420,594],
+            cm:[42.0,59.4],
         }
     },
     a3: {
         label:"A3",
         slug:"a3",
         dimensions:{
-            mm:[420,594],
-            cm:[42.0,59.4],
+            mm:[297 ,420],
+            cm:[29.7,42.0],
         }
     },
     a4: {
         label:"A4",
         slug:"a4",
         dimensions:{
-            mm:[297 ,420],
-            cm:[29.7,42.0],
+            mm:[210,297],
+            cm:[21.0,29.7],
         }
     },
     a5: {

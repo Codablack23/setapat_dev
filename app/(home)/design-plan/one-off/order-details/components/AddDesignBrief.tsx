@@ -2,7 +2,7 @@
 
 "use client";
 
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import DesignBriefForm from "./DesignBriefForm";
 import DesignAssetPicker from "./DesignAssetsPicker";
 import DesignExtraSelector from "./DesignExtraSelector";
@@ -11,63 +11,65 @@ import ContinueButton from "./ContinueButton";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 import SetapatLoader from "@/app/setapat-components/SetapatLoader";
-
+import PageDesignExtraSelector from "./PageDesignExtraSelector";
+import SelectDesignExtra from "./SelectDesignExtra";
+import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
+import StepHeader from "../[oid]/StepHeader";
 
 interface Data {
 	[key: string]: any;
 }
 
 export default function AddDesignBrief() {
-	const {
-		designBrief,
-		designExtras,
-		updateDesignExtras,
-		submitting,
-		pageSetup,
-	} = useContext(OrderDetailsContext);
+	const [extraSelectorShown, setExtraselectorShown] = useState(false);
+	const { designBrief, submitting, pageSetup } =
+		useContext(OrderDetailsContext);
 
-	const [currentDesignExtra, setCurrentDesignExtra] = useState<Data | null>(
-		null,
-	);
-	const [modalOpen, setModalOpen] = useState(false);
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, [extraSelectorShown]);
 
-    //function for selecting which design extra option a user wants to add to his design order and pop up a modal for adding details for the specific extra
+	const isValid = designBrief.trim().length > 1 && designBrief.length > 80;
 
-    //for updating the global design extras and the currently choosen design extras
-    const updateDesignExtra=(designExtra:Data)=>{
-        setCurrentDesignExtra(designExtra)
-        const updatedDesignExtra = designExtras.map(extra=>{
-            if(extra.id !== designExtra.id) return extra
-            return designExtra
-        })
-        updateDesignExtras(updatedDesignExtra)
-    }
-
-    const isValid = designBrief.trim().length > 1  && designBrief.length > 80
+	if (extraSelectorShown) {
+		return (
+			<SelectDesignExtra
+				closeSelection={() => {
+					setExtraselectorShown(false);
+				}}
+			/>
+		);
+	}
 
 	return (
 		<>
-		  {submitting && (<SetapatLoader/>)}
-		<div className="grid lg:grid-cols-8 gap-8 my-2 sm:my-8">
-			{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
-			<div className="w-full col-span-4">
-				<DesignBriefForm />
-				<PageSetupDetailCard {...pageSetup[0]} pages={1} />
-				<DesignAssetPicker />
-				<div className="lg:hidden">
-					<ContinueButton isValid={isValid} />
+			<BackHeader2 title="One - Off PLan" />
+			<StepHeader />
+			{submitting && <SetapatLoader />}
+			<div className="grid lg:grid-cols-8 gap-8 my-2 sm:my-8">
+				{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
+				<div className="w-full col-span-4">
+					<DesignBriefForm />
+					<PageSetupDetailCard {...pageSetup[0]} pages={1} />
+					<DesignAssetPicker />
+					<div className="lg:hidden">
+						<ContinueButton isValid={isValid} />
+					</div>
+
+					<DesignExtraSelector
+						openExtraSelector={() => {
+							setExtraselectorShown(true);
+						}}
+					/>
 				</div>
 
-				<DesignExtraSelector/>
-			</div>
+				<div></div>
 
-			<div></div>
-
-			{/* ===>===>ORDER SUMMARY ON DESIGN BRIEF ===>===> */}
-			<div className="hidden sm:block my-20 col-span-3  md:my-1">
-				<DesignOrderSummary />
+				{/* ===>===>ORDER SUMMARY ON DESIGN BRIEF ===>===> */}
+				<div className="hidden sm:block my-20 col-span-3  md:my-1">
+					<DesignOrderSummary />
+				</div>
 			</div>
-		</div>
-        </>
+		</>
 	);
 }

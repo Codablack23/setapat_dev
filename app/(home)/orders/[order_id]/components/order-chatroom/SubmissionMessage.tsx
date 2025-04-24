@@ -48,7 +48,7 @@ export function ImageHolder({ fileInfo }: ImageHolderProps) {
 
 	if (!downloadedFiles.includes(fileInfo.url)) {
 		return (
-			<div className="h-16 w-16 relative">
+			<div className="h-[70px] w-[70px] relative">
 				<div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
 					<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
 						<DownloadIcon height={24} width={24} fillColor="#ffffff" />
@@ -131,7 +131,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 		<li key={props.chatId} className="relative lg:ml-2 my-2">
 			<div className="chat-angle-left"></div>
 			<div
-				className={`bg-[#000] items-center inline-block w-full lg:w-full mr-2 rounded-lg `}>
+				className={`bg-[#000] items-center inline-block w-full lg:mr-2 rounded-lg `}>
 				<div className="bg-primary h-6 md:h-12 rounded-t-lg flex items-center justify-between px-[14px] lg:px-4">
 					<p className="text-setapat-black text-xs font-medium lg:text-base">
 						EXPORT FORMATS
@@ -151,9 +151,11 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 								<div className="">
 									<ImageHolder fileInfo={fileInfo} />
 								</div>
-								<div className="text-white text-sm">
-									<p>{fileInfo.name}</p>
-									<p className="text-xs">
+								<div className="text-white ">
+									<p className="text-xs lg:text-sm font-normal">
+										{fileInfo.name.slice(0, 10)}...
+									</p>
+									<p className="text-xs font-light">
 										{convertByte(fileInfo.size)} {format.toUpperCase()}
 									</p>
 								</div>
@@ -162,7 +164,9 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 					})}
 					{/* <p className="text-white mt-2 text-sm">{props.message}</p> */}
 					<div className="flex justify-end items-center">
-						<p className="text-sm text-white font-light">{messageTime}</p>
+						<p className="text-[10px] lg:text-xs text-white font-light lg:font-medium">
+							{messageTime}
+						</p>
 					</div>
 				</div>
 			</div>

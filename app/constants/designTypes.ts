@@ -11,6 +11,7 @@ import {
 
 import { generateFullUnit } from "@/utils/helpers";
 
+
 interface Conversions{
     [key:string]:number;
 }
@@ -18,10 +19,10 @@ interface Conversions{
 const unitConversions:Conversions = {
     mm:1,
     cm:10,
-    inch:0.03937,
-    in:0.03937,
+    inch:25.4,
+    in:25.4,
     px:3.7795,
-    ft:0.003281,
+    ft:304.8,
 }
 
 export const getConversionByDefaultUnit = (unit:string,baseUnit:string) => {
@@ -37,7 +38,8 @@ export const designTypes:DesignType[] = [
         defaultUnit: "mm",
         id:"1",
         subtypes: [],
-        sizes:[ paperSizes.a5, paperSizes.a6,]
+        sizes:[ paperSizes.a5, paperSizes.a6,],
+        defaultSize: paperSizes.a5,
     },
     {
         name: "Poster",
@@ -47,6 +49,7 @@ export const designTypes:DesignType[] = [
         units:["mm","cm","in","px"],
         id:"2",
         subtypes: [],
+        defaultSize: paperSizes.a3,
         sizes:[
             paperSizes.a0,
             paperSizes.a1,
@@ -61,6 +64,7 @@ export const designTypes:DesignType[] = [
         slug: "invitation-card",
         units:["mm","cm","in","px"],
         defaultUnit: "mm",
+        defaultSize: paperSizes.a5,
         id:"3",
         subtypes: [],
         sizes:[ paperSizes.a5, paperSizes.a6]
@@ -73,6 +77,13 @@ export const designTypes:DesignType[] = [
         units:["px"],
         id:"4",
         subtypes: [],
+        defaultSize: {
+            label:"Facebook Post",
+            slug:"facebook-post",
+            dimensions:{
+                px:[940,788]
+            }
+        },
         sizes:facebookSizes
     },
     {
@@ -81,6 +92,13 @@ export const designTypes:DesignType[] = [
         slug:"instagram",
         units:["px"],
         defaultUnit: "px",
+        defaultSize: {
+            label:"Instagram Post",
+            slug:"instagram-post",
+            dimensions:{
+                px:[1080,1080]
+            }
+        },
         id:"5",
         subtypes: [],
         sizes:instagramSizes,
@@ -93,7 +111,14 @@ export const designTypes:DesignType[] = [
         defaultUnit:"px",
         id:"6",
         subtypes: [],
-        sizes:twitterSizes
+        sizes:twitterSizes,
+        defaultSize: {
+            label:"Twitter Post",
+            slug:"twitter-post",
+            dimensions:{
+                px:[1600,900]
+            }
+        },
     },
     {
         name: "LinkedIn",
@@ -103,7 +128,14 @@ export const designTypes:DesignType[] = [
         units:["px"],
         defaultUnit: "px",
         subtypes: [],
-        sizes:linkedInSizes
+        sizes:linkedInSizes,
+        defaultSize: {
+            label:"LinkedIn Banner",
+            slug:"linkedin-banner",
+            dimensions:{
+                px:[1584,396]
+            }
+        }
     },
     {
         name: "Pinterest",
@@ -113,7 +145,8 @@ export const designTypes:DesignType[] = [
         units:["px"],
         defaultUnit: "px",
         subtypes: [],
-        sizes:pinterestSizes
+        sizes:pinterestSizes,
+        defaultSize:pinterestSizes[0]
     },
     {
         name: "YouTube",
@@ -124,6 +157,7 @@ export const designTypes:DesignType[] = [
         defaultUnit: "px",
         subtypes: [],
         sizes:youtubeSizes,
+        defaultSize:youtubeSizes[0]
     },
     {
         name: "Certificate",
@@ -133,6 +167,7 @@ export const designTypes:DesignType[] = [
         defaultUnit: "mm",
         id:"10",
         subtypes: [],
+        defaultSize: paperSizes.a4,
         sizes:[ paperSizes.a3, paperSizes.a4,]
     },
     {
@@ -143,6 +178,13 @@ export const designTypes:DesignType[] = [
         defaultUnit:"in",
         id:"11",
         subtypes: [],
+        defaultSize:{
+            label:"Business Card",
+            slug:"business-card",
+            dimensions:{
+                in:[3.5,2]
+            },
+        },
         sizes:[
             {
                 label:"Business Card",
@@ -161,7 +203,8 @@ export const designTypes:DesignType[] = [
         defaultUnit: "mm",
         id:"12",
         subtypes: [],
-        sizes:[paperSizes.a4]
+        sizes:[paperSizes.a4],
+        defaultSize:paperSizes.a4,
     },
     {
         class:"A",
@@ -170,6 +213,7 @@ export const designTypes:DesignType[] = [
         units:["mm","cm","in","px"],
         defaultUnit: "mm",
         id:"13",
+        defaultSize:paperSizes.a5,
         subtypes: [],
         sizes:[paperSizes.a4,paperSizes.a5]
     },
@@ -181,16 +225,8 @@ export const designTypes:DesignType[] = [
         defaultUnit: "mm",
         id:"14",
         subtypes: [],
-        sizes:[
-            {
-                label:"A5",
-                slug:"a5",
-                dimensions:{
-                    mm:[148,210],
-                    cm:[14.8,21.0],
-                }
-            }
-        ]
+        defaultSize:paperSizes.square,
+        sizes:[paperSizes.square]
     },
     {
         class:"A",
@@ -200,6 +236,7 @@ export const designTypes:DesignType[] = [
         id:"15",
         units:["mm","cm","in","px"],
         subtypes: [],
+        defaultSize:paperSizes.a4_doc,
         sizes:[paperSizes.a4_doc]
     },{
         class:"A",
@@ -209,6 +246,14 @@ export const designTypes:DesignType[] = [
         defaultUnit: "mm",
         id:"16",
         subtypes: [],
+        defaultSize: {
+            label:"Custom",
+            slug:"custom",
+            dimensions:{
+                mm:[148,210],
+                cm:[14.8,21.0],
+            }
+        },
         sizes:[
             {
                 label:"Custom",
@@ -228,6 +273,14 @@ export const designTypes:DesignType[] = [
         units:["mm","cm","in","px"],
         defaultUnit: "mm",
         subtypes: [],
+        defaultSize:{
+            label:"Custom",
+            slug:"custom",
+            dimensions:{
+                mm:[148,210],
+                cm:[14.8,21.0],
+            }
+        },
         sizes:[
             {
                 label:"Custom",
@@ -244,16 +297,22 @@ export const designTypes:DesignType[] = [
         name: "Flex Banner",
         slug: "flex-banner",
         id:"18",
-        units:["mm","cm","in","px","ft"],
-        defaultUnit: "mm",
+        units:["ft"],
+        defaultUnit: "ft",
         subtypes: [],
+        defaultSize: {
+            label:"Custom",
+            slug:"custom",
+            dimensions:{
+                ft:[6,4]
+            }
+        },
         sizes:[
             {
                 label:"Custom",
                 slug:"custom",
                 dimensions:{
-                    mm:[148,210],
-                    cm:[14.8,21.0],
+                    ft:[6,4]
                 }
             }
         ]
@@ -263,9 +322,17 @@ export const designTypes:DesignType[] = [
         name: "Web Banner",
         slug: "web-banner",
         id:"19",
-        units:["mm","cm","in","px","ft"],
-        defaultUnit: "mm",
+        units:["px"],
+        defaultUnit: "px",
         subtypes: [],
+        defaultSize:{
+            label:"Custom",
+            slug:"custom",
+            dimensions:{
+                mm:[148,210],
+                cm:[14.8,21.0],
+            }
+        },
         sizes:[
             {
                 label:"Custom",
@@ -285,6 +352,7 @@ export const designTypes:DesignType[] = [
         units:["mm","cm","in","px"],
         defaultUnit: "mm",
         subtypes: [],
+        defaultSize:paperSizes.a4,
         sizes:[paperSizes.a4,paperSizes.a5]
     },
     {
@@ -295,6 +363,7 @@ export const designTypes:DesignType[] = [
         defaultUnit: "mm",
         id:"21",
         subtypes: [],
+        defaultSize:paperSizes.a4,
         sizes:[paperSizes.a3,paperSizes.a4,paperSizes.a5]
     },
     {
@@ -305,6 +374,7 @@ export const designTypes:DesignType[] = [
         units:["mm","cm","in","px"],
         defaultUnit: "mm",
         subtypes: [],
+        defaultSize:paperSizes.a5,
         sizes:[paperSizes.a3,paperSizes.a4,paperSizes.a5,paperSizes.a6]
     },
     {
@@ -315,6 +385,7 @@ export const designTypes:DesignType[] = [
         defaultUnit: "mm",
         id:"23",
         subtypes: [],
+        defaultSize:paperSizes.a4,
         sizes:[paperSizes.a3,paperSizes.a4]
     },
     {
@@ -323,6 +394,7 @@ export const designTypes:DesignType[] = [
         slug: "proposal",
         units:["mm","cm","in","px"],
         defaultUnit: "mm",
+        defaultSize:paperSizes.a4,
         id:"24",
         subtypes: [],
         sizes:[paperSizes.a3,paperSizes.a4]
@@ -333,6 +405,7 @@ export const designTypes:DesignType[] = [
         slug: "invoice",
         id:"25",
         units:["mm","cm","in","px"],
+        defaultSize:paperSizes.a5,
         defaultUnit: "mm",
         subtypes: [],
         sizes:[paperSizes.a4,paperSizes.a5,paperSizes.a6]
@@ -402,7 +475,7 @@ export const getDesignTypeDetails =(designType:DesignType)=>{
         return {value,label,disabled}
     })
 
-    const defaultPaperType = designType.sizes[0]
+    const defaultPaperType = designType.defaultSize
     const _paperType = defaultPaperType.slug
     const _paperSizes = designType.sizes
 
@@ -434,8 +507,8 @@ export const getDesignTypeDetails =(designType:DesignType)=>{
         _paperSizesOptions,
     }
 }
-export const getDesignTypeDetailsByName =(design:string)=>{
-    const designType = designTypes.find(type => type.name === design)
+export const getDesignTypeDetailsByName =(design:string | null)=>{
+    const designType = designTypes.find(type => type.name.toLowerCase() === design?.toLowerCase())
     if(!designType) return null
     const defaultDesign = designType
     const _name = defaultDesign.name
@@ -444,7 +517,7 @@ export const getDesignTypeDetailsByName =(design:string)=>{
     // get units from the default design type and generate options for the page setup modal
     const _units = defaultDesign.units
     const _unit = defaultDesign.defaultUnit ?? defaultDesign.units[0]
-    const defaultPaperType = defaultDesign.sizes[0]
+    const defaultPaperType = defaultDesign.defaultSize
     const supportedDimensionUnits = Object.keys(defaultPaperType.dimensions)
 
     const _unitsOptions = _units.map(unit => {

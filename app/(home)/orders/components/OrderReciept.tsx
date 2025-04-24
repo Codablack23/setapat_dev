@@ -297,7 +297,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								Thank you for choosing our design services.
 							</p>
 						</div>
-						<div className="lg:mt-7 flex gap-[14px]">
+						<div className="lg:mt-7 mt-[49px] flex gap-[14px]">
 							<button
 								onClick={openDownloadModal}
 								className="bg-setapat-black text-sm sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-white flex-1">

@@ -3,7 +3,7 @@
 
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import OrdersTabHeader from "../../components/OrdersTabHeader";
-import UploadContainer from "../../components/Uploads";
+// import UploadContainer from "../../components/Uploads";
 import EditIcon from "@/app/icons/edit";
 import CopyIcon from "@/app/icons/copy";
 import OrderReciept from "../../components/OrderReciept";
@@ -38,9 +38,9 @@ export default function Page(){
                 />
             </header>
             <div className="grid grid-cols-1 sm:grid-cols-5 gap-12 mt-[60px] sm:mt-7">
-                <div className="sm:col-span-3">
+                {/* <div className="sm:col-span-3">
                     <UploadContainer uploads={uploads}/>
-                </div>
+                </div> */}
                 <div className="sm:col-span-2 mt-[38px] sm:mt-0">
                    <header className="flex sm:block justify-between">
                         <header className="sm:flex items-center sm:font-light justify-between sm:mb-10">

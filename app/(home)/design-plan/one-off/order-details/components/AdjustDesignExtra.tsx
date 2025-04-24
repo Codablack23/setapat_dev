@@ -2,15 +2,11 @@
 
 "use client";
 import { Data } from "../../interfaces";
-import useAdjustDesign from "../hooks/useAdjustDesignExtra";
+import useAdjustDesign, { AdjustDesignExtraProps } from "../hooks/useAdjustDesignExtra";
 import EditIcon from "@/app/icons/edit";
 import { SetapatDropDown } from "@/app/(home)/components/shared/SetapatDropDown";
 import { convertDimensions } from "../../lib/utils";
-interface AdjustDesignExtraProps {
-	designExtra: Data;
-	updateDesignExtra: (designExtra: Data) => void;
-	closeModal: () => void;
-}
+
 
 export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 	const unitOptions = [
@@ -38,6 +34,8 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 		setWidth,
 	} = useAdjustDesign(props);
 
+	if(!props.designExtra) return null;
+
 	return (
 		<div className="main-container">
 			<div className="lg:max-w-[615px] mx-auto lg:mt-[102px] mt-[4px] lg:pl-3">
@@ -47,7 +45,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 
 				<header className="flex items-center min-h-[24px] md:min-h-[44px] bg-[#E3E3E3] px-4 justify-between">
 					<p className="text-xs sm:text-lg">{props.designExtra.label}</p>
-					<p className="text-sm sm:text-lg font-black">
+					<p className="text-xs sm:text-lg font-black">
 						₦{props.designExtra.price.toLocaleString(undefined)}
 					</p>
 				</header>

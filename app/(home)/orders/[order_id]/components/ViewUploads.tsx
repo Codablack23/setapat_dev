@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { Image } from "antd";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
+import DownloadButtton from "@/app/setapat-components/DownloadBtn";
+import { v4 } from "uuid";
 
 type AssetsKeys = "images" | "preferences" | "designSamples";
 
@@ -85,9 +87,9 @@ const UploadItem = (props: UploadProps) => {
 					{props.index}/{props.total}
 				</div>
 			</div>
-			<button className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 sm:max-w-full text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md">
+			<DownloadButtton className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 sm:max-w-full text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md" url={props.src} fileName={v4()}>
 				Download
-			</button>
+			</DownloadButtton>
 		</div>
 	);
 };
@@ -116,8 +118,8 @@ export function UploadModal(props: UploadModalProps) {
 
 	if (!props.open) return null;
 	return (
-		<div className="fixed bg-white top-0 pt-14 sm:pt-[75px] z-[999] py-4 left-0 w-full h-full">
-			<div className="main-container px-4">
+		<div className="left-0 w-full h-full">
+			<div className="main-container">
 				<BackHeader2 action={props.onClose} title="VIEW IMAGE UPLOADS" />
 				<div className="max-w-[756px] mx-auto">
 					<UploadsHeader changeTab={setActiveTab} activeTab={activeTab} />

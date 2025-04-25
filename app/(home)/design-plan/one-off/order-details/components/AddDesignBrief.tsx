@@ -16,44 +16,36 @@ import SelectDesignExtra from "./SelectDesignExtra";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import StepHeader from "../[oid]/StepHeader";
 
-
 interface Data {
 	[key: string]: any;
 }
 
 export default function AddDesignBrief() {
 	const [extraSelectorShown, setExtraselectorShown] = useState(false);
-	const {
-		designBrief,
-		submitting,
-		pageSetup,
-	} = useContext(OrderDetailsContext);
-
+	const { designBrief, submitting, pageSetup } =
+		useContext(OrderDetailsContext);
 
 	useEffect(() => {
-		window.scrollTo(0,0)
-	},[extraSelectorShown])
+		window.scrollTo(0, 0);
+	}, [extraSelectorShown]);
 
-	const isValid = designBrief.trim().length > 1 && designBrief.length > 80
+	const isValid = designBrief.trim().length > 1 && designBrief.length > 80;
 
 	if (extraSelectorShown) {
-		return <
-			SelectDesignExtra
-			closeSelection={()=>{
-				setExtraselectorShown(false);
-			}}
-		/>
+		return (
+			<SelectDesignExtra
+				closeSelection={() => {
+					setExtraselectorShown(false);
+				}}
+			/>
+		);
 	}
-
-	
 
 	return (
 		<>
-			<BackHeader2
-				title="One - Off PLan"
-			/>
+			<BackHeader2 title="One - Off PLan" />
 			<StepHeader />
-			{submitting && (<SetapatLoader />)}
+			{submitting && <SetapatLoader />}
 			<div className="grid lg:grid-cols-8 gap-8 my-2 sm:my-8">
 				{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
 				<div className="w-full col-span-4">
@@ -66,7 +58,7 @@ export default function AddDesignBrief() {
 
 					<DesignExtraSelector
 						openExtraSelector={() => {
-							setExtraselectorShown(true)
+							setExtraselectorShown(true);
 						}}
 					/>
 				</div>

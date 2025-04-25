@@ -61,7 +61,7 @@ export function AttachmentModal(props:AttachmentModalProps){
 
     }
     return (
-        <div className="bg-[rgba(0,0,0,0.3)] flex items-center justify-center fixed top-0 left-0 w-full h-full">
+        <div className="bg-[rgba(0,0,0,0.3)] z-50 flex items-center justify-center fixed top-0 left-0 w-full h-full">
             <div className="flex-1 max-w-[300px] p-6 py-4 bg-white card rounded-md">
                 <header className="flex items-center justify-between">
                     <p className="text-lg font-semibold">Send Attachment</p>

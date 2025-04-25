@@ -87,7 +87,9 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 							return (
 								<div className="flex items-center justify-between">
 									<p className="font-normal lg:font-bold">{option.label}</p>
-									<p className="text-right">₦{option.price.toLocaleString()}</p>
+									<p className="text-right font-black">
+										₦{option.price.toLocaleString()}
+									</p>
 								</div>
 							);
 						},
@@ -103,26 +105,26 @@ export default function PageResizeModal(props: Props) {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
 
 	return (
-			<section className="max-w-[615px] mx-auto">
-				{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
+		<section className="max-w-[615px] mx-auto">
+			{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
+				<PageResizePreviewItem
+					handleSelect={props.handleSelect}
+					pageSetup={pageSetup[0]}
+					pageNumber={1}
+					border={""}
+				/>
+			) : (
+				pageSetup.map((page, pageNumber) => (
 					<PageResizePreviewItem
 						handleSelect={props.handleSelect}
-						pageSetup={pageSetup[0]}
-						pageNumber={1}
+						key={pageNumber}
+						pageSetup={page}
+						pageNumber={pageNumber + 1}
 						border={""}
 					/>
-				) : (
-					pageSetup.map((page, pageNumber) => (
-						<PageResizePreviewItem
-							handleSelect={props.handleSelect}
-							key={pageNumber}
-							pageSetup={page}
-							pageNumber={pageNumber + 1}
-							border={""}
-						/>
-					))
-				)}
-			</section>
+				))
+			)}
+		</section>
 	);
 }
 
@@ -133,58 +135,58 @@ export function PageResizePreviewModal(props: PageResizePreviewModalProps) {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
 
 	return (
-			<section className="max-w-[615px] lg:pl-3 mx-auto">
-				{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
+		<section className="max-w-[615px] lg:pl-3 mx-auto">
+			{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
+				<PageResizePreviewItem
+					handleSelect={props.handleSelect}
+					pageSetup={pageSetup[0]}
+					pageNumber={1}
+					border={""}
+				/>
+			) : (
+				pageSetup.map((page, pageNumber) => (
 					<PageResizePreviewItem
 						handleSelect={props.handleSelect}
-						pageSetup={pageSetup[0]}
-						pageNumber={1}
+						key={pageNumber}
+						pageSetup={page}
+						pageNumber={pageNumber + 1}
 						border={""}
 					/>
-				) : (
-					pageSetup.map((page, pageNumber) => (
-						<PageResizePreviewItem
-							handleSelect={props.handleSelect}
-							key={pageNumber}
-							pageSetup={page}
-							pageNumber={pageNumber + 1}
-							border={""}
+				))
+			)}
+
+			{/* ===>===>===>===>BANNER===>===>===> */}
+			<div className="lg:py-[14px]">
+				<li
+					className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
+					<div className="flex items-center ">
+						<p className="font-medium text-xs lg:text-lg">Flex Banner</p>
+					</div>
+					<div className="flex items-center gap-[14px]">
+						<p className="font-black text-xs lg:text-lg">₦1,000</p>
+						<CircleCloseIcon
+							className="cursor-pointer hidden lg:block"
+							width={26}
+							height={26}
 						/>
-					))
-				)}
-
-				{/* ===>===>===>===>BANNER===>===>===> */}
-				<div className="lg:py-[14px]">
-					<li
-						className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
-						<div className="flex items-center ">
-							<p className="font-medium text-xs lg:text-lg">Flex Banner</p>
-						</div>
-						<div className="flex items-center gap-[14px]">
-							<p className="font-black text-xs lg:text-lg">N1,000</p>
-							<CircleCloseIcon
-								className="cursor-pointer hidden lg:block"
-								width={26}
-								height={26}
-							/>
-							<CircleCloseIcon
-								className="cursor-pointer lg:hidden"
-								width={20}
-								height={20}
-							/>
-						</div>
-					</li>
-					<div className="mt-[1px] lg:mt-0">
-						{/* <PagePreviewDetailCard /> */}
+						<CircleCloseIcon
+							className="cursor-pointer lg:hidden"
+							width={20}
+							height={20}
+						/>
 					</div>
-
-					{/* ===>====>===> APPLY BUTTON ===>===>====>====> */}
-					<div onClick={props.applyChanges} className="w-full pt-[14px]">
-						<button className="w-full h-[44px] lg:h-[51px] bg-[#333333] text-[#ffff] text-[16px] lg:text-[20px] font-[400] rounded-[7px]">
-							Apply
-						</button>
-					</div>
+				</li>
+				<div className="mt-[1px] lg:mt-0">
+					{/* <PagePreviewDetailCard /> */}
 				</div>
-			</section>
+
+				{/* ===>====>===> APPLY BUTTON ===>===>====>====> */}
+				<div onClick={props.applyChanges} className="w-full pt-[14px]">
+					<button className="w-full h-[44px] lg:h-[51px] bg-[#333333] text-[#ffff] text-[16px] lg:text-[20px] font-[400] rounded-[7px]">
+						Apply
+					</button>
+				</div>
+			</div>
+		</section>
 	);
 }

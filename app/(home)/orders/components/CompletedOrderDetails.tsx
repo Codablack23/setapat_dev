@@ -100,7 +100,8 @@ export default function CompletedOrderDetails() {
 
 	useEffect(() => {
 		if (order) {
-			if(!order?.order_submissions || order.order_submissions.length === 0) return;
+			if (!order?.order_submissions || order.order_submissions.length === 0)
+				return;
 			const orderDesigns =
 				order?.order_submissions[order.order_submissions.length - 1].design;
 			const designs = orderDesigns.reduce((acc, design) => {
@@ -146,7 +147,7 @@ export default function CompletedOrderDetails() {
 	if (receiptOpen) {
 		return <OrderReciept closeModal={closeModal} />;
 	}
-	if(uploadOpen){
+	if (uploadOpen) {
 		return (
 			<UploadModal
 				open={uploadOpen}
@@ -155,7 +156,7 @@ export default function CompletedOrderDetails() {
 					setUploadOpen(false);
 				}}
 			/>
-		)
+		);
 	}
 
 	return (
@@ -167,10 +168,7 @@ export default function CompletedOrderDetails() {
 				</header>
 				<div className="grid grid-cols-1 lg:grid-cols-8  mt-[36px] lg:mt-7">
 					<div className="sm:col-span-4">
-						<UploadContainer 
-							uploads={uploads}
-							openUploads={openUploadModal}
-						/>
+						<UploadContainer uploads={uploads} openUploads={openUploadModal} />
 					</div>
 					<div></div>
 					<div className="sm:col-span-3 mt-[38px] lg:mt-0 lg:w-full">
@@ -213,8 +211,7 @@ export default function CompletedOrderDetails() {
 						</div>
 
 						{/* ===>====> MOBILE VIEW  */}
-						<div className="lg:hidden">
-							<div className="h-[1px] bg-[#A8A8A8] my-2" />
+						<div className=" mt-[7px] lg:hidden">
 							<ViewPageSetup />
 							<ViewUploads
 								openModal={openUploadModal}

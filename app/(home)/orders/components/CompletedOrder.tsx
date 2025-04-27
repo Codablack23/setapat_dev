@@ -65,7 +65,7 @@ useEffect(() => {
 				<header className="bg-[#333333] text-white flex items-center justify-center h-6 md:h-11 rounded-t-lg text-center uppercase text-xs sm:text-base">
 					<p>COMPLETED</p>
 				</header>
-				<div className="flex p-3 gap-2 lg:gap-4 px-[14px] lg:px-[20px]">
+				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
 					<div className="lg:flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
 							<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[324px] lg:h-[300px]">
@@ -85,6 +85,7 @@ useEffect(() => {
 							</div>
 						</Link>
 					</div>
+
 					<div className="flex-1 sm:flex-[3]">
 						<div className="w-full lg:pt-[25px]">
 							<p className="text-[#A8A8A8] font-bold text-[10px] sm:text-base">

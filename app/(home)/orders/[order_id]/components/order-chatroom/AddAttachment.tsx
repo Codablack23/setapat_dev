@@ -62,8 +62,8 @@ export function AttachmentModal(props:AttachmentModalProps){
     }
     return (
         <div className="bg-[rgba(0,0,0,0.3)] z-50 flex items-center justify-center fixed top-0 left-0 w-full h-full">
-            <div className="flex-1 max-w-[300px] p-6 py-4 bg-white card rounded-md">
-                <header className="flex items-center justify-between">
+            <div className="flex-1 max-w-[300px] py-4 bg-white card rounded-md">
+                <header className="flex items-center justify-between px-6">
                     <p className="text-lg font-semibold">Send Attachment</p>
                 </header>
                 <div className="bg-gray-200 h-[180px] flex items-center justify-center relative my-4">
@@ -74,10 +74,10 @@ export function AttachmentModal(props:AttachmentModalProps){
                     )}
                     <Image src={asset?.fileURL} preview={false} height={"100%"} className="h-[180px] w-full object-contain" alt={asset?.name} />
                 </div>
-                <div className="flex my-2">
+                <div className="flex my-2 px-3">
                     <input onChange={(e)=>setMessage(e.target.value)} value={caption} style={{outline:"none"}} type="text" placeholder="Add Caption" className="border-b text-base py-1 px-2 w-full border-gray-300"  />
                 </div>
-                <div className="flex items-center font-bold justify-between">
+                <div className="flex px-6 items-center font-bold justify-between">
                     <button onClick={props.closeModal}>Cancel</button>
                     <button onClick={handleAddAttachment}>Send</button>
                 </div>

@@ -45,7 +45,7 @@ export default function EditProfileHeader(props: ProfileHeader) {
 						<p>Male</p>
 						<button
 							onClick={() => props.setGender("male")}
-							className="lg:h-[36px] lg:w-[36px] w-[24px] h-[24px] border-2 lg:border-7 flex items-center justify-center rounded-full bg-black">
+							className="lg:h-[36px] lg:w-[36px] w-[24px] h-[24px] flex items-center justify-center rounded-full bg-black">
 							{props.gender.toLowerCase() === "male" ? (
 								<span className="h-3 w-3 bg-[#ffff] rounded-full"></span>
 							) : null}
@@ -55,7 +55,7 @@ export default function EditProfileHeader(props: ProfileHeader) {
 						<p>Female</p>
 						<button
 							onClick={() => props.setGender("female")}
-							className="lg:h-[36px] lg:w-[36px] w-[24px] h-[24px] border-2 flex items-center justify-center rounded-full bg-black">
+							className="lg:h-[36px] lg:w-[36px] w-[24px] h-[24px] flex items-center justify-center rounded-full bg-black">
 							{props.gender.toLowerCase() === "female" ? (
 								<span className="h-3 w-3 bg-[#ffff] rounded-full"></span>
 							) : null}

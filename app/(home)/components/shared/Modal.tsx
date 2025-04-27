@@ -32,7 +32,7 @@ export default function SetapatModal({
 			<div className="main-container">
 				<BackHeader2 title={title || "Design Samples"} action={closeModal} />
 			</div>
-			<div className="px-[14px] lg:px-0">{children}</div>
+			<div className="pl-[14px] lg:pl-0 pr-[7px] lg:pr-0">{children}</div>
 			<Footer />
 		</div>
 	);

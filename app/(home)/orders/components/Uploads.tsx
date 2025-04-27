@@ -15,7 +15,7 @@ import { OrderHistoryDetailedCard } from "./OrderHistoryDetailedCard";
 
 interface UploadsContainerProps {
 	uploads: string[];
-	openUploads:()=>void
+	openUploads: () => void;
 }
 
 interface UploadProps {
@@ -27,7 +27,7 @@ interface UploadProps {
 const UploadItem = (props: UploadProps) => {
 	return (
 		<div className="w-full">
-			<div className="h-[341px] lg:h-[408px] rounded-md lg:rounded-none card p-1 flex bg-white relative">
+			<div className="h-[341px] lg:h-[408px] rounded-md lg:rounded-none card p-2 flex bg-white relative">
 				<Image
 					height={"100%"}
 					width={"100%"}
@@ -61,7 +61,7 @@ const UploadItem = (props: UploadProps) => {
 };
 
 export default function UploadContainer(props: UploadsContainerProps) {
-	const [currentItem, setCurrentItem] = useState(0);;
+	const [currentItem, setCurrentItem] = useState(0);
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
 	const designAssets = parseJSON<DesignAssets>(order?.designAssets as string, {
@@ -89,12 +89,12 @@ export default function UploadContainer(props: UploadsContainerProps) {
 			<div className="flex items-center justify-between ">
 				<button
 					onClick={prev}
-					className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-36 lg:top-52 left-0 lg:-left-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
+					className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-44 lg:top-52 left-0 lg:-left-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
 					<ArrowLeftIcon iconColor={currentItem > 0 ? "#000000" : "#A8A8A8"} />
 				</button>
 				<button
 					onClick={next}
-					className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-36 z-[500] lg:top-52 right-0 lg:-right-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
+					className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-44 z-[500] lg:top-52 right-0 lg:-right-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
 					<ArrowRightIcon
 						iconColor={currentItem < uploads.length - 1 ? "#000000" : "#A8A8A8"}
 					/>

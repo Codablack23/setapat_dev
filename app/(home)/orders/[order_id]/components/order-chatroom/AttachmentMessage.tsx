@@ -52,7 +52,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									<Spinner height={12} width={12} />
 								) : (
 									props.sent && (
-										<p className="text-[10px] lg:text-xs text-white ml-auto lg:font-medium font-light">
+										<p className="text-[10px] lg:text-xs text-white ml-auto font-light">
 											{messageTime}
 										</p>
 									)
@@ -72,26 +72,29 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 		<li key={props.chatId} className="relative my-4">
 			<div className="chat-angle-left"></div>
 			<div
-				className={`bg-black items-center inline-block p-2 py-2 max-w-[400px] ml-2 rounded-md `}>
+				className={`bg-black items-center inline-block p-2 py-2 max-w-[300px] ml-2 rounded-md `}>
 				<div className="flex gap-5">
 					<div className="flex-1">
-						<div className="h-full w-full relative">
+						<div className="h-[90px] w-[90px] mx-auto flex items-center justify-center relative">
 							<div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
 								<button>
 									<DownloadIcon height={24} width={24} fillColor="#ffffff" />
 								</button>
 							</div>
 							<Image
-								className="rounded-md w-full object-cover"
+								height={90}
+								className="rounded-md w-full object-contain"
 								src={attachment.fileURL}
-								height={"100%"}
 								alt={attachment.name}
 							/>
 						</div>
 					</div>
 					<div className="flex-[2]">
 						<div className="text-white text-sm ml-auto">
-							<p>{attachment.name}</p>
+							<p className="lg:hidden">{attachment.name.slice(0, 10)}...</p>
+							<p className="hidden lg:block">
+								{attachment.name.slice(0, 20)}...
+							</p>
 							<p className="text-xs">{convertByte(attachment.size)}</p>
 						</div>
 						<div className="flex justify-end mt-8 items-center">
@@ -99,7 +102,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 								<Spinner height={12} width={12} />
 							) : (
 								props.sent && (
-									<p className="text-xs text-white ml-auto font-medium">
+									<p className="text-xs text-white ml-auto font-light">
 										{messageTime}
 									</p>
 								)

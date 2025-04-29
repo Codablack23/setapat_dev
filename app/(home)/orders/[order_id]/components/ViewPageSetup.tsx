@@ -46,7 +46,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 		<li
 			className={`flex items-center justify-between bg-[#f0f0f0] font-medium h-[24px] lg:h-[44px] px-3 lg:px-4`}>
 			<div className="flex items-center text-sm sm:text-base">
-				<p className="font-medium text-xs">
+				<p className="font-medium text-xs lg:text-lg">
 					{props.pageNumber}. {orderDesignType}
 				</p>
 				<p className="font-light text-[10px] lg:text-base ml-1 capitalize">
@@ -115,12 +115,12 @@ interface ExtraItemProps {
 function DesignExtraItem({ extra }: ExtraItemProps) {
 	return (
 		<div className="my-2 ">
-			<header className="bg-[#f0f0f0] mb-[1px] flex justify-between items-center text-sm sm:text-base pl-[14px] pr-3 h-6 sm:h-11">
+			<header className="bg-[#f0f0f0] mb-[1px] flex justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-4 h-6 sm:h-11">
 				<p className="text-xs sm:font-medium sm:text-base">
 					{extra.label} -{" "}
 					<span className="text-xs lg:text-sm font-light">Resize</span>
 				</p>
-				<p className="font-black ml-auto text-xs sm:text-base">
+				<p className="font-black ml-auto text-xs lg:text-lg">
 					₦
 					{parseFloat(extra.price).toLocaleString(undefined, {
 						maximumFractionDigits: 4,

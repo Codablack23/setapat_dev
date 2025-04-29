@@ -1,6 +1,8 @@
+/** @format */
+
 "use client";
 import Header from "../components/header";
-import {useEffect, useContext,useState, ReactNode} from 'react'
+import { useEffect, useContext, useState, ReactNode } from "react";
 import Loader from "../components/Loader";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import EditProfileHeader from "./components/Header";
@@ -10,118 +12,112 @@ import Accounts from "@/services/Accounts";
 import { message, notification } from "antd";
 import Spinner from "../../components/Spinner";
 
+export default function Page() {
+	const [isLoading, setIsLoading] = useState(false);
+	const [gender, setGender] = useState("");
+	const [photoURL, setPhotoURL] = useState("");
+	const { loading, user: userDetail } = useContext(AuthContext);
+	const [firstName, setFirstName] = useState("");
+	const [lastName, setLastName] = useState("");
+	const [reason, setReason] = useState("");
+	const [email, setEmail] = useState("");
+	const [phoneNumber, setPhoneNumber] = useState("");
+	const [telegramHandle, setTelegramHandle] = useState("");
+	const [isEditing, setIsEditing] = useState(false);
 
+	useEffect(() => {
+		if (!loading && !userDetail) {
+			window.location.assign(`/accounts/login?next=/profile/edit`);
+		} else {
+			if (userDetail?.gender) {
+				setGender(userDetail?.gender);
+			}
+			if (userDetail?.photoURL) {
+				setGender(userDetail?.photoURL);
+			}
+			setEmail(userDetail?.email);
+			setPhoneNumber(userDetail?.phoneNumber);
+			setLastName(userDetail?.lastName);
+			setFirstName(userDetail?.firstName);
+			setReason(userDetail?.reason);
+			if (userDetail?.telegramHandle) {
+				setTelegramHandle(userDetail?.telegramHandle);
+			}
+		}
+	}, [loading, userDetail]);
+	const [api, contextHolder] = notification.useNotification();
 
+	const openNotification = (message: ReactNode, description: ReactNode) => {
+		api.error({
+			message,
+			description,
+			duration: 10,
+		});
+	};
 
-export default function Page(){
-  const [isLoading,setIsLoading] = useState(false)
-  const [gender,setGender] = useState("")
-  const [photoURL,setPhotoURL] = useState("")
-  const {loading,user:userDetail} = useContext(AuthContext)
-  const [firstName,setFirstName] = useState("")
-  const [lastName,setLastName] = useState("")
-  const [reason,setReason] = useState("")
-  const [email,setEmail] = useState("")  
-  const [phoneNumber,setPhoneNumber] = useState("")
-  const [telegramHandle,setTelegramHandle] = useState("")
-  const [isEditing,setIsEditing] = useState(false)
-
-  useEffect(()=>{
-    if(!loading && !userDetail){
-     window.location.assign(`/accounts/login?next=/profile/edit`)
-    }else{
-        if(userDetail?.gender){
-            setGender(userDetail?.gender)
-        } 
-        if(userDetail?.photoURL){
-            setGender(userDetail?.photoURL)
-        }
-        setEmail(userDetail?.email)
-        setPhoneNumber(userDetail?.phoneNumber)
-        setLastName(userDetail?.lastName)
-        setFirstName(userDetail?.firstName)
-        setReason(userDetail?.reason)
-        if(userDetail?.telegramHandle){
-            setTelegramHandle(userDetail?.telegramHandle)
-        }
-        
-    }
-},[loading,userDetail])
-const [api, contextHolder] = notification.useNotification();
-
-const openNotification = (message:ReactNode,description:ReactNode) => {
-  api.error({
-    message,
-    description,
-    duration: 10,
-  });
-};
-
-const handleSave = async ()=>{
-   setIsLoading(true)
-   const res = await Accounts.updateProfile({
-      email,
-      lastName,
-      phoneNumber,
-      firstName,
-      telegramHandle,
-   })
-   setIsLoading(false)
-   if(res.status === "success"){
-    message.success("Profile updated Successfully")
-    setIsEditing(false)
-   }else{
-    openNotification("Error",res.message)
-   }
-
-}
-  return(
-    <section>
-        {contextHolder}
-      <Header
-       title="Profile"
-      />
-      <section className="mt-4 mb-8 mx-3 md:mx-auto">
-        {loading?
-        <Loader/>:
-         userDetail?
-        <div className="max-w-xl mx-auto text-left my-10">
-          <EditProfileHeader
-           gender={gender}
-           setGender={setGender}
-           setPhotoURL={setPhotoURL}
-           photoURL={photoURL}
-          />
-          <EditProfileForm
-          isEditing={isEditing}
-          firstName={firstName}
-          lastName={lastName}
-          email={email}
-          phoneNumber={phoneNumber}
-          telegramHandle={telegramHandle}
-          setFirstName={setFirstName}
-          setLastName={setLastName}
-          setPhoneNumber={setPhoneNumber}
-          setEmail={setEmail}
-          setTelegramHandle={setTelegramHandle}
-          />
-          <Reason
-          value={reason}
-          setValue={setReason}
-          isEditing={isEditing}
-          />
-         {isEditing
-         ?<button onClick={handleSave} disabled={isLoading} className="my-5 disabled:cursor-not-allowed flex items-center justify-center text-center  w-full bg-dark text-white text-lg rounded-md py-2">
-            {isLoading
-            ?<Spinner/>
-            :<span>Save</span>
-            }
-         </button>
-         :<button onClick={()=>setIsEditing(prev=>!prev)} className="my-5 w-full text-black border font-semibold border-gray-600 text-lg rounded-md py-2">Edit profile info</button>}
-        </div>
-         :null
-        }
-      </section>
-    </section>
-  )
+	const handleSave = async () => {
+		setIsLoading(true);
+		const res = await Accounts.updateProfile({
+			email,
+			lastName,
+			phoneNumber,
+			firstName,
+			telegramHandle,
+		});
+		setIsLoading(false);
+		if (res.status === "success") {
+			message.success("Profile updated Successfully");
+			setIsEditing(false);
+		} else {
+			openNotification("Error", res.message);
+		}
+	};
+	return (
+		<section>
+			{contextHolder}
+			<Header title="Profile" />
+			<section className="mt-4 mb-8 mx-3 md:mx-auto">
+				{loading ? (
+					<Loader />
+				) : userDetail ? (
+					<div className="max-w-xl mx-auto text-left my-10">
+						<EditProfileHeader
+							gender={gender}
+							setGender={setGender}
+							setPhotoURL={setPhotoURL}
+							photoURL={photoURL}
+						/>
+						<EditProfileForm
+							isEditing={isEditing}
+							firstName={firstName}
+							lastName={lastName}
+							email={email}
+							phoneNumber={phoneNumber}
+							telegramHandle={telegramHandle}
+							setFirstName={setFirstName}
+							setLastName={setLastName}
+							setPhoneNumber={setPhoneNumber}
+							setEmail={setEmail}
+							setTelegramHandle={setTelegramHandle}
+						/>
+						<Reason value={reason} setValue={setReason} isEditing={isEditing} />
+						{isEditing ? (
+							<button
+								onClick={handleSave}
+								disabled={isLoading}
+								className="my-5 disabled:cursor-not-allowed flex items-center justify-center text-center  w-full bg-dark text-white text-lg rounded-md py-2">
+								{isLoading ? <Spinner /> : <span>Save</span>}
+							</button>
+						) : (
+							<button
+								onClick={() => setIsEditing((prev) => !prev)}
+								className="my-5 w-full text-black border font-normal lg:font-semibold border-gray-600 text-base lg:text-lg rounded-md py-2">
+								Edit profile info
+							</button>
+						)}
+					</div>
+				) : null}
+			</section>
+		</section>
+	);
 }

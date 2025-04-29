@@ -206,14 +206,14 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							</p>
 							<SetatpatLogoFull />
 						</header>
-						<header className="h-6 sm:h-[45px] pl-[15px] lg:pr-[42px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
+						<header className="h-6 sm:h-[45px] pl-[15px] pr-[15px] lg:pr-[42px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
 							<p className="text-xs sm:text-lg">ONE - TIME OFF PLAN</p>
 							<p className="text-[10px] sm:text-lg leading-5">
 								{orderTime}
 								{getMeridian(order?.dateAssigned as string)}
 							</p>
 						</header>
-						<div className="pb-4 pt-[14px] lg:pl-[22px] lg:pr-[25px] border-0 border-[#E3E3E3] sm:border">
+						<div className="pb-4 pt-[14px] px-[15px] lg:pl-[22px] lg:pr-[25px] border-0 border-[#E3E3E3] sm:border">
 							<div className="flex items-center justify-between">
 								<p className="font-bold leading-6 text-xs sm:text-lg">
 									Order Number:
@@ -254,7 +254,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								return (
 									<div
 										key={v4()}
-										className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between px-[28px] sm:h-11">
+										className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between px-[20px] sm:h-11">
 										<p className="leading-6 text-xs sm:text-lg">
 											1. {setup.designType} Design -{" "}
 											<span className="text-[10px] sm:text-sm font-light capitalize">
@@ -269,7 +269,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							})}
 							{/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
 							<div className="border-y sm:border md:border-y-0 border-[#e3e3e3] h-6 sm:h-11"></div> */}
-							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[28px]">
+							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[20px]">
 								<p className="leading-3 text-[10px] tracking-tighter sm:tracking-normal sm:text-lg">
 									TOTAL COST
 								</p>

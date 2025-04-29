@@ -81,7 +81,7 @@ export function SetapatDropDown(props: DropDownProps) {
 						return (
 							<li
 								onClick={selectOption(option)}
-								className={`lg:font-bold font-normal text-[14px] lg:text-lg ${
+								className={`lg:font-bold font-normal text-sm lg:text-lg ${
 									option.disabled
 										? "opacity-30 cursor-not-allowed"
 										: "cursor-pointer"
@@ -89,7 +89,7 @@ export function SetapatDropDown(props: DropDownProps) {
 									i !== options.length - 1 ? "border-b " : ""
 								} hover:text-white hover:bg-[#A8A8A8] border-[#A8A8A8] h-[36px] lg:h-[51px] px-3 lg:px-[14px] flex items-center`}
 								key={option.value}>
-								<p className="text-[12px] lg:text-[18px]">{option.label}</p>
+								<p className="text-[14px] lg:text-[18px]">{option.label}</p>
 							</li>
 						);
 					})}

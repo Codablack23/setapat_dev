@@ -13,6 +13,8 @@ import { DownloadContext } from "@/app/contexts/DownloadsContext";
 import DownloadButtton from "@/app/setapat-components/DownloadBtn";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
+import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
+import { ThreeDots } from "react-loader-spinner";
 
 interface FileInfo {
 	name: string;
@@ -55,7 +57,7 @@ export function ImageHolder({ fileInfo }: ImageHolderProps) {
 					</DownloadButtton>
 				</div>
 				<Image
-					className="rounded-md w-full"
+					className="rounded-md w-full object-contain"
 					src={fileInfo.url}
 					height={"100%"}
 					alt={fileInfo.name}
@@ -68,27 +70,46 @@ export function ImageHolder({ fileInfo }: ImageHolderProps) {
 			{fullscreenOpen && (
 				<div
 					onClick={() => setFullscreenOpen(false)}
-					className="h-full w-full fixed  flex items-center justify-center top-0 left-0 bg-[rgba(240,240,240,0.75)] z-[10000] p-4">
-					<div className="max-w-[90vw] md:h-[80vh] relative max-h-[90vh] md:max-w-[80vw] flex items-center justify-center flex-1">
-						<div className="relative max-w-[70vw] max-h-[70vh]">
-							<Image
-								src={fileInfo.url}
-								className="w-full max-h-[70vh] object-contain"
-								preview={false}
-								alt={fileInfo.url}
-							/>
-							<button className="absolute -bottom-2 -right-10">
-								<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
-									<DownloadIcon height={24} width={24} />
-								</DownloadButtton>
+					className="h-full w-full fixed  top-0 left-0 bg-white lg:bg-[rgba(212,211,211,0.57)] z-[200] lg:z-[10000] p-4 pt-20 lg:pt-0">
+					<div className="lg:hidden">
+						<BackHeader2
+							title={
+								<button>
+									<ThreeDotsHorizontalIcon
+										width={18}
+										height={18}
+										className="rotate-90"
+									/>
+								</button>
+							}
+						/>
+					</div>
+
+					<div className="flex items-center justify-center pt-32">
+						<div className="max-w-[90vw] md:h-[80vh] relative max-h-[90vh] md:max-w-[80vw] flex items-center justify-center flex-1">
+							<div className="relative max-w-full lg:max-w-[70vw] max-h-[70vh]">
+								<button className="absolute -left-32 top-[10%] bg-white  h-10 w-10 rounded-full flex items-center justify-center">
+									<ArrowLeftIcon />
+								</button>
+								<Image
+									src={fileInfo.url}
+									className="w-full max-h-[70vh] object-contain rounded-lg"
+									preview={false}
+									alt={fileInfo.url}
+								/>
+								<button className="absolute -bottom-1 -right-32">
+									<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
+										<DownloadIcon height={24} width={24} />
+									</DownloadButtton>
+								</button>
+							</div>
+							<button className="absolute top-[50%] bg-primary lg:left-44 left-0 h-10 w-10 rounded-full hidden lg:flex items-center justify-center">
+								<ArrowLeftIcon iconColor="#A8A8A8" />
+							</button>
+							<button className="absolute top-[50%] bg-primary lg:right-44 right-0 h-10 w-10 rounded-full hidden lg:flex items-center justify-center">
+								<ArrowRightIcon iconColor="#A8A8A8" />
 							</button>
 						</div>
-						<button className="absolute top-[50%] bg-[#A8A8A8] left-0 h-10 w-10 rounded-full flex items-center justify-center">
-							<ArrowLeftIcon />
-						</button>
-						<button className="absolute top-[50%] bg-primary right-0 h-10 w-10 rounded-full flex items-center justify-center">
-							<ArrowRightIcon />
-						</button>
 					</div>
 				</div>
 			)}
@@ -96,7 +117,7 @@ export function ImageHolder({ fileInfo }: ImageHolderProps) {
 				onClick={() => setFullscreenOpen(true)}
 				className="h-16 w-16 cursor-pointer relative">
 				<Image
-					className="rounded-md w-full"
+					className="rounded-md w-full object-contain"
 					src={fileInfo.url}
 					height={"100%"}
 					alt={fileInfo.name}

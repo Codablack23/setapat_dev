@@ -41,14 +41,13 @@ function UploadsHeader(props: HeaderProps) {
 				<div className="flex-1" key={tab.value}>
 					<button
 						onClick={() => props.changeTab(tab.value)}
-						className={`flex-1 border-b-8 ${
+						className={`flex flex-col items-center justify-center border-b-8 ${
 							props.activeTab === tab.value
 								? "border-[#FFCC00] text-black"
-								: "border-gray-300 text-gray-300"
-						}  w-full py-2 bg-grey-100 uppercase text-xs sm:text-lg`}>
-						<span>{tab.label}</span>
-						<br />
-						<span>UPLOAD</span>
+								: "border-gray-300 text-[#A8A8A8]"
+						}  w-full bg-grey-100 h-[48px] lg:h-[69px] uppercase text-xs sm:text-lg`}>
+						<p className="leading-[14px]">{tab.label}</p>
+						<p>UPLOAD</p>
 					</button>
 				</div>
 			))}
@@ -78,7 +77,7 @@ const UploadItem = (props: UploadProps) => {
 				<Image
 					height={"300px"}
 					width={"100%"}
-					className="object-cover rounded-md"
+					className="object-contain rounded-md"
 					src={props.src}
 					alt="empty-upload"
 					preview={false}
@@ -87,7 +86,10 @@ const UploadItem = (props: UploadProps) => {
 					{props.index}/{props.total}
 				</div>
 			</div>
-			<DownloadButtton className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 sm:max-w-full text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md" url={props.src} fileName={v4()}>
+			<DownloadButtton
+				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 sm:max-w-full text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md"
+				url={props.src}
+				fileName={v4()}>
 				Download
 			</DownloadButtton>
 		</div>

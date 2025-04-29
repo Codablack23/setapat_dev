@@ -3,7 +3,7 @@ import { useState } from "react"
 const tablist = [
     {id:1,type:"pending"},
     {id:2,type:"billing"},
-    {id:3,type:"design history"},
+    {id:3,type:"order history"},
 ]
 
 interface OrdersTabHeaderProps{

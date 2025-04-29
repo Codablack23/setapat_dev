@@ -21,7 +21,7 @@ export default function ChatList() {
 	return (
 		<ul
 			ref={chatListRef}
-			className="h-[35vh] w-full pb-10 bg-[#F0F0F0]  max-h-[55vh] justify-end p-4 overflow-y-scroll">
+			className="h-[35vh] w-full pb-10 bg-[#F0F0F0] pl-[14px] lg:pl-[16px] max-h-[55vh] justify-end py-4 overflow-y-scroll">
 			{chats.map((chat) => {
 				console.log(chat);
 				if (chat.isSubmission) {

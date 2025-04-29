@@ -8,13 +8,12 @@ interface ReasonProps {
 	isEditing: boolean;
 }
 const options = [
-	{ value: "", label: "Select Option" },
-	{ value: "small-scale-business", label: "Small Scale Business" },
-	{ value: "large-scale-business", label: "Large Scale Business" },
-	{ value: "medium-scale-business", label: "Medium Scale Business" },
-	{ value: "non-profit", label: "Non Profit or Charity" },
-	{ value: "designer", label: "Designer" },
-	{ value: "SMes", label: "SMEs" },
+	{ value: "SMEs", label: "SMEs" },
+	{ value: "Large Comapany ", label: "Large Comapany " },
+	{ value: "Startup", label: "Startup" },
+	{ value: "Designer", label: "Designer" },
+	{ value: "Personal", label: "Personal" },
+	{ value: "Non - Profit or Charity", label: "Non - Profit or Charity" },
 	{ value: "others", label: "Others" },
 ];
 export default function Reason(props: ReasonProps) {
@@ -23,13 +22,6 @@ export default function Reason(props: ReasonProps) {
 			<p className="lg:text-lg text-[14px] lg:font-semibold pl-[14px] font-medium mb-[3px] lg:mb-0 lg:my-3">
 				What are you using Setapat for?
 			</p>
-			{/* <Select
-				disabled={!props.isEditing}
-				style={{ width: "100%" }}
-				value={props.value}
-				options={options}
-				onSelect={props.setValue}
-			/> */}
 			<SetapatDropDown
 				options={options}
 				value={props.value}

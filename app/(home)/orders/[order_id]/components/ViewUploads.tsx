@@ -72,22 +72,34 @@ const EmptyUpload = () => (
 
 const UploadItem = (props: UploadProps) => {
 	return (
-		<div className="sm:w-[80%] mx-auto">
-			<div className="h-[308px] card p-1 flex bg-white relative">
-				<Image
-					height={"300px"}
-					width={"100%"}
-					className="object-contain rounded-md"
-					src={props.src}
-					alt="empty-upload"
-					preview={false}
-				/>
+		<div className="sm:w-[80%] lg:w-full mx-auto">
+			<div className="h-[326px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[10px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative">
+				<div className="lg:hidden">
+					<Image
+						height={"316px"}
+						width={"100%"}
+						className="object-contain rounded-md"
+						src={props.src}
+						alt="empty-upload"
+						preview={false}
+					/>
+				</div>
+				<div className="hidden lg:block">
+					<Image
+						height={"411px"}
+						width={"100%"}
+						className="object-contain rounded-md"
+						src={props.src}
+						alt="empty-upload"
+						preview={false}
+					/>
+				</div>
 				<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-3 rounded-md left-3 text-[10px] sm:text-base">
 					{props.index}/{props.total}
 				</div>
 			</div>
 			<DownloadButtton
-				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 sm:max-w-full text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md"
+				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[427px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md"
 				url={props.src}
 				fileName={v4()}>
 				Download
@@ -128,14 +140,14 @@ export function UploadModal(props: UploadModalProps) {
 					<div className="mt-8 relative">
 						<button
 							onClick={prev}
-							className="absolute flex items-center justify-center h-10 w-10 rounded-full top-40 left-0 bg-[#ffcc00]">
+							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 left-0 lg:left-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
 							<ArrowLeftIcon
 								iconColor={currentItem > 0 ? "#000000" : "#A8A8A8"}
 							/>
 						</button>
 						<button
 							onClick={next}
-							className="absolute flex items-center justify-center h-10 w-10 rounded-full top-40 right-0 bg-[#ffcc00]">
+							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 right-0 lg:right-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
 							<ArrowRightIcon
 								iconColor={
 									currentItem < uploads.length - 1 ? "#000000" : "#A8A8A8"

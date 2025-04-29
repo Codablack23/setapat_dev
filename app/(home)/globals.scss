@@ -168,11 +168,11 @@ body {
 .chat-angle-right {
 	position: absolute;
 	bottom: -1px;
-	right: 1px;
+	// right: 1px;
 	border-left: 8px solid transparent;
 	border-right: 8px solid transparent;
 	border-bottom: 8px solid black;
-	transform: rotate(-135deg);
+	transform: rotate(15deg);
 }
 
 @media screen and (max-width: 600px) {

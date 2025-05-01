@@ -3,26 +3,72 @@
 import { data } from "autoprefixer";
 import axios, { Axios, AxiosError } from "axios";
 import { api, axiosHeaderConfig } from "./repo";
+import { ApiResponseData } from "./type";
 
 interface OrderData {
 	[key: string]: any;
 }
-interface APIResponse {
+
+
+export interface DesignSampleData{
+	id: string;
+	designType: string;
+	designPackage: string;
+	likes: number;
+	assetURL: string;
+	category: string;
+	createdAt: string; // Consider using `Date` if you parse it
+	updatedAt: string;
+	design_likes: any[]; // Replace `any` with actual type if known
+	isLiked: boolean;
+	isFavourite: boolean;
+}
+
+export interface DesignSampleResponseData {
+	designSample:DesignSampleData
+  }
+  
+
+interface APIResponse<T=OrderData> {
 	designSamples: any;
 	status: string;
 	error?: unknown;
 	error_message?: string;
-	data?: {
-		[key: string]: any;
-	};
+	data?:T;
+}
+
+
+interface Params{
+	[key:string]:any
+}
+
+class Query{
+	static buildQuery(params?:Params){
+		if(!params) return undefined
+		const query = new URLSearchParams(Object.entries(params)).toString()
+		return "?" + query
+	}
 }
 
 class DesignService {
 	private api: string = api as string;
-	async getDesignSamples() {
+	async getDesignSamples(params?:Params) {
+		const query = Query.buildQuery(params)
 		try {
 			const res = await axios.get<APIResponse>(
-				`${this.api}/design-samples/`,
+				`${this.api}/design-samples${query?query:""}`,
+				axiosHeaderConfig,
+			);
+			return res.data;
+		} catch (err: any) {
+			console.log({err});
+			return (err as AxiosError<APIResponse>).response?.data;
+		}
+	}
+	async getDesignSample(id:string) {
+		try {
+			const res = await axios.get<APIResponse<DesignSampleResponseData>>(
+				`${this.api}/design-samples/${id}`,
 				axiosHeaderConfig,
 			);
 			return res.data;
@@ -34,22 +80,15 @@ class DesignService {
 	}
 	async react(id: string) {
 		try {
-			const res: any = await axios
-				.post(
+			const res = await axios
+				.post<ApiResponseData>(
 					`${this.api}/design-samples/reaction/${id}`,
 					{},
 					axiosHeaderConfig,
 				)
-				.then((res) => {
-					return res;
-				})
-				.catch((err) => {
-					return err.response;
-				});
-			console.log(res);
 			return res.data;
 		} catch (err: any) {
-			return (err as AxiosError).response?.data;
+			return (err as AxiosError).response?.data as ApiResponseData;
 		}
 	}
 }

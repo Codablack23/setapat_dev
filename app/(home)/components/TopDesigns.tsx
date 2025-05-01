@@ -13,6 +13,7 @@ import { FavouriteButton } from "./FavouriteButton";
 import { Favourite, TDprops, UserFavourite } from "@/lib/interfaces";
 import SetapatModal from "./shared/Modal";
 import FavouriteModal from "../profile/favorite/components/FavouriteModal";
+import Link from "next/link";
 
 interface Props {
 	dataList: UserFavourite[];
@@ -53,13 +54,13 @@ export function Design(props: TDprops) {
 		likedUsers: design.design_likes,
 		sampleId: design?.id?.toString() as string,
 	});
-	//  console.log(props.design)
+
 	const [api, context] = message.useMessage();
 	const { addFavourite, favourites, removeFavourite } =
 		useContext(FavouriteContext);
 
 	const favouritesIds = favourites.map((fav) => fav.design_sample_id);
-	const isFavourite = favouritesIds.includes((design.id?.toString()) as any);
+	const isFavourite = favouritesIds.includes(design.id?.toString() as any);
 
 	const onSuccess = (successMessage?: string) => {};
 	const onError = (error_message?: string) => {};
@@ -75,26 +76,28 @@ export function Design(props: TDprops) {
 			{context}
 			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[260px] rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
-					<Image
-						width={"100%"}
-						onClick={props.openModal}
-						height={"146px"}
-						className="object-contain cursor-pointer"
-						src={props.design.assetURL}
-						alt={props.design.designType}
-						preview={false}
-					/>
+					<Link href={`/samples/${design.id}`}>
+						<Image
+							width={"100%"}
+							height={"146px"}
+							className="object-contain cursor-pointer"
+							src={props.design.assetURL}
+							alt={props.design.designType}
+							preview={false}
+						/>
+					</Link>
 				</div>
 				<div className="p-[4px] h-[260px] hidden sm:block">
-					<Image
-						onClick={props.openModal}
-						width={"100%"}
-						height={"260px"}
-						className="cursor-pointer object-contain flex-1"
-						src={props.design.assetURL}
-						alt={props.design.designType}
-						preview={false}
-					/>
+					<Link href={`/samples/${design.id}?category=top-designs`}>
+						<Image
+							width={"100%"}
+							height={"260px"}
+							className="cursor-pointer object-contain flex-1"
+							src={props.design.assetURL}
+							alt={props.design.designType}
+							preview={false}
+						/>
+					</Link>
 				</div>
 				<div className="p-2 mt-1 sm:mt-4">
 					<p className="text-xs lg:text-base sm:text-base lg:font-bold">
@@ -104,10 +107,10 @@ export function Design(props: TDprops) {
 						({props.design.designPackage})
 					</p>
 					{/* ===>>===>>=== ACTION BUTTONS */}
-					<div className="flex items-center gap-4 my-1 lg:my-4">
+					<div className="flex items-center gap-9 my-1 lg:my-4">
 						<div className="flex items-center gap-1">
 							<LikeButton handleClick={handleReaction} liked={liked} />
-							<p className="text-sm ml-1">{likes}</p>
+							<p className="text-sm sm:text-base">{likes}</p>
 						</div>
 
 						<div className="flex items-center ml-auto sm:ml-0 gap-4">
@@ -122,7 +125,7 @@ export function Design(props: TDprops) {
 									isFavourite={isFavourite}
 								/>
 							)}
-							<button>
+							<button className="flex items-center justify-center">
 								<span className="block lg:hidden">
 									<ShareIcon width={18} height={18} />
 								</span>
@@ -162,7 +165,7 @@ export default function TopDesigns(props: Props) {
 	};
 
 	useEffect(() => {
-		const designRefCurrent = designRef.current
+		const designRefCurrent = designRef.current;
 		if (designRef.current) {
 			designRef.current.addEventListener("scroll", handleScroll);
 			return () =>
@@ -202,14 +205,6 @@ export default function TopDesigns(props: Props) {
 
 	return (
 		<>
-			{open && (
-				<FavouriteModal
-					title="top Designs"
-					currentIndex={index}
-					closeModal={closeModal}
-					favourites={props.dataList}
-				/>
-			)}
 			<div className="main-container relative mt-[37px] lg:mt-[56px] mb-4 lg:mb-[48px] pr-0 lg:pr-0">
 				<header className="flex items-center justify-between px-[17px] lg:px-0">
 					<h3 className="text-[16px]  text-base lg:leading-normal lg:text-[24px] lg:font-bold lg:mb-[17px]">
@@ -251,4 +246,5 @@ export default function TopDesigns(props: Props) {
 			</div>
 		</>
 	);
-}1
+}
+1;

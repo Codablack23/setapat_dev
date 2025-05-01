@@ -18,9 +18,8 @@ export default function Page() {
 		const getNotificationsData = async () => {
 			const res = await Accounts.getNotifications();
 			setLoading(false);
-			console.log(res);
-			if (res.status === "success") {
-				setNotifications(res.notifications);
+			if (res.status === "success" && res.data.notifications) {
+				setNotifications(res.data.notifications);
 			}
 		};
 		getNotificationsData();

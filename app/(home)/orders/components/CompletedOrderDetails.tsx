@@ -85,6 +85,7 @@ function ReceiptButton(props: ReceiptButtonProps) {
 export default function CompletedOrderDetails() {
 	const [uploads, setUploads] = useState<string[]>([]);
 	const { order } = useContext(OrderDetailContext);
+	const [promptShown, setPromptShown] = useState(false);
 	const [uploadOpen, setUploadOpen] = useState(false);
 	const [receiptOpen, setRecieptOpen] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
@@ -225,11 +226,19 @@ export default function CompletedOrderDetails() {
 									₦{order.amount.toLocaleString()}
 								</p>
 							</div>
-							<ConfidentialButton confidential />
+							{order.confidential && (
+								<ConfidentialButton confidential={order.confidential} />
+							)}
 						</div>
 
 						<div className="hidden lg:block">
-							<ConfidentialButton confidential />
+							{order.confidential && (
+								<ConfidentialButton
+									confidential={order.confidential}
+									promptShown={promptShown}
+									togglePrompt={() => setPromptShown((prev) => !prev)}
+								/>
+							)}
 						</div>
 						{/* ===>>===>> */}
 						<div className="mt-[7px] lg:mt-[0px]">

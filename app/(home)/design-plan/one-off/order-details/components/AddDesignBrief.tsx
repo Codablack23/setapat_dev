@@ -46,7 +46,7 @@ export default function AddDesignBrief() {
 			<BackHeader2 title="One - Off PLan" />
 			<StepHeader />
 			{submitting && <SetapatLoader />}
-			<div className="grid lg:grid-cols-8 gap-8 my-2 sm:my-8">
+			<div className="grid lg:grid-cols-8 my-2 sm:my-8">
 				{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
 				<div className="w-full col-span-4">
 					<DesignBriefForm />

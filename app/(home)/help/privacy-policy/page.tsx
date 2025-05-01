@@ -14,7 +14,7 @@ export default function Page() {
 				<div className="lg:mt-[5px] mt-0 lg:mx-auto mb-32 ">
 					<LinedTitle title="Our Privacy Policy" />
 					<div className="my-3">
-						<h3 className="font-bold text-base md:text-lg">Introduction</h3>
+						<h3 className="font-bold text-base md:text-lg">Introduction //</h3>
 						<p className="font-light text-sm  md:text-lg">
 							At Setapat, we are committed to protecting the privacy of our
 							customers and users of our design services. This Privacy Policy
@@ -53,13 +53,15 @@ export default function Page() {
 							process your orders, to fulfill your requests, and to improve our
 							services. We use the deliverables of our design services on our
 							websites as samples of work done, however there is an option for
-							users to prevents us from doing so by clicking on the “” on the
-							Order Page (One-Off Plan) for highly sensitive and confidential
-							files. We may also use your personal information to send you
-							marketing communications about our services, promotions, and
-							events. You may opt-out of receiving marketing communications at
-							any time by following the instructions provided in the
-							communication.
+							users to prevents us from doing so by clicking on the “Mark as
+							Confidential” on the Order Page (One-Off Plan) for highly
+							sensitive and confidential files.
+							<p>
+								We may also use your personal information to send you marketing
+								communications about our services, promotions, and events. You
+								may opt-out of receiving marketing communications at any time by
+								following the instructions provided in the communication.
+							</p>
 						</p>
 					</div>
 					<div className="my-3">
@@ -99,8 +101,7 @@ export default function Page() {
 							We may update this Privacy Policy from time to time by posting a
 							new version on our website. We encourage you to review this
 							Privacy Policy periodically to stay informed about our information
-							practices. Contact Us: If you have any questions or concerns about
-							this Privacy Policy, please contact us at setapatsystems@gmail.com
+							practices.
 						</p>
 					</div>
 					<div className="my-3">

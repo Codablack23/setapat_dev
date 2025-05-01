@@ -37,7 +37,7 @@ export default function EditProfileForm(props: FormProps) {
 					<input
 						readOnly={!isEditing}
 						disabled={!isEditing}
-						className="block disabled:bg-transparent outline-none rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal w-full"
+						className="block disabled:bg-transparent bg-[#F0F0F0] outline-none rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal w-full"
 						value={firstName}
 						onChange={(e) => setFirstName(e.target.value)}
 					/>
@@ -50,7 +50,7 @@ export default function EditProfileForm(props: FormProps) {
 					<input
 						readOnly={!isEditing}
 						disabled={!isEditing}
-						className="block disabled:bg-transparent outline-none w-full md:w-[215px] rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal"
+						className="block disabled:bg-transparent bg-[#F0F0F0] outline-none w-full md:w-[215px] rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal"
 						value={lastName}
 						onChange={(e) => setLastName(e.target.value)}
 					/>
@@ -60,12 +60,12 @@ export default function EditProfileForm(props: FormProps) {
 				</div>
 			</div>
 
-			<div className="bg-[#F0F0F0] pl-[31px] lg:px-4 lg:h-[79px] gap-2 flex w-full mb-0.5 rounded-md  lg:py-2">
+			<div className="bg-[#F0F0F0] pl-[31px] lg:px-4 lg:h-[79px] lg:gap-2 lg:flex w-full mb-0.5 rounded-md  lg:py-2">
 				<div className="lg:flex-1">
 					<input
 						readOnly={!isEditing}
 						disabled={!isEditing}
-						className="disabled:bg-transparent focus:bg-gray-50 outline-none bg-gray-50 rounded-md lg:p-2  lg:text-xl text-[14px] lg:font-bold font-normal w-full"
+						className="disabled:bg-transparent bg-[#F0F0F0] outline-none rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal w-full"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 					/>
@@ -80,7 +80,7 @@ export default function EditProfileForm(props: FormProps) {
 					<input
 						readOnly={!isEditing}
 						disabled={!isEditing}
-						className="block disabled:bg-transparent focus:bg-gray-50 outline-none rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal"
+						className="block disabled:bg-transparent bg-[#F0F0F0] outline-none rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal"
 						value={telegramHandle ? `@${telegramHandle}` : "N/A"}
 						onChange={(e) => setTelegramHandle(`@${e.target.value}`)}
 					/>
@@ -90,12 +90,12 @@ export default function EditProfileForm(props: FormProps) {
 				</div>
 			</div>
 
-			<div className="bg-[#F0F0F0] lg:px-4 px-[31px] gap-2 flex w-full mb-0.5 rounded-md py-[11px] lg:py-2">
-				<div className="flex-1">
+			<div className="bg-[#F0F0F0] lg:px-4 px-[31px] lg:gap-2 lg:flex w-full mb-0.5 rounded-md py-[11px] lg:py-2">
+				<div className="lg:flex-1">
 					<input
 						readOnly={!isEditing}
 						disabled={!isEditing}
-						className="block  disabled:bg-transparent focus:bg-gray-50 outline-none bg-gray-50 rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal w-full"
+						className=" disabled:bg-transparent outline-none bg-[#F0F0F0] rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal w-full"
 						value={phoneNumber}
 						onChange={(e) => setPhoneNumber(e.target.value)}
 					/>

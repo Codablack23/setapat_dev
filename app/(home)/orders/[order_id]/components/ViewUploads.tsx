@@ -55,11 +55,19 @@ function UploadsHeader(props: HeaderProps) {
 	);
 }
 const EmptyUpload = () => (
-	<div className="h-[300px] flex w-[80%] mx-auto rounded-md bg-gray-200 relative">
+	<div className="h-[326px] flex flex-col lg:h-[427px] lg:w-[427px] mx-auto rounded-md bg-gray-200 relative">
 		<Image
-			height={"300px"}
+			height={"326px"}
 			width={"100%"}
-			className="object-cover object-top"
+			className="object-cover object-top lg:hidden"
+			src="/images/empty-order-image.png"
+			alt="empty-upload"
+			preview={false}
+		/>
+		<Image
+			height={"427px"}
+			width={"100%"}
+			className="object-cover object-top hidden lg:block"
 			src="/images/empty-order-image.png"
 			alt="empty-upload"
 			preview={false}
@@ -161,7 +169,9 @@ export function UploadModal(props: UploadModalProps) {
 								total={uploads.length}
 							/>
 						) : (
-							<EmptyUpload />
+							<>
+								<EmptyUpload />
+							</>
 						)}
 					</div>
 				</div>

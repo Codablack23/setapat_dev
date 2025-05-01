@@ -20,6 +20,7 @@ import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 export default function OrderDetails() {
 	const [open, setOpen] = useState(false);
 	const [promptShown, setPromptShown] = useState(false);
+	const [confidentialpromptShown, setConfidentialPromptShown] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
 	const pageSetup = order.pageSetup[0];
@@ -50,7 +51,6 @@ export default function OrderDetails() {
 			<BackHeader2 title="Order Summary" />
 			<div className="lg:grid lg:grid-cols-8 lg:mt-7">
 				<div className="lg:col-span-4">
-
 					<header className="lg:my-[10px] flex items-center justify-between">
 						<div className="lg:min-w-[148px]">
 							<p className="sm:text-[#A8A8A8] lg:font-bold text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
@@ -62,7 +62,7 @@ export default function OrderDetails() {
 							<OrderNumber order={order} copyId={copyOrderId} />
 						</div>
 					</header>
-					
+
 					<div className="mt-4 rounded-md ">
 						<div className="sm:border bg-[#F0F0F0] px-4 py-6 rounded-md">
 							<p
@@ -96,7 +96,11 @@ export default function OrderDetails() {
 				<div className="col-span-3">
 					<div className="md:hidden">
 						{order.confidential && (
-							<ConfidentialButton confidential={order.confidential} />
+							<ConfidentialButton
+								confidential={order.confidential}
+								promptShown={confidentialpromptShown}
+								togglePrompt={() => setConfidentialPromptShown((prev) => !prev)}
+							/>
 						)}
 					</div>
 					{/* ====>====>====> VIEW ORDER FOR LARGE SCREEN ====>====>====> */}
@@ -107,7 +111,11 @@ export default function OrderDetails() {
 					<OrderDateDetails order={order} />
 					<div className="hidden md:block">
 						{order.confidential && (
-							<ConfidentialButton confidential={order.confidential} />
+							<ConfidentialButton
+								confidential={order.confidential}
+								promptShown={confidentialpromptShown}
+								togglePrompt={() => setConfidentialPromptShown((prev) => !prev)}
+							/>
 						)}
 					</div>
 					<OrderChatRoom />

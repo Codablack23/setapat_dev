@@ -21,7 +21,7 @@ function ResizeSummaryItem({ extra }: ResizeSummaryItemProps) {
 			className="flex items-center justify-between h-[24px] lg:h-[44px] sm:text-base lg:py-2 px-[10px] lg:px-[28px] sm:border border-gray-200"
 			key={extra.value}>
 			<div className="flex items-center">
-				<p className="text-xs lg:text-base font-normal lg:font-medium">
+				<p className="text-xs lg:text-lg font-normal lg:font-medium">
 					Resize Cost -{" "}
 				</p>
 				<p className="font-light ml-1 text-[10px] lg:text-sm">

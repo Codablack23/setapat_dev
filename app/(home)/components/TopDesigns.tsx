@@ -60,10 +60,10 @@ export function Design(props: TDprops) {
 		useContext(FavouriteContext);
 
 	const favouritesIds = favourites.map((fav) => fav.design_sample_id);
-	const isFavourite = favouritesIds.includes((design.id?.toString()) as any);
+	const isFavourite = favouritesIds.includes(design.id?.toString() as any);
 
-	const onSuccess = (successMessage?: string) => { };
-	const onError = (error_message?: string) => { };
+	const onSuccess = (successMessage?: string) => {};
+	const onError = (error_message?: string) => {};
 
 	const handleAddFavourite = async () => {
 		await addFavourite(design as any, onSuccess, onError);
@@ -107,10 +107,10 @@ export function Design(props: TDprops) {
 						({props.design.designPackage})
 					</p>
 					{/* ===>>===>>=== ACTION BUTTONS */}
-					<div className="flex items-center gap-4 my-1 lg:my-4">
+					<div className="flex items-center gap-9 my-1 lg:my-4">
 						<div className="flex items-center gap-1">
 							<LikeButton handleClick={handleReaction} liked={liked} />
-							<p className="text-sm ml-1">{likes}</p>
+							<p className="text-sm sm:text-base">{likes}</p>
 						</div>
 
 						<div className="flex items-center ml-auto sm:ml-0 gap-4">
@@ -125,7 +125,7 @@ export function Design(props: TDprops) {
 									isFavourite={isFavourite}
 								/>
 							)}
-							<button>
+							<button className="flex items-center justify-center">
 								<span className="block lg:hidden">
 									<ShareIcon width={18} height={18} />
 								</span>
@@ -165,7 +165,7 @@ export default function TopDesigns(props: Props) {
 	};
 
 	useEffect(() => {
-		const designRefCurrent = designRef.current
+		const designRefCurrent = designRef.current;
 		if (designRef.current) {
 			designRef.current.addEventListener("scroll", handleScroll);
 			return () =>
@@ -205,14 +205,6 @@ export default function TopDesigns(props: Props) {
 
 	return (
 		<>
-			{open && (
-				<FavouriteModal
-					title="top Designs"
-					currentIndex={index}
-					closeModal={closeModal}
-					favourites={props.dataList}
-				/>
-			)}
 			<div className="main-container relative mt-[37px] lg:mt-[56px] mb-4 lg:mb-[48px] pr-0 lg:pr-0">
 				<header className="flex items-center justify-between px-[17px] lg:px-0">
 					<h3 className="text-[16px]  text-base lg:leading-normal lg:text-[24px] lg:font-bold lg:mb-[17px]">
@@ -254,4 +246,5 @@ export default function TopDesigns(props: Props) {
 			</div>
 		</>
 	);
-} 1
+}
+1;

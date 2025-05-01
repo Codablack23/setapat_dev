@@ -9,7 +9,7 @@ import useReaction from "@/lib/hooks";
 import { Image } from "antd";
 import { useState } from "react";
 import { LikeButton } from "./LikeButton";
-import { Favourite,UserFavourite } from "@/lib/interfaces";
+import { Favourite, UserFavourite } from "@/lib/interfaces";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 
 interface Props {
@@ -48,14 +48,18 @@ function ModalFavourite(props: Favourite) {
 					</p>
 					<div className="flex gap-3 items-center justify-center my-2">
 						<div className="flex gap-2 items-center">
-							<LikeButton handleClick={handleReaction} liked={liked} />
+							<LikeButton
+								handleClick={handleReaction}
+								liked={liked}
+								
+							/>
 							<p className="text-base">{likes}</p>
 						</div>
 						<button className="">
 							<span className="sm:hidden">
 								<StarIcon height={16} width={16} fillColor="#ffcc00" />
 							</span>
-							<span className="hidden sm:inline-block">
+							<span className="hidden lg:inline-block">
 								<StarIcon height={21} width={21} fillColor="#ffcc00" />
 							</span>
 						</button>
@@ -72,7 +76,7 @@ function ModalFavourite(props: Favourite) {
 								<DownloadIcon height={16} width={16} />
 							</span>
 							<span className="hidden sm:inline-block">
-								<DownloadIcon height={24} width={24} />
+								<DownloadIcon height={21} width={21} />
 							</span>
 						</button>
 					</div>
@@ -111,12 +115,12 @@ export default function FavouriteModal(props: Props) {
 				<section className="max-w-[420px] mx-auto relative">
 					<button
 						onClick={prev}
-						className="bg-yellow-300 z-20 h-10 w-10 rounded-full flex items-center justify-center absolute top-[40%] left-0 sm:-left-[54px]">
+						className="bg-[#ffcc00] z-20 h-10 w-10 rounded-full flex items-center justify-center absolute top-[40%] left-0 sm:-left-[54px]">
 						<ArrowLeftIcon iconColor={index == 0 ? "#A8A8A8" : "#333333"} />
 					</button>
 					<button
 						onClick={next}
-						className="bg-yellow-300 z-20 h-10 w-10 rounded-full flex items-center justify-center absolute top-[40%] right-4 lg:right-[-43px]">
+						className="bg-[#ffcc00] z-20 h-10 w-10 rounded-full flex items-center justify-center absolute top-[40%] right-4 lg:right-[-43px]">
 						<ArrowRightIcon
 							iconColor={index == favourites.length - 1 ? "#A8A8A8" : "#333333"}
 						/>

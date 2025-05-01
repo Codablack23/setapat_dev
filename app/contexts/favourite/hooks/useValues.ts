@@ -24,7 +24,7 @@ export default function useValues(){
     },[])
 
     const removeFavourite:RemoveFavourite = async(id,resolve,reject)=>{
-        setFavourites(prev=>prev.filter(fav=>fav.design_sample_id !== id))
+        setFavourites(prev=>prev.filter(fav=>fav.id !== id))
         const res = await FavouriteService.removeFavourite(id)
         if(res.status !== "success"){
             reject(res.error_message)

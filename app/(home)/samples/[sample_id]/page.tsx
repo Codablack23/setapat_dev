@@ -45,9 +45,7 @@ function SampleContainer({ sample, onNext, onPrev, isFirst, isLast, loading }: S
 
     const { reactToDesign, toggleFavourite } = useSampleReaction(sample?.id ?? "")
 
-    const handleLike = async () => {
-        if (!user) return message.error("Please login to like or unlike this designs sample");
-        if(!sample) return;
+    const toggleLikes = ()=>{
         if(isLiked){
             setIsLiked(false);
             setLikes(prev => prev - 1)
@@ -56,13 +54,15 @@ function SampleContainer({ sample, onNext, onPrev, isFirst, isLast, loading }: S
             setLikes(prev => prev + 1)
         }
         
+    }
+
+    const handleLike = async () => {
+        if (!user) return message.error("Please login to like or unlike this designs sample");
+        if(!sample) return;
+        toggleLikes()
         await reactToDesign({
             onError() {
-                setIsLiked(prev => {
-                    const newLikedState = !prev;
-                    setLikes(likes => likes + (newLikedState ? 1 : -1));
-                    return newLikedState;
-                });
+               toggleLikes()
             },
         })
     }

@@ -2,7 +2,7 @@ import axios from "axios"
 import { api, axiosHeaderConfig } from "./repo"
 
 interface APIResponse{
-    status:string,
+    status:"failed" | "success" | string,
     error?:unknown,
     error_code?:unknown,
     error_message?:string,

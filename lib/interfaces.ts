@@ -387,10 +387,13 @@ export interface TDprops{
 
 
 export interface Favourite{
-  id: number,
+  id: string,
   designType:string,
   designPackage: "premium" | "basic" | "standard",
   likes: number,
+  design_sample_id:string,
+  isLiked:boolean,
+  isFavourite:boolean,
   assetURL: string,
   category: string,
   createdAt: string,
@@ -399,7 +402,7 @@ export interface Favourite{
   [key:string]:any
 }
 export interface UserFavourite{
-    id?: string,
+    id: string,
     user_id?: string,
     design_sample_id: string,
     design_samples:Favourite

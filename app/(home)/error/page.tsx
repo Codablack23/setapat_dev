@@ -16,13 +16,15 @@ const page = () => {
 							Seems like we can’t find this page
 						</p>
 					</div>
+					<div className="lg:w-[350px] flex items-center justify-center mx-auto">
+						<img
+							src="/404.svg"
+							className="w-full absolute left-0 right-0 -top-10 -z-10 hidden lg:block"
+						/>
+					</div>
 				</div>
 
-				<div className="lg:w-[350px] flex items-center justify-center mx-auto">
-					<img
-						src="/404.svg"
-						className="w-full absolute left-0 right-0 -top-10 -z-10 hidden lg:block"
-					/>
+				<div className="flex items-center justify-center mx-auto">
 					<img
 						src="/404mobile.svg"
 						className="w-full px-[16px] lg:px-0 absolute left-0 right-0 top-24 -z-10 lg:hidden"

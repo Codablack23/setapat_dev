@@ -237,6 +237,14 @@ export interface ChatMessageProps extends ChatData{
   }[]
 }
 
+export enum NotificationType {
+  ORDER="ORDER",
+  PROFILE="PROFILE",
+  DISPUTE="DISPUTE",
+  OTHERS="OTHERS",
+  MESSAGE="MESSAGE",
+}
+
 export interface NotificationData{
   id:number,
   title:string,
@@ -244,6 +252,7 @@ export interface NotificationData{
   payload:string,
   read:boolean,
   user:string,
+  type:NotificationType,
   notification_id:string,
   [key:string]:any
 }

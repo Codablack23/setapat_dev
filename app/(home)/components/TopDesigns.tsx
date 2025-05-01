@@ -13,6 +13,7 @@ import { FavouriteButton } from "./FavouriteButton";
 import { Favourite, TDprops, UserFavourite } from "@/lib/interfaces";
 import SetapatModal from "./shared/Modal";
 import FavouriteModal from "../profile/favorite/components/FavouriteModal";
+import Link from "next/link";
 
 interface Props {
 	dataList: UserFavourite[];
@@ -53,7 +54,7 @@ export function Design(props: TDprops) {
 		likedUsers: design.design_likes,
 		sampleId: design?.id?.toString() as string,
 	});
-	//  console.log(props.design)
+
 	const [api, context] = message.useMessage();
 	const { addFavourite, favourites, removeFavourite } =
 		useContext(FavouriteContext);
@@ -61,8 +62,8 @@ export function Design(props: TDprops) {
 	const favouritesIds = favourites.map((fav) => fav.design_sample_id);
 	const isFavourite = favouritesIds.includes((design.id?.toString()) as any);
 
-	const onSuccess = (successMessage?: string) => {};
-	const onError = (error_message?: string) => {};
+	const onSuccess = (successMessage?: string) => { };
+	const onError = (error_message?: string) => { };
 
 	const handleAddFavourite = async () => {
 		await addFavourite(design as any, onSuccess, onError);
@@ -75,26 +76,28 @@ export function Design(props: TDprops) {
 			{context}
 			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[260px] rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
-					<Image
-						width={"100%"}
-						onClick={props.openModal}
-						height={"146px"}
-						className="object-contain cursor-pointer"
-						src={props.design.assetURL}
-						alt={props.design.designType}
-						preview={false}
-					/>
+					<Link href={`/samples/${design.id}`}>
+						<Image
+							width={"100%"}
+							height={"146px"}
+							className="object-contain cursor-pointer"
+							src={props.design.assetURL}
+							alt={props.design.designType}
+							preview={false}
+						/>
+					</Link>
 				</div>
 				<div className="p-[4px] h-[260px] hidden sm:block">
-					<Image
-						onClick={props.openModal}
-						width={"100%"}
-						height={"260px"}
-						className="cursor-pointer object-contain flex-1"
-						src={props.design.assetURL}
-						alt={props.design.designType}
-						preview={false}
-					/>
+					<Link href={`/samples/${design.id}?category=top-designs`}>
+						<Image
+							width={"100%"}
+							height={"260px"}
+							className="cursor-pointer object-contain flex-1"
+							src={props.design.assetURL}
+							alt={props.design.designType}
+							preview={false}
+						/>
+					</Link>
 				</div>
 				<div className="p-2 mt-1 sm:mt-4">
 					<p className="text-xs lg:text-base sm:text-base lg:font-bold">
@@ -251,4 +254,4 @@ export default function TopDesigns(props: Props) {
 			</div>
 		</>
 	);
-}1
+} 1

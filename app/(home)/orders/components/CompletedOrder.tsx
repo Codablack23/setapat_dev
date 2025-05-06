@@ -30,7 +30,7 @@ interface DesignSubmissionsDesignObject {
 
 export default function CompletedOrder(props: Props) {
 	const params = useParams();
-	const [uploads,setUploads] = useState<string[]>([]);
+	const [uploads, setUploads] = useState<string[]>([]);
 
 	const [messageApi, contextProvider] = message.useMessage();
 	const { order } = props;
@@ -40,9 +40,10 @@ export default function CompletedOrder(props: Props) {
 		messageApi.success("order number copied to your clipboard");
 	};
 
-useEffect(() => {
+	useEffect(() => {
 		if (order) {
-			if(!order?.order_submissions || order.order_submissions.length === 0) return;
+			if (!order?.order_submissions || order.order_submissions.length === 0)
+				return;
 			const orderDesigns =
 				order?.order_submissions[order.order_submissions.length - 1].design;
 			const designs = orderDesigns.reduce((acc, design) => {
@@ -66,7 +67,7 @@ useEffect(() => {
 					<p>COMPLETED</p>
 				</header>
 				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
-					<div className="lg:flex-[2]">
+					<div className="lg:placeholder lg:flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
 							<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[324px] lg:h-[300px]">
 								<Image
@@ -74,7 +75,9 @@ useEffect(() => {
 									height={"100%"}
 									width={"100%"}
 									preview={false}
-									src={uploads.length > 0 ? uploads[1] : "/images/image-holder.png"}
+									src={
+										uploads.length > 0 ? uploads[1] : "/images/image-holder.png"
+									}
 									alt="order-image-placeholder"
 								/>
 								<div className="absolute  bottom-2 left-2 bg-black rounded text-white w-[28px] h-[14px] sm:w-[53px] sm:h-[36px] flex items-center justify-center">

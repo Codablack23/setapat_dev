@@ -93,8 +93,8 @@ export default function ProfileDetails() {
 								<span className="inline-flex items-center justify-center h-6 w-6 sm:h-12 md:h-12">
 									<EditIcon
 										className="md:hidden"
-										height={"24px"}
-										width={"24px"}
+										height={"20px"}
+										width={"20px"}
 									/>
 									<EditIcon
 										className="hidden md:inline-block"

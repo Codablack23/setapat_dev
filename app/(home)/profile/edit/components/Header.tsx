@@ -42,7 +42,7 @@ export default function EditProfileHeader(props: ProfileHeader) {
 			<div>
 				<div className="flex items-center gap-[24px] lg:gap-0 justify-between">
 					<div className="flex lg:gap-3 gap-[5px] items-center">
-						<p>Male</p>
+						<p className="text-xs lg:text-lg">Male</p>
 						<button
 							onClick={() => props.setGender("male")}
 							className="lg:h-[36px] lg:w-[36px] w-[20px] h-[20px] flex items-center justify-center rounded-full bg-black">
@@ -52,7 +52,7 @@ export default function EditProfileHeader(props: ProfileHeader) {
 						</button>
 					</div>
 					<div className="flex gap-[5px] lg:gap-3 lg:mr-6 items-center">
-						<p>Female</p>
+						<p className="text-xs lg:text-lg">Female</p>
 						<button
 							onClick={() => props.setGender("female")}
 							className="lg:h-[36px] lg:w-[36px] w-[20px] h-[20px] flex items-center justify-center rounded-full bg-black">

@@ -23,11 +23,19 @@ export interface DesignSampleData{
 	isLiked: boolean;
 	isFavourite: boolean;
 }
+export interface DesignSampleMetadata{
+	[key: string]: {
+		isLiked:boolean,
+		isFavourite:boolean,
+	};
+}
 
 export interface DesignSampleResponseData {
 	designSample:DesignSampleData
-  }
-  
+}
+export interface DesignSampleMetadataResponseData {
+	designSamplesMetaData:DesignSampleMetadata
+}
 
 interface APIResponse<T=OrderData> {
 	designSamples: any;
@@ -63,6 +71,19 @@ class DesignService {
 		} catch (err: any) {
 			console.log({err});
 			return (err as AxiosError<APIResponse>).response?.data;
+		}
+	}
+	async getDesignSampleMetadata(params?:Params) {
+		const query = Query.buildQuery(params)
+		try {
+			const res = await axios.get<APIResponse<DesignSampleMetadataResponseData>>(
+				`${this.api}/design-samples/metadata${query?query:""}`,
+				axiosHeaderConfig,
+			);
+			return res.data;
+		} catch (err: any) {
+			console.log({err});
+			return (err as AxiosError<APIResponse<DesignSampleMetadataResponseData>>).response?.data;
 		}
 	}
 	async getDesignSample(id:string) {

@@ -27,12 +27,12 @@ export default function DraftOrder(props: Props) {
 				<header className="bg-[#A8A8A8] text-white h-6 md:h-11 flex items-center justify-center rounded-t-lg text-center uppercase text-xs sm:text-base">
 					<p>Draft</p>
 				</header>
-				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
-					<div className="lg:flex-[2]">
+				<div className="flex p-2 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
+					<div className="lg:placeholder flex items-center lg:flex-[2]">
 						<Link href={`/design-plan/one-off/order-details/${order.order_id}`}>
-							<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[324px] lg:h-[300px]">
+							<div className="relative lg:mt-[10px] p-2 border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
 								<Image
-									className="object-scale-down max-w-full"
+									className="object-contain max-w-full"
 									height={"100%"}
 									width={"100%"}
 									preview={false}
@@ -46,7 +46,7 @@ export default function DraftOrder(props: Props) {
 						</Link>
 					</div>
 					<div className="flex-1 sm:flex-[3]">
-						<div className="w-full lg:pt-[25px]">
+						<div className="w-full lg:pt-[25px] mb-16 lg:mb-0">
 							<p className="text-[#A8A8A8] font-bold text-[10px] sm:text-sm">
 								Order Number
 							</p>

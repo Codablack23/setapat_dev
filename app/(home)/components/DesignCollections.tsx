@@ -2,10 +2,12 @@
 
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Image } from "antd";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
+import { useDesignSamples, useDesignSamplesMetadata } from "../samples/useDesignSample";
+import DesignCollectionLoader from "./loaders/DesignCollectionLoader";
 
 interface DCObject {
 	[key: string]: any;
@@ -50,7 +52,7 @@ function DesignCollection({ collection }: DCprops) {
 	);
 }
 
-export default function DesignCollections(props: Props) {
+export default function DesignCollections(props:Props) {
 	const collectionRef = useRef<HTMLDivElement>(null);
 	const [isAsStart, setIsAtStart] = useState(true);
 	const [isAtEnd, setIsAtEnd] = useState(false);
@@ -86,6 +88,7 @@ export default function DesignCollections(props: Props) {
 		}
 		return () => ref?.removeEventListener("scroll", checkScrollPosition);
 	}, []);
+
 
 	return (
 		<div className="main-container w-full relative mt-[29px] lg:mt-[52px]">

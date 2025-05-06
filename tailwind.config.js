@@ -14,6 +14,7 @@ module.exports = {
       },
       colors:{
         "bg-primary":"#ffcc00",
+        "error":"#FC0101",
         "primary":"#ffcc00",
         "inactive":"#A8A8A8",
         "setapat-black":"#333333",

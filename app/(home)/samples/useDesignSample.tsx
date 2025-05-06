@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import DesignService, { DesignSampleData } from '@/services/Designs';
+import DesignService, { DesignSampleData, DesignSampleMetadata } from '@/services/Designs';
 import { useParams, useSearchParams } from "next/navigation";
 
 export default function useDesignSample() {
@@ -41,7 +41,9 @@ export default function useDesignSample() {
     };
 }
 
-export function useDesignSamples() {
+type DesignSampleCategory = "design-sample" | "top-designs" | "design-collection"
+
+export function useDesignSamples(category?:DesignSampleCategory) {
 
     const params = useSearchParams()
 
@@ -56,7 +58,7 @@ export function useDesignSamples() {
         setError(null);
 
         const res = await DesignService.getDesignSamples({
-            category:params.get("category"),
+            category:params.get("category") ?? category,
         });
 
         if (res?.status === "success" && res.data?.designSamples) {
@@ -66,7 +68,7 @@ export function useDesignSamples() {
         }
 
         setLoading(false);
-    }, [params]);
+    }, [params,category]);
 
     useEffect(() => {
         getSamples();
@@ -78,5 +80,41 @@ export function useDesignSamples() {
         error,
         refetch: getSamples,
         category:params.get("category"),
+    };
+}
+export function useDesignSamplesMetadata(category?:DesignSampleCategory) {
+
+    const [loading, setLoading] = useState(true);
+    const [designMetaData, setDesignMetadata] = useState<DesignSampleMetadata>({});
+    const [error, setError] = useState<string | null>(null);
+
+
+    const getSamplesMetadata = useCallback(async () => {
+
+        setLoading(true);
+        setError(null);
+
+        const res = await DesignService.getDesignSampleMetadata({
+            category,
+        });
+
+        if (res?.status === "success" && res.data?.designSamplesMetaData) {
+            setDesignMetadata(res.data.designSamplesMetaData);
+        } else {
+            setError(res?.error_message || "Failed to fetch design sample");
+        }
+
+        setLoading(false);
+    }, [category]);
+
+    useEffect(() => {
+        getSamplesMetadata();
+    }, [getSamplesMetadata]);
+
+    return {
+        loading,
+        designMetaData,
+        error,
+        refetch: getSamplesMetadata,
     };
 }

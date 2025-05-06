@@ -150,24 +150,42 @@ function SampleContainer({
 				<div className="flex items-center mt-4 gap-x-4 justify-center pb-3 lg:pb-4">
 					<div className="flex items-center gap-2">
 						<button onClick={handleLike}>
-							<LikeIcon fillColor={isLiked ? "#ffcc00" : undefined} />
+							<LikeIcon
+								width={22}
+								height={20}
+								className="lg:hidden"
+								fillColor={isLiked ? "#ffcc00" : undefined}
+							/>
+							<LikeIcon
+								className="hidden lg:block"
+								fillColor={isLiked ? "#ffcc00" : undefined}
+							/>
 						</button>
-						<p>{likes}</p>
+						<p className="text-sm lg:text-lg">{likes}</p>
 					</div>
 					<button onClick={handleAddToFavourite}>
 						<StarIcon
+							height={22}
+							width={20}
+							className="lg:hidden"
+							fillColor={isFavourite ? "#ffcc00" : undefined}
+						/>
+						<StarIcon
 							height={24}
 							width={24}
+							className="hidden lg:block"
 							fillColor={isFavourite ? "#ffcc00" : undefined}
 						/>
 					</button>
 					<button>
-						<ShareIcon />
+						<ShareIcon width={22} height={20} className="lg:hidden" />
+						<ShareIcon className="hidden lg:block" />
 					</button>
 					<DownloadButtton
 						url={"https:" + sample.assetURL}
 						fileName={"design-" + sample.id}>
-						<DownloadIcon />
+						<DownloadIcon width={22} height={20} className="lg:hidden" />
+						<DownloadIcon className="hidden lg:block" />
 					</DownloadButtton>
 				</div>
 			</div>

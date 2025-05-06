@@ -33,7 +33,7 @@ export function DesignTypeModal(props: DesignTypeModalProps) {
 			<div className="main-container mt-[130px] lg:mt-[155px]">
 				<div className="lg:flex lg:gap-4 sm:my-8">
 					<div className="w-full">
-						<div className="relative mx-auto lg:px-0 px-[14px] lg:ml-[24px] md:mx-0 mt-8 sm:my-8 z-[900] w-full lg:w-[548px] lg:mt-[30px]">
+						<div className="relative mx-auto lg:px-0 px-[15px] lg:ml-[24px] md:mx-0 mt-8 sm:my-8 z-[900] w-full lg:w-[548px] lg:mt-[30px]">
 							{/*  */}
 							<header
 								onClick={props.togglePopUp}
@@ -86,10 +86,12 @@ export default function DesignTypeSelector(props: Props) {
 	return (
 		<div className="">
 			{shown && (
-				<DesignTypeModal
-					handleSelectDesignType={handleSelectDesignType}
-					togglePopUp={togglePopUp}
-				/>
+				<>
+					<DesignTypeModal
+						handleSelectDesignType={handleSelectDesignType}
+						togglePopUp={togglePopUp}
+					/>
+				</>
 			)}
 			<div
 				onClick={togglePopUp}

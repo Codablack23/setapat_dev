@@ -162,7 +162,7 @@ export default function CompletedOrderDetails() {
 
 	return (
 		<>
-			<BackHeader2 title="Order History" />
+			<BackHeader2 title="Design Summary" />
 			<section className="lg:px-4">
 				<header className="max-w-[800px] mx-auto">
 					<OrdersTabHeader setActiveTab={() => {}} activeTab="design history" />

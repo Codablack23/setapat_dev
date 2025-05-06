@@ -44,10 +44,10 @@ export default function Page() {
 
 	return (
 		<>
-			<div className="px-4 lg:px-1">
+			<div className="lg:px-1">
 				<Header title="Order Summary" />
 			</div>
-			<section className="order-container">
+			<section className="">
 				<div className="px-4">
 					<OrdersTabHeader activeTab={activeTab} setActiveTab={setActiveTab} />
 					<OrderSearch searchOrder={setSearchQuery} />

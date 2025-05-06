@@ -8,7 +8,7 @@ interface Data{
     [key: string]: any;
 }
 
-type SocketListenerFunction = (data:Data)=>void;
+type SocketListenerFunction = (data?:Data)=>void;
 // type SocketEventListener = ;
 
 interface SocketServiceInterface{

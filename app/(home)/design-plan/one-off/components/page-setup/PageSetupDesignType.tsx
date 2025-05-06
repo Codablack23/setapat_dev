@@ -33,11 +33,11 @@ export function DesignTypeModal(props: DesignTypeModalProps) {
 			<div className="main-container mt-[130px] lg:mt-[155px]">
 				<div className="lg:flex lg:gap-4 sm:my-8">
 					<div className="w-full">
-						<div className="relative mx-auto pl-[15px] mt-8 sm:my-8 z-[900] w-[100%] lg:w-[615px] lg:mt-[30px]">
+						<div className="relative mx-auto px-[15px] mt-8 sm:my-8 z-[900] w-[100%] lg:w-[615px] lg:mt-[30px]">
 							{/*  */}
 							<header
 								onClick={props.togglePopUp}
-								className="border cursor-pointer mx-auto h-9 sm:h-12 pl-[14px] pr-[6px] md:hover:bg-[#E3E3E3] border-[#333333] lg:pl-[14px] lg:pr-[20px] justify-between rounded-md flex items-center ">
+								className="border cursor-pointer mx-auto h-9 sm:h-12 px-[14px] pr-[6px] md:hover:bg-[#E3E3E3] border-[#333333] lg:pl-[14px] lg:pr-[20px] justify-between rounded-md flex items-center ">
 								<p className="lg:font-light font-[400] text-[14px] lg:text-[18px]">
 									Select Design Type
 								</p>
@@ -52,7 +52,7 @@ export function DesignTypeModal(props: DesignTypeModalProps) {
 									<ChevronDown />
 								</button>
 							</header>
-							<ul className="bg-[#F0F0F0] card pl-[14px] lg:pl-0">
+							<ul className="bg-[#F0F0F0] card px-[14px] lg:px-0">
 								{designTypes.map((designType) => (
 									<DesignTypeOption
 										handleSelectDesignType={props.handleSelectDesignType}

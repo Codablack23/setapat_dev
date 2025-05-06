@@ -5,14 +5,47 @@ import Link from "next/link";
 import React, { useContext, useState } from "react";
 import { Image } from "antd";
 import { AuthContext } from "../contexts/AuthContext";
-import CartIconOutlined from "../icons/cart-outline";
 import QuestionMarkIcon from "../icons/question-mark";
 import AvatarIcon from "../icons/avatar";
+import SearchByDesignType, {
+	SearchDesignTypeModal,
+} from "./components/SearchDesignType";
+import { SideBar } from "./components/SideBar";
+import { SidebarContext } from "../contexts/SidebarContext";
+import Cart from "../icons/cart";
+import NotificationContext from "../contexts/notifications/NotificationContext";
+
 
 interface AuthUserNavProps {
 	isLoggedIn: boolean;
 }
+
+interface NotificationBadgeProps {
+	hasNotification: boolean,
+	count: number
+}
+
+
+function NotificationBadge({ hasNotification, count }: NotificationBadgeProps) {
+	if (!hasNotification) return null;
+	return (
+		<div className="absolute -top-1 -right-2 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
+			<p className="text-[16px] font-black text-white">{count < 11 ? count : "10+"}</p>
+		</div>
+	)
+
+}
 function AuthUserNav(props: AuthUserNavProps) {
+	const { notifications } = useContext(NotificationContext);
+
+	const { profile, order, dispute } = notifications
+
+	const hasOrderNotification = order.length > 0;
+	const hasProfileNotification = profile.length > 0;
+	const hasDisputeNotification = dispute.length > 0;
+
+
+
 	if (props.isLoggedIn) {
 		return (
 			<div className="hidden lg:flex items-center flex-1 gap-[13px] justify-end">
@@ -20,25 +53,28 @@ function AuthUserNav(props: AuthUserNavProps) {
 					<Link href={"/cart/"} className="">
 						<Cart height={36} width={36} />
 					</Link>
-					<div className="absolute -top-1 -right-2 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
-						<p className="text-[16px] font-black text-white">1</p>
-					</div>
+					<NotificationBadge
+						hasNotification={hasOrderNotification}
+						count={order.length}
+					/>
 				</div>
 				<div className="relative">
 					<Link href={"/help/"}>
-						<QuestionMarkIcon width={40} height={40} />
+						<QuestionMarkIcon width={36} height={36} />
 					</Link>
-					<div className="absolute -top-1 -right-1 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
-						<p className="text-[16px] font-black text-white">1</p>
-					</div>
+					<NotificationBadge
+						hasNotification={hasDisputeNotification}
+						count={dispute.length}
+					/>
 				</div>
 				<div className="relative">
 					<Link href={"/profile/"}>
 						<AvatarIcon width={36} height={36} />
 					</Link>
-					<div className="absolute -top-1 -right-2 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
-						<p className="text-[16px] font-black text-white">1</p>
-					</div>
+					<NotificationBadge
+						hasNotification={hasOrderNotification || hasProfileNotification}
+						count={order.length > 0 ? order.length : profile.length > 0 ? profile.length : 0}
+					/>
 				</div>
 			</div>
 		);
@@ -55,12 +91,6 @@ function AuthUserNav(props: AuthUserNavProps) {
 	);
 }
 
-import SearchByDesignType, {
-	SearchDesignTypeModal,
-} from "./components/SearchDesignType";
-import { SideBar } from "./components/SideBar";
-import { SidebarContext } from "../contexts/SidebarContext";
-import Cart from "../icons/cart";
 
 export default function Navbar() {
 	const [shown, setShown] = useState(false);
@@ -86,9 +116,8 @@ export default function Navbar() {
 					<div className="flex shadow-none items-center justify-center lg:justify-between px-[17px] lg:px-[17px] main-container">
 						{/*  */}
 						<div
-							className={`flex flex-1 items-center ${
-								user ? "justify-center" : null
-							} md:justify-start`}>
+							className={`flex flex-1 items-center ${user ? "justify-center" : null
+								} md:justify-start`}>
 							<button
 								onClick={openSidebar}
 								className="lg:inline-flex items-center hidden mr-4">

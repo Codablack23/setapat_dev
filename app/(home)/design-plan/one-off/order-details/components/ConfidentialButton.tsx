@@ -32,6 +32,7 @@ export default function ConfidentialButton(props: Props) {
 				</button>
 			</div>
 
+			{/* MODALL */}
 			<div className="">
 				{/* ====>====>====> POP-UP BACKGROUND ===>====>====> */}
 				<div
@@ -68,6 +69,3 @@ export default function ConfidentialButton(props: Props) {
 		</div>
 	);
 }
-
-// top-0 right-0
-// flex items-center justify-center top-0 left-0

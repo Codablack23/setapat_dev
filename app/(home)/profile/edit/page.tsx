@@ -105,14 +105,14 @@ export default function Page() {
 							<button
 								onClick={handleSave}
 								disabled={isLoading}
-								className="my-5 disabled:cursor-not-allowed flex items-center justify-center text-center  w-full bg-dark text-white text-lg rounded-md py-2">
+								className="my-5 disabled:cursor-not-allowed flex items-center justify-center text-center  w-full bg-dark text-white text-base lg:text-lg rounded-md py-2">
 								{isLoading ? <Spinner /> : <span>Save</span>}
 							</button>
 						) : (
 							<button
 								onClick={() => setIsEditing((prev) => !prev)}
 								className="my-5 w-full text-black border font-normal lg:font-semibold border-gray-600 text-base lg:text-lg rounded-md py-2">
-								Edit profile info
+								Edit profile
 							</button>
 						)}
 					</div>

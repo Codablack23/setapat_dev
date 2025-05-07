@@ -206,8 +206,8 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							</p>
 							<SetatpatLogoFull />
 						</header>
-						<header className="h-6 sm:h-[45px] pl-[15px] pr-[15px] lg:pr-[42px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
-							<p className="text-xs sm:text-lg">ONE - TIME OFF PLAN</p>
+						<header className="h-6 sm:h-[45px] px-[15px] lg:px-[25px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
+							<p className="text-xs sm:text-lg">ONE - OFF PLAN</p>
 							<p className="text-[10px] sm:text-lg leading-5">
 								{orderTime}
 								{getMeridian(order?.dateAssigned as string)}
@@ -254,7 +254,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								return (
 									<div
 										key={v4()}
-										className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between px-[20px] sm:h-11">
+										className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 										<p className="leading-6 text-xs sm:text-lg">
 											1. {setup.designType} Design -{" "}
 											<span className="text-[10px] sm:text-sm font-light capitalize">
@@ -269,7 +269,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							})}
 							{/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
 							<div className="border-y sm:border md:border-y-0 border-[#e3e3e3] h-6 sm:h-11"></div> */}
-							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[20px]">
+							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[15px] lg:pl-[22px] lg:pr-[25px]">
 								<p className="leading-3 text-[10px] tracking-tighter sm:tracking-normal sm:text-lg">
 									TOTAL COST
 								</p>
@@ -281,14 +281,14 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								</p>
 							</div>
 						</div>
-						<div className="bg-primary text-black px-[28px] pb-[14px] rounded-b-[7px] sm:pt-3">
+						<div className="bg-primary text-black px-[15px] lg:px-[28px] pb-[14px] rounded-b-[7px] sm:pt-3">
 							<header className="flex items-center justify-between">
 								<p className="font-bold text-xs sm:text-lg leading-6">
 									Disclaimer:
 								</p>
 								{/* <p className="text-xs hidden sm:block sm:text-lg leading-6">{order?.designType} Design - <span className="capitalize">{order?.designPackage}</span></p> */}
 							</header>
-							<p className="text-[10px] leading-3 md:leading-2 sm:text-lg tracking-[0]">
+							<p className="text-[10px] leading-3 md:leading-2 w-[287px] lg:w-[388px] sm:text-lg tracking-[0]">
 								This is a reminder that any design order you place with us are
 								subject to our terms and conditions, please do ready our terms
 								and conditions for more information. If you have any questions

@@ -168,7 +168,7 @@ export default function Page() {
 							</p>
 						</div>
 
-						<div className="my-6 text-xs md:text-lg">
+						<div className="my-6 text-sm md:text-lg">
 							<p className="font-bold">Links to Other Websites</p>
 							<p>
 								Our Service may contain links to third-party web sites or
@@ -186,7 +186,7 @@ export default function Page() {
 							</p>
 						</div>
 
-						<div className="my-6 text-xs md:text-lg">
+						<div className="my-6 text-sm md:text-lg">
 							<p className="font-bold">For Setapat Users (Service Users)</p>
 
 							<ol className="list-decimal px-[20px]">
@@ -289,7 +289,7 @@ export default function Page() {
 						</div>
 
 						{/* ===>>===>>== For Setapat Designers (Service Providers) */}
-						<div className="my-6 text-xs md:text-lg">
+						<div className="my-6 text-sm md:text-lg">
 							<p className="font-bold">
 								For Setapat Designers (Service Providers)
 							</p>

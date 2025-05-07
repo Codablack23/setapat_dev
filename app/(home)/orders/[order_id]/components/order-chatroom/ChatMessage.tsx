@@ -27,7 +27,7 @@ export default function ChatMessage(props: ChatMessageProps) {
 					<p className="text-white text-sm pr-8 mb-1">{props.message}</p>
 					<div className="flex justify-between items-right">
 						{props.sent && (
-							<p className="text-xs text-right text-white font-medium">
+							<p className="text-[10px] lg:text-xs text-right text-white font-light lg:font-medium">
 								{messageTime}
 							</p>
 						)}
@@ -53,14 +53,12 @@ export default function ChatMessage(props: ChatMessageProps) {
 				<p className="text-white text-sm pr-8 mb-1">{props.message}</p>
 				<div className="flex justify-between items-center">
 					{props.sent && (
-						<p className="text-xs text-white font-medium">{messageTime}</p>
+						<p className="text-[10px] lg:text-xs text-white font-light lg:font-medium">
+							{messageTime}
+						</p>
 					)}
 					{props.loading ? (
 						<Spinner height={12} width={12} />
-					) : props.sent ? (
-						<div className="block ml-auto">
-							<CheckIconFilled height={12} width={12} />
-						</div>
 					) : (
 						<div className="block ml-auto">
 							<MessageErrorIcon height={12} width={12} />

@@ -125,7 +125,7 @@ function SampleContainer({
 	if (!sample) return null;
 
 	return (
-		<div className="max-w-[600px] mx-auto mt-0 relative px-[14px] lg:px-0">
+		<div className="lg:max-w-[600px] mx-auto mt-0 relative pl-[14px] pr-[15px] lg:px-0">
 			<button
 				disabled={isFirst}
 				onClick={onPrev}
@@ -144,8 +144,8 @@ function SampleContainer({
 					/>
 				</div>
 				<div className="mt-1 lg:mt-3 text-center">
-					<p className="text-xl font-bold">{sample.designType}</p>
-					<p className="text-xl capitalize">({sample.designPackage})</p>
+					<p className="text-sm lg:text-xl font-regular lg:font-bold">{sample.designType}</p>
+					<p className="text-sm lg:text-xl capitalize">({sample.designPackage})</p>
 				</div>
 				<div className="flex items-center mt-4 gap-x-4 justify-center pb-3 lg:pb-4">
 					<div className="flex items-center gap-2">

@@ -5,14 +5,14 @@ import { IconProps } from "@/lib/interfaces";
 export default function CircleCloseIcon(props: IconProps) {
 	const { width, height, fillColor, className } = props;
 	const iconWidth = width || 24;
-	const iconheight = width || 24;
+	const iconheight = height || 24;
 	const fill = fillColor || "black";
 	return (
 		<svg
 			className={className}
 			width={iconWidth}
 			height={iconheight}
-			viewBox="0 0 30 30"
+			viewBox={`0 0 ${iconWidth} ${iconWidth}`}
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">
 			<path

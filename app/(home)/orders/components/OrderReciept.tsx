@@ -207,7 +207,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							<SetatpatLogoFull />
 						</header>
 						<header className="h-6 sm:h-[45px] px-[15px] lg:px-[25px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
-							<p className="text-xs sm:text-lg">ONE - TIME OFF PLAN</p>
+							<p className="text-xs sm:text-lg">ONE - OFF PLAN</p>
 							<p className="text-[10px] sm:text-lg leading-5">
 								{orderTime}
 								{getMeridian(order?.dateAssigned as string)}
@@ -281,14 +281,14 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								</p>
 							</div>
 						</div>
-						<div className="bg-primary text-black px-[28px] pb-[14px] rounded-b-[7px] sm:pt-3">
+						<div className="bg-primary text-black px-[15px] lg:px-[28px] pb-[14px] rounded-b-[7px] sm:pt-3">
 							<header className="flex items-center justify-between">
 								<p className="font-bold text-xs sm:text-lg leading-6">
 									Disclaimer:
 								</p>
 								{/* <p className="text-xs hidden sm:block sm:text-lg leading-6">{order?.designType} Design - <span className="capitalize">{order?.designPackage}</span></p> */}
 							</header>
-							<p className="text-[10px] leading-3 md:leading-2 sm:text-lg tracking-[0]">
+							<p className="text-[10px] leading-3 md:leading-2 w-[287px] lg:w-[388px] sm:text-lg tracking-[0]">
 								This is a reminder that any design order you place with us are
 								subject to our terms and conditions, please do ready our terms
 								and conditions for more information. If you have any questions

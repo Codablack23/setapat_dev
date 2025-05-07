@@ -2,7 +2,7 @@
 
 "use client";
 import { Image, message } from "antd";
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { ButtonHTMLAttributes, useContext, useEffect, useMemo, useRef, useState } from "react";
 import FavouriteContext from "@/app/contexts/favourite/FavouriteContext";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
@@ -10,37 +10,42 @@ import LikeIcon from "../../icons/like";
 import useReaction from "@/lib/hooks";
 import ShareIcon from "@/app/icons/share";
 import { FavouriteButton } from "./FavouriteButton";
-import { Favourite, TDprops, UserFavourite } from "@/lib/interfaces";
-import SetapatModal from "./shared/Modal";
-import FavouriteModal from "../profile/favorite/components/FavouriteModal";
+import {TDprops } from "@/lib/interfaces";
 import Link from "next/link";
+import  { useDesignSamples, useDesignSamplesMetadata } from "../samples/useDesignSample";
+import DesignCollectionLoader from "./loaders/DesignCollectionLoader";
+import useSampleReaction from "@/hooks/useReaction";
+import { DesignSampleData } from "@/services/Designs";
+import { metadata } from '../../../../setapat-supervisor/app/(accounts)/layout';
+import { AuthContext } from "@/app/contexts/AuthContext";
+import { AlertContext } from "@/app/contexts/Alert/AlertContext";
 
 interface Props {
-	dataList: UserFavourite[];
+	dataList: DesignSampleData[];
 	currentLength?: number;
 }
 
-interface LikeButtonProps {
+interface LikeButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	handleClick: () => void;
 	liked: boolean;
 }
 
 // ===>>===>>=== LIKE BUTTON FUNCTION ===>>===>>===>>
-function LikeButton(props: LikeButtonProps) {
+function LikeButton({handleClick,liked,...rest}: LikeButtonProps) {
 	return (
-		<button onClick={props.handleClick} className="">
+		<button {...rest} onClick={handleClick}>
 			<span className="sm:hidden">
 				<LikeIcon
 					height={18}
 					width={18}
-					fillColor={props.liked ? "#ffcc00" : "#333333"}
+					fillColor={liked ? "#ffcc00" : "#333333"}
 				/>
 			</span>
 			<span className="hidden sm:inline-block">
 				<LikeIcon
 					height={24}
 					width={24}
-					fillColor={props.liked ? "#ffcc00" : "#333333"}
+					fillColor={liked ? "#ffcc00" : "#333333"}
 				/>
 			</span>
 		</button>
@@ -48,32 +53,70 @@ function LikeButton(props: LikeButtonProps) {
 }
 
 export function Design(props: TDprops) {
-	const { design } = props;
-	const { liked, likes, handleReaction } = useReaction({
-		likes: design.design_likes.length,
-		likedUsers: design.design_likes,
-		sampleId: design?.id?.toString() as string,
-	});
 
-	const [api, context] = message.useMessage();
-	const { addFavourite, favourites, removeFavourite } =
-		useContext(FavouriteContext);
+	const [loadingReaction,setLoadingReaction] = useState(false);
+	const [loadingFav,setLoadingFav] = useState(false);
+	const {user} = useContext(AuthContext)
+	const {openAlert} = useContext(AlertContext)
+	const { design,isLoadingMetadata } = props;
+	const [liked,setLiked] = useState(props.design.isLiked)
+	const [likes,setLikes] = useState(props.design.likes)
+	const [isFavourite,setIsFavourite] = useState(props.design.isFavourite)
 
-	const favouritesIds = favourites.map((fav) => fav.design_sample_id);
-	const isFavourite = favouritesIds.includes(design.id?.toString() as any);
 
-	const onSuccess = (successMessage?: string) => {};
-	const onError = (error_message?: string) => {};
+	const { toggleFavourite,reactToDesign } = useSampleReaction(design.id);
 
-	const handleAddFavourite = async () => {
-		await addFavourite(design as any, onSuccess, onError);
+	const toggleLike = ()=>{
+		if(liked){
+			setLiked(false)
+			setLikes(prev=>prev - 1)
+			return;
+		}
+		setLiked(true)
+		setLikes(prev=>prev + 1)
+	}
+
+	const handleReaction = async()=>{
+
+		if(!user){
+            openAlert({message:"Please login to like or unlike to design",alertType:"error"})
+            return;
+        }
+		toggleLike()
+		setLoadingReaction(true);
+		await reactToDesign({
+			onError() {
+				toggleLike()
+			},
+		})
+		setLoadingReaction(false);
+	}
+	const handleToggleFavourite = async () => {
+
+		if(!user){
+            openAlert({message:"Please login to add or remove design from favourites",alertType:"error"})
+            return;
+        }
+
+		setIsFavourite(prev=>!prev)
+		setLoadingFav(true)
+		await toggleFavourite({
+			isFavourite,
+			onError(){
+				setIsFavourite(prev=>!prev)
+			}
+		})
+		setLoadingFav(false)
 	};
-	const handleRemoveFavourite = async () => {
-		await removeFavourite((design.id as any).toString(), onSuccess, onError);
-	};
+
+	useEffect(()=>{
+		setLiked(props.design.isLiked)
+		setIsFavourite(props.design.isFavourite)
+
+	},[props.design])
+
 	return (
 		<>
-			{context}
 			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[260px] rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
 					<Link href={`/samples/${design.id}`}>
@@ -109,22 +152,23 @@ export function Design(props: TDprops) {
 					{/* ===>>===>>=== ACTION BUTTONS */}
 					<div className="flex items-center gap-9 my-1 lg:my-4">
 						<div className="flex items-center gap-1">
-							<LikeButton handleClick={handleReaction} liked={liked} />
+							<LikeButton
+								handleClick={handleReaction}
+								className={"disabled:cursor-not-allowed"}
+								disabled={loadingReaction || isLoadingMetadata}
+								liked={liked}
+							/>
 							<p className="text-sm sm:text-base">{likes}</p>
 						</div>
 
 						<div className="flex items-center ml-auto sm:ml-0 gap-4">
-							{isFavourite ? (
+							
 								<FavouriteButton
-									handleClick={handleRemoveFavourite}
+									disabled={loadingFav || isLoadingMetadata}
+									className={"disabled:cursor-not-allowed"}
+									handleClick={handleToggleFavourite}
 									isFavourite={isFavourite}
 								/>
-							) : (
-								<FavouriteButton
-									handleClick={handleAddFavourite}
-									isFavourite={isFavourite}
-								/>
-							)}
 							<button className="flex items-center justify-center">
 								<span className="block lg:hidden">
 									<ShareIcon width={18} height={18} />
@@ -142,8 +186,9 @@ export function Design(props: TDprops) {
 }
 
 export default function TopDesigns(props: Props) {
-	const [open, setOpen] = useState(false);
-	const [index, setIndex] = useState(0);
+
+	const {designMetaData,loading} = useDesignSamplesMetadata("top-designs")
+
 	const [scrollLeft, setScrollLeft] = useState(0);
 	const [maxScroll, setMaxScroll] = useState(0);
 
@@ -189,20 +234,18 @@ export default function TopDesigns(props: Props) {
 		};
 	}
 
+	const topDesigns = useMemo(() => {
+		return props.dataList.map(sample => {
+			const metadata = designMetaData?.[sample.id];
+			return {
+				...sample,
+				isLiked: metadata?.isLiked ?? sample.isLiked,
+				isFavourite: metadata?.isFavourite ?? sample.isFavourite,
+			};
+		});
+	}, [props.dataList, designMetaData]);
+
 	// SCROLLS BY FOUR CARDS
-
-	function openModal(designIndex: number) {
-		return () => {
-			setIndex(designIndex);
-			setOpen(true);
-		};
-	}
-
-	function closeModal() {
-		setIndex(0);
-		setOpen(false);
-	}
-
 	return (
 		<>
 			<div className="main-container relative mt-[37px] lg:mt-[56px] mb-4 lg:mb-[48px] pr-0 lg:pr-0">
@@ -235,11 +278,11 @@ export default function TopDesigns(props: Props) {
 							iconColor={scrollLeft >= maxScroll ? "#A8A8A8" : "#000000"}
 						/>
 					</button>
-					{props.dataList.map((design, designIndex) => (
+					{topDesigns.map((design) => (
 						<Design
 							key={design.id}
 							design={design}
-							openModal={openModal(designIndex)}
+							isLoadingMetadata={loading}
 						/>
 					))}
 				</div>
@@ -247,4 +290,3 @@ export default function TopDesigns(props: Props) {
 		</>
 	);
 }
-1;

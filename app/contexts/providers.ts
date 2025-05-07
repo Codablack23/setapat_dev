@@ -1,3 +1,4 @@
+import AlertProvider from "./Alert/AlertContexProvider";
 import DesignSamplesContextProvider from "./DesignSamplesContext";
 import DownloadsContextProvider from "./DownloadsContext";
 import FavouriteContextProvider from "./favourite/FavouriteContextProvider";
@@ -12,4 +13,5 @@ export const contextProviders = [
     OrdersContextProvider,
     SidebarContextProvider,
     NotificationContextProvider,
+    AlertProvider
 ]

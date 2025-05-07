@@ -1,5 +1,6 @@
 import { DesignPlanKeys } from "@/app/constants/design-plans"
 import { ChatData } from "@/services/Chat"
+import { DesignSampleData } from "@/services/Designs"
 import { ChangeEventHandler } from "react"
 
 export interface IconProps{
@@ -390,8 +391,9 @@ export interface PageSetUp{
 }
 
 export interface TDprops{
-  design:UserFavourite,
-  openModal?:()=>void
+  design:DesignSampleData,
+  openModal?:()=>void,
+  isLoadingMetadata?:boolean
 }
 
 

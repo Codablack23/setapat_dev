@@ -9,7 +9,7 @@ export default function OrderChatRoom() {
 	const { order } = useContext(OrderDetailContext);
 
 	return (
-		<div className="lg:mt-6 mt-[39px]">
+		<div className="lg:mt-[51px] mt-[39px]">
 			<p className="lg:text-base px-4 lg:px-0 text-[14px] mb-[0px] lg:mb-[10px] text-xs font-bold">
 				Order Chat Room Here
 			</p>

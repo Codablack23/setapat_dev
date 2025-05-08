@@ -49,8 +49,21 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 					<p className="uppercase text-[12px] lg:text-[20px]">
 						Page {pageNumber}
 					</p>
-					<button onClick={() => setIsOpen(true)} className="">
-						<CircleCloseIcon fillColor="white" width={20} height={20} />
+					<button
+						onClick={() => setIsOpen(true)}
+						className="flex items-center justify-center">
+						<CircleCloseIcon
+							fillColor="white"
+							width={20}
+							height={20}
+							className="lg:hidden"
+						/>
+						<CircleCloseIcon
+							fillColor="white"
+							width={30}
+							height={30}
+							className="hidden lg:block"
+						/>
 					</button>
 				</header>
 			</>

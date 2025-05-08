@@ -52,7 +52,7 @@ export default function AudioBrief(props: BriefAttachmentItemProps) {
 
 	return (
 		<div className="p-2 gap-4 h-[74px] my-[7px] bg-black rounded-md">
-			<div className="min-h-[36px] flex items-center gap-2">
+			<div className="min-h-[36px] flex gap-2">
 				<button
 					onClick={handlePlay}
 					className="h-9 w-6 items-center justify-center">
@@ -77,7 +77,7 @@ export default function AudioBrief(props: BriefAttachmentItemProps) {
 				</div>
 				<DeleteAttachmentButton id={props.id} />
 			</div>
-			<p className="text-white text-[10px] font-light md:text-lg">
+			<p className="text-white text-[10px] font-light lg:text-base">
 				{minutes}:{seconds}
 			</p>
 		</div>

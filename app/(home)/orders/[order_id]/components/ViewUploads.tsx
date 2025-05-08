@@ -76,7 +76,7 @@ const EmptyUpload = () => (
 				preview={false}
 			/>
 		</div>
-		<div className="bg-black text-white p-1 px-4 absolute bottom-2 rounded-md left-2 text-lg">
+		<div className="bg-setapat-black lg:bg-black text-white px-[6px] w-[48px] h-[24px] lg:w-[66px] lg:h-[42px] lg:px-4 absolute bottom-2 rounded-md left-2 text-lg flex items-center justify-center mx-auto">
 			0/0
 		</div>
 	</div>

@@ -28,7 +28,8 @@ export default function ConfidentialButton(props: Props) {
 				<button
 					className="h-6 w-6 flex items-center justify-center"
 					onClick={props.togglePrompt}>
-					<i className="bi bi-three-dots sm:text-2xl"></i>
+					<i className="bi bi-three-dots lg:text-3xl"></i>
+					<i className="bi bi-three-dots lg:hidden text-2xl"></i>
 				</button>
 			</div>
 

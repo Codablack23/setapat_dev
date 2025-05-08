@@ -12,6 +12,7 @@ import ViewUploads, { UploadModal } from "../[order_id]/components/ViewUploads";
 import { DesignAssets, OrderDetailData } from "@/lib/interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { OrderHistoryDetailedCard } from "./OrderHistoryDetailedCard";
+import DownloadButtton from "@/app/setapat-components/DownloadBtn";
 
 interface UploadsContainerProps {
 	uploads: string[];
@@ -49,9 +50,15 @@ const UploadItem = (props: UploadProps) => {
 				paperType="A5"
 			/>
 			<div className="flex items-center gap-4">
-				<button className="bg-setapat-black text-white inline-flex justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 lg:h-[51px] w-full rounded-md">
+				{/* <button className="bg-setapat-black text-white inline-flex justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 lg:h-[51px] w-full rounded-md">
 					Download
-				</button>
+				</button> */}
+				<DownloadButtton
+					fileName={props.src}
+					url={props.src}
+					className="bg-setapat-black text-white inline-flex justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 lg:h-[51px] w-full rounded-md">
+					Download
+				</DownloadButtton>
 				<button className="bg-primary text-setapat-black inline-flex justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 sm:h-[51px] w-full rounded-md">
 					Share
 				</button>
@@ -89,12 +96,12 @@ export default function UploadContainer(props: UploadsContainerProps) {
 			<div className="flex items-center justify-between ">
 				<button
 					onClick={prev}
-					className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-44 lg:top-52 left-0 lg:-left-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
+					className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-44 lg:top-56 left-0 lg:-left-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
 					<ArrowLeftIcon iconColor={currentItem > 0 ? "#000000" : "#A8A8A8"} />
 				</button>
 				<button
 					onClick={next}
-					className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-44 z-[500] lg:top-52 right-0 lg:-right-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
+					className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-44 z-[500] lg:top-56 right-0 lg:-right-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
 					<ArrowRightIcon
 						iconColor={currentItem < uploads.length - 1 ? "#000000" : "#A8A8A8"}
 					/>

@@ -25,7 +25,7 @@ const AccountLinks = [
 		href: "/orders",
 		title: "Order Summary",
 		Icon: CartIcon,
-		badge: true,
+		badge: false,
 	},
 	{
 		id: 2,

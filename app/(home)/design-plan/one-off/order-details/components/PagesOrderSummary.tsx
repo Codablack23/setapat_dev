@@ -29,7 +29,7 @@ function ResizeSummaryItem({ extra }: ResizeSummaryItemProps) {
 					<span className="lowercase">{generateFullUnit(extra.unit)}</span>)
 				</p>
 			</div>
-			<p className="text-xs lg:text-base font-bold">
+			<p className="text-xs lg:text-lg font-bold">
 				₦{extra.price.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>

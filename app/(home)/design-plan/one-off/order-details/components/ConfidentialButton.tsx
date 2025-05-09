@@ -28,10 +28,12 @@ export default function ConfidentialButton(props: Props) {
 				<button
 					className="h-6 w-6 flex items-center justify-center"
 					onClick={props.togglePrompt}>
-					<i className="bi bi-three-dots sm:text-2xl"></i>
+					<i className="bi bi-three-dots lg:text-3xl"></i>
+					<i className="bi bi-three-dots lg:hidden text-2xl"></i>
 				</button>
 			</div>
 
+			{/* MODALL */}
 			<div className="">
 				{/* ====>====>====> POP-UP BACKGROUND ===>====>====> */}
 				<div
@@ -68,6 +70,3 @@ export default function ConfidentialButton(props: Props) {
 		</div>
 	);
 }
-
-// top-0 right-0
-// flex items-center justify-center top-0 left-0

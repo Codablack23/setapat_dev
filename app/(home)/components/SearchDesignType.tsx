@@ -15,27 +15,27 @@ interface DesignTypeModalProps {
 	togglePopUp: () => void;
 }
 function DesignTypeOption(props: DesignTypeProps) {
-
-	const router  = useRouter()
+	const router = useRouter();
 
 	const [shown, setShown] = useState(false);
 	const { designType } = props;
 
-	const goToDesignType:MouseEventHandler<HTMLElement> = (e)=>{
-		e.stopPropagation()
-		router.push(`/design-plan/one-off/?design_type=${designType.name.toLowerCase()}`);
+	const goToDesignType: MouseEventHandler<HTMLElement> = (e) => {
+		e.stopPropagation();
+		router.push(
+			`/design-plan/one-off/?design_type=${designType.name.toLowerCase()}`,
+		);
 		props.togglePopUp();
-	}
-
+	};
 
 	return (
 		<li>
 			<div
 				onClick={goToDesignType}
-				className={`px-[14px] h-9 lg:h-[51px] cursor-pointer border-y flex ${
+				className={`px-[14px] h-9 lg:h-[51px] cursor-pointer border-b flex ${
 					designType.subtypes.length > 0
 						? shown
-							? "bg-white border-x rounded-md border-[#333333]"
+							? "bg-white border-b rounded-md border-[#333333]"
 							: "border-[#E3E3E3]"
 						: "border-[#E3E3E3] hover:bg-[#A8A8A8] hover:text-white"
 				} items-center justify-between  text-sm font-bold`}>
@@ -109,7 +109,7 @@ export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 					<ul className="mt-1 bg-[#F0F0F0] card">
 						{designTypes.map((designType) => (
 							<DesignTypeOption
-							 	togglePopUp={props.togglePopUp}
+								togglePopUp={props.togglePopUp}
 								key={designType.id}
 								designType={designType}
 							/>
@@ -127,7 +127,11 @@ export function DesignTypeList() {
 				<div className="relative mt-9 sm:mt-[112px] z-[900] max-w-xl mx-auto">
 					<ul className="mt-1 bg-[#F0F0F0] card">
 						{designTypes.map((designType) => (
-							<DesignTypeOption togglePopUp={()=>{}} key={designType.id} designType={designType} />
+							<DesignTypeOption
+								togglePopUp={() => {}}
+								key={designType.id}
+								designType={designType}
+							/>
 						))}
 					</ul>
 				</div>

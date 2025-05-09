@@ -12,7 +12,7 @@ export default function CircleCloseIcon(props: IconProps) {
 			className={className}
 			width={iconWidth}
 			height={iconheight}
-			viewBox={`0 0 ${iconWidth} ${iconWidth}`}
+			viewBox="0 0 30 30"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg">
 			<path

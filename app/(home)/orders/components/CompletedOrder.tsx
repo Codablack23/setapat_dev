@@ -30,7 +30,7 @@ interface DesignSubmissionsDesignObject {
 
 export default function CompletedOrder(props: Props) {
 	const params = useParams();
-	const [uploads,setUploads] = useState<string[]>([]);
+	const [uploads, setUploads] = useState<string[]>([]);
 
 	const [messageApi, contextProvider] = message.useMessage();
 	const { order } = props;
@@ -40,9 +40,10 @@ export default function CompletedOrder(props: Props) {
 		messageApi.success("order number copied to your clipboard");
 	};
 
-useEffect(() => {
+	useEffect(() => {
 		if (order) {
-			if(!order?.order_submissions || order.order_submissions.length === 0) return;
+			if (!order?.order_submissions || order.order_submissions.length === 0)
+				return;
 			const orderDesigns =
 				order?.order_submissions[order.order_submissions.length - 1].design;
 			const designs = orderDesigns.reduce((acc, design) => {
@@ -61,20 +62,22 @@ useEffect(() => {
 	return (
 		<div className="w-full lg:px-4">
 			{contextProvider}
-			<section className="bg-[#F0F0F0] rounded-t-lg">
+			<section className="bg-[#F0F0F0]  rounded-t-lg mx-auto">
 				<header className="bg-[#333333] text-white flex items-center justify-center h-6 md:h-11 rounded-t-lg text-center uppercase text-xs sm:text-base">
 					<p>COMPLETED</p>
 				</header>
-				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
-					<div className="lg:flex-[2]">
+				<div className="flex  p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
+					<div className="lg:placeholder flex items-center lg:flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
-							<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[324px] lg:h-[300px]">
+							<div className="relative lg:mt-[10px] border  rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
 								<Image
 									className="object-contain max-w-full"
 									height={"100%"}
 									width={"100%"}
 									preview={false}
-									src={uploads.length > 0 ? uploads[1] : "/images/image-holder.png"}
+									src={
+										uploads.length > 0 ? uploads[1] : "/images/image-holder.png"
+									}
 									alt="order-image-placeholder"
 								/>
 								<div className="absolute  bottom-2 left-2 bg-black rounded text-white w-[28px] h-[14px] sm:w-[53px] sm:h-[36px] flex items-center justify-center">
@@ -86,8 +89,8 @@ useEffect(() => {
 						</Link>
 					</div>
 
-					<div className="flex-1 sm:flex-[3]">
-						<div className="w-full lg:pt-[25px]">
+					<div className="flex-1 lg:flex-[3]">
+						<div className="w-full lg:pt-[25px] pb-4 lg:pb-0">
 							<p className="text-[#A8A8A8] font-bold text-[10px] sm:text-base">
 								Order Number
 							</p>
@@ -115,7 +118,7 @@ useEffect(() => {
 								style={{ wordBreak: "break-word" }}>
 								{order.designBrief.slice(0, 100)}...
 							</p>
-							<div className="flex gap-3 my-3 sm:my-6 items-center">
+							<div className="flex gap-3 lg:my-6 items-center">
 								<button className="h-6 w-6 sm:h-8 sm:w-8">
 									<DownloadIcon className="sm:hidden" height={16} width={16} />
 									<DownloadIcon

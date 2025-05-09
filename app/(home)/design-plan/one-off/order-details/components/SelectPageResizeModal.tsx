@@ -37,14 +37,14 @@ function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 
 	return (
 		<li
-			className={`flex items-center text-sm sm:text-base bg-[#F0F0F0] justify-between font-medium h-[24px] lg:h-[44px] px-3 lg:px-6 ${
+			className={`flex items-center text-sm lg:text-base bg-[#F0F0F0] justify-between font-medium h-[24px] lg:h-[44px] px-3 lg:px-6 ${
 				props.border && "border-y sm:border border-gray-200"
 			}`}>
 			<div className="flex items-center ">
-				<p className="font-medium text-xs sm:text-lg">
+				<p className="font-medium text-xs lg:text-lg">
 					{props.pageNumber}. {props.designType}
 				</p>
-				<p className="font-light ml-1 text-[10px] capitalize">
+				<p className="font-light ml-1 text-[10px] lg:text-base capitalize">
 					- {props.designPackage}
 				</p>
 			</div>

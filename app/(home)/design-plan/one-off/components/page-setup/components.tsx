@@ -55,7 +55,7 @@ export const WidthField = (props: WidthFieldProps) => {
 						readOnly={props.paperType !== "custom" && !editable}
 						type="number"
 						value={props.value}
-						className="w-full rounded-md outline-0 text-xs lg:font-bold font-normal lg:text-[18px]"
+						className="w-full rounded-md outline-0 text-xs lg:font-bold font-normal lg:text-lg"
 					/>
 					{props.paperType === "custom" && (
 						<button onClick={() => setEditable((prev) => !prev)}>

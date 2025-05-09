@@ -38,14 +38,14 @@ function UploadsHeader(props: HeaderProps) {
 	return (
 		<header className="flex w-full items-stretch gap-[1px] sm:gap-2">
 			{tabs.map((tab) => (
-				<div className="flex-1" key={tab.value}>
+				<div className="flex-1 items-center justify-center" key={tab.value}>
 					<button
 						onClick={() => props.changeTab(tab.value)}
-						className={`flex flex-col items-center justify-center border-b-8 ${
+						className={`flex flex-col lg:pt-2 items-center justify-center border-b-8 ${
 							props.activeTab === tab.value
 								? "border-[#FFCC00] text-black"
 								: "border-gray-300 text-[#A8A8A8]"
-						}  w-full bg-grey-100 h-[48px] lg:h-[69px] uppercase text-xs sm:text-lg`}>
+						}  w-full bg-grey-100 h-[48px] lg:h-[69px] leading-3 lg:leading-[18px] uppercase text-xs lg:text-lg`}>
 						<p className="leading-[14px]">{tab.label}</p>
 						<p>UPLOAD</p>
 					</button>
@@ -55,24 +55,28 @@ function UploadsHeader(props: HeaderProps) {
 	);
 }
 const EmptyUpload = () => (
-	<div className="h-[326px] flex flex-col lg:h-[427px] lg:w-[427px] mx-auto rounded-md bg-gray-200 relative">
-		<Image
-			height={"326px"}
-			width={"100%"}
-			className="object-cover object-top lg:hidden"
-			src="/images/empty-order-image.png"
-			alt="empty-upload"
-			preview={false}
-		/>
-		<Image
-			height={"427px"}
-			width={"100%"}
-			className="object-cover object-top hidden lg:block"
-			src="/images/empty-order-image.png"
-			alt="empty-upload"
-			preview={false}
-		/>
-		<div className="bg-black text-white p-1 px-4 absolute bottom-2 rounded-md left-2 text-lg">
+	<div className="h-[341px] flex items-center justify-center  flex-col lg:h-[427px] lg:w-[427px] mx-auto rounded-md shadow-md relative">
+		<div className="lg:hidden pt-[23px]">
+			<Image
+				height={"285px"}
+				width={"283px"}
+				className="object-cover object-top "
+				src="/empty-order.svg"
+				alt="empty-upload"
+				preview={false}
+			/>
+		</div>
+		<div className="hidden lg:block">
+			<Image
+				height={"385px"}
+				width={"383px"}
+				className="object-cover object-top "
+				src="/empty-order.svg"
+				alt="empty-upload"
+				preview={false}
+			/>
+		</div>
+		<div className="bg-setapat-black lg:bg-black text-white px-[6px] w-[48px] h-[24px] lg:w-[66px] lg:h-[42px] lg:px-4 absolute bottom-2 rounded-md left-2 text-lg flex items-center justify-center mx-auto">
 			0/0
 		</div>
 	</div>

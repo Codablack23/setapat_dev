@@ -21,7 +21,7 @@ export default function Page() {
                   </button>
                 </header>
                 <div className="mt-[4px] sm:mt-1 mb-[42px] sm:mb-8">
-                  <p className="text-sm sm:text-xl">{plan.content}</p>
+                  <p className="text-xs sm:text-lg">{plan.content}</p>
                 </div>
               </Link>
             </div>

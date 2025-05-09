@@ -20,6 +20,8 @@ interface ResizeOptionCardProps {
 
 function ResizeOptionCard({ extra, handleDeleteExtra }: ResizeOptionCardProps) {
 
+    console.log(extra)
+
     const [openConfirmation, setOpenConfirmation] = useState(false)
 
     return (
@@ -57,11 +59,11 @@ function ResizeOptionCard({ extra, handleDeleteExtra }: ResizeOptionCardProps) {
 						</div>
 					</li>
 					<PageSetupDetailCard
-						width={extra.height}
-						height={extra.width}
+						width={extra.width}
+						height={extra.height}
 						paperType={extra.label}
-						orientation={extra.height > extra.width ? "portrait" : "landscape"}
-						unit={extra.baseUnit}
+						orientation={extra.orientation}
+						unit={extra.unit}
 						pages={extra.page}
 					/>
 				</div>
@@ -83,6 +85,7 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
     const handleSelect = (extraDetails: Data) => {
         const unit = extraDetails.defaultUnit
         const id = resizeExtras.length + 1
+
         setCurrentDesignExtra({ ...extraDetails, id, unit })
         setResizeExtras(prev => {
             return [...prev, { ...extraDetails, id, unit }]
@@ -98,6 +101,24 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
     const applyChanges = () => {
         updateDesignExtras(resizeExtras)
         props.closeSelection()
+    }
+
+    const handleUpdateCurrentDesignExtra = (designExtra:Data)=>{
+        setCurrentDesignExtra(designExtra)
+
+        console.log(designExtra)
+
+        setResizeExtras(prev => {
+            return prev.map((item) => {
+                if(item.id === designExtra.id){
+                    return {
+                        ...item,
+                        ...designExtra
+                    }
+                }
+                return item
+            })
+        })
     }
 
 
@@ -117,7 +138,7 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
                 <AdjustDesignExtra
                     key={v4()}
                     designExtra={currentDesignExtra as Data}
-                    updateDesignExtra={setCurrentDesignExtra}
+                    updateDesignExtra={handleUpdateCurrentDesignExtra}
                     closeModal={() => setResizeFormShown(false)}
                     next={() => setResizeFormShown(false)}
                 />

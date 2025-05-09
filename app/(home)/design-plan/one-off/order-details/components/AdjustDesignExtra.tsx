@@ -1,20 +1,22 @@
 /** @format */
 
 "use client";
-import { Data } from "../../interfaces";
 import useAdjustDesign, { AdjustDesignExtraProps } from "../hooks/useAdjustDesignExtra";
 import EditIcon from "@/app/icons/edit";
 import { SetapatDropDown } from "@/app/(home)/components/shared/SetapatDropDown";
-import { convertDimensions } from "../../lib/utils";
+
 
 
 export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 	const unitOptions = [
-		// {value:"mm",label:"Millimeter",conversion:1},
-		// {value:"cm",label:"Centimeter",conversion:0.1},
 		{ value: "ft", label: "Feet", conversion: 0.0032808399 },
-		// {value:"px",label:"Pixels",conversion:3.780},
-		// {value:"inch",label:"Inches",conversion:0.0393700787},
+	];
+	const customUnitOptions = [
+		{value:"mm",label:"Millimeter",conversion:1},
+		{value:"cm",label:"Centimeter",conversion:0.1},
+		{value: "ft", label: "Feet", conversion: 0.0032808399 },
+		{value:"px",label:"Pixels",conversion:3.780},
+		{value:"inch",label:"Inches",conversion:0.0393700787},
 	];
 
 	/**
@@ -30,8 +32,6 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 		handleSubmit,
 		changeOrientation,
 		handleInput,
-		setHeight,
-		setWidth,
 	} = useAdjustDesign(props);
 
 	if(!props.designExtra) return null;
@@ -59,14 +59,10 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 								</p>
 								<div className="flex items-center justify-between gap-4 border w-[123px] lg:w-full max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-[14px]">
 									<input
-										onChange={handleInput(setWidth)}
+										onChange={handleInput("width")}
 										type="number"
 										className="w-11/12 text-[12px] lg:text-lg outline-0"
-										value={
-											orientation === "portrait"
-												? convertDimensions(width, unit)
-												: convertDimensions(height, unit)
-										}
+										value={width}
 									/>
 									<button type="button">
 										<EditIcon className="hidden md:inline-block" />
@@ -82,14 +78,10 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 								<div className="flex items-center justify-between gap-4 border w-[123px] lg:w-full max-w-[191px] border-black rounded-md lg:min-h-[51px] min-h-[36px] px-[14px]">
 									<div>
 										<input
-											onChange={handleInput(setHeight)}
+											onChange={handleInput("height")}
 											type="number"
 											className="w-11/12 text-xs sm:text-lg outline-0"
-											value={
-												orientation === "portrait"
-													? convertDimensions(height, unit)
-													: convertDimensions(width, unit)
-											}
+											value={height}
 										/>
 									</div>
 									<button type="button" className="">
@@ -104,7 +96,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 								<SetapatDropDown
 									value={unit}
 									onSelect={handleSelect}
-									options={unitOptions}
+									options={props.designExtra.value !== "custom"?unitOptions:customUnitOptions}
 								/>
 							</div>
 							<div className="relative flex flex-row-reverse lg:flex-row gap-1 lg:gap-2 items-center justify-end sm:justify-normal">

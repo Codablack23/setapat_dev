@@ -34,7 +34,17 @@ const conversions:Conversions = {
 }
 
 export const convertDimensions = (size:string,unit:string)=>{
-    return (parseFloat(size) * conversions[unit]).toLocaleString(undefined,{maximumFractionDigits: 2})
+
+    const res = (parseFloat(size) * conversions[unit])
+
+    return res % 1 == 0? res.toString():res.toFixed(2)
+}
+export const convertDimensionsByBase = (size:string,unit:string,prevUnit:string)=>{
+
+    const reverseConversion = parseFloat(size)/conversions[prevUnit]
+    const res = reverseConversion * conversions[unit]
+
+    return res % 1 == 0? res.toString():res.toFixed(2)
 }
 
 export function getOrderTotal(newOrder:NewOrderData,pages:number,isNumber?:boolean){

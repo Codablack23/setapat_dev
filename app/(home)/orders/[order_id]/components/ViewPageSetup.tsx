@@ -200,7 +200,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 
 	return (
 		<SetapatModal {...modalProps}>
-			<section className="max-w-[724px] lg:pt-10 mx-auto pb-[200px]">
+			<section className="max-w-[610px] lg:pt-10 lg:pl-3 mx-auto pb-[200px]">
 				{!isA1Design ? (
 					pageSetup.map((page, pageNumber) => (
 						<PageSetupViewItem

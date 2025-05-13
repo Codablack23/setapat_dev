@@ -1,22 +1,18 @@
 /** @format */
 
 "use client";
-import { Image, message } from "antd";
+import { Image } from "antd";
 import React, { ButtonHTMLAttributes, useContext, useEffect, useMemo, useRef, useState } from "react";
-import FavouriteContext from "@/app/contexts/favourite/FavouriteContext";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import LikeIcon from "../../icons/like";
-import useReaction from "@/lib/hooks";
 import ShareIcon from "@/app/icons/share";
 import { FavouriteButton } from "./FavouriteButton";
 import {TDprops } from "@/lib/interfaces";
 import Link from "next/link";
-import  { useDesignSamples, useDesignSamplesMetadata } from "../samples/useDesignSample";
-import DesignCollectionLoader from "./loaders/DesignCollectionLoader";
+import  { useDesignSamplesMetadata } from "../samples/useDesignSample";
 import useSampleReaction from "@/hooks/useReaction";
 import { DesignSampleData } from "@/services/Designs";
-import { metadata } from '../../../../setapat-supervisor/app/(accounts)/layout';
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { AlertContext } from "@/app/contexts/Alert/AlertContext";
 

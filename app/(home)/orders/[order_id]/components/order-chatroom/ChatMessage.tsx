@@ -27,7 +27,7 @@ export default function ChatMessage(props: ChatMessageProps) {
 					<p className="text-white text-sm pr-8 mb-1">{props.message}</p>
 					<div className="flex justify-between items-right">
 						{props.sent && (
-							<p className="text-[10px] lg:text-xs text-right text-white font-light lg:font-medium">
+							<p className="text-[10px] lg:text-xs text-right text-white font-light">
 								{messageTime}
 							</p>
 						)}
@@ -53,7 +53,7 @@ export default function ChatMessage(props: ChatMessageProps) {
 				<p className="text-white text-sm pr-8 mb-1">{props.message}</p>
 				<div className="flex justify-between items-center">
 					{props.sent && (
-						<p className="text-[10px] lg:text-xs text-white font-light lg:font-medium">
+						<p className="text-[10px] lg:text-xs text-white font-light">
 							{messageTime}
 						</p>
 					)}

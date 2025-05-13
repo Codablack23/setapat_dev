@@ -9,6 +9,7 @@ import { convertByte, parseJSON } from "@/utils/helpers";
 import { Image } from "antd";
 import { DateTime } from "luxon";
 import { ImageHolder } from "./SubmissionMessage";
+import ThreeDotsHorizontalIcon from "@/app/icons/three-dots";
 
 export default function AttachmentMessage(props: ChatMessageProps) {
 	if (!props.attachments) return null;
@@ -29,10 +30,10 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 	if (props.senderRole === "user") {
 		return (
 			<li key={props.chatId} className="relative flex justify-end my-2">
-				<div className="chat-angle-right"></div>
+				<div className="submission-chat-angle-right"></div>
 				<div
-					className={`bg-black items-center inline-block p-2 py-2 w-full lg:max-w-[300px] rounded-md `}>
-					<div className="flex gap-3 mr-2">
+					className={`bg-black items-center inline-block p-2 max-h-[100px] py-2 mr-2 w-full lg:max-w-[300px] rounded-md `}>
+					<div className="flex gap-3 mr-1">
 						<div className="">
 							<ImageHolder
 								fileInfo={{
@@ -45,20 +46,32 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 						<div className="flex-[2]">
 							<div className="text-white text-sm ml-auto">
 								<p>{attachment.name}</p>
-								<p className="text-xs">{convertByte(attachment.size)}</p>
-							</div>
-							<div className="flex justify-end mt-8 items-center">
-								{props.loading ? (
-									<Spinner height={12} width={12} />
-								) : (
-									props.sent && (
-										<p className="text-[10px] lg:text-xs text-white ml-auto font-light">
-											{messageTime}
-										</p>
-									)
-								)}
+								<p className="text-xs font-light">
+									{convertByte(attachment.size)}
+								</p>
 							</div>
 						</div>
+						<div>
+							<button>
+								<ThreeDotsHorizontalIcon
+									className="rotate-90"
+									width={18}
+									height={18}
+									fillColor="white"
+								/>
+							</button>
+						</div>
+					</div>
+					<div className="flex justify-end mt-8 items-center">
+						{props.loading ? (
+							<Spinner height={12} width={12} />
+						) : (
+							props.sent && (
+								<p className="text-[10px] lg:text-xs text-white ml-auto font-light">
+									{messageTime}
+								</p>
+							)
+						)}
 					</div>
 				</div>
 				{/*

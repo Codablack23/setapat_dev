@@ -3,8 +3,8 @@ import MicIcon2 from "@/app/icons/mic-2";
 
 interface Props{
     isRecording:boolean,
-    start:()=>Promise<void>
-    stop:()=>Promise<void>
+    start:()=>void
+    stop:()=>void
 }
 
 export default function AddAudioBrief(props: Props) {

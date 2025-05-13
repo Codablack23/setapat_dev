@@ -165,14 +165,22 @@ body {
 	border-top: 8px solid black;
 	transform: rotate(-45deg);
 }
-.chat-angle-right {
+.submission-chat-angle-right {
 	position: absolute;
 	bottom: -1px;
+	border-left: 8px solid transparent;
+	border-right: 8px solid transparent;
+	border-top: 8px solid black;
+	transform: rotate(45deg);
+}
+.chat-angle-right {
+	position: absolute;
+	bottom: 1px;
 	// right: 1px;
 	border-left: 8px solid transparent;
 	border-right: 8px solid transparent;
 	border-bottom: 8px solid black;
-	transform: rotate(15deg);
+	transform: rotate(-5deg);
 }
 
 @media screen and (max-width: 600px) {

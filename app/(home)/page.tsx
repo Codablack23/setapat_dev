@@ -9,7 +9,6 @@ import Designs from "@/services/Designs";
 import { Suspense } from "react";
 import DesignCollectionLoader from "./components/loaders/DesignCollectionLoader";
 import BottomBar from "./BottomBar";
-import { CustomAlert } from "../setapat-components/Alert";
 
 
 export default async function Home() {

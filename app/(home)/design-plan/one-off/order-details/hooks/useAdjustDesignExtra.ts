@@ -1,6 +1,6 @@
 import { useState, ChangeEvent, useEffect, FormEventHandler } from "react"
 import { Orientation, Data } from "../../interfaces"
-import { convertDimensions } from "../../lib/utils"
+import { convertDimensions, convertDimensionsByBase } from '../../lib/utils';
 
 
 export interface AdjustDesignExtraProps{
@@ -20,7 +20,9 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
     const [width,setWidth] = useState(props.designExtra?.height?? "0")
     const [unit,setUnit] = useState("ft")
 
-    const handleSelect=(value:string,option?:Data)=>{
+    const handleSelect=(value:string)=>{
+        setWidth((prev:any)=>convertDimensionsByBase(prev,value,unit))
+        setHeight((prev:any)=>convertDimensionsByBase(prev,value,unit))
         setUnit(value)
     }
     const editHeight=()=>{
@@ -29,22 +31,60 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
     const editWidth=()=>{
         setWidthEditable(prev=>!prev)
     }
-    const handleInput=(setState:setStateHandler)=>{
+    const handleInput=(dimension:"width" | "height")=>{
         return (e:ChangeEvent<HTMLInputElement>)=>{
-            setState(e.target.value)
+
+            if(dimension==="width"){
+
+                const convertedWidth  = parseFloat(e.target.value)
+                const convertedHeight = parseFloat(width)
+
+                setWidth(e.target.value)
+                setOrientation(convertedWidth > convertedHeight ? "landscape" :"portrait" )
+                return;
+            }
+            const convertedHeight  = parseFloat(e.target.value)
+            const convertedWidth = parseFloat(width)
+
+            setHeight(e.target.value)
+            setOrientation(convertedWidth > convertedHeight ? "landscape" :"portrait" )
+            return;
+
+            // setState(e.target.value)
         }
     }
-    const changeOrientation=(value:Orientation)=>{
-        return()=>{
+    const changeOrientation = (value: Orientation) => {
+        return () => {
+            const currentWidth = parseFloat(width);
+            const currentHeight = parseFloat(height);
+    
+            const isPortrait = currentHeight > currentWidth;
+            const isLandscape = currentWidth > currentHeight;
+    
+            // If orientation is switching, and current layout doesn't match the target
+            if (value === "landscape" && isPortrait) {
+                setWidth(height);
+                setHeight(width);
+                setOrientation("landscape");
+                return;
+            }
+            if (value === "portrait" && isLandscape) {
+                setWidth(height);
+                setHeight(width);
+                setOrientation("portrait");
+                return;
+            }
+            // No change needed if already in correct orientation
             setOrientation(value)
-        }
-    }
+        };
+    };
     const handleSubmit:FormEventHandler<HTMLFormElement>=(e)=>{
         e.preventDefault()
+
         props.updateDesignExtra({
             ...props.designExtra,
-            height:orientation === "landscape"?convertDimensions(width,unit) :convertDimensions(height,unit),
-            width: orientation === "portrait"?convertDimensions(width,unit):convertDimensions(height,unit),
+            height:convertDimensionsByBase(height,unit,unit),
+            width: convertDimensionsByBase(width,unit,unit),
             orientation,
             unit
         })
@@ -53,9 +93,17 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
     }
 
     useEffect(()=>{
+
+        const currentWidth = parseFloat(props.designExtra.width);
+        const currentHeight = parseFloat(props.designExtra.height);
+
+        const isPortrait = currentHeight > currentWidth;
+
         setWidth(props.designExtra.width)
         setHeight(props.designExtra.height)
         setUnit(props.designExtra.baseUnit)
+        setOrientation(isPortrait ? "portrait" : "landscape")
+
      },[props.designExtra])
 
     //  useEffect(()=>{

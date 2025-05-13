@@ -50,7 +50,7 @@ export function ImageHolder({ fileInfo }: ImageHolderProps) {
 
 	if (!downloadedFiles.includes(fileInfo.url)) {
 		return (
-			<div className="h-[70px] w-[70px] relative">
+			<div className="h-[80px] w-[80px] relative">
 				<div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
 					<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
 						<DownloadIcon height={24} width={24} fillColor="#ffffff" />

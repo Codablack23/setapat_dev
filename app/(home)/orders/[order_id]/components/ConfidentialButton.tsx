@@ -12,7 +12,7 @@ interface Props {
 export default function ConfidentialButton(props: Props) {
 	if (props.confidential) {
 		return (
-			<div className="bg-[#FC0101] px-4  my-[7px] flex gap-3 items-center h-6 sm:h-12 text-white capitalize sm:font-semibold">
+			<div className="bg-[#FC0101] lg:px-4 pl-3 pr-2 lg:pl-4 lg:pr-4 my-[7px] flex gap-3 items-center h-6 sm:h-12 text-white capitalize sm:font-semibold">
 				<button className="flex items-center justify-center rounded">
 					<CheckIconFilled className="hidden lg:block" />
 					<CheckIconFilled className="lg:hidden" width={24} height={24} />

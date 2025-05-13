@@ -97,7 +97,7 @@ interface UploadOptionProps {
 	htmlFor?: string;
 }
 
-function UploadOption(props: UploadOptionProps) {
+export function UploadOption(props: UploadOptionProps) {
 	const { loading, title, icon, htmlFor, rounded, disabled } = props;
 	const getRoundedCorners = () => {
 		if (rounded === "bottom") return "rounded-b-lg";

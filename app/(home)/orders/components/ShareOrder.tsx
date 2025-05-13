@@ -1,17 +1,46 @@
 /** @format */
 
-import FacebookIcon from "@/app/icons/facebook";
-import { UploadOption } from "../../design-plan/one-off/order-details/components/UploadFiles";
-import { Image } from "antd";
 import { WhatsAppIcon } from "@/app/icons/WhatsAppfill";
 import { FaceBookIconFill } from "@/app/icons/facebookfill";
 import { TwitterFillIcon } from "@/app/icons/twitterfill";
 import { EmailIcon } from "@/app/icons/email";
 import { CopyLinkIcon } from "@/app/icons/link";
+import { ReactNode } from "react";
+import Link from "next/link";
 
 interface shareOrderProps {
 	open: boolean;
 	closeModal: () => void;
+}
+
+interface linkOptionsProps {
+	title: string;
+	disabled?: boolean;
+	rounded?: "top" | "bottom" | "none";
+	icon: ReactNode;
+	linkedTo: string;
+}
+
+function LinkedOption(props: linkOptionsProps) {
+	const { title, disabled, rounded, icon, linkedTo } = props;
+	const getRoundedCorners = () => {
+		if (rounded === "bottom") return "rounded-b-lg";
+		if (rounded === "top") return "rounded-t-lg";
+		return "";
+	};
+	return (
+		<>
+			<Link href={linkedTo}>
+				<div
+					className={`bg-[#E3E3E3] items-center ${getRoundedCorners()} ${
+						disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+					} h-[34px] lg:h-12 mb-[1px] lg:my-1 flex gap-2 text-left px-[14px] w-full`}>
+					{icon}
+					<p>{title}</p>
+				</div>
+			</Link>
+		</>
+	);
 }
 
 export function ShareOrder(props: shareOrderProps) {
@@ -35,7 +64,8 @@ export function ShareOrder(props: shareOrderProps) {
 					id="document-brief-upload"
 				/>
 				<div className="my-2">
-					<UploadOption
+					<LinkedOption
+						linkedTo=""
 						rounded="top"
 						title={"Facebook"}
 						icon={
@@ -45,10 +75,9 @@ export function ShareOrder(props: shareOrderProps) {
 								</div>
 							</>
 						}
-						htmlFor="image-brief-upload"
-						loading={false}
 					/>
-					<UploadOption
+					<LinkedOption
+						linkedTo=""
 						title={"WhatsApp"}
 						icon={
 							<>
@@ -57,11 +86,10 @@ export function ShareOrder(props: shareOrderProps) {
 								</div>
 							</>
 						}
-						htmlFor="document-brief-upload"
-						loading={false}
 					/>
 
-					<UploadOption
+					<LinkedOption
+						linkedTo="https://twitter.com"
 						title={"Twitter"}
 						icon={
 							<>
@@ -70,11 +98,10 @@ export function ShareOrder(props: shareOrderProps) {
 								</div>
 							</>
 						}
-						htmlFor="document-brief-upload"
-						loading={false}
 					/>
 
-					<UploadOption
+					<LinkedOption
+						linkedTo=""
 						title={"Email"}
 						icon={
 							<>
@@ -83,10 +110,10 @@ export function ShareOrder(props: shareOrderProps) {
 								</div>
 							</>
 						}
-						htmlFor="document-brief-upload"
-						loading={false}
 					/>
-					<UploadOption
+
+					<LinkedOption
+						linkedTo=""
 						title={"Copy Link"}
 						icon={
 							<>
@@ -95,8 +122,6 @@ export function ShareOrder(props: shareOrderProps) {
 								</div>
 							</>
 						}
-						htmlFor="document-brief-upload"
-						loading={false}
 					/>
 				</div>
 			</div>

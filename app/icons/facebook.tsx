@@ -4,10 +4,11 @@ interface IconProps {
 	classname?: string;
 	height?: string | number;
 	width?: string | number;
+	iconColor?: string;
 }
 
 export default function FacebookIcon(props: IconProps) {
-	const { height, width } = props;
+	const { height, width, iconColor } = props;
 	// width={width || "18"} height={height || "12"}
 	return (
 		<svg

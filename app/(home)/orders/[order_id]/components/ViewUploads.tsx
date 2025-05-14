@@ -85,7 +85,7 @@ const EmptyUpload = () => (
 const UploadItem = (props: UploadProps) => {
 	return (
 		<div className="sm:w-[80%] lg:w-full mx-auto">
-			<div className="h-[326px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[10px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative">
+			<div className="h-[340px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
 				<div className="lg:hidden">
 					<Image
 						height={"316px"}
@@ -106,7 +106,7 @@ const UploadItem = (props: UploadProps) => {
 						preview={false}
 					/>
 				</div>
-				<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-3 rounded-md left-3 text-[10px] sm:text-base">
+				<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-4 rounded-md left-3 text-[10px] sm:text-base">
 					{props.index}/{props.total}
 				</div>
 			</div>

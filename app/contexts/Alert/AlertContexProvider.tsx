@@ -26,15 +26,15 @@ export default function AlertProvider({ children }: ContextProvider) {
             {children}
             <div className="fixed z-[1000000] top-4 right-4 min-w-[100px]">
                <ul className="flex flex-col-reverse gap-y-4">
-                {alerts.map(alert => (
-                        <CustomErrorAlert
-                            key={alert.id}
-                            message={alert.message}
-                            start={alert.start}
-                            seconds={alert.seconds}
-                            onClose={()=>closeAlert(alert.id)}
-                        />
-                    ))}
+                   <>{alerts.map(alert => (
+                       <CustomErrorAlert
+                           key={alert.id}
+                           message={alert.message}
+                           start={alert.start}
+                           seconds={alert.seconds}
+                           onClose={() => closeAlert(alert.id)}
+                       />
+                   ))}</>
                </ul>
             </div>
         </AlertContext.Provider>

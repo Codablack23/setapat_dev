@@ -19,12 +19,12 @@ interface AuthUserNavProps {
 	isLoggedIn: boolean;
 }
 
-interface NotificationBadgeProps {
+export interface NotificationBadgeProps {
 	hasNotification: boolean;
 	count: number;
 }
 
-function NotificationBadge({ hasNotification, count }: NotificationBadgeProps) {
+export function NotificationBadge({ hasNotification, count }: NotificationBadgeProps) {
 	if (!hasNotification) return null;
 	return (
 		<div className="absolute -top-1 -right-2 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">

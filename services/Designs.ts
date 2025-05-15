@@ -52,8 +52,20 @@ interface Params{
 
 class Query{
 	static buildQuery(params?:Params){
-		if(!params) return undefined
-		const query = new URLSearchParams(Object.entries(params)).toString()
+		if(!params) return undefined;
+
+		const validParamObject:Params = {}
+
+		const paramKeys = Object.keys(params)
+		paramKeys.forEach(key => {
+			if(params[key]) {
+				validParamObject[key] = params[key];
+			}
+		})
+
+
+
+		const query = new URLSearchParams(Object.entries(validParamObject)).toString()
 		return "?" + query
 	}
 }
@@ -62,6 +74,9 @@ class DesignService {
 	private api: string = api as string;
 	async getDesignSamples(params?:Params) {
 		const query = Query.buildQuery(params)
+
+		console.log({query})
+
 		try {
 			const res = await axios.get<APIResponse>(
 				`${this.api}/design-samples${query?query:""}`,

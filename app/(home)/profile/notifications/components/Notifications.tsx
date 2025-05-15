@@ -8,20 +8,54 @@ import { NotificationData } from "@/lib/interfaces";
 import TrashIcon from "@/app/icons/trash";
 import { DateTime } from "luxon";
 import Link from "next/link";
+import useDeleteNotification from "@/hooks/useDeleteNotifications";
+import useModal from "@/hooks/useModal";
+import SetapatConfirmationModal from "@/app/setapat-components/SetapatConfirmation";
+import { useAlert } from "@/app/contexts/Alert";
 
 interface Props {
 	notifications: NotificationData[];
 	loading: boolean;
+	refetch:()=>void;
 }
 
 interface NotificationProps {
 	notification: NotificationData;
+	refetch:()=>void;
 }
 
 function NotificationCard(props: NotificationProps) {
-	const { notification } = props;
+	const {openAlert} = useAlert()
+	const { notification,refetch } = props;
 	const date = DateTime.fromJSDate(new Date(notification.createdAt));
+	const {loading,deleteNotification} = useDeleteNotification(notification.id);
+	const [confirmationOpen,openConfirmation,closeConfirmation] = useModal()
+
+	const handleDeleteNotification = () => {
+		deleteNotification({
+			onFinish:()=>{
+				closeConfirmation()
+				refetch()
+			},
+			onError(error) {
+				openAlert({
+					alertType: "error",
+					message:error as string ?? "An error occurred could not delete notification"
+				})
+			},
+		})
+	}
+
 	return (
+		<>
+		<SetapatConfirmationModal
+		    isOpen={confirmationOpen}
+			onCancel={closeConfirmation}
+			onContinue={handleDeleteNotification}
+			title={"Confirm Delete Notification"}
+			description={"Are you sure you want to delete this Notification this cannot be reversed"}
+			loadingContinue={loading}
+		/>
 		<li className="bg-[#e3e3e3] lg:px-4 pl-[31px] my-[7px] py-[6px] md:py-[30px]">
 			<header className="flex items-center sm:items-start gap-2">
 				<div className="h-6 w-6 pt-6 sm:pt-0 sm:h-12 sm:w-12 flex items-center sm:items-start justify-center">
@@ -31,7 +65,7 @@ function NotificationCard(props: NotificationProps) {
 				<p className="font-bold text-[10px]  leading-3 sm:text-xl">
 					{notification.title}
 				</p>
-				<button className="ml-auto mr-[12px] lg:mr-0 pt-[12px] lg:pt-0 h-6 w-6 sm:h-12 sm:w-12 flex items-start justify-center">
+				<button onClick={openConfirmation} className="ml-auto mr-[12px] lg:mr-0 pt-[12px] lg:pt-0 h-6 w-6 sm:h-12 sm:w-12 flex items-start justify-center">
 					<TrashIcon
 						className="hidden lg:inline-block"
 						height={24}
@@ -49,18 +83,21 @@ function NotificationCard(props: NotificationProps) {
 						{date.toRelativeCalendar()}
 					</p>
 					<div className="flex-1">
-						<Link href={`/orders/${notification.payload}`}>
-							<button className=" font-normal lg:font-bold">View Order</button>
-						</Link>
+						{(notification.type === "ORDER" && notification.payload.order_id) && (
+							<Link href={`/orders/${notification.payload.order_id}`}>
+								<button className=" font-normal lg:font-bold">View Order</button>
+							</Link>
+						)}
 					</div>
 				</div>
 			</div>
 		</li>
+		</>
 	);
 }
 
 export default function Notifications(props: Props) {
-	const { notifications, loading } = props;
+	const { notifications, loading,refetch } = props;
 
 	if (loading) return <Loader />;
 	if (notifications.length === 0) return <EmptyNotication />;
@@ -76,8 +113,9 @@ export default function Notifications(props: Props) {
 			<ul className="sm:px-4">
 				{notifications.map((notification) => (
 					<NotificationCard
-						key={notification.order_id}
+						key={notification.id}
 						notification={notification}
+						refetch={refetch}
 					/>
 				))}
 			</ul>

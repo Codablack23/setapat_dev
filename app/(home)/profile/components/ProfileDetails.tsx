@@ -118,7 +118,7 @@ export default function ProfileDetails() {
 						</ul>
 					</div>
 
-					{/* ===>>===>=== SETINGS */}
+					{/* ===>>===>=== SETINGS======== */}
 					<div className="mt-[14px] lg:mt-8">
 						<LinedTitle title="My Settings" />
 						<ul className="">

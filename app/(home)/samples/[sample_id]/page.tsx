@@ -4,7 +4,7 @@
 
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import { BackHeader2 } from "../../components/shared/BackHeader";
-import useDesignSample, { useDesignSamples } from "../useDesignSample";
+import { useDesignSamples } from "../useDesignSample";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import { Image, message, Skeleton } from "antd";
 import { DesignSampleData } from "@/services/Designs";
@@ -14,10 +14,10 @@ import LikeIcon from "@/app/icons/like";
 import StarIcon from "@/app/icons/star";
 import ShareIcon from "@/app/icons/share";
 import useSampleReaction from "@/hooks/useReaction";
-import { useState, useContext, useEffect, use, useCallback } from "react";
+import { useState, useContext, useEffect, useMemo, useCallback } from "react";
 import { AuthContext } from "@/app/contexts/AuthContext";
-import { useRouter } from "next/navigation";
-import { string } from "yup";
+import {useParams, useRouter} from "next/navigation";
+
 
 interface SampleContainerProps {
 	sample: DesignSampleData | null;
@@ -204,9 +204,20 @@ function SampleContainer({
 }
 
 export default function Page() {
-	const { sample, loading: loadingSamples } = useDesignSample();
-	const { samples, loading: loadingSample, category } = useDesignSamples();
+	const { sample_id } = useParams();
+	const { samples, loading, category } = useDesignSamples();
 	const [sampleIndex, setSampleIndex] = useState(0);
+
+	console.log({sample_id})
+
+	const sample = useMemo(() => {
+		console.log(samples)
+
+		const sampleValue =  samples.find((s) => s.id == sample_id);
+		return sampleValue ?? null
+	},[sample_id,samples])
+
+	console.log({sample})
 
 	const router = useRouter();
 
@@ -254,7 +265,7 @@ export default function Page() {
 		<main>
 			<BackHeader2 title={title} />
 			<SampleContainer
-				loading={loadingSample || loadingSamples}
+				loading={loading}
 				sample={sample}
 				onNext={next}
 				onPrev={prev}

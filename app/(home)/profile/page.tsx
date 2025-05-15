@@ -5,8 +5,6 @@ import {AuthContext} from "@/app/contexts/AuthContext";
 import ProfileDetails from './components/ProfileDetails';
 import Loader from './components/Loader';
 
-
-
 export default function Page(){
     const {user,loading} = useContext(AuthContext)
 

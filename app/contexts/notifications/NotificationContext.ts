@@ -12,7 +12,8 @@ interface NotificationsContextObject{
         others:NotificationData[],
         all:NotificationData[],
     }
-    loading:boolean
+    loading:boolean,
+    refetch:()=>void
 }
 
 
@@ -25,6 +26,9 @@ const NotificationContext = createContext<NotificationsContextObject>({
         dispute:[],
     },
     loading:true,
+    refetch(){
+        console.log("Refetching Notifications.....")
+    }
 })
 
 export default NotificationContext

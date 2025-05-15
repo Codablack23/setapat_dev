@@ -2,31 +2,79 @@
 
 import FavouriteContext from "@/app/contexts/favourite/FavouriteContext";
 import ShareIcon from "@/app/icons/share";
-import useReaction from "@/lib/hooks";
-import { message, Image } from "antd";
-import { useContext } from "react";
+import { Image } from "antd";
+import {useContext, useEffect, useState} from "react";
 import { LikeButton } from "../profile/favorite/components/LikeButton";
 import { Favourite } from "@/lib/interfaces";
 import StarIcon from "@/app/icons/star";
+import {AuthContext} from "@/app/contexts/AuthContext";
+import {AlertContext} from "@/app/contexts/Alert";
+import useSampleReaction from "@/hooks/useReaction";
 
 export default function DesignSample(props: Favourite) {
-	const { liked, likes, handleReaction } = useReaction({
-		likes: props.design_likes.length,
-		likedUsers: props.design_likes,
-		sampleId: props.id.toString(),
-	});
-	const [api, context] = message.useMessage();
-	const { removeFavourite } = useContext(FavouriteContext);
+	const [loadingReaction,setLoadingReaction] = useState(false);
+	const [loadingFav,setLoadingFav] = useState(false);
+	const {user} = useContext(AuthContext)
+	const {openAlert} = useContext(AlertContext)
+	const [liked,setLiked] = useState(props.isLiked)
+	const [likes,setLikes] = useState(props.likes)
+	const [isFavourite,setIsFavourite] = useState(props.isFavourite)
 
-	const onSuccess = (successMessage?: string) => api.success(successMessage);
-	const onError = (error_message?: string) => api.error(error_message);
 
-	const handleRemoveFavourite = async () => {
-		await removeFavourite(props.id.toString(), onSuccess, onError);
+	const { toggleFavourite,reactToDesign } = useSampleReaction(props.id);
+
+	const toggleLike = ()=>{
+		if(liked){
+			setLiked(false)
+			setLikes(prev=>prev - 1)
+			return;
+		}
+		setLiked(true)
+		setLikes(prev=>prev + 1)
+	}
+
+	const handleReaction = async()=>{
+
+		if(!user){
+			openAlert({message:"Please login to like or unlike to design",alertType:"error"})
+			return;
+		}
+		toggleLike()
+		setLoadingReaction(true);
+		await reactToDesign({
+			onError() {
+				toggleLike()
+			},
+		})
+		setLoadingReaction(false);
+	}
+	const handleToggleFavourite = async () => {
+
+		if(!user){
+			openAlert({message:"Please login to add or remove design from favourites",alertType:"error"})
+			return;
+		}
+
+		setIsFavourite(prev=>!prev)
+		setLoadingFav(true)
+		await toggleFavourite({
+			isFavourite,
+			onError(){
+				setIsFavourite(prev=>!prev)
+			}
+		})
+		setLoadingFav(false)
 	};
+
+	useEffect(()=>{
+		setLiked(props.isLiked)
+		setIsFavourite(props.isFavourite)
+
+	},[props])
+
+
 	return (
 		<>
-			{context}
 			<div className="min-h-[228px] p-[2px] gap-4 card rounded-b-md">
 				<div
 					onClick={props.showFavourite}
@@ -52,13 +100,13 @@ export default function DesignSample(props: Favourite) {
 							<LikeButton handleClick={handleReaction} liked={liked} />
 							<p className="text-sm sm:text-base mt-1">{likes}</p>
 						</div>
-						<button onClick={handleRemoveFavourite} className="ml-auto sm:ml-0">
+						<button onClick={handleToggleFavourite} className="ml-auto sm:ml-0">
 							{/* <i className="bi text-xl text-yellow-500 bi-star-fill"></i> */}
 							<span className="sm:hidden">
-								<StarIcon height={20} width={20} fillColor="#ffcc00" />
+								<StarIcon height={20} width={20} fillColor={isFavourite?"#ffcc00":undefined} />
 							</span>
 							<span className="hidden sm:inline-block">
-								<StarIcon height={24} width={24} fillColor="#ffcc00" />
+								<StarIcon height={24} width={24} fillColor={isFavourite?"#ffcc00":undefined} />
 							</span>
 						</button>
 						<button className="">

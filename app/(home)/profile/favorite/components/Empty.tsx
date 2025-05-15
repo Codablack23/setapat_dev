@@ -2,9 +2,6 @@
 
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
-import DownloadIcon from "@/app/icons/download";
-import ShareIcon from "@/app/icons/share";
-import StarIcon from "@/app/icons/star";
 import { Image } from "antd";
 
 export default function Empty() {
@@ -18,7 +15,7 @@ export default function Empty() {
 				<ArrowRightIcon iconColor={"#E3E3E3"} className="hidden lg:block" />
 				<ArrowRightIcon iconColor={"#A8A8A8"} className="lg:hidden" />
 			</button>
-			<div className="p-2 gap-4 card mr-3 rounded-b-md">
+			<div className="p-2 gap-4 card lg:mr-3 rounded-b-md">
 				<div className="h-[316px] md:h-[390px] md:w-[390px] mx-auto flex items-center justify-center rounded-md">
 					<Image
 						src="/images/image-holder.png"

@@ -12,6 +12,8 @@ import MobileMoreIcon from "../icons/mobile-more";
 import { IconProps } from "@/lib/interfaces";
 import { useRouter } from "next/navigation";
 import { SidebarContext } from "../contexts/SidebarContext";
+import NotificationContext from "../contexts/notifications/NotificationContext";
+import { NotificationBadge } from "./Navbar";
 
 type CallBack = () => any;
 interface BottomBarLink {
@@ -39,7 +41,7 @@ const links: BottomBarLink[] = [
 		name: "orders",
 		Icon: CartIcon,
 		active: false,
-		badge: true,
+		badge: false,
 	},
 	{
 		id: 3,
@@ -47,7 +49,7 @@ const links: BottomBarLink[] = [
 		name: "help",
 		Icon: MobileHelpIcon,
 		active: false,
-		badge: true,
+		badge: false,
 	},
 	{
 		id: 4,
@@ -100,7 +102,12 @@ function BottomBarButton(props: BottomBarButtonProps) {
 			link.action(openSidebar);
 		}
 	};
+	const { notifications } = useContext(NotificationContext);
 
+	const { profile, order, dispute } = notifications;
+
+	const hasOrderNotification = order.length > 0;
+	const hasProfileNotification = profile.length > 0;
 	return (
 		<div
 			onClick={goToPage}
@@ -114,11 +121,16 @@ function BottomBarButton(props: BottomBarButtonProps) {
 				<div className="relative text-center h-6 w-6 mx-auto items-center flex justify-center">
 					<link.Icon />
 					{link.badge && (
-						<div className="absolute -top-0 -right-0 lg:-top-1 lg:-right-2 w-3 h-3 lg:h-6 lg:w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
-							<p className="text-[8px] lg:text-[16px] font-black text-white">
-								1
-							</p>
-						</div>
+						<NotificationBadge
+							hasNotification={hasOrderNotification || hasProfileNotification}
+							count={
+								order.length > 0
+									? order.length
+									: profile.length > 0
+									? profile.length
+									: 0
+							}
+						/>
 					)}
 				</div>
 				<p className="text-xs">{link.name}</p>
@@ -150,3 +162,4 @@ export default function BottomBar(props: BottomBarProps) {
 		</div>
 	);
 }
+//

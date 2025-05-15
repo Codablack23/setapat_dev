@@ -69,7 +69,7 @@ export default function CompletedOrder(props: Props) {
 				<div className="flex  p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
 					<div className="lg:placeholder flex items-center lg:flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
-							<div className="relative lg:mt-[10px] border  rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
+							<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
 								<Image
 									className="object-contain max-w-full"
 									height={"100%"}
@@ -90,7 +90,7 @@ export default function CompletedOrder(props: Props) {
 					</div>
 
 					<div className="flex-1 lg:flex-[3]">
-						<div className="w-full lg:pt-[25px] pb-4 lg:pb-0">
+						<div className="w-full lg:pt-[25px] mb-6 lg:mb-0">
 							<p className="text-[#A8A8A8] font-bold text-[10px] sm:text-base">
 								Order Number
 							</p>

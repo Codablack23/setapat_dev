@@ -15,6 +15,7 @@ import useSampleReaction from "@/hooks/useReaction";
 import { DesignSampleData } from "@/services/Designs";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { AlertContext } from "@/app/contexts/Alert/AlertContext";
+import {ShareModal} from "@/app/setapat-components/ShareModal";
 
 interface Props {
 	dataList: DesignSampleData[];
@@ -113,6 +114,7 @@ export function Design(props: TDprops) {
 
 	return (
 		<>
+			<ShareModal open={true} closeModal={()=>{}}/>
 			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[260px] rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
 					<Link href={`/samples/${design.id}`}>

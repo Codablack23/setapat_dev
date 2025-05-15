@@ -196,7 +196,7 @@ export const youtubeSizes = [
         }
     }
 ]
-export const getDimension = (orientation:Orientation,size:Size)=>{
+export const getDimension = (orientation:"portrait"| "landscape",size:Size)=>{
 
     const dimension = size.dimensions
     const newDimension:Dimensions = {}

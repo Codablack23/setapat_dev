@@ -132,7 +132,7 @@ function SampleContainer({
 				className="top-[40%] lg:top-[45%] z-50 absolute w-[36px] h-[48px] lg:h-10 lg:w-10 left-2 lg:left-10 rounded-full flex items-center justify-center bg-[#ffffff6b] lg:bg-primary">
 				<ArrowLeftIcon iconColor={isFirst ? "#A8A8A8" : undefined} />
 			</button>
-			<div className="w-[350px] p-[9px] mx-auto card min-h-[415px]">
+			<div className="w-[350px] p-[9px] rounded-md mx-auto card min-h-[415px]">
 				<div className="w-full h-[350px]">
 					<Image
 						src={sample.assetURL}

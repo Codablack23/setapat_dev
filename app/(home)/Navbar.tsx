@@ -38,11 +38,9 @@ export function NotificationBadge({ hasNotification, count }: NotificationBadgeP
 function AuthUserNav(props: AuthUserNavProps) {
 	const { notifications } = useContext(NotificationContext);
 
-	const { profile, order, dispute } = notifications;
+	const { all } = notifications;
 
-	const hasOrderNotification = order.length > 0;
-	const hasProfileNotification = profile.length > 0;
-	const hasDisputeNotification = dispute.length > 0;
+	const hasNotifications = all.length > 0
 
 	if (props.isLoggedIn) {
 		return (
@@ -70,14 +68,8 @@ function AuthUserNav(props: AuthUserNavProps) {
 						<AvatarIcon width={36} height={36} />
 					</Link>
 					<NotificationBadge
-						hasNotification={hasOrderNotification || hasProfileNotification}
-						count={
-							order.length > 0
-								? order.length
-								: profile.length > 0
-								? profile.length
-								: 0
-						}
+						hasNotification={hasNotifications}
+						count={all.length}
 					/>
 				</div>
 			</div>

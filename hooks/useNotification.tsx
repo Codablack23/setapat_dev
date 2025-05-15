@@ -12,7 +12,6 @@ interface Data {
 export default function useNotification() {
 	const [api, context] = notification.useNotification();
 	const getNotification = (data?: Data) => {
-		console.log({ notification: data });
 		api.success({
 			message: <h4 className="font-medium">{data?.title}</h4>,
 			description: (
@@ -34,8 +33,6 @@ export default function useNotification() {
 		});
 	};
 	const getMessageNotication = (data?: Data) => {
-		console.log({ notification: data });
-
 		api.success({
 			message: <h4 className="font-medium">Message from Setapat</h4>,
 			description: (

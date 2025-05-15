@@ -1,0 +1,89 @@
+import {OrderSubmissionNavigator} from "@/app/(home)/orders/components/OrderHistoryDetailedCard";
+import ArrowLeftIcon from "@/app/icons/arrow-left";
+import ArrowRightIcon from "@/app/icons/arrow-right";
+import {UploadItem} from "./UploadItem";
+import {OrderSubmissions} from "@/lib/interfaces";
+import {useContext, useMemo, useState} from "react";
+import {OrderDetailContext} from "@/app/contexts/OrderContext";
+import {ORDER_FORMATS} from "@/lib/constants";
+
+interface DesignSubmissionsProps{
+    submission:OrderSubmissions
+}
+
+
+
+export  default  function DesignSubmissions({submission}:DesignSubmissionsProps){
+
+    const {order} = useContext(OrderDetailContext)
+    const orderFormat = ORDER_FORMATS[order ? order.designPackage:"basic"]
+    const [page,setPage] = useState(1)
+    const [currentIndex,setCurrentIndex] = useState(0)
+
+    const pageSubmission = useMemo(() => {
+        const currentPageSubmission = submission.design.find(design=>{
+            return design.pageNumber === page;
+        })
+
+        if(!currentPageSubmission) return {} ;
+        return currentPageSubmission.files;
+
+    },[submission,page])
+
+
+    const next = () => {
+        if(currentIndex < orderFormat.length - 1){
+            setCurrentIndex(currentIndex + 1)
+        }
+    }
+    const prev = () => {
+        if(currentIndex > 0){
+            setCurrentIndex(currentIndex - 1)
+        }
+    }
+    const nextPage = () => {
+        if(page <  submission.design.length){
+            setPage(page + 1)
+        }
+    }
+    const prevPage = () => {
+        if(page > 1){
+            setPage(page - 1)
+        }
+    }
+
+
+    return(
+        <div className={"relative"}>
+            <div className="">
+                <OrderSubmissionNavigator
+                    format={orderFormat[currentIndex]}
+                    page={page}
+                    nextPage={nextPage}
+                    prevPage={prevPage}
+                />
+            </div>
+            <div className="flex items-center justify-between ">
+                <button
+                    onClick={prev}
+                    className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-44 lg:top-56 left-0 lg:-left-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
+                    <ArrowLeftIcon iconColor={currentIndex > 0 ? "#000000" : "#A8A8A8"} />
+                </button>
+                <button
+                    onClick={next}
+                    className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-44 z-[500] lg:top-56 right-0 lg:-right-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
+                    <ArrowRightIcon
+                        iconColor={currentIndex < orderFormat.length - 1 ? "#000000" : "#A8A8A8"}
+                    />
+                </button>
+            </div>
+            <div className="lg:w-full mx-auto">
+                <UploadItem
+                    src={orderFormat[currentIndex] !== "pdf"?pageSubmission[orderFormat[currentIndex]].url:"/icons/documents.svg"}
+                    index={orderFormat.length > 0 ? currentIndex + 1 : 0}
+                    total={orderFormat.length}
+                />
+            </div>
+        </div>
+    )
+}

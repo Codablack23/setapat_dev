@@ -61,6 +61,32 @@ class Accounts {
 
         }
     }
+    async deleteNotification(id: string) {
+        try {
+            const res = await axios.delete<ApiResponse>(`${this.api}/accounts/notifications/${id}`, this.config)
+            return res.data
+        }
+        catch (err: any) {
+            if (err instanceof AxiosError && err.response && err.response.data) {
+                return err.response?.data as ApiResponse
+            }
+            return {
+                status: "failed",
+                message: (err as Error).message ?? "An unknown error occured please try again later"
+            } as ApiResponse
+
+        }
+    }
+    async readNotification(id: string) {
+        try {
+            const res = await axios.patch<ApiResponse>(`${this.api}/accounts/notifications/${id}`, {}, this.config)
+            return res.data
+        }
+        catch (err: any) {
+            return (err as AxiosError<ApiResponse>).response?.data as any;
+
+        }
+    }
     async register(details: RegisterDetails) {
         try {
             const res = await axios.post<RegistrationResponse>(`${this.api}/accounts/create`, details, this.config)

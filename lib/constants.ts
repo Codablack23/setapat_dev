@@ -39,3 +39,11 @@ export const DESIGN_EXTRAS_OPTIONS = [
         price:1000
     },
 ]
+
+export const ORDER_FORMATS:{
+    [key:string]:string[]
+} = {
+    basic:["jpeg","png","pdf"],
+    standard:["jpeg","png","pdf","ai"],
+    premium:["jpeg","png","pdf","ai","svg"]
+}

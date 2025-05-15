@@ -4,7 +4,7 @@
 
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import { BackHeader2 } from "../../components/shared/BackHeader";
-import useDesignSample, { useDesignSamples } from "../useDesignSample";
+import { useDesignSamples } from "../useDesignSample";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import { Image, message, Skeleton } from "antd";
 import { DesignSampleData } from "@/services/Designs";
@@ -14,10 +14,10 @@ import LikeIcon from "@/app/icons/like";
 import StarIcon from "@/app/icons/star";
 import ShareIcon from "@/app/icons/share";
 import useSampleReaction from "@/hooks/useReaction";
-import { useState, useContext, useEffect, use, useCallback } from "react";
+import { useState, useContext, useEffect, useMemo, useCallback } from "react";
 import { AuthContext } from "@/app/contexts/AuthContext";
-import { useRouter } from "next/navigation";
-import { string } from "yup";
+import {useParams, useRouter} from "next/navigation";
+
 
 interface SampleContainerProps {
 	sample: DesignSampleData | null;
@@ -125,14 +125,14 @@ function SampleContainer({
 	if (!sample) return null;
 
 	return (
-		<div className="lg:max-w-[600px] mx-auto mt-0 relative pl-[14px] pr-[15px] lg:px-0">
+		<div className="lg:max-w-[600px] flex items-center justify-center mx-auto mt-0 relative px-[14px] lg:px-0">
 			<button
 				disabled={isFirst}
 				onClick={onPrev}
-				className="top-[40%] lg:top-[45%] z-50 absolute w-[36px] h-[48px] lg:h-10 lg:w-10 lg:left-10 rounded-full flex items-center justify-center bg-[#ffffff6b] lg:bg-primary">
+				className="top-[40%] lg:top-[45%] z-50 absolute w-[36px] h-[48px] lg:h-10 lg:w-10 left-2 lg:left-10 rounded-full flex items-center justify-center bg-[#ffffff6b] lg:bg-primary">
 				<ArrowLeftIcon iconColor={isFirst ? "#A8A8A8" : undefined} />
 			</button>
-			<div className="w-[350px] p-[9px] mx-auto card min-h-[415px]">
+			<div className="w-[350px] p-[9px] rounded-md mx-auto card min-h-[415px]">
 				<div className="w-full h-[350px]">
 					<Image
 						src={sample.assetURL}
@@ -144,8 +144,12 @@ function SampleContainer({
 					/>
 				</div>
 				<div className="mt-1 lg:mt-3 text-center">
-					<p className="text-sm lg:text-xl font-regular lg:font-bold">{sample.designType}</p>
-					<p className="text-sm lg:text-xl capitalize">({sample.designPackage})</p>
+					<p className="text-sm lg:text-xl font-regular lg:font-bold">
+						{sample.designType}
+					</p>
+					<p className="text-sm lg:text-xl capitalize">
+						({sample.designPackage})
+					</p>
 				</div>
 				<div className="flex items-center mt-4 gap-x-4 justify-center pb-3 lg:pb-4">
 					<div className="flex items-center gap-2">
@@ -192,7 +196,7 @@ function SampleContainer({
 			<button
 				disabled={isLast}
 				onClick={onNext}
-				className="top-[40%] lg:top-[45%] right-0 lg:right-10 absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full flex items-center justify-center bg-[#ffffff6b] lg:bg-primary">
+				className="top-[40%] lg:top-[45%] right-2 lg:right-10 absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full flex items-center justify-center bg-[#ffffff6b] lg:bg-primary">
 				<ArrowRightIcon iconColor={isLast ? "#A8A8A8" : undefined} />
 			</button>
 		</div>
@@ -200,9 +204,20 @@ function SampleContainer({
 }
 
 export default function Page() {
-	const { sample, loading: loadingSamples } = useDesignSample();
-	const { samples, loading: loadingSample, category } = useDesignSamples();
+	const { sample_id } = useParams();
+	const { samples, loading, category } = useDesignSamples();
 	const [sampleIndex, setSampleIndex] = useState(0);
+
+	console.log({sample_id})
+
+	const sample = useMemo(() => {
+		console.log(samples)
+
+		const sampleValue =  samples.find((s) => s.id == sample_id);
+		return sampleValue ?? null
+	},[sample_id,samples])
+
+	console.log({sample})
 
 	const router = useRouter();
 
@@ -250,7 +265,7 @@ export default function Page() {
 		<main>
 			<BackHeader2 title={title} />
 			<SampleContainer
-				loading={loadingSample || loadingSamples}
+				loading={loading}
 				sample={sample}
 				onNext={next}
 				onPrev={prev}

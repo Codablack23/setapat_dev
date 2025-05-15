@@ -16,19 +16,33 @@ export interface Review{
   message?:string,
   createdAt:string,
 }
-
-interface OrderSubmissions{
-  design:{
-    pageNumber:number,
-    files:{
-      [key:string]:{
-        url: string,
-        name: string,
-        size: 98229
-      },
-    }
-  }[]
+export interface FileVariant {
+    url: string;
+    name: string;
+    size: number;
 }
+
+export interface DesignPage {
+    pageNumber: number;
+    files: {
+        [key:string]: FileVariant;
+    };
+    revisionCount: number;
+    revisions: number;
+}
+
+export interface OrderSubmissions {
+    id: string;
+    isEdit: boolean;
+    design: DesignPage[];
+    revisionCount: number;
+    status: "PENDING" | "APPROVED" | "REJECTED"; // You can extend this union as needed
+    createdAt: string;
+    updatedAt: string;
+    order_id: string;
+}
+
+
 export interface OrderDetailData{
     order_id:string,
     id:number,
@@ -104,13 +118,16 @@ export type Orientation = "portrait" | "landscape"
 export type UnitsType = "px"|"cm"|"mm"|"in"|"ft"
 export type Units = UnitsType[]
 export type DesignClassKeys = "A1"|"A"|"B"|"C"|"D"
+
+export interface Dimensions{
+    [key:string]: number[],
+}
+
 export interface Size{
     label: string;
     slug: string;
     defaultUnit?:UnitsType,
-    dimensions: {
-        [key:string]: number[],
-    }
+    dimensions:Dimensions
 }
 
 
@@ -247,10 +264,12 @@ export enum NotificationType {
 }
 
 export interface NotificationData{
-  id:number,
+  id:string,
   title:string,
   message:string,
-  payload:string,
+  payload: {
+      [key:string]:any
+  },
   read:boolean,
   user:string,
   type:NotificationType,

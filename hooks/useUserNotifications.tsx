@@ -12,6 +12,8 @@ export default function useUserNotifications() {
     const [loading, setLoading] = useState(true);
     const [notifications, setNotifications] = useState<NotificationData[]>([]);
 
+
+
     const getNotificationsData = useCallback(async () => {
         try {
             const res = await Accounts.getNotifications();

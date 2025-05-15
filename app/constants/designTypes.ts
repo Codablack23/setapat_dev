@@ -6,7 +6,7 @@ import {
     twitterSizes,
     linkedInSizes,
     pinterestSizes,
-    youtubeSizes
+    youtubeSizes, getDimension
 } from "./designTypeSizes";
 
 import { generateFullUnit } from "@/utils/helpers";
@@ -167,8 +167,11 @@ export const designTypes:DesignType[] = [
         defaultUnit: "mm",
         id:"10",
         subtypes: [],
-        defaultSize: paperSizes.a4,
-        sizes:[ paperSizes.a3, paperSizes.a4,]
+        defaultSize:getDimension("landscape",paperSizes.a4),
+        sizes:[
+            getDimension("landscape",paperSizes.a3),
+            getDimension("landscape",paperSizes.a4)
+        ]
     },
     {
         name: "Business Card",

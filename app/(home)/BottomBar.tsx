@@ -12,6 +12,7 @@ import MobileMoreIcon from "../icons/mobile-more";
 import { IconProps } from "@/lib/interfaces";
 import { useRouter } from "next/navigation";
 import { SidebarContext } from "../contexts/SidebarContext";
+import {useNotificationContext} from "@/app/contexts/notifications";
 
 type CallBack = () => any;
 interface BottomBarLink {
@@ -39,7 +40,7 @@ const links: BottomBarLink[] = [
 		name: "orders",
 		Icon: CartIcon,
 		active: false,
-		badge: true,
+		badge: false,
 	},
 	{
 		id: 3,
@@ -47,7 +48,7 @@ const links: BottomBarLink[] = [
 		name: "help",
 		Icon: MobileHelpIcon,
 		active: false,
-		badge: true,
+		badge: false,
 	},
 	{
 		id: 4,
@@ -101,6 +102,10 @@ function BottomBarButton(props: BottomBarButtonProps) {
 		}
 	};
 
+	const {notifications} = useNotificationContext()
+	const hasNotifications = notifications.all.length > 0;
+    const count = notifications.all.length
+
 	return (
 		<div
 			onClick={goToPage}
@@ -113,10 +118,10 @@ function BottomBarButton(props: BottomBarButtonProps) {
 			<div className="text-center ">
 				<div className="relative text-center h-6 w-6 mx-auto items-center flex justify-center">
 					<link.Icon />
-					{link.badge && (
+					{hasNotifications && link.badge && (
 						<div className="absolute -top-0 -right-0 lg:-top-1 lg:-right-2 w-3 h-3 lg:h-6 lg:w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
 							<p className="text-[8px] lg:text-[16px] font-black text-white">
-								1
+								{count}
 							</p>
 						</div>
 					)}

@@ -83,7 +83,6 @@ function ReceiptButton(props: ReceiptButtonProps) {
 }
 
 export default function CompletedOrderDetails() {
-	const [uploads, setUploads] = useState<string[]>([]);
 	const { order } = useContext(OrderDetailContext);
 	const [promptShown, setPromptShown] = useState(false);
 	const [uploadOpen, setUploadOpen] = useState(false);
@@ -98,25 +97,6 @@ export default function CompletedOrderDetails() {
 			preferences: [],
 		},
 	);
-
-	useEffect(() => {
-		if (order) {
-			if (!order?.order_submissions || order.order_submissions.length === 0)
-				return;
-			const orderDesigns =
-				order?.order_submissions[order.order_submissions.length - 1].design;
-			const designs = orderDesigns.reduce((acc, design) => {
-				const allFormats = [...acc];
-				const formats = Object.keys(design.files).map(
-					(format) => design.files[format],
-				);
-
-				return [...allFormats, ...formats];
-			}, [] as any[]);
-
-			setUploads(designs.map((item) => item.url));
-		}
-	}, [order]);
 
 	if (!order) {
 		return null;
@@ -165,11 +145,11 @@ export default function CompletedOrderDetails() {
 			<BackHeader2 title="Design Summary" />
 			<section className="lg:px-4">
 				<header className="max-w-[800px] mx-auto">
-					<OrdersTabHeader setActiveTab={() => {}} activeTab="design history" />
+					<OrdersTabHeader setActiveTab={() => {}} activeTab="order history" />
 				</header>
 				<div className="grid grid-cols-1 lg:grid-cols-8  mt-[36px] lg:mt-7">
 					<div className="sm:col-span-4">
-						<UploadContainer uploads={uploads} openUploads={openUploadModal} />
+						<UploadContainer openUploads={openUploadModal} />
 					</div>
 					<div></div>
 					<div className="sm:col-span-3 mt-[38px] lg:mt-0 lg:w-full">

@@ -1,4 +1,4 @@
-import { Size } from "@/lib/interfaces"
+import {Dimensions, Size} from "@/lib/interfaces"
 
 interface DesignSize{
     [key: string]: Size
@@ -196,3 +196,24 @@ export const youtubeSizes = [
         }
     }
 ]
+export const getDimension = (orientation:Orientation,size:Size)=>{
+
+    const dimension = size.dimensions
+    const newDimension:Dimensions = {}
+    const units = Object.keys(dimension)
+
+    console.log({orientation})
+
+    units.forEach(unit=>{
+        const [x,y] = dimension[unit]
+        newDimension[unit] = [
+            (orientation === "landscape" && x > y) ? x : y,
+            (orientation === "landscape" && y < x) ? y : x,
+        ]
+    })
+
+    return {
+        ...size,
+        dimensions:newDimension
+    } as Size
+}

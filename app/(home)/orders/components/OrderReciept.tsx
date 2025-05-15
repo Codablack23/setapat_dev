@@ -36,6 +36,47 @@ interface DownloadRecieptOptionProps {
 	galleryAction: () => void;
 }
 
+function ShareRecieptOption(props: DownloadRecieptOptionProps) {
+	const [actionsOpened, setActionsOpened] = useState(false);
+
+	const openActions = () => setActionsOpened(true);
+	const closeActions: MouseEventHandler = (e) => {
+		if (e.currentTarget == e.target) {
+			setActionsOpened(false);
+		}
+	};
+
+	const { Icon, title, option, galleryAction, rounded } = props;
+	const getRoundedClass = (rounded?: RoundedOption) => {
+		if (rounded == "top") return "rounded-t-[7px]";
+		if (rounded == "bottom") return "rounded-b-[7px]";
+		return "";
+	};
+	return (
+		<>
+			<div
+				style={{ transition: "all ease 0.4s" }}
+				className={`z-[1006] cursor-pointer ${
+					actionsOpened ? "-translate-y-[0%]" : "translate-y-[100%]"
+				} absolute left-0 bottom-0 w-full sm:pb-10`}>
+				<div className="min-h-[179px] sm:min-h-[279px] px-4 bg-[#f0f0f0] max-w-[535px] mx-auto pt-[20px] sm:pt-[35px]">
+					<div className="h-[34px] flex items-center">
+						<p className="text-sm sm:text-lg text-[#A8A8A8] tracking-[0px]">
+							{title}
+						</p>
+					</div>
+				</div>
+			</div>
+
+			{actionsOpened && (
+				<div
+					onClick={closeActions}
+					className="fixed bg-[rgba(0,0,0,0.1)] bottom-[0] z-[1004] left-0 w-full h-screen"></div>
+			)}
+		</>
+	);
+}
+
 function DownloadRecieptOption(props: DownloadRecieptOptionProps) {
 	const [actionsOpened, setActionsOpened] = useState(false);
 
@@ -148,7 +189,9 @@ function RecieptActionModal(props: RecieptActionModalProps) {
 						Icon={<ImageHolder height={24} width={24} />}
 						option="As PDF"
 						rounded="bottom"
-						galleryAction={galleryAction}
+						galleryAction={() => {
+							console.log("PDF");
+						}}
 					/>
 				</div>
 			</div>

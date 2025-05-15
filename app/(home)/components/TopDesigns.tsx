@@ -16,6 +16,7 @@ import { DesignSampleData } from "@/services/Designs";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { AlertContext } from "@/app/contexts/Alert/AlertContext";
 import {ShareModal} from "@/app/setapat-components/ShareModal";
+import useModal from "@/hooks/useModal";
 
 interface Props {
 	dataList: DesignSampleData[];
@@ -51,6 +52,7 @@ function LikeButton({handleClick,liked,...rest}: LikeButtonProps) {
 
 export function Design(props: TDprops) {
 
+	const [shareOpen,openShare,closeShare] = useModal()
 	const [loadingReaction,setLoadingReaction] = useState(false);
 	const [loadingFav,setLoadingFav] = useState(false);
 	const {user} = useContext(AuthContext)
@@ -114,7 +116,7 @@ export function Design(props: TDprops) {
 
 	return (
 		<>
-			<ShareModal open={true} closeModal={()=>{}}/>
+			<ShareModal open={shareOpen} closeModal={closeShare}/>
 			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[260px] rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
 					<Link href={`/samples/${design.id}`}>
@@ -167,7 +169,7 @@ export function Design(props: TDprops) {
 									handleClick={handleToggleFavourite}
 									isFavourite={isFavourite}
 								/>
-							<button className="flex items-center justify-center">
+							<button onClick={openShare} className="flex items-center justify-center">
 								<span className="block lg:hidden">
 									<ShareIcon width={18} height={18} />
 								</span>

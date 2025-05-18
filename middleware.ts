@@ -9,8 +9,7 @@ export async function middleware(req: NextRequest) {
     pathname.startsWith('/landing') ||
     pathname.startsWith('/images') ||
     pathname.startsWith('/favicon.ico') ||
-    pathname.startsWith('/_next') ||
-    pathname.startsWith('/accounts')
+    pathname.startsWith('/_next') 
   ) {
     return NextResponse.next();
   }
@@ -19,6 +18,8 @@ export async function middleware(req: NextRequest) {
   if (!cookie) {
     return NextResponse.redirect(new URL('/landing', req.url));
   }
+
+  console.log({cookie})
 
   // Validate session cookie with backend
   const res = await fetch(`${process.env.NEXT_PUBLIC_API}/accounts`, {
@@ -31,6 +32,9 @@ export async function middleware(req: NextRequest) {
   });
 
   const apiResponse = await res.json();
+
+  console.log({apiResponse})
+
 
   if (!apiResponse || apiResponse.status !== 'success' || !apiResponse.data.user) {
     return NextResponse.redirect(new URL('/landing', req.url));

@@ -23,7 +23,8 @@ import ViewPageSetup from "../[order_id]/components/ViewPageSetup";
 import ViewUploads, { UploadModal } from "../[order_id]/components/ViewUploads";
 import { DesignAssets, OrderDetailData } from "@/lib/interfaces";
 import ConfidentialButton from "../[order_id]/components/ConfidentialButton";
-import { CustomCopiedAlert } from "@/app/contexts/Alert/components/CopiedAlert";
+import { useCopyAlert } from "@/app/contexts/CopyAlert";
+import { useAlert } from "@/app/contexts/Alert";
 
 interface ReceiptButtonProps {
 	isReceiptGenerated: boolean;
@@ -84,6 +85,10 @@ function ReceiptButton(props: ReceiptButtonProps) {
 }
 
 export default function CompletedOrderDetails() {
+
+	const {openCopyAlert} = useCopyAlert()
+	const {openAlert} = useAlert()
+
 	const { order } = useContext(OrderDetailContext);
 	const [promptShown, setPromptShown] = useState(false);
 	const [uploadOpen, setUploadOpen] = useState(false);
@@ -141,6 +146,18 @@ export default function CompletedOrderDetails() {
 		);
 	}
 
+	const copyOrderNumber = async(orderNumber:string)=>{
+		try {
+			await navigator.clipboard.writeText(orderNumber)
+			openCopyAlert()
+		} catch (error) {
+			openAlert({
+				alertType:"error",
+				message:(error as Error).message ?? "An Error occured could not copy order number"
+			})
+		}
+	}
+
 	return (
 		<>
 			<BackHeader2 title="Design Summary" />
@@ -154,8 +171,8 @@ export default function CompletedOrderDetails() {
 					</div>
 					<div></div>
 					<div className="sm:col-span-3 mt-[38px] lg:mt-0 lg:w-full">
-						<header className="flex lg:block justify-between">
-							<header className="sm:flex items-center sm:font-light justify-between lg:mb-10">
+						<header className="flex justify-between lg:block">
+							<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
 								<p className="text-[10px] lg:text-2xl leading-3">
 									{order?.designType} Design -{" "}
 									<span className="capitalize">{order?.designPackage}</span>
@@ -168,13 +185,13 @@ export default function CompletedOrderDetails() {
 										width={"18px"}
 									/>
 									<EditIcon
-										className="ml-4 hidden sm:inline"
+										className="hidden ml-4 sm:inline"
 										height={"24px"}
 										width={"24px"}
 									/>
 								</button>
 							</header>
-							<header className="sm:flex items-center justify-between">
+							<header className="items-center justify-between sm:flex">
 								<p className="text-[10px] lg:text-base sm:font-bold leading-3 text-end sm:text-left">
 									Order Number
 								</p>
@@ -182,7 +199,9 @@ export default function CompletedOrderDetails() {
 									<p className="text-[10px] text-black sm:text-xl leading-3">
 										{order?.order_id}
 									</p>
-									<CopyIcon className="ml-8" height={"24px"} width={"24px"} />
+									<button onClick={()=>copyOrderNumber(order.order_id)}>
+										<CopyIcon className="ml-8" height={"24px"} width={"24px"} />
+									</button>
 								</div>
 							</header>
 						</header>
@@ -203,7 +222,7 @@ export default function CompletedOrderDetails() {
 								<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
 									total Cost
 								</p>
-								<p className="uppercase text-xs sm:text-lg font-bold">
+								<p className="text-xs font-bold uppercase sm:text-lg">
 									₦{order.amount.toLocaleString()}
 								</p>
 							</div>
@@ -269,7 +288,6 @@ export default function CompletedOrderDetails() {
 						)}
 					</div>
 				</div>
-				<CustomCopiedAlert />
 			</section>
 		</>
 	);

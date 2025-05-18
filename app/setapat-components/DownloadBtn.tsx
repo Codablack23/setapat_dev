@@ -10,6 +10,7 @@ interface DownloadButttonProps extends ButtonHTMLAttributes<HTMLButtonElement>{
     children:ReactNode,
     onFail?:(err:unknown) => void;
     onSuccess?:() => void;
+    spinnerProps?:Parameters<typeof Spinner>[0]
 }
 
 const downloadImage = async (url:string,fileName:string) => {
@@ -26,8 +27,20 @@ const downloadImage = async (url:string,fileName:string) => {
     document.body.removeChild(link);
 };
 
+export const getDownloadFile = async (url:string,fileName:string) => {
 
-export default function DownloadButtton(props:DownloadButttonProps){
+    const res = await fetch(`/api/download?url=${encodeURIComponent(url)}`);
+    if (!res.ok) throw new Error("Failed to fetch image");
+
+    const blob = await res.blob();
+
+    const file = new File([blob],fileName)
+
+    return {blob,file}
+};
+
+
+export default function DownloadButtton({spinnerProps,...props}:DownloadButttonProps){
     const [loading,setLoading] = useState(false);
 
     const {addDownloadedFiles} = useContext(DownloadContext)
@@ -38,7 +51,7 @@ export default function DownloadButtton(props:DownloadButttonProps){
             setLoading(true);
             await downloadImage(props.url,props.fileName);
             addDownloadedFiles(props.url);
-            props.onSuccess!()
+            props.onSuccess?.()
         } catch (error) {
             console.log(error);
             if(!props.onFail)  return false;
@@ -52,7 +65,7 @@ export default function DownloadButtton(props:DownloadButttonProps){
 
     if(loading){
         return <button {...props}>
-            <Spinner/>
+            <Spinner {...spinnerProps}/>
         </button>
     }
 

@@ -39,6 +39,15 @@ class Accounts {
         catch (err: any) {
             return (err as AxiosError<ApiResponse>).response?.data as any;
         }
+    }
+     async googleLogin(token:string) {
+        try {
+            const res = await axios.post<ApiResponse>(`${this.api}/auth/google`, { token }, this.config)
+            return res.data
+        }
+        catch (err: any) {
+            return (err as AxiosError<ApiResponse>).response?.data as any;
+        }
 
     }
     async logout() {

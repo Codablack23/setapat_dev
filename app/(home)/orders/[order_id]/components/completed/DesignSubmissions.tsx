@@ -6,6 +6,7 @@ import {OrderSubmissions} from "@/lib/interfaces";
 import {useContext, useMemo, useState} from "react";
 import {OrderDetailContext} from "@/app/contexts/OrderContext";
 import {ORDER_FORMATS} from "@/lib/constants";
+import { ShareModal } from "@/app/setapat-components/ShareModal";
 
 interface DesignSubmissionsProps{
     submission:OrderSubmissions
@@ -30,6 +31,10 @@ export  default  function DesignSubmissions({submission}:DesignSubmissionsProps)
 
     },[submission,page])
 
+    const currentFormat = useMemo(()=>{
+       return pageSubmission[orderFormat[currentIndex]] 
+    },[currentIndex])
+
 
     const next = () => {
         if(currentIndex < orderFormat.length - 1){
@@ -53,7 +58,9 @@ export  default  function DesignSubmissions({submission}:DesignSubmissionsProps)
     }
 
 
+
     return(
+        <>
         <div className={"relative"}>
             <div className="">
                 <OrderSubmissionNavigator
@@ -77,13 +84,15 @@ export  default  function DesignSubmissions({submission}:DesignSubmissionsProps)
                     />
                 </button>
             </div>
-            <div className="lg:w-full mx-auto">
+            <div className="mx-auto lg:w-full">
                 <UploadItem
-                    src={orderFormat[currentIndex] !== "pdf"?pageSubmission[orderFormat[currentIndex]].url:"/icons/documents.svg"}
+                    src={orderFormat[currentIndex] !== "pdf"?currentFormat.url:"/icons/documents.svg"}
                     index={orderFormat.length > 0 ? currentIndex + 1 : 0}
+                    fileName={currentFormat.name}
                     total={orderFormat.length}
                 />
             </div>
         </div>
+        </>
     )
 }

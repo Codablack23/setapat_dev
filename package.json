@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ant-design/cssinjs": "^1.17.0",
+    "@react-oauth/google": "^0.12.2",
     "@splidejs/react-splide": "^0.7.12",
     "@types/image-to-base64": "^2.1.2",
     "@types/react-dom": "18.2.6",

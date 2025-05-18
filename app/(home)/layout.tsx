@@ -24,17 +24,15 @@ export default function RootLayout({
 }) {
 	return (
 		<html lang="en">
-			<body className="bg-white text-lg">
+			<body className="text-lg bg-white">
 				<ConfigProvider theme={theme}>
-					<WithAppProvider>
-						<Navbar />
-						<main className="main-container mb-[14px] lg:px-0">
-							<StyledComponentsRegistry>
-								{children}
-							</StyledComponentsRegistry>
-						</main>
-						<Footer />
-					</WithAppProvider>
+					<Navbar />
+					<main className="main-container mb-[14px] lg:px-0">
+						<StyledComponentsRegistry>
+							{children}
+						</StyledComponentsRegistry>
+					</main>
+					<Footer />
 				</ConfigProvider>
 			</body>
 		</html>

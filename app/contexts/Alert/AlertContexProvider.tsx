@@ -24,8 +24,8 @@ export default function AlertProvider({ children }: ContextProvider) {
     return (
         <AlertContext.Provider value={{ alerts, openAlert }}>
             {children}
-            <div className="fixed z-[1000000] top-4 right-4 min-w-[100px]">
-               <ul className="flex flex-col-reverse gap-y-4">
+            <div className="fixed z-[1000000] top-4 right-4 min-w-[100%] md:min-w-[350px]">
+               <ul className="flex flex-col-reverse flex-1 w-full gap-y-4">
                    <>{alerts.map(alert => (
                        <CustomErrorAlert
                            key={alert.id}

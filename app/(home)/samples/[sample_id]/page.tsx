@@ -125,7 +125,7 @@ function SampleContainer({
 	if (!sample) return null;
 
 	return (
-		<div className="lg:max-w-[600px] flex items-center justify-center mx-auto mt-0 relative px-[14px] lg:px-0">
+		<div className="max-w-[600px] flex items-center justify-center mx-auto mt-0 relative px-[12px] lg:px-0">
 			<button
 				disabled={isFirst}
 				onClick={onPrev}

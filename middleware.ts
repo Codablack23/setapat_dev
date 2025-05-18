@@ -4,12 +4,13 @@ export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const cookie = req.cookies.get('setapat-server')?.value;
 
-  // Skip validation for public paths and Next.js internals
+  // Skip validation for public paths and the /accounts/ route
   if (
     pathname.startsWith('/landing') ||
     pathname.startsWith('/images') ||
     pathname.startsWith('/favicon.ico') ||
-    pathname.startsWith('/_next')
+    pathname.startsWith('/_next') ||
+    pathname.startsWith('/accounts')
   ) {
     return NextResponse.next();
   }
@@ -39,5 +40,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!landing|_next|favicon.ico|images|.*\\..*).*)'],
+  matcher: ['/((?!landing|_next|favicon.ico|images|accounts|.*\\..*).*)'],
 };

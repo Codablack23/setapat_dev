@@ -75,8 +75,6 @@ class DesignService {
 	async getDesignSamples(params?:Params) {
 		const query = Query.buildQuery(params)
 
-		console.log({query})
-
 		try {
 			const res = await axios.get<APIResponse>(
 				`${this.api}/design-samples${query?query:""}`,

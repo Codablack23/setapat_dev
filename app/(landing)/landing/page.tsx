@@ -13,6 +13,7 @@ import OrdersSection from "./components/OrdersSection";
 import QuickDeliverySection from "./components/QuickDelivery";
 import Navbar from "./Navbar";
 
+
 export default function Home() {
   return (
    <section>

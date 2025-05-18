@@ -23,6 +23,7 @@ import ViewPageSetup from "../[order_id]/components/ViewPageSetup";
 import ViewUploads, { UploadModal } from "../[order_id]/components/ViewUploads";
 import { DesignAssets, OrderDetailData } from "@/lib/interfaces";
 import ConfidentialButton from "../[order_id]/components/ConfidentialButton";
+import { CustomCopiedAlert } from "@/app/contexts/Alert/components/CopiedAlert";
 
 interface ReceiptButtonProps {
 	isReceiptGenerated: boolean;
@@ -268,6 +269,7 @@ export default function CompletedOrderDetails() {
 						)}
 					</div>
 				</div>
+				<CustomCopiedAlert />
 			</section>
 		</>
 	);

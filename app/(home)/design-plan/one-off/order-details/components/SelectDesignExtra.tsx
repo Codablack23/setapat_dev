@@ -18,7 +18,7 @@ interface ResizeOptionCardProps {
     handleDeleteExtra: () => void;
 }
 
-function ResizeOptionCard({ extra, handleDeleteExtra }: ResizeOptionCardProps) {
+export function ResizeOptionCard({ extra, handleDeleteExtra }: ResizeOptionCardProps) {
 
     console.log(extra)
 
@@ -40,13 +40,13 @@ function ResizeOptionCard({ extra, handleDeleteExtra }: ResizeOptionCardProps) {
 					<li
 						className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
 						<div className="flex items-center ">
-							<p className="font-medium text-xs lg:text-lg">{extra.label}</p>
+							<p className="text-xs font-medium lg:text-lg">{extra.label}</p>
 						</div>
 						<div className="flex items-center gap-[14px]">
-							<p className="font-black text-xs lg:text-lg">₦{extra.price}</p>
+							<p className="text-xs font-black lg:text-lg">₦{extra.price}</p>
 							<button onClick={() => setOpenConfirmation(true)}>
 								<CircleCloseIcon
-									className="cursor-pointer hidden lg:block"
+									className="hidden cursor-pointer lg:block"
 									width={26}
 									height={26}
 								/>

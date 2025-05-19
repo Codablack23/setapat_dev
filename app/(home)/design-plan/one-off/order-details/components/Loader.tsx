@@ -4,7 +4,7 @@ import { Skeleton } from "antd";
 
 export default function OrderDetailLoader(){
     return (
-        <div className="grid md:grid-cols-2 gap-8 my-5">
+        <div className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4 grid md:grid-cols-2 gap-8 my-5">
            <div>
              <div className="my-2">
                <Skeleton active paragraph={{rows:1}}/>

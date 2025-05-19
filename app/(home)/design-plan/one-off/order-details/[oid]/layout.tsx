@@ -4,7 +4,7 @@ export const metadata = {
 }
 
 import { OrderDetailsContextProvider } from '../../context/OrderDetailsContext';
-import { BackHeader2 } from '@/app/(home)/components/shared/BackHeader';
+
 
   export default function Layout({
     children,
@@ -13,10 +13,10 @@ import { BackHeader2 } from '@/app/(home)/components/shared/BackHeader';
   }) {
 
   return (
-    <main className="px-4">
+    <>
       <OrderDetailsContextProvider>
           {children}
       </OrderDetailsContextProvider>
-    </main>
+    </>
     )
   }

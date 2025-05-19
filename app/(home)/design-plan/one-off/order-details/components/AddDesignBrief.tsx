@@ -42,11 +42,11 @@ export default function AddDesignBrief() {
 	}
 
 	return (
-		<>
+		<section className="max-w-[600px] lg:max-w-[1126px] mx-auto px-4 ">
 			<BackHeader2 title="One - Off PLan" />
 			<StepHeader />
 			{submitting && <SetapatLoader />}
-			<div className="grid lg:grid-cols-8 my-2 sm:my-8">
+			<div className="grid my-2 lg:grid-cols-8 sm:my-8">
 				{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
 				<div className="w-full col-span-4">
 					<DesignBriefForm />
@@ -66,10 +66,10 @@ export default function AddDesignBrief() {
 				<div></div>
 
 				{/* ===>===>ORDER SUMMARY ON DESIGN BRIEF ===>===> */}
-				<div className="hidden sm:block my-20 col-span-3  md:my-1">
+				<div className="hidden col-span-3 my-20 sm:block md:my-1">
 					<DesignOrderSummary />
 				</div>
 			</div>
-		</>
+		</section>
 	);
 }

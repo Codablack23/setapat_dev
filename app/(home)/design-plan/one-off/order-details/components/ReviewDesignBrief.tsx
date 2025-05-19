@@ -19,10 +19,10 @@ export default function ReviewDesignBrief() {
 	const [promptshown, setPromptShown] = useState(false);
 
 	return (
-		<>
+		<section className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">
 			<BackHeader2 title="One - Off PLan" />
 			<StepHeader />
-		<div className="grid lg:grid-cols-8 my-2 sm:my-8">
+		<div className="grid my-2 lg:grid-cols-8 sm:my-8">
 			<div className="lg:col-span-4">
 				<DesignBriefForm readOnly />
 				<PageSetupDetailCard {...pageSetup[0]} pages={1} />
@@ -46,6 +46,6 @@ export default function ReviewDesignBrief() {
 				</div>
 			</div>
 		</div>
-		</>
+		</section>
 	);
 }

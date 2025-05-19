@@ -35,6 +35,7 @@ interface PageTypeMapperType {
 const PageTypeMapper: PageTypeMapperType = {
 	"top-designs": "Top Designs",
 	"design-samples": "Design Samples",
+	"design-sample": "Design Samples",
 	normal: "Design Samples",
 };
 
@@ -143,15 +144,15 @@ function SampleContainer({
 						preview={false}
 					/>
 				</div>
-				<div className="mt-1 lg:mt-3 text-center">
+				<div className="mt-1 text-center lg:mt-3">
 					<p className="text-sm lg:text-xl font-regular lg:font-bold">
 						{sample.designType}
 					</p>
-					<p className="text-sm lg:text-xl capitalize">
+					<p className="text-sm capitalize lg:text-xl">
 						({sample.designPackage})
 					</p>
 				</div>
-				<div className="flex items-center mt-4 gap-x-4 justify-center pb-3 lg:pb-4">
+				<div className="flex items-center justify-center pb-3 mt-4 gap-x-4 lg:pb-4">
 					<div className="flex items-center gap-2">
 						<button onClick={handleLike}>
 							<LikeIcon
@@ -262,7 +263,7 @@ export default function Page() {
 	const title = category ? PageTypeMapper[category] : "Top Designs";
 
 	return (
-		<main>
+		<main className="max-w-[1126px] mx-auto px-4">
 			<BackHeader2 title={title} />
 			<SampleContainer
 				loading={loading}

@@ -11,8 +11,8 @@ export const metadata = {
   
   
     return (
-     <main>
+     <>
         {children}
-     </main>
+     </>
     )
   }

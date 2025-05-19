@@ -21,7 +21,7 @@ export default function DesignSamples() {
 			<h3 className="text-base lg:text-[32px] capitalize lg:font-bold my-2">
 				{newOrder.designPackage} Design Samples
 			</h3>
-			<div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-4 gap-y-5">
+			<div className="grid grid-cols-2 gap-6 lg:grid-cols-4 sm:gap-4 gap-y-5">
 				{samples.map((design) => (
 					<DesignSample key={design.id} {...design} />
 				))}

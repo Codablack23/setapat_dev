@@ -4,7 +4,7 @@ import { convertDimensions, convertDimensionsByBase } from '../../lib/utils';
 
 
 export interface AdjustDesignExtraProps{
-    designExtra:Data,
+    designExtra:Data | null,
     updateDesignExtra:(designExtra:Data)=>void,
     closeModal:()=>void
     next:()=>void
@@ -94,15 +94,17 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
 
     useEffect(()=>{
 
-        const currentWidth = parseFloat(props.designExtra.width);
-        const currentHeight = parseFloat(props.designExtra.height);
+       if(props.designExtra){
+         const currentWidth = parseFloat(props?.designExtra?.width);
+        const currentHeight = parseFloat(props.designExtra?.height);
 
         const isPortrait = currentHeight > currentWidth;
 
-        setWidth(props.designExtra.width)
-        setHeight(props.designExtra.height)
-        setUnit(props.designExtra.baseUnit)
+        setWidth(props.designExtra?.width)
+        setHeight(props.designExtra?.height)
+        setUnit(props.designExtra?.baseUnit)
         setOrientation(isPortrait ? "portrait" : "landscape")
+       }
 
      },[props.designExtra])
 

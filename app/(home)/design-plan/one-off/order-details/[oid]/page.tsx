@@ -25,11 +25,11 @@ export default  function Page() {
 
     return (
       <AuthCheck Loader={<OrderDetailLoader/>}>
-        <section>
+        <>
             <PageLoader loading={loading || orderDetail === null}>
                 <CurrentStep/>
             </PageLoader>
-          </section>
+          </>
       </AuthCheck>
     )
 }

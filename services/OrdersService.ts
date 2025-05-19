@@ -1,5 +1,6 @@
 import axios, { AxiosError, AxiosResponse } from "axios"
 import { api, axiosHeaderConfig } from "./repo"
+import { Data, RevisionCountObject } from "@/lib/interfaces"
 
 interface OrderData {
   [key: string]: any
@@ -9,6 +10,14 @@ interface RateFormData{
   rating:number,
   message?:string
 }
+
+interface CreateOrderEditRequest{
+  revisions:RevisionCountObject,
+  pages:number[],
+  amount:number,
+  resizeExtras:Data[]
+}
+
 interface APIResponse {
   status: "failed" | "success",
   blob?:Blob,
@@ -129,6 +138,30 @@ class OrdersService {
   async startOrder(id: string) {
     try {
       const res = await axios.post<APIResponse>(`${this.api}/orders/start-order/${id}`, {paymentStatus: "paid"}, axiosHeaderConfig)
+      return res.data
+    }
+    catch (err: any) {
+      if(err instanceof AxiosError){
+        return err.response?.data as APIResponse
+      }
+      return this.defaultResponse
+    }
+  } 
+  async createEdit(id: string,reqData:CreateOrderEditRequest) {
+    try {
+      const res = await axios.post<APIResponse>(`${this.api}/orders/order-edit/${id}`, reqData, axiosHeaderConfig)
+      return res.data
+    }
+    catch (err: any) {
+      if(err instanceof AxiosError){
+        return err.response?.data as APIResponse
+      }
+      return this.defaultResponse
+    }
+  } 
+  async checkEditStatus(id: string) {
+    try {
+      const res = await axios.get<APIResponse>(`${this.api}/orders/order-edit/${id}`, axiosHeaderConfig)
       return res.data
     }
     catch (err: any) {

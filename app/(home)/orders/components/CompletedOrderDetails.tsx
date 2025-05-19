@@ -25,6 +25,8 @@ import { DesignAssets, OrderDetailData } from "@/lib/interfaces";
 import ConfidentialButton from "../[order_id]/components/ConfidentialButton";
 import { useCopyAlert } from "@/app/contexts/CopyAlert";
 import { useAlert } from "@/app/contexts/Alert";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface ReceiptButtonProps {
 	isReceiptGenerated: boolean;
@@ -86,6 +88,7 @@ function ReceiptButton(props: ReceiptButtonProps) {
 
 export default function CompletedOrderDetails() {
 
+	const pathname = usePathname()
 	const {openCopyAlert} = useCopyAlert()
 	const {openAlert} = useAlert()
 
@@ -161,7 +164,7 @@ export default function CompletedOrderDetails() {
 	return (
 		<>
 			<BackHeader2 title="Design Summary" />
-			<section className="lg:px-4">
+			<section className="">
 				<header className="max-w-[800px] mx-auto">
 					<OrdersTabHeader setActiveTab={() => {}} activeTab="order history" />
 				</header>
@@ -177,19 +180,21 @@ export default function CompletedOrderDetails() {
 									{order?.designType} Design -{" "}
 									<span className="capitalize">{order?.designPackage}</span>
 								</p>
-								<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
-									<p className="text-right lg:font-normal">Edit Order</p>
-									<EditIcon
-										className="ml-4 sm:hidden"
-										height={"18px"}
-										width={"18px"}
-									/>
-									<EditIcon
-										className="hidden ml-4 sm:inline"
-										height={"24px"}
-										width={"24px"}
-									/>
-								</button>
+								<Link href={`${pathname}/edit`}>
+									<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
+										<p className="text-right lg:font-normal">Edit Order</p>
+										<EditIcon
+											className="ml-4 sm:hidden"
+											height={"18px"}
+											width={"18px"}
+										/>
+										<EditIcon
+											className="hidden ml-4 sm:inline"
+											height={"24px"}
+											width={"24px"}
+										/>
+									</button>
+								</Link>
 							</header>
 							<header className="items-center justify-between sm:flex">
 								<p className="text-[10px] lg:text-base sm:font-bold leading-3 text-end sm:text-left">

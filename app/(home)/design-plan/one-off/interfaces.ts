@@ -138,6 +138,8 @@ export interface PageSetUp{
   height: string | number,
   orientation:Orientation,
   pages:string | number,
+  pageNumber:number,
+  id:string,
   designType:string,
   paperType: string,
   unit: UnitsType

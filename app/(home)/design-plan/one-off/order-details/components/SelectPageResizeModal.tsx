@@ -41,14 +41,14 @@ function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 				props.border && "border-y sm:border border-gray-200"
 			}`}>
 			<div className="flex items-center ">
-				<p className="font-medium text-xs lg:text-lg">
+				<p className="text-xs font-medium lg:text-lg">
 					{props.pageNumber}. {props.designType}
 				</p>
 				<p className="font-light ml-1 text-[10px] lg:text-base capitalize">
 					- {props.designPackage}
 				</p>
 			</div>
-			<p className="font-black text-xs lg:text-lg">
+			<p className="text-xs font-black lg:text-lg">
 				₦{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
@@ -87,7 +87,7 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 							return (
 								<div className="flex items-center justify-between">
 									<p className="font-normal lg:font-bold">{option.label}</p>
-									<p className="text-right font-black">
+									<p className="font-black text-right">
 										₦{option.price.toLocaleString()}
 									</p>
 								</div>
@@ -160,12 +160,12 @@ export function PageResizePreviewModal(props: PageResizePreviewModalProps) {
 				<li
 					className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
 					<div className="flex items-center ">
-						<p className="font-medium text-xs lg:text-lg">Flex Banner</p>
+						<p className="text-xs font-medium lg:text-lg">Flex Banner</p>
 					</div>
 					<div className="flex items-center gap-[14px]">
-						<p className="font-black text-xs lg:text-lg">₦1,000</p>
+						<p className="text-xs font-black lg:text-lg">₦1,000</p>
 						<CircleCloseIcon
-							className="cursor-pointer hidden lg:block"
+							className="hidden cursor-pointer lg:block"
 							width={26}
 							height={26}
 						/>

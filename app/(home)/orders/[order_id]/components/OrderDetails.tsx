@@ -85,7 +85,7 @@ export default function OrderDetails() {
 						<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
 							total Cost
 						</p>
-						<p className="uppercase text-xs sm:text-lg font-bold">
+						<p className="text-xs font-bold uppercase sm:text-lg">
 							₦{order.amount.toLocaleString()}
 						</p>
 					</div>

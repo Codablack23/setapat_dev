@@ -42,11 +42,39 @@ export interface OrderSubmissions {
     order_id: string;
 }
 
+export interface ResizeExtra {
+  value: string;
+  label: string;
+  baseUnit: string;
+  width: string;
+  height: string;
+  price: number;
+  page: number;
+  id: number;
+  unit: string;
+  orientation: string;
+}
+
+export interface OrderEdit {
+  id: string;
+  pages: string | number[]; // You can parse JSON if needed
+  revisions: string | Record<string, number>; // stringified object or parsed map
+  status: "IN_PROGRESS" | "COMPLETED" | string;
+  resizeExtras:ResizeExtra[]; // Either stringified or parsed array
+  completed: boolean;
+  amount: number;
+  deliveryTime: string; // If it's number, change to `number`
+  createdAt: string; // or `Date` if parsed
+  updatedAt: string;
+  order_id: string;
+}
+
 
 export interface OrderDetailData{
     order_id:string,
     id:number,
     designBrief:string,
+    order_edits?:OrderEdit[],
     [key:string]:any,
     amount:number,
     assigned:boolean,
@@ -75,6 +103,9 @@ export interface OrderDetailData{
     order_submissions:OrderSubmissions[]
 }
 
+export interface RevisionCountObject {
+  [page: string]: number;
+}
 
 export interface NewOrderData{
     amount:number,
@@ -236,7 +267,7 @@ export interface AttachmentModalProps{
 export interface AttachmentButtonProps{
   handleSelect:ChangeEventHandler<HTMLInputElement>
 }
-interface Data{
+export interface Data{
   [key:string]:any
 }
 
@@ -404,6 +435,8 @@ export interface PageSetUp{
   orientation:Orientation,
   designType:string,
   pages:string | number,
+  pageNumber:number,
+  id:string,
   paperType: string,
   unit: UnitsType
   width: string | number,

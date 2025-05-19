@@ -1,9 +1,8 @@
 "use client";
 import OrderDetailLoader from "./components/Loader";
 import OrderDetails from "./components/OrderDetails";
-import { BackHeader2 } from "../../components/shared/BackHeader";
 import ChatProvider from '@/app/contexts/ChatContext';
-import OrderDetailContextProvider, { OrderDetailContext } from "@/app/contexts/OrderContext";
+import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { useContext } from "react";
 import CompletedOrderDetails from '../components/CompletedOrderDetails';
 
@@ -15,13 +14,13 @@ function OrderDetailPage(){
   }
   if(order.completed){
     return(
-      <section className="px-4 pb-20">
+      <section className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4 pb-20">
         <CompletedOrderDetails/>
       </section>
     )
   }
   return (
-    <section className="px-4 pb-20">
+    <section className="px-4 mx-auto sm:max-w-[600px] md:max-w-[1126px] pb-20">
       <OrderDetails/>
     </section>
   )
@@ -29,10 +28,8 @@ function OrderDetailPage(){
 
 export default function Page(){
     return (
-      <OrderDetailContextProvider>
         <ChatProvider>
           <OrderDetailPage/>
         </ChatProvider>
-      </OrderDetailContextProvider>
     )
 }

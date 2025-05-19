@@ -9,6 +9,7 @@ import AllOrders from "./components/AllOrders";
 import OrderSearch from "./components/OrderSearch";
 import Header from "../cart/components/header";
 import { OrderDetailData } from "@/lib/interfaces";
+import { BackHeader2 } from "../components/shared/BackHeader";
 
 interface OrderData {
 	[key: string]: any;
@@ -43,17 +44,17 @@ export default function Page() {
 	const allOrders = getSearchedOrders();
 
 	return (
-		<>
-			<div className="lg:px-1">
-				<Header title="Order Summary" />
+		<div >
+			<div className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">
+				<BackHeader2 backButtonHidden title="Order Summary" />
 			</div>
-			<section className="mx-auto lg:max-w-[900px]">
+			<section className="mx-auto lg:max-w-[600px]">
 				<div className="px-4">
 					<OrdersTabHeader activeTab={activeTab} setActiveTab={setActiveTab} />
 					<OrderSearch searchOrder={setSearchQuery} />
 				</div>
 				{loading ? <OrdersLoader /> : <AllOrders orders={allOrders} />}
 			</section>
-		</>
+		</div>
 	);
 }

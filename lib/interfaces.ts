@@ -57,7 +57,7 @@ export interface ResizeExtra {
 
 export interface OrderEdit {
   id: string;
-  pages: string | number[]; // You can parse JSON if needed
+  pages: number[]; // You can parse JSON if needed
   revisions: string | Record<string, number>; // stringified object or parsed map
   status: "IN_PROGRESS" | "COMPLETED" | string;
   resizeExtras:ResizeExtra[]; // Either stringified or parsed array

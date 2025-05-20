@@ -2,7 +2,7 @@ export const fileFormats  = [".jpg",".jpeg",".png",".ai",".svg",".pdf"]
 
 export const QUICK_DELIVERY__TIME_SINGLE_PAGE_IN_HRS = 6
 export const QUICK_DELIVERY__TIME_PER_PAGE_IN_HRS = 4
-export const EDIT_FEE = 1500
+export const EDIT_FEE = 1250
 
 export const DESIGN_EXTRAS_OPTIONS = [
     // {value:"",label:"Select Resize Option"},

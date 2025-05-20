@@ -9,15 +9,17 @@ export default function NotFoundErrorPage(){
                  src="/404mobile.svg"
                  preview={false}
                  className="w-full mx-auto lg:hidden"
+                 alt="Not Found"
                 /> 
                 <Image
                  src="/404.svg"
                  preview={false}
+                 alt="Not Found"
                  className="hidden w-full mx-auto lg:block"
                 />
                 <div className="absolute w-full text-center top-[32%] lg:top-0">
                     <p className="text-4xl font-black lg:text-8xl">Oops!</p>
-                    <p className="text-sm lg:text-2xl font-extralight max-w-[130px] lg:max-w-[200px] mx-auto">Seems Like we can't find this Page</p>
+                    <p className="text-sm lg:text-2xl font-extralight max-w-[130px] lg:max-w-[200px] mx-auto">Seems Like we can&apos;t find this Page</p>
                 </div>
             </div>
             <div className="w-11/12 mx-auto mt-10 text-center lg:w-full">
@@ -25,6 +27,7 @@ export default function NotFoundErrorPage(){
                  src="/errorimg.svg"
                  className="w-full mx-auto"
                  preview={false}
+                 alt="Error Image"
                 />
             </div>
             <Link href={"/"}>

@@ -64,7 +64,7 @@ export default function ChatList() {
 			className="min-h-[35vh] w-full pb-10 bg-[#F0F0F0] pl-[14px] justify-end py-4 overflow-y-scroll">
 			{groupedChats.map(groupChat => {
 				return (
-					<div>
+					<div key={groupChat.key}>
 						<p className="mt-1 mb-3 text-sm text-center md:text-lg">{groupChat.date.toFormat("MMM dd yyyy")}</p>
 						<div>
 							{chats.map((chat) => {

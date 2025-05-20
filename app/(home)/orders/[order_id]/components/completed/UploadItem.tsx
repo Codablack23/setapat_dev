@@ -5,6 +5,7 @@ import DownloadButtton, { getDownloadFile } from "@/app/setapat-components/Downl
 import { ShareModal } from "@/app/setapat-components/ShareModal";
 import { useAlert } from "@/app/contexts/Alert";
 import Spinner from "@/app/(home)/components/Spinner";
+import { shareDataNative,validateDeviceType } from "@/utils/helpers";
 
 export interface UploadProps {
     fileName: string,
@@ -12,10 +13,6 @@ export interface UploadProps {
     total: number;
     index: number;
 }
-
-  function validateDeviceType() {
-        return /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    }
 
 export const UploadItem = (props: UploadProps) => {
 
@@ -39,20 +36,9 @@ export const UploadItem = (props: UploadProps) => {
             setLoadingShare(true)
             try {
                 const {file} = await getDownloadFile(shareData.url,props.fileName)
-                const shareDataReq = {
-                    ...shareData,
-                    files:[file]
-                }
-                const canShare  = navigator.canShare(shareDataReq)
-                if(!canShare){
-                    throw new Error("Sorry unable to share this export format")
-                }
-               
-                await navigator.share(shareDataReq)
+                const shareDataReq = {...shareData,files:[file]}
+                await shareDataNative(shareDataReq)
             } catch (error) {
-
-                console.log(error)
-
                 openAlert({
                     message: (error as Error).message ?? "Sorry unable to share this export format",
                     alertType: "error"

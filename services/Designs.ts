@@ -33,6 +33,9 @@ export interface DesignSampleMetadata{
 export interface DesignSampleResponseData {
 	designSample:DesignSampleData
 }
+export interface DesignSamplesResponseData {
+	designSamples:DesignSampleData[]
+}
 export interface DesignSampleMetadataResponseData {
 	designSamplesMetaData:DesignSampleMetadata
 }
@@ -76,7 +79,7 @@ class DesignService {
 		const query = Query.buildQuery(params)
 
 		try {
-			const res = await axios.get<APIResponse>(
+			const res = await axios.get<APIResponse<DesignSamplesResponseData>>(
 				`${this.api}/design-samples${query?query:""}`,
 				axiosHeaderConfig,
 			);

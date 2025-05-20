@@ -87,6 +87,7 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
         const id = resizeExtras.length + 1
 
         setCurrentDesignExtra({ ...extraDetails, id, unit })
+        window.scrollTo(0, 0);
         setResizeExtras(prev => {
             return [...prev, { ...extraDetails, id, unit }]
         })
@@ -105,8 +106,6 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 
     const handleUpdateCurrentDesignExtra = (designExtra:Data)=>{
         setCurrentDesignExtra(designExtra)
-
-        console.log(designExtra)
 
         setResizeExtras(prev => {
             return prev.map((item) => {
@@ -131,7 +130,7 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 
     if (resizeFormShown) {
         return (
-            <section>
+            <section className="max-w-[1126px] mx-auto px-4">
                 <BackHeader2
                     action={() => setResizeFormShown(false)}
                     title="RESIZE PAGE SETUP" />
@@ -149,11 +148,14 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
     return (
         <>
 
-            <section>
-                <BackHeader2
-                    action={props.closeSelection}
-                    title="RESIZE PAGE SETUP" />
-                <div className="max-w-[615px] mx-auto">
+            <section className="max-w-[1126px] mx-auto px-4">
+                <header>
+                    <BackHeader2
+                        action={props.closeSelection}
+                        title="RESIZE PAGE SETUP" 
+                    />
+                </header>
+                <div className="max-w-[616px] mx-auto">
                     <SelectPageResizeModal
                         key={v4()}
                         handleSelect={selectDesignExtraOption}

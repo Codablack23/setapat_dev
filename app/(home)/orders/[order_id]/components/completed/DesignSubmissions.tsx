@@ -12,8 +12,6 @@ interface DesignSubmissionsProps{
     submission:OrderSubmissions
 }
 
-
-
 export  default  function DesignSubmissions({submission}:DesignSubmissionsProps){
 
     const {order} = useContext(OrderDetailContext)
@@ -33,7 +31,7 @@ export  default  function DesignSubmissions({submission}:DesignSubmissionsProps)
 
     const currentFormat = useMemo(()=>{
        return pageSubmission[orderFormat[currentIndex]] 
-    },[currentIndex])
+    },[currentIndex,orderFormat,pageSubmission])
 
 
     const next = () => {

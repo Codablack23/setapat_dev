@@ -1,7 +1,6 @@
 /** @format */
 
 import { AuthContext } from "@/app/contexts/AuthContext";
-import { ChatData } from "@/services/Chat";
 import { useContext, useEffect, useRef } from "react";
 import AttachmentMessage from "./AttachmentMessage";
 import ChatMessage from "./ChatMessage";
@@ -21,7 +20,7 @@ export default function ChatList() {
 	return (
 		<ul
 			ref={chatListRef}
-			className="h-[35vh] w-full pb-10 bg-[#F0F0F0] pl-[14px] lg:pl-[16px] max-h-[55vh] justify-end py-4 overflow-y-scroll">
+			className="min-h-[35vh] w-full pb-10 bg-[#F0F0F0] pl-[14px] justify-end py-4 overflow-y-scroll">
 			{chats.map((chat) => {
 				console.log(chat);
 				if (chat.isSubmission) {

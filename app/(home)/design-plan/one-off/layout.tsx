@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'Setapat',
-    description: 'setapat systems',
+    title: 'Setapat | One Off Plan',
+    description: 'Order designs one time and get it delivered',
   }
 
   export default function Layout({

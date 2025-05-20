@@ -64,7 +64,7 @@ export default async function Home() {
 		);
 	}
 	return (
-		<section className="">
+		<section className="px-[17px]">
 			<Searchbar />
 			<SelectDesignPlan />
 			<hr />

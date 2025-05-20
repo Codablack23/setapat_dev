@@ -1,7 +1,6 @@
 /** @format */
 
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
-import { Image } from "antd";
 import OneOffSteps from "./components/OneOffSteps";
 import SkipContainer from "./components/SkipContainer";
 import BannerImageContainer from "./components/BannerImageContainer";

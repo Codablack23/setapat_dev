@@ -15,6 +15,7 @@ import PageDesignExtraSelector from "./PageDesignExtraSelector";
 import SelectDesignExtra from "./SelectDesignExtra";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import StepHeader from "../[oid]/StepHeader";
+import { scrollToTopInstantly } from "@/utils/helpers";
 
 interface Data {
 	[key: string]: any;
@@ -26,7 +27,12 @@ export default function AddDesignBrief() {
 		useContext(OrderDetailsContext);
 
 	useEffect(() => {
-		window.scrollTo(0, 0);
+		if (extraSelectorShown) {
+			// Let the DOM paint first
+			setTimeout(() => {
+				scrollToTopInstantly();
+			}, 0);
+		}
 	}, [extraSelectorShown]);
 
 	const isValid = designBrief.trim().length > 1 && designBrief.length > 80;
@@ -43,7 +49,7 @@ export default function AddDesignBrief() {
 
 	return (
 		<section className="max-w-[600px] lg:max-w-[1126px] mx-auto px-4 ">
-			<BackHeader2 title="One - Off PLan" />
+			<BackHeader2 title="One - Off Plan" />
 			<StepHeader />
 			{submitting && <SetapatLoader />}
 			<div className="grid my-2 lg:grid-cols-8 sm:my-8">

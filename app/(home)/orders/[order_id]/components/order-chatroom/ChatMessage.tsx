@@ -1,22 +1,13 @@
 /** @format */
 
 import Spinner from "@/app/(home)/components/Spinner";
-import CheckIconFilled from "@/app/icons/check";
 import MessageErrorIcon from "@/app/icons/error";
 import { ChatMessageProps } from "@/lib/interfaces";
-import { DateTime } from "luxon";
+import { getFormattedTimeStamp } from "@/utils/helpers";
+
 
 export default function ChatMessage(props: ChatMessageProps) {
-	const jsDate = new Date(props.createdAt as string);
-	const luxonDate = DateTime.fromJSDate(jsDate);
-
-	const luxonHour = luxonDate.hour > 12 ? luxonDate.hour - 12 : luxonDate.hour;
-	const hour = luxonHour > 10 ? `${luxonHour}` : `0${luxonHour}`;
-
-	const timestamp = `${hour}:${luxonDate.minute}`;
-	const timeofDay: "am" | "pm" = luxonDate.hour > 12 ? "pm" : "am";
-
-	const messageTime = timestamp + timeofDay;
+	const messageTime = getFormattedTimeStamp(props.createdAt ?? "")
 
 	if (props.senderRole === "user") {
 		return (
@@ -24,7 +15,7 @@ export default function ChatMessage(props: ChatMessageProps) {
 				<div className="chat-angle-right"></div>
 				<div
 					className={`bg-black items-center inline-block p-2 py-2 max-w-[400px] mr-2 rounded-md `}>
-					<p className="text-white text-sm pr-8 mb-1">{props.message}</p>
+					<p className="pr-8 mb-1 text-sm text-white">{props.message}</p>
 					<div className="flex justify-between items-right">
 						{props.sent && (
 							<p className="text-[10px] lg:text-xs text-right text-white font-light">
@@ -50,19 +41,12 @@ export default function ChatMessage(props: ChatMessageProps) {
 			<div className="chat-angle-left"></div>
 			<div
 				className={`bg-black items-center inline-block p-2 py-2 max-w-[400px] ml-1 rounded-md `}>
-				<p className="text-white text-sm pr-8 mb-1">{props.message}</p>
-				<div className="flex justify-between items-center">
+				<p className="pr-8 mb-1 text-sm text-white">{props.message}</p>
+				<div className="flex items-center justify-between">
 					{props.sent && (
 						<p className="text-[10px] lg:text-xs text-white font-light">
 							{messageTime}
 						</p>
-					)}
-					{props.loading ? (
-						<Spinner height={12} width={12} />
-					) : (
-						<div className="block ml-auto">
-							<MessageErrorIcon height={12} width={12} />
-						</div>
 					)}
 				</div>
 			</div>

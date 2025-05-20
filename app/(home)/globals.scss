@@ -26,7 +26,10 @@ body {
 	font-family: "Roboto", sans-serif;
 	word-wrap: break-word;
 	text-wrap: wrap;
-	scroll-behavior: smooth;
+	// scroll-behavior: smooth;
+}
+.smooth-scroll, .smooth-scroll > * {
+  scroll-behavior: smooth;
 }
 *::placeholder {
 	font-family: "Roboto", sans-serif;

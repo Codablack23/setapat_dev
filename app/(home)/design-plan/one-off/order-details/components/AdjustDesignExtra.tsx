@@ -37,9 +37,9 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 	if(!props.designExtra) return null;
 
 	return (
-		<div className="">
-			<div className="lg:max-w-[616px] mx-auto lg:mt-[102px] mt-[4px] lg:px-3">
-				<header className="bg-[#333333] rounded-t-md flex items-center px-4 min-h-[24px] md:min-h-[44px] text-white uppercase text-xs lg:text-lg">
+		<div className="pt-1 lg:pt-14">
+			<div className="lg:max-w-[616px] mx-auto">
+				<header className="bg-[#333333] rounded-t-md flex items-center px-4 min-h-[24px] md:min-h-[51px] text-white uppercase text-xs lg:text-lg">
 					PAGE 1
 				</header>
 

@@ -4,14 +4,20 @@ import { Data } from "@/lib/interfaces";
 
 interface EditResizeFormProps{
     currentResize:Data,
+    closeResizeForm:()=>void,
     setResizeFormOpen:(value:boolean)=>void,
     updateDesignExtra:(extra:Data)=>void
 }
 
-export default function EditResizeForm({currentResize,setResizeFormOpen,updateDesignExtra}:EditResizeFormProps){
+export default function EditResizeForm({
+    currentResize,
+    setResizeFormOpen,
+    updateDesignExtra,
+    closeResizeForm
+}:EditResizeFormProps){
     return (
-        <section>
-            <BackHeader2 title={"RESIZE PAGE SETUP"} />
+        <section className="max-w-[1126px] mx-auto px-4">
+            <BackHeader2 action={closeResizeForm} title={"RESIZE PAGE SETUP"} />
             <div className="max-w-[616px] flex flex-col gap-y-10 mx-auto">
                 <AdjustDesignExtra
                     closeModal={() => setResizeFormOpen(false)}

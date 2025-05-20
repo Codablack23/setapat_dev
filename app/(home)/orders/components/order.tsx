@@ -6,16 +6,18 @@ import ProgressOrder from "./ProgressOrder"
 import CompletedOrder from "./CompletedOrder"
 
 
-interface Order{
-  [key:string]:any
+interface Props{
+  order:OrderDetailData,
+  refetch:()=>void,
 }
 
-
-export function Order(props:{order:OrderDetailData}){
+export function Order(props:Props){
   const {order} = props
 
+  if(!!order.activeEdit) return <ProgressOrder order={order}/>
   if(order.completed) return <CompletedOrder order={order} />
-  if(!order.deliveryDate || order.isDraft) return <DraftOrder order={order}/>;
-  if(order.designer === null) return <PendingOrder order={order}/>;
-  return <ProgressOrder order={order}/>
+  if(!order.deliveryDate || order.isDraft) return <DraftOrder order={order} refetchOrders={props.refetch}/>;
+  if(order.order_assignments.length > 0) return <ProgressOrder order={order}/>
+  return <PendingOrder order={order}/>;
+  
 }

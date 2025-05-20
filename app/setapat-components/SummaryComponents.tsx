@@ -6,6 +6,7 @@ import { ReactNode } from "react";
 interface PageSetupViewItemProps {
     designType: string,
     designPackage: string,
+    showEdit?:boolean,
     amount: number,
     revisions?:number
     pageNumber: number;
@@ -20,11 +21,11 @@ export function PageSummaryItem(props: PageSetupViewItemProps) {
         <li
             className={`flex items-center justify-between border border-[#f0f0f0] font-medium h-[24px] lg:h-[44px] px-3 lg:px-4`}>
             <div className="flex items-center text-sm sm:text-base">
-                <p className="text-xs font-medium lg:text-lg">
-                    {props.pageNumber}. {props.designType}  ({props.revisions})
+                <p className="text-xs font-normal md:font-medium lg:text-lg">
+                    {props.pageNumber}. {props.designType} {props .revisions && `(${props.revisions})`}
                 </p>
-                <p className="font-light text-[10px] lg:text-base ml-1 capitalize">
-                    - {props.designPackage}
+                <p className="font-light text-[10px]  md:mt-0 lg:text-base ml-1 capitalize">
+                    - {props.designPackage} {props.showEdit && ` (Edit)`}
                 </p> 
             </div>
             <p className="text-xs font-black lg:text-lg">
@@ -38,10 +39,10 @@ export function ResizeSummaryItem(props: ResizeSummaryItem) {
         <li
             className={`flex items-center justify-between border border-[#f0f0f0] font-medium h-[24px] lg:h-[44px] px-3 lg:px-4`}>
             <div className="flex items-center text-sm sm:text-base">
-                <p className="text-xs font-medium lg:text-lg">
+                <p className="text-xs font-normal md:font-medium lg:text-lg">
                    {props.designType} 
                 </p>
-                <p className="font-light text-[10px] lg:text-base ml-1 capitalize">
+                <p className="font-light text-[10px] md:text-base ml-1 capitalize">
                     - {"Resize"}
                 </p> 
             </div>
@@ -56,11 +57,11 @@ export function PaymentResizeSummaryItem({title,amount}: {title:ReactNode,amount
         <li
             className={`flex items-center justify-between border border-[#f0f0f0] font-medium h-[24px] lg:h-[44px] px-3 lg:px-4`}>
             <div className="flex items-center text-sm sm:text-base">
-                <p className="text-xs font-medium lg:text-lg">
+                <p className="text-xs font-normal md:font-medium lg:text-lg">
                    Resize Cost
                 </p>
                 <p className="font-light text-[10px] lg:text-base ml-1 capitalize">
-                    - {title}
+                    - {title} 
                 </p> 
             </div>
             <p className="text-xs font-black lg:text-lg">
@@ -79,7 +80,7 @@ export function DesignExtraItemCard({ extra }: ExtraItemProps) {
     return (
         <div className="">
             <header className="bg-[#f0f0f0] mb-[1px] flex justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-4 h-6 sm:h-11">
-                <p className="text-xs sm:font-medium sm:text-base">
+                <p className="text-xs font-normal md:font-medium sm:text-base">
                     {extra.label} -{" "}
                     <span className="text-xs font-light lg:text-sm">Resize</span>
                 </p>
@@ -134,7 +135,7 @@ export function TotalCard({ amount, isDark }: { amount: number, isDark?: boolean
     }
 
     return (
-        <div className="flex uppercase md:capitalize justify-between mt-2 mb-2 text-[#333333] bg-[#f0f0f0] text-sm sm:text-lg items-center h-6 lg:h-11  pl-[14px] pr-3 lg:px-4 border-2 border-gray-200">
+        <div className="flex uppercase md:capitalize justify-between mt-2 mb-2 text-[#333333] bg-[#E3E3E3] text-sm sm:text-lg items-center h-6 lg:h-11  pl-[14px] pr-3 lg:px-4">
             <p className="uppercase leading-tight text-[10px] lg:text-lg">
                 Total Cost
             </p>

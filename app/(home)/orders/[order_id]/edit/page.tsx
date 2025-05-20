@@ -19,6 +19,8 @@ export default function EditPage() {
         setResizeFormOpen,
         isSuccess,
         paymentOpen,
+        closePayment,
+        closeResizeForm,
         ...otherData
     } = useEditForm()
 
@@ -34,6 +36,7 @@ export default function EditPage() {
                 revisions={otherData.revisions} 
                 total={otherData.total} 
                 order={order}
+                closePaymentPage={closePayment}
                 submitting={submitting}
                 handleSubmit={handleSubmit}
                 editExtras={otherData.editExtras} 
@@ -46,6 +49,7 @@ export default function EditPage() {
     if (resizeFormOpen && currentResize) {
         return (
            <EditResizeForm
+            closeResizeForm={closeResizeForm}
             currentResize={currentResize}
             updateDesignExtra={updateDesignExtra}
             setResizeFormOpen={setResizeFormOpen}
@@ -54,7 +58,7 @@ export default function EditPage() {
     }
 
     return (
-        <section>
+        <section className="max-w-[1126px] mx-auto px-4">
             <BackHeader2 title={"EDIT PAGE SETUP"} />
             <EditForm order={order} {...otherData} />
         </section>

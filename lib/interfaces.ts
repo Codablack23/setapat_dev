@@ -69,12 +69,36 @@ export interface OrderEdit {
   order_id: string;
 }
 
+export interface Designer {
+  id: string;
+  email: string;
+  rank: string;
+  firstName: string;
+  lastName: string;
+  gender: string | null;
+  [key:string]:any
+}
+
+interface OrderAssignment {
+  id: string;
+  status: "ACCEPTED" | "PENDING" | "REJECTED" | string; // adjust as needed
+  createdAt: string;
+  updatedAt: string;
+  OrderId: string | null;
+  DesignerAccountId: string | null;
+  order_id: string;
+  designer_id: string;
+  designer: Designer;
+}
+
+export type OrderAssignments = OrderAssignment[]
+
 
 export interface OrderDetailData{
     order_id:string,
     id:number,
     designBrief:string,
-    order_edits?:OrderEdit[],
+    activeEdit?:OrderEdit,
     [key:string]:any,
     amount:number,
     assigned:boolean,
@@ -101,6 +125,7 @@ export interface OrderDetailData{
     quickDelivery:boolean,
     order_reviews:Review[],
     order_submissions:OrderSubmissions[]
+    order_assignments:OrderAssignments
 }
 
 export interface RevisionCountObject {

@@ -3,7 +3,8 @@ import { Order } from "./order"
 import { OrderDetailData } from "@/lib/interfaces"
 import OrderTotal from "./OrderTotal"
 interface Props{
-    orders:OrderDetailData[]
+    orders:OrderDetailData[],
+    refetch:()=>void
 }
 
 export default function AllOrders(props: Props) {
@@ -14,9 +15,9 @@ export default function AllOrders(props: Props) {
 
     return (
         <section>
-            <div className="all-orders gap-2 sm:gap-12 grid">
+            <div className="grid gap-2 all-orders sm:gap-12">
                 {props.orders.map((order:OrderDetailData)=>(
-                    <Order key={order.order_id} order={order}/>
+                    <Order refetch={props.refetch} key={order.order_id} order={order}/>
                 ))}
             </div>
             <OrderTotal

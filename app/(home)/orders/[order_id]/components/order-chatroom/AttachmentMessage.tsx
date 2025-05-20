@@ -30,6 +30,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									url: attachment.fileURL,
 									name: attachment.name,
 									size: attachment.size,
+									format:attachment.format ?? ""
 								}}
 							/>
 						</div>

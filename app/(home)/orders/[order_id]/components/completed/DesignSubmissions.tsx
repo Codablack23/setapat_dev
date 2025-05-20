@@ -6,13 +6,12 @@ import {OrderSubmissions} from "@/lib/interfaces";
 import {useContext, useMemo, useState} from "react";
 import {OrderDetailContext} from "@/app/contexts/OrderContext";
 import {ORDER_FORMATS} from "@/lib/constants";
-import { ShareModal } from "@/app/setapat-components/ShareModal";
 
 interface DesignSubmissionsProps{
     submission:OrderSubmissions
 }
 
-export  default  function DesignSubmissions({submission}:DesignSubmissionsProps){
+export default  function DesignSubmissions({submission}:DesignSubmissionsProps){
 
     const {order} = useContext(OrderDetailContext)
     const orderFormat = ORDER_FORMATS[order ? order.designPackage:"basic"]
@@ -88,6 +87,7 @@ export  default  function DesignSubmissions({submission}:DesignSubmissionsProps)
                     index={orderFormat.length > 0 ? currentIndex + 1 : 0}
                     fileName={currentFormat.name}
                     total={orderFormat.length}
+                    format={orderFormat[currentIndex]}
                 />
             </div>
         </div>

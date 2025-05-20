@@ -16,8 +16,12 @@ import ViewPageSetup from "./ViewPageSetup";
 import { Data } from "../interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
+import { useCopyAlert } from "@/app/contexts/CopyAlert";
 
 export default function OrderDetails() {
+
+	const {openCopyAlert} = useCopyAlert()
+
 	const [open, setOpen] = useState(false);
 	const [promptShown, setPromptShown] = useState(false);
 	const [confidentialpromptShown, setConfidentialPromptShown] = useState(false);
@@ -29,9 +33,10 @@ export default function OrderDetails() {
 		designSamples: [],
 		preferences: [],
 	});
-	const designExtras = parseJSON<Data[]>(order.designExtras, []);
+
 	async function copyOrderId() {
 		await navigator.clipboard.writeText(order.order_id);
+		openCopyAlert()
 	}
 
 	if (open) {

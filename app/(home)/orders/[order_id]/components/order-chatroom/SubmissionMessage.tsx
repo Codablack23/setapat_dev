@@ -42,6 +42,7 @@ interface ImageHolderProps {
 		url: string;
 		name: string;
 		size: number;
+		format:string,
 	};
 }
 export function ImageHolder({ fileInfo }: ImageHolderProps) {
@@ -50,16 +51,16 @@ export function ImageHolder({ fileInfo }: ImageHolderProps) {
 
 	if (!downloadedFiles.includes(fileInfo.url)) {
 		return (
-			<div className="h-[80px] w-[80px] relative">
+			<div className="h-[80px] text-center w-[80px] relative">
 				<div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
 					<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
 						<DownloadIcon height={24} width={24} fillColor="#ffffff" />
 					</DownloadButtton>
 				</div>
 				<Image
-					className="rounded-md w-full object-contain"
-					src={fileInfo.url}
-					height={"100%"}
+					className="object-contain w-full h-[80px] rounded-md"
+					src={fileInfo.format !== "pdf"?fileInfo.url:"/icons/document.svg"}
+					height={"80px"}
 					alt={fileInfo.name}
 				/>
 			</div>
@@ -73,6 +74,7 @@ export function ImageHolder({ fileInfo }: ImageHolderProps) {
 					className="h-full w-full fixed  top-0 left-0 bg-white lg:bg-[rgba(212,211,211,0.57)] z-[200] lg:z-[10000] p-4 pt-20 lg:pt-0">
 					<div className="lg:hidden">
 						<BackHeader2
+							action={() => setFullscreenOpen(false)}
 							title={
 								<button>
 									<ThreeDotsHorizontalIcon
@@ -114,12 +116,16 @@ export function ImageHolder({ fileInfo }: ImageHolderProps) {
 				</div>
 			)}
 			<div
-				onClick={() => setFullscreenOpen(true)}
-				className="h-16 w-16 cursor-pointer relative">
+				onClick={() => {
+					if(fileInfo.format != "pdf"){
+						setFullscreenOpen(true)
+					}
+				}}
+				className="h-[80px] w-[80px] flex justify-center cursor-pointer relative">
 				<Image
-					className="rounded-md w-full object-contain"
-					src={fileInfo.url}
-					height={"100%"}
+					className="object-contain w-full h-[80px] rounded-md"
+					src={fileInfo.format !== "pdf"?fileInfo.url:"/icons/document.svg"}
+					height={"80px"}
 					alt={fileInfo.name}
 					preview={false}
 				/>
@@ -149,31 +155,31 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 	const messageTime = timestamp + timeofDay;
 
 	return (
-		<li key={props.chatId} className="relative lg:ml-2 my-2">
+		<li key={props.chatId} className="relative my-2 lg:ml-2">
 			<div className="chat-angle-left"></div>
 			<div
 				className={`bg-[#000] items-center inline-block w-full lg:mr-2 rounded-lg `}>
 				<div className="bg-primary h-6 md:h-12 rounded-t-lg flex items-center justify-between px-[14px] lg:px-4">
-					<p className="text-setapat-black text-xs font-medium lg:text-base">
+					<p className="text-xs font-medium text-setapat-black lg:text-base">
 						EXPORT FORMATS
 					</p>
 					<p className="lg:text-sm text-[10px] text-right ml-auto text-setapat-black">
 						Revisions 1/2
 					</p>
 				</div>
-				<div className="p-2 py-2 relative">
-					<button className="rotate-90 absolute right-2 top-4">
+				<div className="relative p-2 py-2">
+					<button className="absolute rotate-90 right-2 top-4">
 						<ThreeDotsHorizontalIcon width={18} height={18} fillColor="white" />
 					</button>
 					{formats.map((format, index) => {
 						const fileInfo = files[format];
 						return (
-							<div key={v4()} className="flex gap-5 relative my-1 mr-2">
+							<div key={v4()} className="relative flex gap-5 my-1 mr-2">
 								<div className="">
-									<ImageHolder fileInfo={fileInfo} />
+									<ImageHolder fileInfo={{...fileInfo,format}} />
 								</div>
 								<div className="text-white ">
-									<p className="text-xs lg:text-sm font-normal">
+									<p className="text-xs font-normal lg:text-sm">
 										{fileInfo.name.slice(0, 10)}...
 									</p>
 									<p className="text-xs font-light">
@@ -183,8 +189,8 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 							</div>
 						);
 					})}
-					{/* <p className="text-white mt-2 text-sm">{props.message}</p> */}
-					<div className="flex justify-end items-center">
+					{/* <p className="mt-2 text-sm text-white">{props.message}</p> */}
+					<div className="flex items-center justify-end">
 						<p className="text-[10px] lg:text-xs text-white font-light lg:font-medium">
 							{messageTime}
 						</p>

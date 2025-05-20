@@ -34,9 +34,9 @@ export default function PageCard({
 
     return (
         <div key={page.id}>
-            <header className="flex gap-x-[11px] items-center px-4 text-lg text-white bg-black rounded-t-lg h-11">
-                <p>PAGE {page.pageNumber}</p>
-                <p className="ml-auto">Edit Page</p>
+            <header className="flex gap-x-[11px] items-center px-4 text-lg text-white bg-black rounded-t-lg h-6 md:h-11">
+                <p className="text-xs md:uppercase md:text-base">Page {page.pageNumber}</p>
+                <p className="ml-auto text-[10px] md:text-base">Edit Page</p>
                 <SetapatCheckBox
                     checked={isSelected}
                     onClick={() => selectPage(page.pageNumber)}
@@ -44,14 +44,14 @@ export default function PageCard({
                     checkColor="#ffffff"
                 />
             </header>
-            <header className="h-11 text-setapat-black bg-[#F0F0F0] flex items-center px-4">
-                <p className="text-lg">
+            <header className="h-6 md:h-11 text-setapat-black md:bg-[#F0F0F0] flex items-center px-4">
+                <p className="text-xs md:text-lg">
                     {page.designType}{" "}
-                    <span className="text-base font-light capitalize">
+                    <span className="text-[10px] md:text-base font-light capitalize">
                         - {order.designPackage}
                     </span>
                 </p>
-                <p className="ml-auto text-lg font-black">
+                <p className="ml-auto text-xs font-black md:text-lg">
                     ₦{EDIT_FEE.toLocaleString()}
                 </p>
             </header>
@@ -63,9 +63,9 @@ export default function PageCard({
                 unit={page.unit}
                 pages={page.pageNumber}
             />
-            <div className="mt-[14px] gap-x-4 flex items-center px-4 border-t border-[#A8A8A8] py-[14px]">
-                <p className="text-lg font-medium">Number of Revisions</p>
-                <div className="h-[51px] border rounded-md px-[14px] border-setapat-black flex items-center justify-between text-lg max-w-[191px] flex-1">
+            <div className="mt-[11px] lg:mt-[14px] gap-x-4 flex items-center px-4 border-b md:border-t border-[#A8A8A8] pt-0 pb-2 md:pb-[14px] md:pt-[14px]">
+                <p className="text-xs font-medium md:text-lg">Number of Revisions</p>
+                <div className="h-9 md:h-[51px] border rounded-md px-[14px] border-setapat-black flex items-center justify-between text-xs md:text-lg max-w-[123px] md:max-w-[191px] flex-1">
                     <div className="flex-1">
                         <p>{revisions[pageStr]}</p>
                     </div>
@@ -74,7 +74,8 @@ export default function PageCard({
                         onClick={() => increaseRevision(pageStr)}
                         className="ml-auto disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                        <PlusIcon width={48} height={48} />
+                        <PlusIcon width={24} height={24} className="inline-block md:hidden"/>
+                        <PlusIcon width={48} height={48} className="hidden md:inline-block"/>
                     </button>
                 </div>
             </div>

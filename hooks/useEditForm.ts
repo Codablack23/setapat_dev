@@ -1,7 +1,7 @@
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { EDIT_FEE } from "@/lib/constants";
 import { RevisionCountObject, Data } from "@/lib/interfaces";
-import { useState, useContext, useEffect, useMemo } from "react";
+import { useState, useContext, useEffect, useMemo, useCallback } from "react";
 import useModal from "./useModal";
 import usePayment from "./usePayment";
 import { AuthContext } from "@/app/contexts/AuthContext";
@@ -179,8 +179,10 @@ export default function useEditForm(){
     currentResize,
     setCurrentResize,
     paymentOpen,
+    closePayment,
     openPayment,
     submitting,
+    closeResizeForm:useCallback(()=>setResizeFormOpen(false),[]),
     isSuccess,
     handleSubmit,
   }

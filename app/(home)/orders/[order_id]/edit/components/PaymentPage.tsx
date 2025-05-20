@@ -14,6 +14,7 @@ interface PaymentProps {
     revisions: RevisionCountObject,
     order: OrderDetailData,
     handleSubmit:()=>void,
+    closePaymentPage:()=>void,
     submitting:boolean,
     total: number,
     editExtras: Data[],
@@ -24,6 +25,7 @@ export default function Payment({
     revisions,
     total,
     editExtras,
+    closePaymentPage,
     handleSubmit,
     submitting,
     selectedPage
@@ -31,15 +33,18 @@ export default function Payment({
     return (
         <>
            {submitting && (<SetapatLoader/>)}
-            <BackHeader2 title="EDIT PAGE SETUP" />
-            <div className="mt-[86px] pl-8 grid grid-cols-8">
-                <div className="col-span-4">
-                    <p className="text-xl">Use A Voucher</p>
-                    <form className="flex h-[51px] mt-3">
-                        <input type="text" placeholder="Enter Voucher Code" className="flex-1 px-4 border border-black rounded-l-lg" />
-                        <button type="button" className="bg-[#A8A8A8] text-[#FFFCFC] min-w-[185px] rounded-r-lg">Apply</button>
-                    </form>
-                    <div className="hidden mx-auto mt-12 lg:block">
+           <section className="max-w-[1126px] min-h-[100vh] mx-auto px-4">
+             <BackHeader2 action={closePaymentPage} title="ONE - TIME PLAN" />
+            <div className="mt-[86px] lg:pl-8 grid lg:grid-cols-8">
+                <div className="lg:col-span-4">
+                    <div className="w-[80%] sm:max-w-[400px] md:max-w-[600px] lg:max-w-auto mx-auto">
+                        <p className="text-xs md:text-xl">Use A Voucher</p>
+                        <form className="flex h-[34px] md:h-[51px] mt-3">
+                            <input type="text" placeholder="Enter Voucher Code" className="flex-1 px-4 text-xs border rounded-l-lg border-inactive md:border-black md:text-lg" />
+                            <button type="button" className="bg-[#A8A8A8] text-[#FFFCFC] text-sm md:text-base px-5 lg:min-w-[185px] rounded-r-lg">Apply</button>
+                        </form>
+                    </div>
+                    <div className="hidden mx-auto mt-6 lg:mt-12 lg:block">
 						<div className="flex items-center w-full gap-4 mx-auto my-4">
 							<div className="h-16 rounded-md flex items-center justify-center gap-[15px] mx-auto">
 								<div className="w-[140px] h-[84px] shadow-md mx-auto flex items-center justify-center rounded-[7px]">
@@ -60,9 +65,9 @@ export default function Payment({
 					</div>
 
                 </div>
-                <div className="col-span-1"/>
-                <div className="col-span-3">
-                    <header className="bg-[#F0F0F0] border-b-[10px] border-setapat-black h-[69px] flex items-center justify-center">
+                <div className="hidden col-span-1 lg:block"/>
+                <div className="lg:col-span-3">
+                    <header className="bg-[#F0F0F0] border-b-[10px] border-setapat-black h-[69px] hidden lg:flex items-center justify-center">
                         <p className="text-2xl font-bold">Order Items</p>
                     </header>
                     <ul className="mt-[38px]">
@@ -75,7 +80,7 @@ export default function Payment({
                                         designPackage={order.designPackage}
                                         pageNumber={page.pageNumber}
                                         designType={page.designType}
-                                        revisions={revisions[page.pageNumber.toString()]}
+                                        showEdit
                                         amount={
                                             EDIT_FEE * revisions[page.pageNumber.toString()]
                                         }
@@ -92,14 +97,18 @@ export default function Payment({
                                 </>
                             ))}
                     </ul>
-                    <div className="mt-6">
+                    <div className="lg:hidden">
+                        <TotalCard amount={total}/>
+                    </div>  
+                    <div className="hidden mt-6 lg:block">
                         <TotalCard isDark amount={total}/>
                     </div>
-                    <button onClick={handleSubmit} className="flex bg-primary h-[51px] justify-center items-center text-xl rounded-[7px] w-full mt-[14px] text-setapat-black">
+                    <button onClick={handleSubmit} className="flex bg-primary h-12 md:h-[51px] justify-center items-center text-base md:text-xl rounded-[7px] w-full mt-[14px] text-black lg:text-setapat-black">
                         Pay <span className="px-1 font-black ">₦{total.toLocaleString()}</span>
                     </button>
                 </div>
             </div>
+           </section>
         </>
     );
 }

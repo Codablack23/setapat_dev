@@ -31,7 +31,7 @@ export default function EditForm({
     total
 }:EditFormProps){
     return (
-        <div className="mt-[118px] max-w-[616px] flex flex-col gap-y-10 mx-auto px-4">
+        <div className="lg:mt-[118px] max-w-[616px] flex flex-col gap-y-10 mx-auto">
 
         {allPages.map((page) => (
           <PageCard 
@@ -58,7 +58,7 @@ export default function EditForm({
                       designPackage={order.designPackage}
                       pageNumber={page.pageNumber}
                       designType={page.designType}
-                      revisions={revisions[page.pageNumber.toString()]}
+                      // revisions={revisions[page.pageNumber.toString()]}
                       amount={
                         EDIT_FEE * revisions[page.pageNumber.toString()]
                       }
@@ -76,7 +76,7 @@ export default function EditForm({
                 ))}
             </ul>
             <TotalCard isDark amount={total} />
-            <button onClick={openPayment} className="w-full text-white mt-[14px] h-[51px] rounded-lg bg-setapat-black text-xl">
+            <button onClick={openPayment} className="w-full text-white mt-[14px] h-12 md:h-[51px] rounded-lg bg-setapat-black text-base md:text-xl">
               Apply
             </button>
           </div>

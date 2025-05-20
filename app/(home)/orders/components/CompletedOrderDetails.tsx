@@ -79,7 +79,14 @@ function ReceiptButton(props: ReceiptButtonProps) {
 					onClick={generateReceipt}
 					disabled={generating}
 					className="bg-setapat-black flex items-center justify-center min-w-[156px] disabled:opacity-60 h-6 sm:h-[51px] sm:w-full text-sm sm:text-xl px-6 rounded-[7px] text-white">
-					{generating ? <Spinner /> : <span>Generate Receipt</span>}
+					{generating 
+					? (
+						<>
+						<Spinner clasName="lg:hidden" height={18} width={18}/>
+						<Spinner clasName="hidden lg:inline-block"/>
+						</>
+					) 
+					: <span>Generate Receipt</span>}
 				</button>
 			</div>
 		</>

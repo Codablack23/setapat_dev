@@ -8,15 +8,15 @@ export default function SuccessPage() {
     if (!order) return null;
 
     return (
-        <div className="flex items-center justify-center h-screen">
+        <div className="flex max-w-[1126px] mx-auto px-4 items-center justify-center h-[80vh] md:h-screen">
             <div className="flex-1 max-w-[500px]">
                 <div className="">
-                    <div className="p-2 text-center text-white rounded-md min-h-[274px] bg-black px-12">
+                    <div className="p-2 text-center text-white rounded-md min-h-[274px] bg-setapat-black md:bg-black px-10 md:px-12">
                         <p className="text-base inline sm:text-2xl py-2 border-b border-[#FFFCFC]">
                             {order?.order_id}
                         </p>
                         <div className="max-w-xs mx-auto">
-                            <p className="lg:my-4 my-[8px] text-sm sm:text-base">
+                            <p className="lg:my-4 my-[8px] font-normal text-sm sm:text-base">
                                 Hi, your order has been confirmed and is been forwarded for
                                 processing. Click on the button to view your order in the order
                                 summary section of your cart.
@@ -25,7 +25,7 @@ export default function SuccessPage() {
                                 Thank you for choosing us!
                             </p>
                             <Link href={`/orders/${order?.order_id}`}>
-                                <button className="w-full text-black bg-white rounded-md lg:my-4 h-[48px] text-base sm:text-lg">
+                                <button className="w-10/12 md:w-full text-black bg-white rounded-md mt-4 lg:my-4 h-[48px] text-base sm:text-lg">
                                     View Order
                                 </button>
                             </Link>

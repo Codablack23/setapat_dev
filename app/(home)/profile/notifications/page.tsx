@@ -15,10 +15,10 @@ export default function Page() {
 
 	return (
 		<section>
-			<div className="lg:mx-4">
+			<div className="mx-4">
 				<BackHeader2 title="Notification" />
 			</div>
-			<section className="my-8 min-h-screen">
+			<section className="min-h-screen lg:my-8">
 				<Notifications
 					notifications={notifications.all}
 					loading={loading}

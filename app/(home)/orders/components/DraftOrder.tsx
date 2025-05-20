@@ -10,6 +10,7 @@ import DeleteOrderButton from "./DeleteOrderButton";
 
 interface Props {
 	order: OrderDetailData;
+	refetchOrders:()=>void
 }
 
 export default function DraftOrder(props: Props) {
@@ -79,8 +80,8 @@ export default function DraftOrder(props: Props) {
 									? order.designBrief.slice(0, 100) + "..."
 									: ""}
 							</p>
-							<div className="flex gap-3 my-3 sm:my-6 items-center">
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+							<div className="flex items-center gap-3 my-3 sm:my-6">
+								<button className="w-6 h-6 sm:h-8 sm:w-8">
 									<DownloadIcon
 										className="sm:hidden"
 										height={16}
@@ -94,7 +95,7 @@ export default function DraftOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+								<button className="w-6 h-6 sm:h-8 sm:w-8">
 									<ShareIcon
 										className="sm:hidden"
 										height={17}
@@ -108,7 +109,7 @@ export default function DraftOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+								<button className="w-6 h-6 sm:h-8 sm:w-8">
 									<EditIcon
 										className="sm:hidden"
 										height={17}
@@ -122,7 +123,7 @@ export default function DraftOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<DeleteOrderButton order={order} />
+								<DeleteOrderButton order={order} fetchOrders={props.refetchOrders} />
 							</div>
 						</div>
 					</div>

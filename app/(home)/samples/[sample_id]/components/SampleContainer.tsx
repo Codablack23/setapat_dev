@@ -103,7 +103,7 @@ export function SampleContainer({
                     message:(error as Error).message ?? "An error occured while sharing please try again"
                 })
             }
-        }
+	}
 
     const handleShare = ()=>{
             const isMobile = validateDeviceType()

@@ -10,6 +10,7 @@ import { Suspense } from "react";
 import DesignCollectionLoader from "./components/loaders/DesignCollectionLoader";
 import BottomBar from "./BottomBar";
 
+export const revalidate = 60;
 
 export default async function Home() {
 	const res = await Designs.getDesignSamples();

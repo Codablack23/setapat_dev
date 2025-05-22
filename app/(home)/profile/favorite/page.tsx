@@ -6,9 +6,9 @@ import Favorites from "./components/Favorites";
 
 export default function Page() {
 	return (
-		<section className="">
+		<section className="mx-auto sm:max-w-[600px] min-h-screen lg:max-w-[1126px] px-4">
 			<BackHeader2 title="Favorite" />
-			<div className="lg:px-4 px-[12px]">
+			<div className="md:mt-[45px]">
 				{/* <FavoriteSearch /> */}
 				<Favorites />
 			</div>

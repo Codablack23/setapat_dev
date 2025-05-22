@@ -160,14 +160,9 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
                         key={v4()}
                         handleSelect={selectDesignExtraOption}
                         closeModal={props.closeSelection}
+                        resizeExtras={resizeExtras}
+                        handleDeleteExtra={handleDeleteExtra}
                     />
-                    {resizeExtras.map((extra: Data) => (
-                        <ResizeOptionCard
-                            key={v4()}
-                            extra={extra}
-                            handleDeleteExtra={() => handleDeleteExtra(extra.id)}
-                        />
-                    ))}
                     {resizeExtras.length > 0 && (
                         <div onClick={applyChanges} className="w-full pt-[14px]">
                             <button className="w-full h-[44px] lg:h-[51px] bg-[#333333] text-[#ffff] text-[16px] lg:text-[20px] font-[400] rounded-[7px]">

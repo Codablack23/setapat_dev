@@ -1,24 +1,58 @@
 /** @format */
 
 import Spinner from "@/app/(home)/components/Spinner";
-import CheckIconFilled from "@/app/icons/check";
 import DownloadIcon from "@/app/icons/download";
-import MessageErrorIcon from "@/app/icons/error";
-import { ChatMessageProps } from "@/lib/interfaces";
-import { convertByte, getFormattedTimeStamp, parseJSON, sliceString } from "@/utils/helpers";
+import { ChatMessageProps, Data, FileInfo } from "@/lib/interfaces";
+import { convertByte, getFormattedTimeStamp, sliceString } from "@/utils/helpers";
 import { Image } from "antd";
-import { DateTime } from "luxon";
-import { ImageHolder } from "./SubmissionMessage";
+import { ImageHolder } from "./ImageHolder";
 import ThreeDotsHorizontalIcon from "@/app/icons/three-dots";
+import useModal from "@/hooks/useModal";
+import { MoreModal } from "@/app/setapat-components/MoreModal";
+import { useContext, useMemo } from "react";
+import { ChatContext } from "@/app/contexts/ChatContext";
+
+
 
 export default function AttachmentMessage(props: ChatMessageProps) {
+
+	const {chats} = useContext(ChatContext)
+	const [moreOpen,openMore,closeMore] = useModal()
+
+
+	const allAttachments = useMemo(()=>{
+		const messagesWithAttachment = chats.filter(chat=>{
+			if(chat.attachments) return true
+		})
+		return messagesWithAttachment.map(chat=>{
+			const attachment = (chat.attachments as Data[])[0]
+			return{
+				url: attachment.fileURL,
+				name: attachment.name,
+				size: attachment.size,
+				format:attachment.format ?? ""
+			} as FileInfo
+		})
+	},[chats])
+
+
 	if (!props.attachments) return null;
 
 	const messageTime = getFormattedTimeStamp(props.createdAt ?? "")
 	const attachment = props.attachments[0];
 
+
+	
+	
+
 	if (props.senderRole === "user") {
 		return (
+			<>
+			<MoreModal
+			 isOpen={moreOpen}
+			 url={attachment.fileURL}
+			 closeModal={closeMore}
+			/>
 			<li key={props.chatId} className="relative flex justify-end my-2">
 				<div className="submission-chat-angle-right"></div>
 				<div
@@ -26,12 +60,15 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 					<div className="relative flex gap-3 mr-1">
 						<div className="">
 							<ImageHolder
+							    next={()=>{}}
+							    prev={()=>{}}
 								fileInfo={{
 									url: attachment.fileURL,
 									name: attachment.name,
 									size: attachment.size,
 									format:attachment.format ?? ""
 								}}
+								attachments={allAttachments}
 							/>
 						</div>
 						<div className="flex-[2]">
@@ -55,9 +92,15 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 							</div>
 						</div>
 						<div className="absolute right-0 top-1">
-							<button>
+							<button onClick={openMore}>
 								<ThreeDotsHorizontalIcon
-									className="rotate-90"
+									className="rotate-90 md:hidden"
+									width={13}
+									height={13}
+									fillColor="white"
+								/>
+								<ThreeDotsHorizontalIcon
+									className="hidden rotate-90 md:inline-block"
 									width={18}
 									height={18}
 									fillColor="white"
@@ -71,6 +114,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
                 <p className="mt-2 text-sm text-white">{props.message}</p>
             */}
 			</li>
+			</>
 		);
 	}
 	return (

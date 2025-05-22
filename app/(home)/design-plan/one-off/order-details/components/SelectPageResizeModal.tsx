@@ -1,7 +1,7 @@
 /** @format */
 
 import CustomModal from "@/app/(home)/components/shared/Modal";
-import { useContext } from "react";
+import { useCallback, useContext } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 import { A1_DESIGNS, designPlans, designTypes } from "@/app/constants";
@@ -15,10 +15,13 @@ import { SetapatSelectDropdown } from "./SetapatSelectDropDown";
 import { Data } from "../../interfaces";
 import CircleCloseIcon from "@/app/icons/close-circle";
 import PagePreviewDetailCard from "@/app/(home)/components/shared/PagePreviewDetailCard";
+import { ResizeOptionCard } from "./SelectDesignExtra";
 
 interface Props {
 	handleSelect: (extra: Data) => void;
+	resizeExtras:Data[],
 	closeModal: () => void;
+	handleDeleteExtra: (id:string) => void;
 }
 
 interface PageResizePreviewModalProps extends Props {
@@ -67,7 +70,7 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 	};
 
 	return (
-		<div className="lg:py-14 pb-[30px]  mx-auto">
+		<div className="mx-auto">
 			<header className="h-6 lg:h-[51px] bg-[#333333] flex items-center px-4 rounded-t-[7px] text-xs lg:text-lg text-white">
 				PAGE {pageNumber}
 			</header>
@@ -104,6 +107,10 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 export default function PageResizeModal(props: Props) {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
 
+	const getDesignExtraForPage = useCallback((pageNumber:number)=>{
+		return props.resizeExtras.filter(({page})=>page === pageNumber)
+	},[props.resizeExtras])
+
 	return (
 		<section className="max-w-[615px] mx-auto">
 			{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
@@ -115,6 +122,7 @@ export default function PageResizeModal(props: Props) {
 				/>
 			) : (
 				pageSetup.map((page, pageNumber) => (
+					<div key={`${page.designType}-${pageNumber}`} className="lg:py-14 space-y-[14px] pb-[30px]">
 					<PageResizePreviewItem
 						handleSelect={props.handleSelect}
 						key={pageNumber}
@@ -122,6 +130,14 @@ export default function PageResizeModal(props: Props) {
 						pageNumber={pageNumber + 1}
 						border={""}
 					/>
+					  {getDesignExtraForPage(page.pageNumber).map((extra: Data,index) => (
+                        <ResizeOptionCard
+                            key={page.designType + "-resize-" + index}
+                            extra={extra}
+                            handleDeleteExtra={() => props.handleDeleteExtra(extra.id)}
+                        />
+                    ))}
+					</div>
 				))
 			)}
 		</section>

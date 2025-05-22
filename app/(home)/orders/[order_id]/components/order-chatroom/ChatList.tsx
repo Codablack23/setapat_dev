@@ -19,7 +19,6 @@ interface DateMap {
 export default function ChatList() {
 	const { user } = useContext(AuthContext);
 	const { chats } = useContext(ChatContext);
-	const chatListRef = useRef<HTMLUListElement | null>(null);
 
 	const groupedChats = useMemo(() => {
 		const dateMapRes: Record<string, { chats: ChatData[]; date: DateTime }> = {};
@@ -52,16 +51,9 @@ export default function ChatList() {
 	}, [chats]);
 
 
-
-	useEffect(() => {
-		const scrollHeight = chatListRef.current?.scrollHeight as number;
-		chatListRef.current?.scrollBy(0, scrollHeight);
-	}, [chats]);
-
 	return (
 		<ul
-			ref={chatListRef}
-			className="min-h-[35vh] w-full pb-10 bg-[#F0F0F0] pl-[14px] justify-end py-4 overflow-y-scroll">
+			className="w-full bg-[#F0F0F0] pl-[14px] justify-end">
 			{groupedChats.map(groupChat => {
 				return (
 					<div key={groupChat.key}>

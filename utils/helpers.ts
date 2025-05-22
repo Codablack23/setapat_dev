@@ -67,9 +67,13 @@ export function validateDeviceType() {
 }
 
 export const shareDataNative = async (shareData: Parameters<typeof navigator.canShare>[0]) => {
-  const canShare = navigator.canShare(shareData)
-  if (!canShare) throw new Error("Sorry unable to share this export format")
-  await navigator.share(shareData)
+ try {
+   const canShare = navigator.canShare(shareData)
+    if (!canShare) throw new Error("Sorry unable to share this export format")
+    await navigator.share(shareData)
+ } catch (error) {
+    return (error as Error).message ?? "Sorry unable to share this data"
+ }
 }
 
 export function scrollToTopInstantly() {

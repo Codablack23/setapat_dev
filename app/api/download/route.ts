@@ -4,6 +4,8 @@ export async function GET(req: Request): Promise<NextResponse> {
   const { searchParams } = new URL(req.url);
   const imageUrl = searchParams.get("url");
 
+  console.log(imageUrl)
+
   if (!imageUrl) {
     return NextResponse.json({ error: "Image URL is required" }, { status: 400 });
   }
@@ -16,6 +18,8 @@ export async function GET(req: Request): Promise<NextResponse> {
         "Accept": "image/*",
       },
     });
+
+    console.log(response)
 
     if (!response.ok) {
       throw new Error("Failed to fetch image");
@@ -32,6 +36,9 @@ export async function GET(req: Request): Promise<NextResponse> {
       },
     });
   } catch (error) {
+
+    console.log(error)
+
     console.error("Error downloading image:", error);
     return NextResponse.json({ error: "Image download failed" }, { status: 500 });
   }

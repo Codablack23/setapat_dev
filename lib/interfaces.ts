@@ -93,10 +93,16 @@ interface OrderAssignment {
 
 export type OrderAssignments = OrderAssignment[]
 
+export interface FileInfo {
+    url: string;
+    name: string;
+    size: number;
+    format: string,
+}
 
 export interface OrderDetailData{
     order_id:string,
-    id:number,
+    id:string,
     designBrief:string,
     activeEdit?:OrderEdit,
     [key:string]:any,
@@ -302,11 +308,7 @@ export interface ChatMessageProps extends ChatData{
   submissionAttachments?:{
     page:number,
     files:{
-      [key:string]:{
-        url:string,
-        name:string,
-        size:number,
-      }
+      [key:string]:FileInfo
     }
   }[]
 }

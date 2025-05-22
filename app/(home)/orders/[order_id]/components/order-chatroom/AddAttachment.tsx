@@ -10,6 +10,7 @@ import { Image, message } from "antd"
 import { useParams } from "next/navigation"
 import { useContext, useState } from "react"
 import { Data } from "../../interfaces"
+import { OrderDetailContext } from "@/app/contexts/OrderContext"
 
 export function AttachmentButton(props:AttachmentButtonProps){
     return (
@@ -26,14 +27,14 @@ export function AttachmentButton(props:AttachmentButtonProps){
 
 
 export function AttachmentModal(props:AttachmentModalProps){
-    const {order} = useOrderDetail()
+    const {order} = useContext(OrderDetailContext)
     const {setMessage,message:caption,sendMessage,asset} = useContext(ChatContext)
 
     const handleSubmit = (assets:Data[])=>{
         sendMessage({
             message:caption,
             attachments:assets,
-            orderId:order?.id.toString() as string,
+            orderId:order?.id ?? "",
             sent:false,
             loading:true,
         })

@@ -6,12 +6,13 @@ import MicIcon from "@/app/icons/mic";
 import SendIcon from "@/app/icons/send";
 import { useAttachment, useOrderDetail } from "@/lib/hooks";
 import { useParams } from "next/navigation";
-import { FormEventHandler, useContext, useEffect, useState } from "react";
+import { FormEventHandler, useCallback, useContext, useEffect, useState } from "react";
 import { AttachmentButton, AttachmentModal } from "./AddAttachment";
 import RecordButton from "../RecordButton";
 import { useAudioRecord } from "@/hooks/useAudioRecord";
 import { getformattedRecordingTime } from "@/utils/helpers";
 import { ref } from "yup";
+import { OrderDetailContext } from "@/app/contexts/OrderContext";
 
 function useRecording() {
 	const hookData = useAudioRecord();
@@ -52,7 +53,7 @@ export default function MessageBar() {
 	const params = useParams();
 	// const orderId = params.order_id as string;
 	const { user } = useContext(AuthContext);
-	const { order } = useOrderDetail();
+	const { order } = useContext(OrderDetailContext);
 	const { message, setMessage, sendMessage } = useContext(ChatContext);
 	const { open, closeModal, handleSelect } = useAttachment();
 
@@ -60,11 +61,11 @@ export default function MessageBar() {
 		sendMessage({
 			message,
 			name: user?.firstName,
-			orderId: order?.id.toString() as string,
+			orderId: order?.id ?? "",
 			sent: false,
 			loading: true,
 		});
-	};
+	}
 	const handleSendMessage: FormEventHandler<HTMLFormElement> = (e) => {
 		e.preventDefault();
 		handleSubmit();

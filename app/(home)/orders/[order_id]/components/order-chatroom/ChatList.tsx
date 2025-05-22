@@ -26,7 +26,13 @@ export default function ChatList() {
 		chats.forEach(chat => {
 			const createdAtDate = new Date(chat.createdAt ?? "");
 			const createdAt = DateTime.fromJSDate(createdAtDate);
-			const dateKey = createdAt.toISODate() ?? `${createdAt.day}-${createdAt.month}-${createdAt.year}`; // Use ISO format for consistent sorting (e.g., "2025-05-20")
+
+			// ✅ Skip if date is invalid
+			if (!createdAt.isValid) return;
+
+			const dateKey = createdAt.toISODate(); // Always valid now
+
+			if (!dateKey) return; // extra safety
 
 			if (!dateMapRes[dateKey]) {
 				dateMapRes[dateKey] = {
@@ -38,11 +44,10 @@ export default function ChatList() {
 			dateMapRes[dateKey].chats.push(chat);
 		});
 
-		// Convert object to sorted array
 		const sortedGroupedChats = Object.entries(dateMapRes)
-			.sort((a, b) => a[1].date.toMillis() - b[1].date.toMillis()) // Ascending by time
+			.sort((a, b) => a[1].date.toMillis() - b[1].date.toMillis())
 			.map(([key, value]) => ({
-				key, // e.g. "2025-05-20"
+				key,
 				date: value.date,
 				chats: value.chats
 			}));
@@ -50,16 +55,15 @@ export default function ChatList() {
 		return sortedGroupedChats;
 	}, [chats]);
 
-
 	return (
 		<ul
 			className="w-full bg-[#F0F0F0] pl-[14px] justify-end">
 			{groupedChats.map(groupChat => {
 				return (
 					<div key={groupChat.key}>
-						<p className="mt-1 mb-3 text-sm text-center md:text-lg">{groupChat.date.toFormat("MMM dd yyyy")}</p>
+						<p className="my-6 text-sm text-center md:text-lg">{groupChat.date.toFormat("MMM dd yyyy")}</p>
 						<div>
-							{chats.map((chat) => {
+							{groupChat.chats.map((chat) => {
 								if (chat.isSubmission) {
 									return <SubmissionMessage key={chat.chatId} user={user} {...chat} />;
 								}

@@ -24,6 +24,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 		const messagesWithAttachment = chats.filter(chat=>{
 			if(chat.attachments) return true
 		})
+		console.log(messagesWithAttachment)
 		return messagesWithAttachment.map(chat=>{
 			const attachment = (chat.attachments as Data[])[0]
 			return{
@@ -40,6 +41,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 
 	const messageTime = getFormattedTimeStamp(props.createdAt ?? "")
 	const attachment = props.attachments[0];
+
 
 
 	

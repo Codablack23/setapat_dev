@@ -86,7 +86,8 @@ export default function DownloadButtton({spinnerProps,...props}:DownloadButttonP
 
     if(loading){
         return <button {...props}>
-            <Spinner {...spinnerProps}/>
+            <Spinner {...spinnerProps} clasName="lg:hidden" height={18} width={18}/>
+            <Spinner {...spinnerProps} clasName="hidden lg:inline-block"/>
         </button>
     }
 

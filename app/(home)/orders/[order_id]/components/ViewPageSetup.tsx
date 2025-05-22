@@ -2,7 +2,7 @@
 
 import SetapatModal from "@/app/(home)/components/shared/Modal";
 import { OrderDetailData, PageSetUp } from "@/lib/interfaces";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Data } from "../interfaces";
 import { designTypes, designPlans, A1_DESIGNS } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
@@ -245,6 +245,10 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 		order?.designType.toLowerCase() as string,
 	);
 
+	useEffect(()=>{
+		window.scrollBy(0,0)
+	},[props])
+
 	return (
 		<SetapatModal {...modalProps}>
 			<section className="max-w-[610px] lg:pt-10 lg:pl-3 mx-auto pb-[200px]">
@@ -323,6 +327,7 @@ export default function ViewPageSetup() {
 	const [open, setOpen] = useState(false);
 	const openModal = () => setOpen(true);
 	const closeModal = () => setOpen(false);
+
 
 	return (
 		<>

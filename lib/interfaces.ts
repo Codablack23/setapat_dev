@@ -301,15 +301,29 @@ export interface AttachmentButtonProps{
 export interface Data{
   [key:string]:any
 }
+export interface SubmissionAttachment{
+    pageNumber:number,
+    files:{
+      [key:string]:FileInfo
+    }
+    revisionCount:number,
+    revisions:number
+  }
+export interface ResizeAttachment extends Omit<SubmissionAttachment,"revisionCount,revisions">{
+    designPage:number,
+  }
 
 export interface ChatMessageProps extends ChatData{
   user:Data | null,
   senderRole?:"user"|"designer",
   submissionAttachments?:{
-    page:number,
+    resize:ResizeAttachment[]
+    pageNumber:number,
     files:{
       [key:string]:FileInfo
     }
+    revisionCount:number,
+    revisions:number
   }[]
 }
 

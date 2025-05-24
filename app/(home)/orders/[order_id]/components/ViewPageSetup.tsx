@@ -54,7 +54,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			className={`flex items-center justify-between  font-medium ${themeColor} h-[24px] lg:h-[44px] px-3 lg:px-4`}>
 			<div className="flex items-center text-sm sm:text-base">
 				<p className="text-xs font-medium lg:text-lg">
-					{props.pageNumber}. {orderDesignType} {props.isEdit && ' (Edit) '}
+					{props.pageNumber}. {props.pageSetup.designType} {props.isEdit && ' (Edit) '}
 				</p>
 				<p className="font-light text-[10px] lg:text-base ml-1 capitalize">
 					- {designPackage}
@@ -84,13 +84,13 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 		if (isA1Design) {
 			return (
 				<header className="h-6 lg:h-12 flex uppercase items-center bg-setapat-black rounded-t-[7px] px-4 text-xs lg:text-lg text-white">
-					Page {props.pageNumber} - {order?.pageSetup.length}
+					Page {props.pageSetup.pageNumber} - {order?.pageSetup.length}
 				</header>
 			);
 		}
 		return (
 			<header className="h-6 lg:h-12 flex uppercase items-center bg-setapat-black rounded-t-[7px] px-4 text-xs lg:text-lg text-white">
-				Page {props.pageNumber}
+				Page {props.pageSetup.pageNumber}
 			</header>
 		);
 	};
@@ -102,7 +102,7 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 				<PageSummaryItem
 					isA1={props.isA1}
 					isEdit={props.isEdit}
-					pageNumber={props.pageNumber}
+					pageNumber={props.pageSetup.pageNumber}
 					pageSetup={props.pageSetup}
 				/>
 			</div>
@@ -253,7 +253,9 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 		<SetapatModal {...modalProps}>
 			<section className="max-w-[610px] lg:pt-10 lg:pl-3 mx-auto pb-[200px]">
 				{!isA1Design ? (
-					pageSetup.map((page, pageNumber) => (
+					pageSetup
+					.toSorted((pageA,pageB)=>pageA.pageNumber - pageB.pageNumber)
+					.map((page, pageNumber) => (
 						<>
 							<PageSetupViewItem
 								key={pageNumber}

@@ -21,7 +21,7 @@ function OrderDetailPage(){
       <NotFoundErrorPage/>
     );
   }
-  if(order.activeEdit){
+  if(order?.activeEdit){
     return (
       <div className="px-4 mx-auto sm:max-w-[600px] md:max-w-[1126px] pb-20">
         <EditedOrderDetails currentEdit={order.activeEdit}/>
@@ -29,7 +29,7 @@ function OrderDetailPage(){
     )
   }
 
-  if(order.completed){
+  if(order?.completed){
     return(
       <section className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4 pb-20">
         <CompletedOrderDetails/>

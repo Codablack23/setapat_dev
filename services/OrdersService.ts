@@ -11,6 +11,11 @@ interface RateFormData{
   message?:string
 }
 
+interface ReceiptFilesRequestData{
+  imageUrl:string,
+  pdfUrl:string
+}
+
 interface CreateOrderEditRequest{
   revisions:RevisionCountObject,
   pages:number[],
@@ -87,6 +92,18 @@ class OrdersService {
       const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/${order_id}/`,{}, axiosHeaderConfig)
       return res.data as APIResponse
     } catch (err) {
+      if (err instanceof AxiosError) {
+        return err.response?.data as APIResponse
+      }
+      return this.defaultResponse as APIResponse
+    }
+  }  
+  async generateReceiptFiles(receiptId:string,data:ReceiptFilesRequestData) {
+    try {
+      const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/files/${receiptId}/`,data, axiosHeaderConfig)
+      return res.data as APIResponse
+    } catch (err) {
+      console.log(err)
       if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }

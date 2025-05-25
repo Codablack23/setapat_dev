@@ -71,7 +71,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 function PageSetupViewItem(props: PageSetupViewItemProps) {
 	const { order } = useContext(OrderDetailContext);
 	const { designExtras } = order as OrderDetailData;
-	const extras = parseJSON<Data[]>(designExtras, []);
+	const extras = order?.designExtras ?? [] ;
 
 	const designExtraList = extras.filter(
 		(extra) => extra.page === props.pageNumber,
@@ -119,7 +119,7 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 	const { order } = useContext(OrderDetailContext);
 	const { designExtras } = order as OrderDetailData;
-	const extras = parseJSON<Data[]>(designExtras, []);
+	const extras = order?.designExtras ?? [];
 
 	const designExtraList = extras.filter(
 		(extra) => extra.page === props.pageNumber,
@@ -253,8 +253,8 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 		<SetapatModal {...modalProps}>
 			<section className="max-w-[610px] lg:pt-10 lg:pl-3 mx-auto pb-[200px]">
 				{!isA1Design ? (
-					pageSetup
-					.toSorted((pageA,pageB)=>pageA.pageNumber - pageB.pageNumber)
+					[...pageSetup]
+					.sort((pageA,pageB)=>pageA.pageNumber - pageB.pageNumber)
 					.map((page, pageNumber) => (
 						<>
 							<PageSetupViewItem

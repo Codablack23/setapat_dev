@@ -37,11 +37,8 @@ export function NotificationBadge({ hasNotification, count }: NotificationBadgeP
 
 function AuthUserNav(props: AuthUserNavProps) {
 	const { notifications } = useContext(NotificationContext);
-
 	const { all } = notifications;
-
 	const hasNotifications = all.length > 0
-	console.log({notifications})
 
 	if (props.isLoggedIn) {
 		return (

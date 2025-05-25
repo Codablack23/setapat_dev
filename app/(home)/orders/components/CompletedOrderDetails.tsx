@@ -105,14 +105,7 @@ export default function CompletedOrderDetails() {
 	const [receiptOpen, setRecieptOpen] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const uploadorder = orderDetail as OrderDetailData;
-	const designAssets = parseJSON<DesignAssets>(
-		uploadorder?.designAssets as string,
-		{
-			images: [],
-			designSamples: [],
-			preferences: [],
-		},
-	);
+	const designAssets = uploadorder.designAssets
 
 	if (!order) {
 		return null;

@@ -16,6 +16,7 @@ interface DownloadButttonProps extends ButtonHTMLAttributes<HTMLButtonElement>{
 
 interface UseDownloadProps{
     url: string;
+    format?: string;
     fileName?: string;
     onFail?:(err:unknown) => void;
     onSuccess?:() => void;
@@ -115,10 +116,25 @@ export function useDownload(props:UseDownloadProps){
             setLoading(false);
         }
     }
+    const handleDownloadFile = async(options:UseDownloadProps)=>{
+        const fileId = v4()
+        try {
+            setLoading(true);
+            await downloadImage(options.url,options.fileName ?? fileId);
+            addDownloadedFiles(options.url);
+            props.onSuccess?.()
+        } catch (error) {
+            options.onFail?.(error);
+        }
+        finally{
+            setLoading(false);
+        }
+    }
 
     return {
         loading,
         handleDownload,
+        handleDownloadFile,
     }
 
 }

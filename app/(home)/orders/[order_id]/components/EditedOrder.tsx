@@ -32,12 +32,8 @@ export default function EditedOrderDetails({currentEdit}:Props) {
     const { order: orderDetail } = useContext(OrderDetailContext);
     const order = orderDetail as OrderDetailData;
     const pageSetup = order.pageSetup[0];
-    const designAssets = parseJSON<DesignAssets>(order?.designAssets as string, {
-        images: [],
-        designSamples: [],
-        preferences: [],
-    });
-    const designExtras = parseJSON<Data[]>(order.designExtras, []);
+    const designAssets = order.designAssets
+    const designExtras = order.designExtras;
     async function copyOrderId() {
         await navigator.clipboard.writeText(order.order_id);
         openCopyAlert()

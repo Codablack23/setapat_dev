@@ -19,7 +19,7 @@ export default function useEditForm(){
   const [errorMessage,setErrorMessage] = useState("")
   const [submitting,startSubmitting,stopSubmitting] = useModal(false)
   const [resizeFormOpen, setResizeFormOpen] = useState(false);
-  const { order, loading } = useContext(OrderDetailContext);
+  const { order, loading,refetch } = useContext(OrderDetailContext);
   const [selectedPage, setSelectedPage] = useState<number[]>([]);
   const [revisions, setRevisions] = useState<RevisionCountObject>({});
   const [editExtras, setEditExtras] = useState<Data[]>([]);
@@ -122,6 +122,7 @@ export default function useEditForm(){
             throw new Error(response.message)
         }
         openSuccess()
+        refetch()
 
         } catch (error) {
             openAlert({

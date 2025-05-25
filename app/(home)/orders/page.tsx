@@ -37,7 +37,7 @@ export default function Page() {
 	const allOrders = useMemo(() => {
 		if (totalOrders.length === 0) return totalOrders;
 		return totalOrders.filter(order => order.order_id.toLowerCase().includes(searchQuery))
-	}, [totalOrders])
+	}, [totalOrders,searchQuery])
 
 
 	return (

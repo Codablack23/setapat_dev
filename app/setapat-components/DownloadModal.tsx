@@ -14,10 +14,24 @@ import DropBoxIcon from "../icons/dropbox";
 import DownloadButtton, { useDownload } from "./DownloadBtn";
 import { v4 } from "uuid";
 import Spinner from "../(home)/components/Spinner";
+import useModal from "@/hooks/useModal";
+import { ShareModal } from "./ShareModal";
+import ImageHolder from "../icons/image-holder";
 
-interface shareOrderProps {
+interface DownloadModalProps {
     open: boolean;
+    downloadType?: "single"| "all";
+    format?:string
     url: string;
+    urlList?:string[],
+    fileName?: string;
+    closeModal: () => void;
+}
+interface ReceiptActionModalProps {
+    open: boolean;
+    actionType?: "download"| "share";
+    imageUrl: string;
+    pdfUrl: string;
     fileName?: string;
     closeModal: () => void;
 }
@@ -65,15 +79,40 @@ function LinkedOption(props: linkOptionsProps) {
     );
 }
 
-export function DownloadModal(props: shareOrderProps) {
+export function DownloadModal(props: DownloadModalProps) {
 
-    const {handleDownload,loading} = useDownload({
+    const {openAlert} = useAlert()
+
+    const downloads = props.urlList ? props.urlList : [props.url]
+
+    const {handleDownload,loading,handleDownloadFile} = useDownload({
         url:props.url,
         fileName:props.fileName,
         onSuccess() {
             props.closeModal()
         },
+        onFail(error) {
+            const message = (error as Error).message ?? "Unable to download this file please try again later"
+            openAlert({alertType:"error",message})
+        },
     })
+    const handleMultipleDownload = async()=>{
+        try {
+            await Promise.all(downloads.map(downloadUrl=>handleDownloadFile({url:downloadUrl})))
+            props.closeModal()
+        } catch (error) {
+            const message = (error as Error).message ?? "Unable to download this file please try again later"
+            openAlert({alertType:"error",message})
+        }
+    }
+
+    const onDownload = ()=>{
+        if(props.downloadType == "all"){
+            handleMultipleDownload()
+            return;
+        }
+        handleDownload()
+    }
 
     const onClick = (callBack:()=>void)=>{
         return( (e)=>{
@@ -95,7 +134,7 @@ export function DownloadModal(props: shareOrderProps) {
                     <div className="my-2">
                         <LinkedOption
                             rounded="top"
-                            onClick={onClick(handleDownload)}
+                            onClick={onClick(onDownload)}
                             disabled={loading}
                             loading={loading}
                             title={"To Gallery"}
@@ -128,3 +167,83 @@ export function DownloadModal(props: shareOrderProps) {
         </>
     );
 }
+export function ReceiptActionModal({ actionType = "download", ...props }: ReceiptActionModalProps) {
+  const [imageActionOpen, openImageAction, closeImageAction] = useModal();
+  const [pdfActionOpen, openPdfAction, closePdfAction] = useModal();
+
+  const onClick = (callback: () => void) => {
+    return ((e) => {
+      e.stopPropagation();
+      callback();
+    }) as MouseEventHandler<HTMLElement>;
+  };
+
+  const isShare = actionType === "share";
+  const ModalComponent = isShare ? ShareModal : DownloadModal;
+
+  const options = [
+    {
+      title: "Image",
+      icon: <ImageHolder height={20} width={20} />,
+      onClick: onClick(openImageAction),
+      modalProps: {
+        url: props.imageUrl,
+        open: imageActionOpen,
+        closeModal: closeImageAction,
+      },
+      rounded: "top",
+    },
+    {
+      title: "PDF",
+      icon: <ImageHolder height={20} width={20} />,
+      onClick: onClick(openPdfAction),
+      modalProps: {
+        url: props.pdfUrl,
+        open: pdfActionOpen,
+        closeModal: closePdfAction,
+      },
+      rounded: "bottom",
+      disabled:false,
+    },
+  ];
+
+  return (
+    <>
+      {props.open && (
+        <div
+          onClick={props.closeModal}
+          className="fixed cursor-pointer top-0 left-0 w-full h-full bg-[rgba(0,0,0,0.2)] z-[100000]"
+        />
+      )}
+      <div
+        onClick={props.closeModal}
+        className={`${
+          props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
+        } text-[#333333] main-transition fixed lg:flex justify-center lg:h-full lg:items-center bottom-0 left-0 w-full z-[100001]`}
+      >
+        <div className="bg-[#F0F0F0] flex-1 lg:max-w-[616px] p-4 py-6 mt-5">
+          <p className="text-[#A8A8A8] text-sm px-[14px] sm:text-lg">
+            {isShare ? "Share As" : "Download As"}
+          </p>
+          <div className="my-2">
+            {options.map(({ title, icon, onClick, modalProps, rounded, disabled }) => (
+              <LinkedOption
+                key={title}
+                title={title}
+                icons={{ sm: icon, lg: icon }}
+                onClick={onClick}
+                rounded={rounded as any}
+                disabled={disabled}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {options.map(({ modalProps }, idx) => (
+        <ModalComponent key={idx} {...modalProps} />
+      ))}
+    </>
+  );
+}
+

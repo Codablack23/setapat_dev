@@ -16,11 +16,7 @@ interface UploadsContainerProps {
 export default function UploadContainer(props: UploadsContainerProps) {
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
-	const designAssets = parseJSON<DesignAssets>(order?.designAssets as string, {
-		images: [],
-		designSamples: [],
-		preferences: [],
-	});
+	const designAssets = order.designAssets;
 
 	return (
 		<div className="relative">
@@ -36,7 +32,7 @@ export default function UploadContainer(props: UploadsContainerProps) {
 					<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
 						total Cost
 					</p>
-					<p className="uppercase text-xs sm:text-lg font-bold">
+					<p className="text-xs font-bold uppercase sm:text-lg">
 						₦{order.amount.toLocaleString()}
 					</p>
 				</div>

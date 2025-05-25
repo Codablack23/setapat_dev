@@ -33,7 +33,7 @@ export default async function Page() {
             order:order.designCollections[index]
         }
     })
-    .toSorted((a,b)=>a.order - b.order)
+    .sort((a,b)=>a.order - b.order)
 
     console.log({sortedDesignCollection})
 
@@ -52,7 +52,7 @@ export default async function Page() {
                     <div className="grid grid-cols-4 gap-4">
                         {sortedDesignCollection.map((sample: DesignSampleData) => {
                         return (
-                            <div className="p-2 text-center shadow-lg">
+                            <div key={sample.id} className="p-2 text-center shadow-lg">
                                 <div className="h-[200px] flex items-center justify-center">
                                     <Image
                                         src={sample.assetURL}
@@ -69,7 +69,7 @@ export default async function Page() {
                     <div className="grid grid-cols-4 gap-4">
                         {topDesigns.map((sample: DesignSampleData) => {
                         return (
-                            <div className="p-2 text-center shadow-lg">
+                            <div key={sample.id} className="p-2 text-center shadow-lg">
                                 <div className="h-[200px] flex items-center justify-center">
                                     <Image
                                         src={sample.assetURL}
@@ -83,10 +83,10 @@ export default async function Page() {
                     })}
                     </div>
                     <p className="my-8">Design Samples</p>
-                    <div className="grid grid-cols-4 gap-4">
+                    <div  className="grid grid-cols-4 gap-4">
                         {designSamples.map((sample: DesignSampleData) => {
                         return (
-                            <div className="p-2 text-center shadow-lg">
+                            <div key={sample.id} className="p-2 text-center shadow-lg">
                                 <div className="h-[200px] flex items-center justify-center">
                                     <Image
                                         src={sample.assetURL}

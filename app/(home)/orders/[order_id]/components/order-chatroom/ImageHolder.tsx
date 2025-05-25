@@ -17,6 +17,7 @@ import Portal from "@/app/setapat-components/Portal";
 export interface ImageHolderProps {
     fileInfo: FileInfo;
     attachments?: FileInfo[],
+    downloadType?:"single" | "all",
     hasNext?: boolean,
     hasPrev?: boolean,
     next: () => void,
@@ -25,7 +26,9 @@ export interface ImageHolderProps {
 
 interface FullScreenImageHolderProps {
     isOpen?: boolean,
+    downloadType?:"single" | "all",
     fileInfo: FileInfo,
+    all?:boolean,
     closeFullScreen: () => void,
     attachments?: FileInfo[],
     hasNext?: boolean,
@@ -84,7 +87,7 @@ function FullScreenDesktop({ fileInfo, closeFullScreen, hasNext, hasPrev, next, 
 }
 
 // Mobile Fullscreen Preview
-function FullScreenMobile({ fileInfo, closeFullScreen, attachments }: FullScreenImageHolderProps) {
+function FullScreenMobile({ fileInfo, closeFullScreen,downloadType, attachments }: FullScreenImageHolderProps) {
     const [moreOpen, openMore, closeMore] = useModal();
 
     return (
@@ -112,7 +115,7 @@ function FullScreenMobile({ fileInfo, closeFullScreen, attachments }: FullScreen
                 isOpen={moreOpen}
                 closeModal={closeMore}
                 url={fileInfo.url}
-                downloadType="single"
+                downloadType={downloadType}
                 downloads={attachments?.map((item) => item.url)}
             />
         </>
@@ -120,7 +123,7 @@ function FullScreenMobile({ fileInfo, closeFullScreen, attachments }: FullScreen
 }
 
 // Combines both desktop and mobile fullscreen views + adds keyboard navigation
-function FullScreenImageHolder({ isOpen, closeFullScreen, fileInfo, attachments = [], next, prev, hasNext, hasPrev }: FullScreenImageHolderProps) {
+function FullScreenImageHolder({ isOpen,downloadType, closeFullScreen, fileInfo, attachments = [], next, prev, hasNext, hasPrev }: FullScreenImageHolderProps) {
     // 🔐 Keyboard navigation (← → ESC)
     useEffect(() => {
         if (!isOpen) return;
@@ -152,6 +155,7 @@ function FullScreenImageHolder({ isOpen, closeFullScreen, fileInfo, attachments 
                 fileInfo={fileInfo}
                 closeFullScreen={closeFullScreen}
                 attachments={attachments}
+                downloadType={downloadType}
                 hasNext={hasNext}
                 hasPrev={hasPrev}
                 next={next}
@@ -162,7 +166,7 @@ function FullScreenImageHolder({ isOpen, closeFullScreen, fileInfo, attachments 
 }
 
 // 👁️ Main Preview Holder Component
-export function ImageHolder({ fileInfo, attachments = [fileInfo] }: ImageHolderProps) {
+export function ImageHolder({ fileInfo,downloadType ,attachments = [fileInfo] }: ImageHolderProps) {
     const [fullscreenOpen, openFullscreenImage, closeFullscreenImage] = useModal(false);
     const { downloadedFiles } = useContext(DownloadContext);
 
@@ -213,6 +217,7 @@ export function ImageHolder({ fileInfo, attachments = [fileInfo] }: ImageHolderP
                     closeFullScreen={closeFullscreenImage}
                     hasNext={hasNext}
                     hasPrev={hasPrev}
+                    downloadType={downloadType}
                     next={next}
                     prev={prev}
                     attachments={attachments}

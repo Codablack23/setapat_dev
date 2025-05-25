@@ -21,6 +21,8 @@ function OrderDetailPage(){
       <NotFoundErrorPage/>
     );
   }
+  
+  return null;
 
   if(order.activeEdit){
     return (

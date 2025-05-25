@@ -21,9 +21,6 @@ function OrderDetailPage(){
       <NotFoundErrorPage/>
     );
   }
-  
-  return null;
-
   if(order.activeEdit){
     return (
       <div className="px-4 mx-auto sm:max-w-[600px] md:max-w-[1126px] pb-20">

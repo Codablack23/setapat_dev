@@ -2,10 +2,9 @@
 
 "use client";
 import { useContext } from "react";
-import { parseJSON } from "@/utils/helpers";
 import ViewPageSetup from "../[order_id]/components/ViewPageSetup";
 import ViewUploads from "../[order_id]/components/ViewUploads";
-import { DesignAssets, OrderDetailData } from "@/lib/interfaces";
+import { OrderDetailData } from "@/lib/interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import DesignSubmissions from "@/app/(home)/orders/[order_id]/components/completed/DesignSubmissions";
 

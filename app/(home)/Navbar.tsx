@@ -36,6 +36,7 @@ export function NotificationBadge({ hasNotification, count }: NotificationBadgeP
 }
 
 function AuthUserNav(props: AuthUserNavProps) {
+	const {user} = useContext(AuthContext)
 	const { notifications } = useContext(NotificationContext);
 	const { all } = notifications;
 	const hasNotifications = all.length > 0
@@ -63,7 +64,18 @@ function AuthUserNav(props: AuthUserNavProps) {
 				</div>
 				<div className="relative">
 					<Link href={"/profile/"}>
-						<AvatarIcon width={36} height={36} />
+						{user?.photoURL
+						?<div className="rounded-full bg-[#f0f0f0] h-9 w-9">
+							<Image 
+								src={user.photoURL}
+								preview={false}
+								className="object-cover rounded-full h-9 w-9" 
+								height={"100%"} 
+								width={"100%"}
+								alt="profile picture"
+							/>
+						</div>
+						:<AvatarIcon width={36} height={36} />}
 					</Link>
 					<NotificationBadge
 						hasNotification={hasNotifications}

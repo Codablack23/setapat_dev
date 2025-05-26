@@ -27,7 +27,7 @@ export function SetapatDropDown(props: DropDownProps) {
 
 	const [open, setOpen] = useState(false);
 	const currentOption = options.find(
-		(option) => option.value === props.value?.toLowerCase(),
+		(option) => option.value.toLowerCase() === props.value?.toLowerCase(),
 	);
 
 	function toggleDropDown() {
@@ -44,11 +44,18 @@ export function SetapatDropDown(props: DropDownProps) {
 		if (props.readonly)
 			return (
 				<header
-					onClick={toggleDropDown}
-					className={`hover:border-0 hover:bg-[#F0F0F0] ${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[14px] h-[36px] lg:h-[51px] items-center border-black`}>
-					<p className="font-bold text-xs lg:text-base capitalize">
+					className={`${props.className} main-transition border opacity-60 flex justify-between rounded-md cursor-not-allowed w-full px-[14px] h-[36px] lg:h-[51px] items-center border-black`}>
+					<p className="text-xs text-[#a8a8a8] font-bold capitalize lg:text-base">
 						{props.value}
 					</p>
+					<button
+						type="button"
+						className={`${
+							open && "rotate-180"
+						} h-6 w-6 sm:h-9 sm:w-9 flex items-center justify-center`}>
+						<ChevronDown fillColor="#a8a8a8" height={7} width={12} className="sm:hidden" />
+						<ChevronDown fillColor="#a8a8a8" className="hidden sm:inline-block" />
+					</button>
 				</header>
 			);
 		return (
@@ -56,7 +63,7 @@ export function SetapatDropDown(props: DropDownProps) {
 				<header
 					onClick={toggleDropDown}
 					className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[14px] min-h-[36px] lg:min-h-[51px] items-center border-black`}>
-					<p className="lg:font-bold font-normal text-sm lg:text-base">
+					<p className="text-sm font-normal lg:font-bold lg:text-base">
 						{currentOption ? currentOption.label : "Select Options"}
 					</p>
 					<button

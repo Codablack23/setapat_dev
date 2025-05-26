@@ -31,7 +31,7 @@ export default function NotFoundErrorPage(){
                 />
             </div>
             <Link href={"/"}>
-                <button className="w-full h-12 mt-5 border border-black rounded-lg">Go Back To Homepage</button>
+                <button className="w-full h-12 mt-5 text-sm border border-black rounded-lg lg:text-base">Go Back To Homepage</button>
             </Link>
         </div>
     )

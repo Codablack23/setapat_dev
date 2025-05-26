@@ -7,7 +7,7 @@ import { useContext } from "react";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import Accounts from "@/services/Accounts";
 import { useRouter } from "next/navigation";
-import { message } from "antd";
+import { Image, message } from "antd";
 import CartIcon from "@/app/icons/cart";
 import LockIcon from "@/app/icons/lock";
 import BellIcon from "@/app/icons/bell";
@@ -18,6 +18,7 @@ import LinedTitle from "./LinedTitle";
 import Header from "../../help/components/header";
 import EditIcon from "@/app/icons/edit";
 import ItemLink from "../../components/shared/ItemLink";
+import AvatarIcon from "@/app/icons/avatar";
 
 const AccountLinks = [
 	{
@@ -60,28 +61,68 @@ const SettingsLinks = [
 	},
 ];
 
+function ProfilePicture() {
+	const { user } = useContext(AuthContext);
+
+	if (!user?.photoURL) {
+		return (
+			<>
+				<div className="w-[60px] h-[60px] rounded-full hidden lg:block">
+					<AvatarIcon width={60} height={60} />
+				</div>
+				<div className="w-[30px] h-[30px] rounded-full lg:hidden">
+					<AvatarIcon width={30} height={30} />
+				</div>
+			</>
+		)
+	}
+	return (
+		<>
+			<div className="w-[36px] h-[36px] rounded-full lg:hidden">
+				<Image
+					className="w-full object-cover h-[36px] rounded-full"
+					src={user.photoURL}
+					preview={false}
+					width={"100%"}
+					height={"100%"}
+					alt={user.firstName + user.lastName}
+				/>
+			</div>
+			<div className="w-[66px] h-[66px] rounded-full hidden lg:block">
+				<Image
+					className="w-full object-cover h-[66px] rounded-full"
+					src={user.photoURL}
+					preview={false}
+					width={"100%"}
+					height={"100%"}
+					alt={user.firstName + user.lastName}
+				/>
+			</div>
+		</>
+	)
+}
+
 export default function ProfileDetails() {
 	const { user } = useContext(AuthContext);
-	const router = useRouter();
 	const logout = async () => {
 		const res = await Accounts.logout();
 
 		if (res.status === "success") {
-			return window.location.assign("/accounts/login");
+			return window.location.assign("/accounts/login?next=/profile");
 		}
 		message.error("Sorry could not log you out try again");
 	};
 	return user ? (
 		<section className="min-h-[80vh] sm:min-h-[100vh]">
-			<Header title="Profile" />
-			<section className="text-[#333333]">
+			<header className="max-w-[1126px] mx-auto px-4">
+				<Header title="Profile" />
+			</header>
+			<section className="text-[#333333] mt-7">
 				<div className="max-w-[600px] mx-auto">
 					<div className="flex text-sm items-center h-[56px] sm:h-[79px] px-[14px]  bg-[#E3E3E3] font-semibold justify-between">
 						<div className="flex items-center gap-[6px]">
-							<div>
-								<div className="h-10 w-10 rounded-full bg-gray-500"></div>
-							</div>
-							<p className="text-sm md:text-xl font-bold">
+							<ProfilePicture />
+							<p className="text-sm font-bold md:text-xl">
 								Hi, {user.firstName}
 							</p>
 						</div>
@@ -90,7 +131,7 @@ export default function ProfileDetails() {
 								<span className="text-xs font-light sm:font-normal md:text-lg">
 									Edit Profile
 								</span>
-								<span className="inline-flex items-center justify-center h-6 w-6 sm:h-12 md:h-12">
+								<span className="inline-flex items-center justify-center w-6 h-6 sm:h-12 md:h-12">
 									<EditIcon
 										className="md:hidden"
 										height={"20px"}

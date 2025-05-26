@@ -45,7 +45,7 @@ export default function Page() {
 			<div className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">
 				<BackHeader2 backButtonHidden title="Order Summary" />
 			</div>
-			<section className="mx-auto lg:max-w-[600px]">
+			<section className="mx-auto lg:max-w-[800px]">
 				<div className="px-4">
 					<OrdersTabHeader activeTab={activeTab} setActiveTab={setActiveTab} />
 					<OrderSearch searchOrder={setSearchQuery} />

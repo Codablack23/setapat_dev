@@ -18,7 +18,7 @@ export default function OrdersLoader(){
         <div className="col-span-2">
             <Skeleton
             active
-            paragraph={{rows:7}}
+            paragraph={{rows:4}}
             />
         </div>
        </div>

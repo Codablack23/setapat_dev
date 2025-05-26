@@ -22,7 +22,7 @@ export default function DraftOrder(props: Props) {
 		messageApi.success("order number copied to your clipboard");
 	};
 	return (
-		<div className="w-full lg:px-4">
+		<div className="w-full">
 			{contextProvider}
 			<section className="bg-[#F0F0F0] rounded-t-lg">
 				<header className="bg-[#A8A8A8] text-white h-6 md:h-11 flex items-center justify-center rounded-t-lg text-center uppercase text-xs sm:text-base">

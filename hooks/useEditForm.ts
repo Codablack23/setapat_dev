@@ -10,17 +10,16 @@ import { useAlert } from "@/app/contexts/Alert";
 import { FlutterWaveResponse } from "flutterwave-react-v3/dist/types";
 import { closePaymentModal } from "flutterwave-react-v3";
 
-export default function useEditForm(){
+export default function useEditForm() {
 
-  const {openAlert} = useAlert()
-  const {user} = useContext(AuthContext)
-  const [paymentOpen,openPayment,closePayment] = useModal(false)
-  const [isSuccess,openSuccess,closeSuccess] = useModal(false)
-  const [errorMessage,setErrorMessage] = useState("")
-  const [submitting,startSubmitting,stopSubmitting] = useModal(false)
+  const { openAlert } = useAlert()
+  const { user } = useContext(AuthContext)
+  const [paymentOpen, openPayment, closePayment] = useModal(false)
+  const [isSuccess, openSuccess, closeSuccess] = useModal(false)
+  const [submitting, startSubmitting, stopSubmitting] = useModal(false)
   const [resizeFormOpen, setResizeFormOpen] = useState(false);
-  const { order, loading,refetch } = useContext(OrderDetailContext);
-  const [selectedPage, setSelectedPage] = useState<number[]>([]);
+  const { order, loading, refetch } = useContext(OrderDetailContext);
+  const [selectedPage, setSelectedPage] = useState<number[]>([1]);
   const [revisions, setRevisions] = useState<RevisionCountObject>({});
   const [editExtras, setEditExtras] = useState<Data[]>([]);
   const [currentResize, setCurrentResize] = useState<Data | null>(null);
@@ -83,14 +82,14 @@ export default function useEditForm(){
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [resizeFormOpen,paymentOpen]);
+  }, [resizeFormOpen, paymentOpen]);
 
   const allPages = useMemo(
     () =>
       order
         ? [...order.pageSetup].sort(
-            (page1, page2) => page1.pageNumber - page2.pageNumber
-          )
+          (page1, page2) => page1.pageNumber - page2.pageNumber
+        )
         : [],
     [order]
   );
@@ -107,61 +106,61 @@ export default function useEditForm(){
 
 
   const onFlutterWave = async (res: FlutterWaveResponse) => {
-        try {
-            if (res.status === "error") {
-            return;
-        }
-        closePaymentModal()
-        const response = await OrdersService.createEdit(order?.order_id ?? "",{
-            resizeExtras:editExtras,
-            revisions,
-            amount:total,
-            pages:selectedPage,
-        });
-        if (response.status !== "success") {
-            throw new Error(response.message)
-        }
-        openSuccess()
-        refetch()
-
-        } catch (error) {
-            openAlert({
-                alertType:"error",
-                message:(error as Error).message ?? "An error occurred could not process your payments"
-            })
-        }
-        finally{
-            stopSubmitting()
-        }
-    };
-  
-    const makPayment = usePayment({
+    try {
+      if (res.status === "error") {
+        return;
+      }
+      closePaymentModal()
+      const response = await OrdersService.createEdit(order?.order_id ?? "", {
+        resizeExtras: editExtras,
+        revisions,
         amount: total,
-        orderID: order?.order_id ?? "",
-        userDetails: {
-            email: user?.email,
-            name: user?.name,
-        },
-        onClose: () => {},
-        callBack: onFlutterWave,
-    });
-  
-    const handleSubmit = async() => {
-        startSubmitting()
-        try {
-            const response = await OrdersService.checkEditStatus(order?.order_id ?? "");
-            if (response.status !== "success") {
-                throw new Error(response.message)
-            }
-            makPayment();
-        } catch (error) {
-            stopSubmitting()
-            openAlert({
-                alertType:"error",
-                message:(error as Error).message ?? "An error occured could not process your payment"
-            })
-        }
-    };
+        pages: selectedPage,
+      });
+      if (response.status !== "success") {
+        throw new Error(response.message)
+      }
+      openSuccess()
+      refetch()
+
+    } catch (error) {
+      openAlert({
+        alertType: "error",
+        message: (error as Error).message ?? "An error occurred could not process your payments"
+      })
+    }
+    finally {
+      stopSubmitting()
+    }
+  };
+
+  const makPayment = usePayment({
+    amount: total,
+    orderID: order?.order_id ?? "",
+    userDetails: {
+      email: user?.email,
+      name: user?.name,
+    },
+    onClose: () => { },
+    callBack: onFlutterWave,
+  });
+
+  const handleSubmit = async () => {
+    startSubmitting()
+    try {
+      const response = await OrdersService.checkEditStatus(order?.order_id ?? "");
+      if (response.status !== "success") {
+        throw new Error(response.message)
+      }
+      makPayment();
+    } catch (error) {
+      stopSubmitting()
+      openAlert({
+        alertType: "error",
+        message: (error as Error).message ?? "An error occured could not process your payment"
+      })
+    }
+  };
 
   return {
     revisions,
@@ -183,8 +182,9 @@ export default function useEditForm(){
     closePayment,
     openPayment,
     submitting,
-    closeResizeForm:useCallback(()=>setResizeFormOpen(false),[]),
+    closeResizeForm: useCallback(() => setResizeFormOpen(false), []),
     isSuccess,
     handleSubmit,
+    loadingOrder: loading,
   }
 }

@@ -3,7 +3,7 @@
 "use client";
 
 import Link from "next/link";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import Accounts from "@/services/Accounts";
 import { useRouter } from "next/navigation";
@@ -19,6 +19,8 @@ import Header from "../../help/components/header";
 import EditIcon from "@/app/icons/edit";
 import ItemLink from "../../components/shared/ItemLink";
 import AvatarIcon from "@/app/icons/avatar";
+import useModal from "@/hooks/useModal";
+import SetapatConfirmationModal from "@/app/setapat-components/SetapatConfirmation";
 
 const AccountLinks = [
 	{
@@ -103,17 +105,39 @@ function ProfilePicture() {
 }
 
 export default function ProfileDetails() {
+
+	const { setUser, logOutUser } = useContext(AuthContext)
+
+	const [loggingOut, setLogginOut] = useState(false)
+
+	const [logoutOpen, openLogout, closeLogout] = useModal()
+
 	const { user } = useContext(AuthContext);
 	const logout = async () => {
-		const res = await Accounts.logout();
-
-		if (res.status === "success") {
+		setLogginOut(true)
+		try {
+			await Accounts.logout();
+			logOutUser()
 			return window.location.assign("/accounts/login?next=/profile");
+		} catch (error) {
+			const err = (error as Error).message ?? "Sorry could not log you out try again"
+			message.error(err);
 		}
-		message.error("Sorry could not log you out try again");
 	};
-	return user ? (
-		<section className="min-h-[80vh] sm:min-h-[100vh]">
+
+	if (!user) return null;
+
+	return (
+		<>
+		<SetapatConfirmationModal
+		  title={"Confirm Logout"}
+		  description={"Are you sure you want to logout?"}
+		  isOpen={logoutOpen}
+		  onCancel={closeLogout}
+		  loadingContinue={loggingOut}
+		  onContinue={logout}
+		/>
+		<section className="min-h-[75vh] sm:min-h-[100vh]">
 			<header className="max-w-[1126px] mx-auto px-4">
 				<Header title="Profile" />
 			</header>
@@ -172,8 +196,8 @@ export default function ProfileDetails() {
 					</div>
 
 					{/* ===>>===>>=== LOGOUT/DELETE ACCOUNT */}
-					<div className="flex mb-auto text-sm md:text-base mt-[100px] sm:mt-[89px] font-light sm:font-semibold items-center justify-between my-5">
-						<button onClick={logout}>Logout</button>
+					<div className="flex mb-auto text-sm md:text-base mt-[80px] sm:mt-[89px] font-light sm:font-semibold items-center justify-between my-5">
+						<button onClick={openLogout}>Logout</button>
 						<Link href={"/accounts/confirm-delete"}>
 							<button>Delete My Account</button>
 						</Link>
@@ -181,5 +205,6 @@ export default function ProfileDetails() {
 				</div>
 			</section>
 		</section>
-	) : null;
+		</>
+	)
 }

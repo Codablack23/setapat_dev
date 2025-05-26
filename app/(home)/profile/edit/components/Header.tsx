@@ -9,6 +9,7 @@ import Accounts from "@/services/Accounts";
 import { Image } from "antd";
 import { ChangeEventHandler, useContext, useEffect, useState } from "react";
 import FirebaseService from "@/services/Firebase";
+import Spinner from "@/app/(home)/components/Spinner";
 
 // Type for gender
 type Gender = "male" | "female";
@@ -34,13 +35,12 @@ function GenderButton({ genderType, setGender, isActive }: GenderProps) {
 
 	return (
 		<div className="flex items-center">
-			<p className="capitalize">{genderType}</p>
+			<p className="text-sm capitalize lg:text-base">{genderType}</p>
 			<div className="flex items-center justify-center w-12 h-12">
 				<button
 					onClick={!isActive ? handleSelectGender : undefined}
-					className={`w-7 h-7 rounded-full ${
-						isActive ? "bg-setapat-black" : "border-8 border-setapat-black"
-					}`}
+					className={`w-7 h-7 rounded-full ${isActive ? "bg-setapat-black" : "border-8 border-setapat-black"
+						}`}
 				></button>
 			</div>
 		</div>
@@ -50,12 +50,13 @@ function GenderButton({ genderType, setGender, isActive }: GenderProps) {
 // Main component
 export default function EditProfileHeader() {
 	const { openAlert } = useAlert();
-	const { user,setUser } = useContext(AuthContext);
+	const { user, setUser } = useContext(AuthContext);
 
 	const [headerForm, setHeaderForm] = useState<HeaderForm>({
 		gender: "male",
 		photoURL: "",
 	});
+	const [removingPhoto, setRemovingPhoto] = useState(false);
 	const [loading, setLoading] = useState(false);
 
 	// Sync with current user
@@ -110,14 +111,14 @@ export default function EditProfileHeader() {
 	// Remove profile photo
 	const removePhoto = async () => {
 		try {
-			setLoading(true);
+			setRemovingPhoto(true);
 			await handleUpdate(headerForm.gender, "");
 			setHeaderForm((prev) => ({ ...prev, photoURL: "" }));
 		} catch (error) {
 			const message = (error as Error).message ?? "An error occurred. Please try again later.";
 			openAlert({ alertType: "error", message });
 		} finally {
-			setLoading(false);
+			setRemovingPhoto(false);
 		}
 	};
 
@@ -191,21 +192,34 @@ export default function EditProfileHeader() {
 				{/* Photo controls */}
 				<div className="flex flex-row gap-4">
 					<button
-						disabled={loading}
+						disabled={loading || removingPhoto}
 						onClick={removePhoto}
 						className="text-sm disabled:cursor-not-allowed disabled:text-[#a8a8a8] font-medium text-right cursor-pointer"
 					>
-						{loading ? "Removing Photo" : "Remove Photo"}
+						{
+							removingPhoto
+								? (
+									<>
+										<Spinner height={16} width={16} clasName="lg:hidden" />
+										<Spinner clasName="hidden lg:inline-block" />
+									</>
+								)
+								: <span>Remove Photo</span>
+						}
 					</button>
 
 					<div>
 						<label
 							htmlFor="profile-photo-picker"
-							className={`lg:w-[169px] w-[115px] h-[25px] lg:h-[32px] bg-black my-2 text-[14px] lg:text-[18px] rounded-[7px] text-white flex items-center justify-center ${
-								loading ? "cursor-not-allowed opacity-60" : ""
-							}`}
+							className={`lg:w-[169px] w-[115px] cursor-pointer h-[25px] lg:h-[32px] bg-black my-2 text-[14px] lg:text-[18px] rounded-[7px] text-white flex items-center justify-center ${loading ? "cursor-not-allowed opacity-60" : ""
+								}`}
 						>
-							{!loading ? "Change Photo" : "Changing Photo..."}
+							{loading
+								? <>
+									<Spinner height={16} width={16} clasName="lg:hidden" />
+									<Spinner clasName="hidden lg:inline-block" />
+								</>
+								: <span>Change Photo</span>}
 						</label>
 						<input
 							type="file"

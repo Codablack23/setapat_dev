@@ -6,13 +6,11 @@ import CreateForm from "./components/CreateForm";
 export default function RegisterPage() {
   const {
     handleGoogleSignup,
-    contextHolder,
     ...hookData
   } = useSignUpForm()
   
   return (
     <section className="my-4 mx-4 max-w-[550px] sm:mx-auto gap-3">
-      {contextHolder}
       <section className="max-w-[400px] mx-auto px-6">
         <GoogleLoginButton title="signup_with" onSuccess={handleGoogleSignup}/>
       </section>

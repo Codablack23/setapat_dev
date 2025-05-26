@@ -1,8 +1,7 @@
 /** @format */
 
-import { data } from "autoprefixer";
-import axios, { Axios, AxiosError } from "axios";
-import { api, axiosHeaderConfig } from "./repo";
+import axios, { AxiosError } from "axios";
+import { api, getHeaderConfig } from "./repo";
 import { ApiResponseData } from "./type";
 
 interface OrderData {
@@ -81,7 +80,7 @@ class DesignService {
 		try {
 			const res = await axios.get<APIResponse<DesignSamplesResponseData>>(
 				`${this.api}/design-samples${query?query:""}`,
-				axiosHeaderConfig,
+				getHeaderConfig(),
 			);
 			return res.data;
 		} catch (err: any) {
@@ -94,7 +93,7 @@ class DesignService {
 		try {
 			const res = await axios.get<APIResponse<DesignSampleMetadataResponseData>>(
 				`${this.api}/design-samples/metadata${query?query:""}`,
-				axiosHeaderConfig,
+				getHeaderConfig(),
 			);
 			return res.data;
 		} catch (err: any) {
@@ -106,7 +105,7 @@ class DesignService {
 		try {
 			const res = await axios.get<APIResponse<DesignSampleResponseData>>(
 				`${this.api}/design-samples/${id}`,
-				axiosHeaderConfig,
+				getHeaderConfig(),
 			);
 			return res.data;
 			
@@ -121,7 +120,7 @@ class DesignService {
 				.post<ApiResponseData>(
 					`${this.api}/design-samples/reaction/${id}`,
 					{},
-					axiosHeaderConfig,
+					getHeaderConfig(),
 				)
 			return res.data;
 		} catch (err: any) {

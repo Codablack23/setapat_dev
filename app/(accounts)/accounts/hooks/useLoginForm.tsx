@@ -14,13 +14,6 @@ export default function useLoginForm() {
   const router = useRouter();
   const [api, contextHolder] = notification.useNotification();
 
-  const openNotification = (message: ReactNode, description: ReactNode) => {
-    api.error({
-      message,
-      description,
-      duration: 10,
-    });
-  };
 
   const handleGoogleLogin = async (credRes: CredentialResponse) => {
     setLoading(true)
@@ -30,15 +23,14 @@ export default function useLoginForm() {
         throw new Error(response.message)
       }
       setUser(response.data.user)
+      localStorage.setItem("SETAPAT_AUTH_TOKEN",response.data.token)
       router.push('/')
     } catch (error) {
+      setLoading(false)
       openAlert({
         alertType: "error",
         message: ((error as Error)?.message || "An error occurred in our servers please try again later")
       })
-    }
-    finally {
-      setLoading(false)
     }
   }
 
@@ -69,6 +61,7 @@ export default function useLoginForm() {
         throw new Error(response.message)
       }
       setUser(response.data.user)
+      localStorage.setItem("SETAPAT_AUTH_TOKEN",response.data.token)
       router.push('/')
     } catch (error) {
       openAlert({

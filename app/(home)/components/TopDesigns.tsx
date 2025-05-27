@@ -1,7 +1,7 @@
 /** @format */
 
 "use client";
-import { Image } from "antd";
+import Image  from "next/image";
 import React, { ButtonHTMLAttributes, useContext, useEffect, useMemo, useRef, useState } from "react";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
@@ -147,24 +147,22 @@ export function Design(props: TDprops) {
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
 					<Link href={`/samples/${design.id}?category=top-designs`}>
 						<Image
-							width={"100%"}
-							height={"146px"}
+							width={140}
+							height={146}
 							className="object-contain cursor-pointer"
 							src={props.design.assetURL}
 							alt={props.design.designType}
-							preview={false}
 						/>
 					</Link>
 				</div>
 				<div className="p-[4px] h-[260px] hidden sm:block">
 					<Link href={`/samples/${design.id}?category=top-designs`}>
 						<Image
-							width={"100%"}
-							height={"260px"}
+							width={260}
+							height={260}
 							className="flex-1 object-contain cursor-pointer"
 							src={props.design.assetURL}
 							alt={props.design.designType}
-							preview={false}
 						/>
 					</Link>
 				</div>

@@ -26,9 +26,9 @@ export default function useDesignSamples(){
             category: "design-sample",
         })
         if(res?.status === "success"){
-            const basic:Favourite[] = res?.data?.designSamples.filter((sample:Favourite)=>sample.designPackage === "basic")
-            const standard:Favourite[] = res?.data?.designSamples.filter((sample:Favourite)=>sample.designPackage === "standard")
-            const premium:Favourite[] = res?.data?.designSamples.filter((sample:Favourite)=>sample.designPackage === "premium")
+            const basic:Favourite[] = [...res?.data?.designSamples].filter((sample:Favourite)=>sample.designPackage === "basic").sort((a,b)=>a.order-b.order)
+            const standard:Favourite[] = [...res?.data?.designSamples].filter((sample:Favourite)=>sample.designPackage === "standard").sort((a,b)=>a.order - b.order)
+            const premium:Favourite[] = [...res?.data?.designSamples].filter((sample:Favourite)=>sample.designPackage === "premium").sort((a,b)=>a.order - b.order)
             setDesignSamples({basic,premium,standard})
             setLoading(false);
         }

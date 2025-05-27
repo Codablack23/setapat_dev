@@ -546,6 +546,7 @@ export interface Favourite {
   designType: string,
   designPackage: "premium" | "basic" | "standard",
   likes: number,
+  order:number,
   design_sample_id: string,
   isLiked: boolean,
   isFavourite: boolean,

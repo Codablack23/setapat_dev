@@ -14,6 +14,7 @@ export interface DesignSampleData{
 	designType: string;
 	designPackage: string;
 	likes: number;
+	order: number;
 	assetURL: string;
 	category: string;
 	createdAt: string; // Consider using `Date` if you parse it

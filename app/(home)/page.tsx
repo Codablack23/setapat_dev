@@ -18,10 +18,12 @@ export default async function Home() {
 	if (res?.status === "success" && res.data && res.data.designSamples) {
 		const designCollection = res.data.designSamples.filter(
 			(design: any) => design.category === "design-collection",
-		);
+		).sort((a:any,b:any)=>a.order - b.order);
 		const topDesign = res.data.designSamples.filter(
 			(design: any) => design.category === "top-designs",
-		);
+		).sort((a:any,b:any)=>a.order - b.order);
+
+		console.log({designCollection,topDesign})
 
 		return (
 			<>

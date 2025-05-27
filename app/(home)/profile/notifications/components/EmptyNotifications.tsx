@@ -2,8 +2,11 @@
 
 import NotificationBellICon from "@/app/icons/notification-bell";
 import NotificationHeader from "./NotificationHeader";
+import { useContext } from "react";
+import { AuthContext } from "@/app/contexts/AuthContext";
 
 export default function EmptyNotication() {
+	const {user} = useContext(AuthContext)
 	return (
 		<div className="max-w-[600px] mx-auto">
 			<NotificationHeader/>
@@ -25,7 +28,7 @@ export default function EmptyNotication() {
 						No Notification
 					</p>
 					<p className="mt-[7px] lg:mt-[16px] text-xs lg:text-[24px]">
-						Hi John, you have no notifications here.
+						Hi {user?.firstName ?? user?.lastName}, you have no notifications here.
 					</p>
 				</div>
 			</div>

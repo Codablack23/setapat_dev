@@ -4,7 +4,8 @@
 
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
-import { Image, message, Skeleton } from "antd";
+import { message } from "antd";
+import Image from "next/image";
 import { DesignSampleData } from "@/services/Designs";
 import DownloadButtton from "@/app/setapat-components/DownloadBtn";
 import DownloadIcon from "@/app/icons/download";
@@ -138,14 +139,12 @@ export function SampleContainer({
 				<ArrowLeftIcon iconColor={isFirst ? "#A8A8A8" : undefined} />
 			</button>
 			<div className="w-[350px] p-1 lg:p-[9px] rounded-md mx-auto card min-h-[415px]">
-				<div className="w-full h-[350px]">
+				<div className="w-full relative h-[350px]">
 					<Image
 						src={sample.assetURL}
 						alt={sample.designPackage}
-						width={"100%"}
-						height={"100%"}
+						fill={true}
 						className="w-full h-[350px] object-contain"
-						preview={false}
 					/>
 				</div>
 				<div className="text-center lg:mt-3">

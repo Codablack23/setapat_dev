@@ -15,7 +15,7 @@ export default function Page() {
 
 	return (
 		<section>
-			<div className="mx-4">
+			<div className="max-w-[1126px] mx-auto px-4">
 				<BackHeader2 title="Notification" />
 			</div>
 			<section className="min-h-screen lg:my-8">

@@ -17,6 +17,7 @@ import { Data } from "../interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import { useCopyAlert } from "@/app/contexts/CopyAlert";
+import BriefAttachmentItem from "@/app/(home)/design-plan/one-off/order-details/components/BriefAttachmentItem";
 
 export default function OrderDetails() {
 
@@ -71,6 +72,9 @@ export default function OrderDetails() {
 								style={{ wordBreak: "break-all" }}>
 								{order.designBrief}
 							</p>
+							{order.briefAttachments.map((item,index)=>{
+								return <BriefAttachmentItem key={item.id} item={item} id={index} hideClose/>
+							})}
 						</div>
 						<PageSetupDetailCard {...pageSetup} />
 					</div>

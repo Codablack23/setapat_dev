@@ -196,7 +196,8 @@ export interface DesignSamplesPickerProps{
 
 export interface BriefAttachmentItemProps{
   item:BriefAttachment,
-  id:number
+  id:number,
+  hideClose?:boolean
 }
 
 export interface BarsProps{

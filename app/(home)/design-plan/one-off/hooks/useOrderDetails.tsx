@@ -109,6 +109,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
     setSubmitting(true);
     const response = await OrdersService.addDesignBrief(orderDetail?.order_id, {
       designBrief,
+      briefAttachment,
       amount: orderDetail?.amount + designExtras.length * 1000,
       designExtras,
       designAssets: {

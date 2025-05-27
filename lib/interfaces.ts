@@ -1,3 +1,4 @@
+import { BriefAttachment } from "@/app/(home)/design-plan/one-off/interfaces";
 import { DesignPlanKeys } from "@/app/constants/design-plans"
 import { ChatData } from "@/services/Chat"
 import { DesignSampleData } from "@/services/Designs"
@@ -153,6 +154,7 @@ export interface OrderDetailData {
   dateCommenced: null | string,
   deliveryDate: string,
   deliveryTime: string | number,
+  briefAttachments:(BriefAttachment & {id:string})[],
   designAssets: {
     images: string[],
     preferences: string[],

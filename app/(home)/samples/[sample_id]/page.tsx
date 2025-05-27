@@ -32,6 +32,8 @@ export default async function Page({params,searchParams}:PageProps) {
 	const title = category ? PageTypeMapper[category] : "Top Designs";
 
 	const res = await Designs.getDesignSamples({category})
+	const sampleRes = res?.data?.designSamples ?? []
+	const samples = [...sampleRes].sort((a,b)=>a.order - b.order)
 
 	return (
 		<>
@@ -41,7 +43,7 @@ export default async function Page({params,searchParams}:PageProps) {
 				<SamplePageContainer 
 					category={category}
 					sample_id={sample_id}
-					samples={res?.data?.designSamples ?? []}
+					samples={samples}
 				/>
 			</Suspense>
 		</main>

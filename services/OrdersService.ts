@@ -200,6 +200,18 @@ class OrdersService {
       return this.defaultResponse
     }
   }
+  async completeOrderEdit(id: string) {
+    try {
+      const res = await axios.post<APIResponse>(`${this.api}/orders/order-edit/completed/${id}`, {}, getHeaderConfig())
+      return res.data
+    }
+    catch (err: any) {
+      if(err instanceof AxiosError){
+        return err.response?.data as APIResponse
+      }
+      return this.defaultResponse
+    }
+  }
   async rateOrder(id: string,formData:RateFormData) {
     try {
       const res = await axios.post<APIResponse>(`${this.api}/orders/reviews/${id}`, {

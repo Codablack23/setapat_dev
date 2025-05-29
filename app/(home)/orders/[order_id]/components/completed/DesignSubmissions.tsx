@@ -19,7 +19,6 @@ type SubmissionsIncludingResize = Omit<DesignPage,"revisionCount"|"revisions"|"r
 export default  function DesignSubmissions({submission}:DesignSubmissionsProps){
 
     const {order} = useContext(OrderDetailContext)
-    const orderFormat = ORDER_FORMATS[order ? order.designPackage:"basic"]
     const [page,setPage] = useState(1)
     const [currentIndex,setCurrentIndex] = useState(0)
     
@@ -44,6 +43,8 @@ export default  function DesignSubmissions({submission}:DesignSubmissionsProps){
 
     },[submission])
 
+  
+
     const [,pageSubmissionFiles] = useMemo(() => {
         const firstPage = submissionFilesWithResize[0]
         const currentPageSubmission =submissionFilesWithResize.find(design=>{
@@ -54,6 +55,10 @@ export default  function DesignSubmissions({submission}:DesignSubmissionsProps){
         return [currentPageSubmission,currentPageSubmission.files];
 
     },[submissionFilesWithResize,page])
+
+    const orderFormat = useMemo(()=>{
+        return ORDER_FORMATS[order ? order.designPackage:"basic"].filter(format=>Object.keys(pageSubmissionFiles).includes(format))
+    },[order,pageSubmissionFiles])
 
     const currentFormat = useMemo(()=>{
         const submissionIndex = orderFormat[currentIndex]

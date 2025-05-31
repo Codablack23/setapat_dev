@@ -29,12 +29,11 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 		files: Record<string, FileInfo>,
 		pageNumber: number,
 		resizeIndex: number | null,
+		isResize:boolean,
 		revisionCount?: number,
 		totalRevisions?: number
 	) => {
 		const formats = Object.keys(files);
-		const isResize = resizeIndex !== null;
-		const isSingleResize = resizeIndex === 0;
 
 		const downloads = formats.filter(f => f !== "pdf").map((f) => files[f].url)
 
@@ -45,15 +44,12 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 					<div className="bg-[#000] inline-block w-full rounded-lg lg:mr-2">
 						{/* Header */}
 						<div className="bg-primary h-6 md:h-12 rounded-t-lg flex items-center justify-between px-[14px] lg:px-4">
-							<p className="text-xs font-medium text-setapat-black lg:text-base">
+							<p className="text-xs font-medium text-setapat-black lg:text-sm">
 								EXPORT FORMATS{" "}
-								{!isSinglePageOrder && (
 									<span className="px-1">
 										Page {pageNumber}
-										{isResize &&
-											` (Resize${!isSingleResize ? `-${resizeIndex!}` : ""})`}
+										{isResize && <span>(Resize - {resizeIndex})</span>}
 									</span>
-								)}
 							</p>
 							{(revisionCount !== undefined && revisionCount > 0) && (
 								<p className="ml-auto text-[10px] lg:text-sm text-setapat-black">
@@ -119,23 +115,24 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 
 	return (
 		<>
-			{submissionAttachments.map((attachment) => (
+			{submissionAttachments.map((attachment) => {
+
+				console.log({attachment})
+
+				return (
 				<>
 					{/* Main submission */}
 					{renderSubmissionBlock(
 						attachment.files,
+						attachment.designPage ?? attachment.pageNumber,
 						attachment.pageNumber,
-						null,
+						attachment.isResize as boolean,
 						attachment.revisionCount,
 						attachment.revisions
 					)}
-
-					{/* Resized submissions */}
-					{attachment.resize.map((resize, index) =>
-						renderSubmissionBlock(resize.files, attachment.pageNumber, index)
-					)}
 				</>
-			))}
+				)}
+			)}
 		</>
 	);
 }

@@ -107,6 +107,8 @@ export function PaymentContinueBtn() {
 				description:
 					"Sorry an error occured could not process your payment please try again later",
 			});
+			closePaymentModal()
+			setLoading(false)
 			return;
 		}
 		closePaymentModal()
@@ -131,7 +133,9 @@ export function PaymentContinueBtn() {
 			email: user?.email,
 			name: user?.name,
 		},
-		onClose: () => {},
+		onClose: () => {
+			setLoading(false)
+		},
 		callBack: onFlutterWave,
 	});
 

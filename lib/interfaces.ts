@@ -372,6 +372,8 @@ export interface ChatMessageProps extends ChatData {
   submissionAttachments?: {
     resize: ResizeAttachment[]
     pageNumber: number,
+    designPage?: number,
+    isResize?:boolean,
     files: {
       [key: string]: FileInfo
     }

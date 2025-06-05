@@ -12,8 +12,7 @@ import useModal from "@/hooks/useModal";
 export default function SubmissionMessage(props: ChatMessageProps) {
 	const { submissionAttachments, createdAt, chatId } = props;
 
-	const [moreOpen, openMore, closeMore] = useModal()
-
+	const [moreOpen, openMore, closeMore] = useModal();
 
 	if (!submissionAttachments) return null;
 
@@ -29,29 +28,31 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 		files: Record<string, FileInfo>,
 		pageNumber: number,
 		resizeIndex: number | null,
-		isResize:boolean,
+		isResize: boolean,
 		revisionCount?: number,
-		totalRevisions?: number
+		totalRevisions?: number,
 	) => {
 		const formats = Object.keys(files);
 
-		const downloads = formats.filter(f => f !== "pdf").map((f) => files[f].url)
+		const downloads = formats
+			.filter((f) => f !== "pdf")
+			.map((f) => files[f].url);
 
 		return (
 			<>
 				<li key={v4()} className="relative my-2 lg:ml-2">
 					<div className="chat-angle-left" />
-					<div className="bg-[#000] inline-block w-full rounded-lg lg:mr-2">
+					<div className="bg-[#000] inline-block w-full lg:max-w-[305px] rounded-lg lg:mr-2">
 						{/* Header */}
-						<div className="bg-primary h-6 md:h-12 rounded-t-lg flex items-center justify-between px-[14px] lg:px-4">
-							<p className="text-xs font-medium text-setapat-black lg:text-sm">
+						<div className="bg-primary h-6 md:h-11 rounded-t-lg flex items-center justify-between px-[14px] lg:px-4">
+							<p className="text-xs font-medium text-setapat-black lg:text-base">
 								EXPORT FORMATS{" "}
-									<span className="px-1">
-										Page {pageNumber}
-										{isResize && <span>(Resize - {resizeIndex})</span>}
-									</span>
 							</p>
-							{(revisionCount !== undefined && revisionCount > 0) && (
+							<p className="px-1 font-normal text-sm">
+								Page {pageNumber}
+								{isResize && <span>(Resize - {resizeIndex})</span>}
+							</p>
+							{revisionCount !== undefined && revisionCount > 0 && (
 								<p className="ml-auto text-[10px] lg:text-sm text-setapat-black">
 									Revisions {revisionCount}/{totalRevisions}
 								</p>
@@ -60,22 +61,33 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 
 						{/* File previews */}
 						<div className="relative p-2">
-							<button onClick={openMore} className="absolute rotate-90 right-2 top-4">
-								<ThreeDotsHorizontalIcon className="hidden lg:inline-block" width={18} height={18} fillColor="white" />
-								<ThreeDotsHorizontalIcon className="lg:hidden" width={12} height={14} fillColor="white" />
+							<button
+								onClick={openMore}
+								className="absolute rotate-90 right-5 top-4">
+								<ThreeDotsHorizontalIcon
+									className="hidden lg:inline-block"
+									width={18}
+									height={18}
+									fillColor="white"
+								/>
+								<ThreeDotsHorizontalIcon
+									className="lg:hidden"
+									width={12}
+									height={14}
+									fillColor="white"
+								/>
 							</button>
-
 
 							{formats.map((format) => {
 								const file = files[format];
-								const displayedFormats = formats.filter(f => f !== "pdf")
+								const displayedFormats = formats.filter((f) => f !== "pdf");
 								return (
 									<div key={v4()} className="flex gap-5 my-1 mr-2">
 										<div>
 											<ImageHolder
-												next={() => { }}
+												next={() => {}}
 												downloadType="all"
-												prev={() => { }}
+												prev={() => {}}
 												fileInfo={{ ...file, format }}
 												attachments={displayedFormats.map((f) => files[f])}
 											/>
@@ -116,23 +128,22 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 	return (
 		<>
 			{submissionAttachments.map((attachment) => {
-
-				console.log({attachment})
+				console.log({ attachment });
 
 				return (
-				<>
-					{/* Main submission */}
-					{renderSubmissionBlock(
-						attachment.files,
-						attachment.designPage ?? attachment.pageNumber,
-						attachment.pageNumber,
-						attachment.isResize as boolean,
-						attachment.revisionCount,
-						attachment.revisions
-					)}
-				</>
-				)}
-			)}
+					<>
+						{/* Main submission */}
+						{renderSubmissionBlock(
+							attachment.files,
+							attachment.designPage ?? attachment.pageNumber,
+							attachment.pageNumber,
+							attachment.isResize as boolean,
+							attachment.revisionCount,
+							attachment.revisions,
+						)}
+					</>
+				);
+			})}
 		</>
 	);
 }

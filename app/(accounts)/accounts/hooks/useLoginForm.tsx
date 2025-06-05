@@ -31,6 +31,7 @@ export default function useLoginForm() {
         alertType: "error",
         message: ((error as Error)?.message || "An error occurred in our servers please try again later")
       })
+      
     }
   }
 
@@ -64,7 +65,7 @@ export default function useLoginForm() {
       localStorage.setItem("SETAPAT_AUTH_TOKEN",response.data.token)
       router.push('/')
     } catch (error) {
-      setLoading(true)
+      setLoading(false)
       openAlert({
         alertType: "error",
         message: ((error as Error)?.message || "An error occurred in our servers please try again later")

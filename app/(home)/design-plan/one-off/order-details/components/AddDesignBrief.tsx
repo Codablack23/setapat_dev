@@ -15,6 +15,7 @@ import PageDesignExtraSelector from "./PageDesignExtraSelector";
 import SelectDesignExtra from "./SelectDesignExtra";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import StepHeader from "../[oid]/StepHeader";
+import { scrollToTopInstantly } from "@/utils/helpers";
 
 interface Data {
 	[key: string]: any;
@@ -26,7 +27,12 @@ export default function AddDesignBrief() {
 		useContext(OrderDetailsContext);
 
 	useEffect(() => {
-		window.scrollTo(0, 0);
+		if (extraSelectorShown) {
+			// Let the DOM paint first
+			setTimeout(() => {
+				scrollToTopInstantly();
+			}, 0);
+		}
 	}, [extraSelectorShown]);
 
 	const isValid = designBrief.trim().length > 1 && designBrief.length > 80;
@@ -42,11 +48,11 @@ export default function AddDesignBrief() {
 	}
 
 	return (
-		<>
-			<BackHeader2 title="One - Off PLan" />
+		<section className="max-w-[600px] lg:max-w-[1126px] mx-auto px-4 ">
+			<BackHeader2 title="One - Off Plan" />
 			<StepHeader />
 			{submitting && <SetapatLoader />}
-			<div className="grid lg:grid-cols-8 my-2 sm:my-8">
+			<div className="grid my-2 lg:grid-cols-8 sm:my-8">
 				{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
 				<div className="w-full col-span-4">
 					<DesignBriefForm />
@@ -66,10 +72,10 @@ export default function AddDesignBrief() {
 				<div></div>
 
 				{/* ===>===>ORDER SUMMARY ON DESIGN BRIEF ===>===> */}
-				<div className="hidden sm:block my-20 col-span-3  md:my-1">
+				<div className="hidden col-span-3 my-20 sm:block md:my-1">
 					<DesignOrderSummary />
 				</div>
 			</div>
-		</>
+		</section>
 	);
 }

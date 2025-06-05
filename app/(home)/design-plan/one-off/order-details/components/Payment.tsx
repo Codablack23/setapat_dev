@@ -14,7 +14,7 @@ import StepHeader from "../[oid]/StepHeader";
 
 export default function Payment() {
 	return (
-		<>
+		<section className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">
 			<BackHeader2 title="One - Off PLan" />
 			<StepHeader />
 			<div className="lg:grid lg:grid-cols-8 pt-5 min-h-[350px]">
@@ -30,7 +30,7 @@ export default function Payment() {
 
 					{/* PAYMENT SECURED FOR MOBILE */}
 					<div className="mx-auto mt-[14px] lg:hidden">
-						<div className="flex items-center my-4 gap-4 w-full mx-auto">
+						<div className="flex items-center w-full gap-4 mx-auto my-4">
 							<div className="h-16 rounded-md flex items-center justify-center gap-[15px] mx-auto">
 								<div className="w-[52px] h-[34px] shadow-md mx-auto flex items-center justify-center rounded-[7px]">
 									<Image
@@ -38,7 +38,7 @@ export default function Payment() {
 										height={"34px"}
 										width={"35px"}
 										preview={false}
-										className="rounded-md object-cover"
+										className="object-cover rounded-md"
 										src="/flutterwave-logo.svg"
 									/>
 								</div>
@@ -50,6 +50,6 @@ export default function Payment() {
 					</div>
 				</div>
 			</div>
-		</>
+		</section>
 	);
 }

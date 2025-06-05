@@ -38,7 +38,7 @@ function UploadsHeader(props: HeaderProps) {
 	return (
 		<header className="flex w-full items-stretch gap-[1px] sm:gap-2">
 			{tabs.map((tab) => (
-				<div className="flex-1 items-center justify-center" key={tab.value}>
+				<div className="items-center justify-center flex-1" key={tab.value}>
 					<button
 						onClick={() => props.changeTab(tab.value)}
 						className={`flex flex-col lg:pt-2 items-center justify-center border-b-8 ${
@@ -149,7 +149,7 @@ export function UploadModal(props: UploadModalProps) {
 				<BackHeader2 action={props.onClose} title="VIEW IMAGE UPLOADS" />
 				<div className="max-w-[756px] mx-auto">
 					<UploadsHeader changeTab={setActiveTab} activeTab={activeTab} />
-					<div className="mt-8 relative">
+					<div className="relative mt-8">
 						<button
 							onClick={prev}
 							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 left-0 lg:left-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
@@ -185,24 +185,20 @@ export function UploadModal(props: UploadModalProps) {
 }
 export default function ViewUploads(props: Props) {
 	const { designAssets } = props;
+
+	const totalUploads = designAssets.designSamples.length + designAssets.images.length + designAssets.preferences.length
+
 	return (
 		<div className="flex items-center gap-2 my-2">
 			<button
 				onClick={props.openModal}
 				className="card-inner lg:min-w-[298px] min-w-[175px] inline-flex items-center rounded-lg px-4 h-8 md:h-12">
-				<i className="bi bi-eye-fill text-xl mr-2"></i>
+				<i className="mr-2 text-xl bi bi-eye-fill"></i>
 				<span className="text-xs sm:text-base">View Image Uploads</span>
 			</button>
 			<div className="text-[10px] leading-3 sm:text-sm">
 				<p>Uploaded</p>
-				<p>
-					(
-					{designAssets
-						? designAssets.images.length +
-						  designAssets.preferences.length +
-						  designAssets.designSamples.length
-						: 0}{" "}
-					items)
+				<p>({totalUploads} items)
 				</p>
 			</div>
 		</div>

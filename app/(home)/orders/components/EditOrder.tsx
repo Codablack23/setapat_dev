@@ -11,7 +11,7 @@ interface Props {
 	order: OrderDetailData;
 }
 
-export default function ProgressOrder(props: Props) {
+export default function EditOrder(props: Props) {
 	const { order } = props;
 	const [messageApi, contextProvider] = message.useMessage();
 
@@ -23,8 +23,8 @@ export default function ProgressOrder(props: Props) {
 		<div className="w-full">
 			{contextProvider}
 			<section className="bg-[#F0F0F0] rounded-t sm:rounded-t-lg">
-				<header className="bg-[#008E28] text-white h-6 md:h-11 flex items-center justify-center rounded-t sm:rounded-t-lg text-center uppercase text-xs sm:text-base">
-					<p>In Progress</p>
+				<header className="flex items-center justify-center h-6 text-xs text-center text-white rounded-t bg-setapat-black md:h-11 sm:rounded-t-lg sm:text-base">
+					<p><span className="uppercase">In Progress</span> <span>(Edit/Revision)</span></p>
 				</header>
 				<div className="flex p-3 gap-[14px] lg:gap-4">
 					<div className="lg:flex-[2]">
@@ -73,8 +73,8 @@ export default function ProgressOrder(props: Props) {
 								style={{ wordBreak: "break-word" }}>
 								{order.designBrief.slice(0, 100)}...
 							</p>
-							<div className="flex gap-3 my-3 sm:my-6 items-center">
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+							<div className="flex items-center gap-3 my-3 sm:my-6">
+								<button className="w-6 h-6 sm:h-8 sm:w-8">
 									<DownloadIcon
 										className="sm:hidden"
 										height={16}
@@ -88,7 +88,7 @@ export default function ProgressOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+								<button className="w-6 h-6 sm:h-8 sm:w-8">
 									<ShareIcon
 										className="sm:hidden"
 										height={17}
@@ -102,7 +102,7 @@ export default function ProgressOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+								<button className="w-6 h-6 sm:h-8 sm:w-8">
 									<EditIcon
 										className="sm:hidden"
 										height={17}

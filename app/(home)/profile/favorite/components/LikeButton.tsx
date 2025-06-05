@@ -11,7 +11,7 @@ export function LikeButton(props: LikeButtonProps) {
 	return (
 		<button
 			onClick={props.handleClick}
-			className="flex items-center h-6 w-6  sm:h-12 sm:w-12 justify-center">
+			className="flex items-center justify-center w-6 h-6 sm:h-12 sm:w-12">
 			<span className="sm:hidden">
 				<LikeIcon
 					height={16}
@@ -21,8 +21,8 @@ export function LikeButton(props: LikeButtonProps) {
 			</span>
 			<span className="hidden lg:inline-block">
 				<LikeIcon
-					height={21}
-					width={21}
+					height={24}
+					width={24}
 					fillColor={props.liked ? "#ffcc00" : "#333333"}
 				/>
 			</span>

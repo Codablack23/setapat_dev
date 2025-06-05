@@ -9,6 +9,7 @@ import OrdersService from "@/services/OrdersService";
 import { notification } from "antd";
 import { useContext, useState } from "react";
 import RateOrderForm from "./RateOrderForm";
+import { useAlert } from "@/app/contexts/Alert";
 
 interface Props {
 	togglePrompt?: () => void;
@@ -19,8 +20,9 @@ export default function CompleteOrderButton(props: Props) {
 	const [isComplete, setIsComplete] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [notificationAPI, contextHolder] = notification.useNotification();
+	const {openAlert} =useAlert()
 
-	const { order, completeOrder } = useContext(OrderDetailContext);
+	const { order, completeOrder, refetch } = useContext(OrderDetailContext);
 	const [modalShown, setModalShown] = useState(false);
 
 	const handleMarkAsCompleted = () => {
@@ -47,6 +49,27 @@ export default function CompleteOrderButton(props: Props) {
 			setLoading(false);
 		}
 	};
+	const handleCompleteEditOrder = async () => {
+		if (!order?.activeEdit) return;
+		console.log(order?.activeEdit)
+		try {
+			setLoading(true);
+			const res = await OrdersService.completeOrderEdit(order?.activeEdit.id as string);
+			console.log(res)
+			if (res.status !== "success") {
+				openAlert({
+					message: res.message ?? "Could not Complete Order Edit",
+					alertType:"error",
+				});
+				closeModal();
+				return;
+			}
+			console.log(res)
+			refetch()
+		} finally {
+			setLoading(false);
+		}
+	};
 
 	const getCompleteOrderButtonClass = () => {
 		if (isComplete) {
@@ -63,7 +86,7 @@ export default function CompleteOrderButton(props: Props) {
 			{modalShown && (
 				<ConfirmationModal
 					onCancel={closeModal}
-					onContinue={handleCompleteOrder}
+					onContinue={order?.activeEdit ? handleCompleteEditOrder : handleCompleteOrder}
 					title={order?.order_id}
 					description={
 						<p>
@@ -73,8 +96,8 @@ export default function CompleteOrderButton(props: Props) {
 					continueButton={
 						<button
 							disabled={loading}
-							onClick={handleCompleteOrder}
-							className="h-12 disabled:opacity-50 sm:h-14 rounded-md bg-primary w-full flex items-center justify-center">
+							onClick={order?.activeEdit ? handleCompleteEditOrder : handleCompleteOrder}
+							className="flex items-center justify-center w-full h-12 rounded-md disabled:opacity-50 sm:h-14 bg-primary">
 							{loading ? <Spinner /> : <span>Continue</span>}
 						</button>
 					}
@@ -112,20 +135,18 @@ export default function CompleteOrderButton(props: Props) {
 				<div className="">
 					{/* ====>====>====> POP-UP BACKGROUND ===>====>====> */}
 					<div
-						className={`fixed helper ${
-							props.promptShown ? "modal-shown" : "modal-hidden"
-						} top-0  left-0 w-full h-full bg-white sm:bg-[rgba(250,250,250,0.8)]`}></div>
+						className={`fixed helper ${props.promptShown ? "modal-shown" : "modal-hidden"
+							} top-0  left-0 w-full h-full bg-white sm:bg-[rgba(250,250,250,0.8)]`}></div>
 
 					{/* ====>====>====>====> POP-UP DESIGN ====>====>====> */}
 					<div
-						className={` fixed w-full h-full flex items-center justify-center mx-auto top-0 bottom-0 right-0 left-0 sm:w-[350px] ${
-							props.promptShown ? "modal-shown" : "modal-hidden"
-						} helper top-0 right-0 text-left`}>
+						className={` fixed w-full h-full flex items-center justify-center mx-auto top-0 bottom-0 right-0 left-0 sm:w-[350px] ${props.promptShown ? "modal-shown" : "modal-hidden"
+							} helper top-0 right-0 text-left`}>
 						<div className="px-4">
 							{/* ===>====>====> POP-UP CLOSE BUTTON ICON ====>====>===> */}
 							<button
 								onClick={props.togglePrompt}
-								className="ml-auto h-6 w-6 sm:h-8 sm:w-8 bg-setapat-black text-white rounded-full my-2 flex items-center justify-center">
+								className="flex items-center justify-center w-6 h-6 my-2 ml-auto text-white rounded-full sm:h-8 sm:w-8 bg-setapat-black">
 								<i className="bi bi-x"></i>
 							</button>
 

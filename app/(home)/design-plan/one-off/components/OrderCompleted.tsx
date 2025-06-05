@@ -10,7 +10,7 @@ export default function OrderCompleted() {
 	const { orderDetail } = useContext(OrderDetailsContext);
 
 	return (
-		<>
+		<section className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">
 			<BackHeader2 title="One - Off PLan" />
 			<StepHeader />
 			<div className="my-12">
@@ -24,7 +24,7 @@ export default function OrderCompleted() {
 							processing. Click on the button to view your order in the order
 							summary section of your cart.
 						</p>
-						<p className="my-4 text-sm sm:text-base mt-4">
+						<p className="my-4 mt-4 text-sm sm:text-base">
 							Thank you for choosing us!
 						</p>
 						<Link href={`/orders/${orderDetail?.order_id}`}>
@@ -34,12 +34,12 @@ export default function OrderCompleted() {
 						</Link>
 					</div>
 					<Link href={`/design-plan/one-off`}>
-						<button className="w-full text-white bg-setapat-black rounded-md my-4 p-2 py-3 text-base sm:text-lg">
+						<button className="w-full p-2 py-3 my-4 text-base text-white rounded-md bg-setapat-black sm:text-lg">
 							Order another <span className="font-bold">Design</span>
 						</button>
 					</Link>
 				</div>
 			</div>
-		</>
+		</section>
 	);
 }

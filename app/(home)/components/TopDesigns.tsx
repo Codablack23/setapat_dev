@@ -1,7 +1,7 @@
 /** @format */
 
 "use client";
-import { Image } from "antd";
+import Image  from "next/image";
 import React, { ButtonHTMLAttributes, useContext, useEffect, useMemo, useRef, useState } from "react";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
@@ -17,6 +17,8 @@ import { AuthContext } from "@/app/contexts/AuthContext";
 import { AlertContext } from "@/app/contexts/Alert/AlertContext";
 import {ShareModal} from "@/app/setapat-components/ShareModal";
 import useModal from "@/hooks/useModal";
+import { shareDataNative, validateDeviceType } from "@/utils/helpers";
+import { getDownloadFile } from "@/app/setapat-components/DownloadBtn";
 
 interface Props {
 	dataList: DesignSampleData[];
@@ -62,6 +64,30 @@ export function Design(props: TDprops) {
 	const [likes,setLikes] = useState(props.design.likes)
 	const [isFavourite,setIsFavourite] = useState(props.design.isFavourite)
 
+
+	const handleNativeShare = async ()=>{
+		try {
+			await shareDataNative({
+				url: `${location.origin}/samples/${props.design.id}?category=top-designs`,
+				title:"Share Setapat Top Design",
+				text:"Share your favourite design type to your family and loved ones"
+			})
+		} catch (error) {
+			openAlert({
+				alertType:"error",
+				message:(error as Error).message ?? "An error occured while sharing please try again"
+			})
+		}
+	}
+
+	const handleShare = ()=>{
+		const isMobile = validateDeviceType()
+		if(!isMobile){
+			openShare()
+			return;
+		}
+		handleNativeShare()
+	}
 
 	const { toggleFavourite,reactToDesign } = useSampleReaction(design.id);
 
@@ -116,29 +142,27 @@ export function Design(props: TDprops) {
 
 	return (
 		<>
-			<ShareModal url={"/samples/${props.design.id}"} open={shareOpen} closeModal={closeShare}/>
+			<ShareModal url={`/samples/${props.design.id}?category=top-designs`} open={shareOpen} closeModal={closeShare}/>
 			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[260px] rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
-					<Link href={`/samples/${design.id}`}>
+					<Link href={`/samples/${design.id}?category=top-designs`}>
 						<Image
-							width={"100%"}
-							height={"146px"}
+							width={140}
+							height={146}
 							className="object-contain cursor-pointer"
 							src={props.design.assetURL}
 							alt={props.design.designType}
-							preview={false}
 						/>
 					</Link>
 				</div>
 				<div className="p-[4px] h-[260px] hidden sm:block">
 					<Link href={`/samples/${design.id}?category=top-designs`}>
 						<Image
-							width={"100%"}
-							height={"260px"}
-							className="cursor-pointer object-contain flex-1"
+							width={260}
+							height={260}
+							className="flex-1 object-contain cursor-pointer"
 							src={props.design.assetURL}
 							alt={props.design.designType}
-							preview={false}
 						/>
 					</Link>
 				</div>
@@ -146,11 +170,11 @@ export function Design(props: TDprops) {
 					<p className="text-xs lg:text-base sm:text-base lg:font-bold">
 						{props.design.designType}
 					</p>
-					<p className="text-xs lg:text-base sm:text-base lg:font-bold capitalize">
+					<p className="text-xs capitalize lg:text-base sm:text-base lg:font-bold">
 						({props.design.designPackage})
 					</p>
 					{/* ===>>===>>=== ACTION BUTTONS */}
-					<div className="flex items-center gap-9 my-1 lg:my-4">
+					<div className="flex items-center my-1 gap-9 lg:my-4">
 						<div className="flex items-center gap-1">
 							<LikeButton
 								handleClick={handleReaction}
@@ -161,7 +185,7 @@ export function Design(props: TDprops) {
 							<p className="text-sm sm:text-base">{likes}</p>
 						</div>
 
-						<div className="flex items-center ml-auto sm:ml-0 gap-4">
+						<div className="flex items-center gap-4 ml-auto sm:ml-0">
 							
 								<FavouriteButton
 									disabled={loadingFav || isLoadingMetadata}
@@ -169,7 +193,7 @@ export function Design(props: TDprops) {
 									handleClick={handleToggleFavourite}
 									isFavourite={isFavourite}
 								/>
-							<button onClick={openShare} className="flex items-center justify-center">
+							<button onClick={handleShare} className="flex items-center justify-center">
 								<span className="block lg:hidden">
 									<ShareIcon width={18} height={18} />
 								</span>

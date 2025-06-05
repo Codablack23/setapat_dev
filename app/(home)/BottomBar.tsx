@@ -1,8 +1,7 @@
 /** @format */
 
 "use client";
-import Link from "next/link";
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 import MobileHelpIcon from "../icons/mobile-help";
 import CartIcon from "../icons/cart";
@@ -81,7 +80,7 @@ const getActiveClass = (
 	}
 };
 interface BottomBarProps {
-	currentTab: string;
+	currentTab?: string;
 }
 
 interface BottomBarButtonProps extends BottomBarProps {
@@ -110,13 +109,13 @@ function BottomBarButton(props: BottomBarButtonProps) {
 		<div
 			onClick={goToPage}
 			className={`flex-1 min-h-[54px] sm:min-h-[70px] cursor-pointer ${getActiveClass(
-				currentTab,
+				currentTab ?? "home",
 				link.name,
 				"bg-primary text-setapat-black",
 			)} capitalize flex items-center justify-center`}
 			key={link.id}>
 			<div className="text-center ">
-				<div className="relative text-center h-6 w-6 mx-auto items-center flex justify-center">
+				<div className="relative flex items-center justify-center w-6 h-6 mx-auto text-center">
 					<link.Icon />
 					{hasNotifications && link.badge && (
 						<div className="absolute -top-0 -right-0 lg:-top-1 lg:-right-2 w-3 h-3 lg:h-6 lg:w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
@@ -134,15 +133,12 @@ function BottomBarButton(props: BottomBarButtonProps) {
 
 export default function BottomBar(props: BottomBarProps) {
 	const { user, loading } = useContext(AuthContext);
-	const [shown, setShown] = useState(false);
-	const [open, setOpen] = useState(false);
-
 	const { currentTab } = props;
 
 	if (user == null && !loading) return null;
 	return (
 		<div className="fixed z-[1000] sm:hidden bg-white bottom-0 left-0 w-full">
-			<div className=" flex">
+			<div className="flex ">
 				{links.map((link) => (
 					<BottomBarButton
 						key={link.name}

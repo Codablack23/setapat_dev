@@ -2,11 +2,12 @@ import {AuthContext} from "@/app/contexts/AuthContext"
 import DesignService from '@/services/Designs';
 import OrdersService from "@/services/OrdersService";
 import { message } from "antd"
-import { useState, useContext, useEffect, ChangeEventHandler, useMemo } from "react"
+import { useState, useContext, useEffect, ChangeEventHandler, useMemo, useCallback } from "react"
 import { OrderDetailData } from "./interfaces";
 import { fileFormats } from "./constants";
 import { useParams } from "next/navigation";
 import { ChatContext } from "@/app/contexts/ChatContext";
+import { useRouter } from "next/navigation";
 
 interface ReactionParams{
     likes:number,
@@ -56,47 +57,55 @@ export default function useReaction(reactionData:ReactionParams){
     }
 }
 
-export function useOrderDetail(){
-  const params = useParams()
-    const order_id = params.order_id as string;
-    const [order,setOrder] = useState<OrderDetailData | null>(null)
-    const [loading,setLoading] = useState(true)
+export function useOrderDetail() {
+  const router = useRouter();
+  const params = useParams();
+  const order_id = params.order_id as string;
 
-    const completeOrder = ()=>{
-      if(order){
-        setOrder({
-          ...order,
-          completed:true,
-          orderStatus:"COMPLETED"
-        })
-      }
+  const [order, setOrder] = useState<OrderDetailData | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  const completeOrder = () => {
+    if (order) {
+      setOrder({
+        ...order,
+        completed: true,
+        orderStatus: "COMPLETED"
+      });
+    }
+  };
+
+  const getOrders = useCallback(async () => {
+    if (!order_id) {
+      setLoading(false);
+      return;
     }
 
-    const getOrders = useMemo(()=>{
-      return  async function (){
-        if(!order_id){
-          return setLoading(false)
-        }
-        setLoading(true)
-        const res = await OrdersService.getOrder(order_id)
-        setLoading(false)
-        if(res.status != "success") return;
-        if(res.data == null) return;
-        if(res.data.order)return setOrder(res.data.order);
+    try {
+      setLoading(true);
+      const res = await OrdersService.getOrder(order_id);
+      if (res.status === "success" && res.data?.order) {
+        setOrder(res.data.order);
       }
-    },[order_id])
-
-    useEffect(()=>{
-      getOrders()
-    },[getOrders])
-
-    return {
-      loading,
-      order,
-      completeOrder,
-      refetch:getOrders
+    } catch (err) {
+      console.error("Failed to fetch order:", err);
+    } finally {
+      setLoading(false);
     }
+  }, [order_id]);
+
+  useEffect(() => {
+    getOrders();
+  }, [getOrders, router]);
+
+  return {
+    loading,
+    order,
+    completeOrder,
+    refetch: getOrders
+  };
 }
+
 
 
 export const useAttachment = ()=>{

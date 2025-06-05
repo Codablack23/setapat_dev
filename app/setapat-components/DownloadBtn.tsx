@@ -3,6 +3,7 @@
 import { ButtonHTMLAttributes, MouseEventHandler, ReactNode, useContext, useState } from "react";
 import { DownloadContext } from "../contexts/DownloadsContext";
 import Spinner from "../(home)/components/Spinner";
+import { v4 } from "uuid";
 
 interface DownloadButttonProps extends ButtonHTMLAttributes<HTMLButtonElement>{
     url: string;
@@ -13,9 +14,27 @@ interface DownloadButttonProps extends ButtonHTMLAttributes<HTMLButtonElement>{
     spinnerProps?:Parameters<typeof Spinner>[0]
 }
 
+interface UseDownloadProps{
+    url: string;
+    format?: string;
+    fileName?: string;
+    onFail?:(err:unknown) => void;
+    onSuccess?:() => void;
+}
+
+const addImageProtocol = (imageUrl:string)=>{
+    if(imageUrl.startsWith("//")) return "https:" + imageUrl;
+    return imageUrl;
+    
+}
+
 const downloadImage = async (url:string,fileName:string) => {
 
-    const res = await fetch(`/api/download?url=${encodeURIComponent(url)}`);
+    const imageUrl = addImageProtocol(url)
+
+    console.log(imageUrl)
+
+    const res = await fetch(`/api/download?url=${encodeURIComponent(imageUrl)}`);
     if (!res.ok) throw new Error("Failed to fetch image");
 
     const blob = await res.blob();
@@ -29,7 +48,10 @@ const downloadImage = async (url:string,fileName:string) => {
 
 export const getDownloadFile = async (url:string,fileName:string) => {
 
-    const res = await fetch(`/api/download?url=${encodeURIComponent(url)}`);
+     const imageUrl = addImageProtocol(url)
+
+    console.log(imageUrl)
+    const res = await fetch(`/api/download?url=${encodeURIComponent(imageUrl)}`);
     if (!res.ok) throw new Error("Failed to fetch image");
 
     const blob = await res.blob();
@@ -65,10 +87,54 @@ export default function DownloadButtton({spinnerProps,...props}:DownloadButttonP
 
     if(loading){
         return <button {...props}>
-            <Spinner {...spinnerProps}/>
+            <Spinner {...spinnerProps} clasName="lg:hidden" height={18} width={18}/>
+            <Spinner {...spinnerProps} clasName="hidden lg:inline-block"/>
         </button>
     }
 
     return (<button {...props} onClick={handleClick}>{props.children}</button>)
+
+}
+export function useDownload(props:UseDownloadProps){
+
+    const [loading,setLoading] = useState(false);
+    const {addDownloadedFiles} = useContext(DownloadContext)
+
+    const handleDownload = async()=>{
+        const fileId = v4()
+        try {
+            setLoading(true);
+            await downloadImage(props.url,props.fileName ?? fileId);
+            addDownloadedFiles(props.url);
+            props.onSuccess?.()
+        } catch (error) {
+            console.log(error);
+            if(!props.onFail)  return false;
+            props.onFail!(error);
+        }
+        finally{
+            setLoading(false);
+        }
+    }
+    const handleDownloadFile = async(options:UseDownloadProps)=>{
+        const fileId = v4()
+        try {
+            setLoading(true);
+            await downloadImage(options.url,options.fileName ?? fileId);
+            addDownloadedFiles(options.url);
+            props.onSuccess?.()
+        } catch (error) {
+            options.onFail?.(error);
+        }
+        finally{
+            setLoading(false);
+        }
+    }
+
+    return {
+        loading,
+        handleDownload,
+        handleDownloadFile,
+    }
 
 }

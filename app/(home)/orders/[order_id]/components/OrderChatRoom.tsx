@@ -1,20 +1,99 @@
 /** @format */
 
-import MessageBox from "./order-chatroom/MessageBox";
 import MessageBar from "./order-chatroom/MessageBar";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
-import { useContext } from "react";
+import { useContext, useEffect, useRef } from "react";
+import useModal from "@/hooks/useModal";
+import ChevronDown from "@/app/icons/chevron-down";
+import ChatList from "./order-chatroom/ChatList";
+import { ChatContext } from "@/app/contexts/ChatContext";
+
+
+function MessageBox() {
+
+	const chatListContainer = useRef<HTMLDivElement>(null)
+	const chatListRef = useRef<HTMLDivElement>(null)
+
+	const [chatExpanded, , , toggleExpand] = useModal(false)
+	const { order } = useContext(OrderDetailContext);
+	const { chats } = useContext(ChatContext)
+
+
+	useEffect(() => {
+		const scrollHeight = chatListRef.current?.scrollHeight as number;
+		chatListRef.current?.scrollBy(0, scrollHeight + 10);
+	}, [chats]);
+
+
+
+	if (chatExpanded) {
+
+		return (
+			<>
+			<div className="fixed left-0 top-[100px] h-full w-full z-[100] bg-white lg:hidden"/>
+			<div className="fixed rounded-t-lg lg:w-[30.9%] w-full bg-transparent right-0 lg:right-[9%] top-0 z-[100] h-full flex flex-col pt-[100px] pb-[51px] md:pb-0 px-4 md:px-0 overflow-hidden">
+				<header className="bg-setapat-black text-white flex items-center justify-between pl-[14px] pr-[18px] lg:px-4 rounded-t-lg h-6 lg:h-[45px]">
+					<p className="text-xs uppercase lg:text-base">MESSAGING</p>
+					<button onClick={toggleExpand} className="lg:pr-[12px]">
+						<ChevronDown fillColor="#fff" className="hidden lg:inline-block" />
+						<ChevronDown fillColor="#fff" width={12} height={7} className="lg:hidden" />
+					</button>
+				</header>
+
+				{/* Chat List: scrollable area */}
+				<div ref={chatListRef} className="flex-1 overflow-x-hidden overflow-y-auto scroll-smooth bg-[#F0F0F0]">
+					<ChatList />
+				</div>
+
+				{/* Message Bar: sticky to bottom */}
+				{order && (!order.completed || !!order.activeEdit) && (
+					<div className="bg-[#F0F0F0]">
+						<MessageBar />
+					</div>
+				)}
+			</div>
+		   </>
+		)
+	}
+
+	return (
+		<div ref={chatListContainer} className="bg-[#F0F0F0] rounded-t-lg">
+			<header className="bg-setapat-black text-white flex w-full items-center pl-[14px] pr-[18px] lg:px-4 justify-between rounded-t-lg h-6 lg:h-[45px]">
+				<p className="text-xs uppercase lg:text-base">MESSAGING</p>
+				<button onClick={toggleExpand} className={`rotate-180 lg:pr-[12px]`}>
+					<ChevronDown fillColor="#fff" className="hidden lg:inline-block" />
+					<ChevronDown
+						fillColor="#fff"
+						width={12}
+						height={7}
+						className="lg:hidden"
+					/>
+				</button>
+			</header>
+			<div ref={chatListRef} className="max-h-[55vh] overflow-x-hidden scroll-smooth bg-[#F0F0F0] overflow-y-auto w-full">
+				<ChatList />
+			</div>
+			{order && (!order.completed || !!order.activeEdit) && <MessageBar />}
+		</div>
+	)
+
+}
+
 
 export default function OrderChatRoom() {
-	const { order } = useContext(OrderDetailContext);
+
+	const { chats } = useContext(ChatContext)
+	const { order } = useContext(OrderDetailContext)
 
 	return (
 		<div className="lg:mt-[51px] mt-[39px]">
 			<p className="lg:text-base px-4 lg:px-0 text-[14px] mb-[0px] lg:mb-[10px] text-xs font-bold">
 				Order Chat Room Here
 			</p>
-			<MessageBox />
-			{order && !order.completed && <MessageBar />}
+			{chats.length > 0
+				? <MessageBox />
+				: order && (!order.completed || !!order.activeEdit) && <MessageBar />
+			}
 		</div>
 	);
 }

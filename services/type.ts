@@ -18,9 +18,11 @@ export interface RegistrationResponseData{
         lastName: string,
         userId: string,
         photoURL: string
+        [key:string]:any
     }
+    token:string
 }
 
 export interface RegistrationResponse extends ApiResponse {
-    data:RegistrationResponseData | null
+    data?:RegistrationResponseData
 }

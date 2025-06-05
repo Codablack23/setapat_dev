@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 import { ConfigProvider, type ThemeConfig } from "antd";
-import { WithAppProvider } from "../contexts";
+
 
 const theme: ThemeConfig = {};
 
@@ -27,11 +27,9 @@ export default function RootLayout({
 			<body className="text-lg bg-white">
 				<ConfigProvider theme={theme}>
 					<Navbar />
-					<main className="main-container mb-[14px] lg:px-0">
 						<StyledComponentsRegistry>
 							{children}
 						</StyledComponentsRegistry>
-					</main>
 					<Footer />
 				</ConfigProvider>
 			</body>

@@ -2,38 +2,68 @@ import {OrderSubmissionNavigator} from "@/app/(home)/orders/components/OrderHist
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import {UploadItem} from "./UploadItem";
-import {OrderSubmissions} from "@/lib/interfaces";
+import {DesignPage, FileVariant, OrderSubmissions} from "@/lib/interfaces";
 import {useContext, useMemo, useState} from "react";
 import {OrderDetailContext} from "@/app/contexts/OrderContext";
 import {ORDER_FORMATS} from "@/lib/constants";
-import { ShareModal } from "@/app/setapat-components/ShareModal";
 
 interface DesignSubmissionsProps{
     submission:OrderSubmissions
 }
 
+type SubmissionsIncludingResize = Omit<DesignPage,"revisionCount"|"revisions"|"resize"> & {
+    isResize?:boolean,
+    resizeCount?:number,
+}
 
-
-export  default  function DesignSubmissions({submission}:DesignSubmissionsProps){
+export default  function DesignSubmissions({submission}:DesignSubmissionsProps){
 
     const {order} = useContext(OrderDetailContext)
-    const orderFormat = ORDER_FORMATS[order ? order.designPackage:"basic"]
     const [page,setPage] = useState(1)
     const [currentIndex,setCurrentIndex] = useState(0)
+    
+    const submissionFilesWithResize = useMemo(()=>{
+         const submissionsIncludingResize:SubmissionsIncludingResize[] = []
 
-    const pageSubmission = useMemo(() => {
-        const currentPageSubmission = submission.design.find(design=>{
+         submission.design.forEach(design=>{
+            submissionsIncludingResize.push(design)
+            if(design.resize && design.resize.length > 0){
+                design.resize.forEach(resize=>{
+                    submissionsIncludingResize.push({
+                        pageNumber:design.pageNumber,
+                        files:resize.files,
+                        isResize:true,
+                        resizeCount:resize.pageNumber
+                    })
+                })
+            }
+         })
+
+         return submissionsIncludingResize;
+
+    },[submission])
+
+  
+
+    const [,pageSubmissionFiles] = useMemo(() => {
+        const firstPage = submissionFilesWithResize[0]
+        const currentPageSubmission =submissionFilesWithResize.find(design=>{
             return design.pageNumber === page;
         })
 
-        if(!currentPageSubmission) return {} ;
-        return currentPageSubmission.files;
+        if(!currentPageSubmission) return [firstPage,firstPage.files];
+        return [currentPageSubmission,currentPageSubmission.files];
 
-    },[submission,page])
+    },[submissionFilesWithResize,page])
+
+    const orderFormat = useMemo(()=>{
+        return ORDER_FORMATS[order ? order.designPackage:"basic"].filter(format=>Object.keys(pageSubmissionFiles).includes(format))
+    },[order,pageSubmissionFiles])
 
     const currentFormat = useMemo(()=>{
-       return pageSubmission[orderFormat[currentIndex]] 
-    },[currentIndex])
+        const submissionIndex = orderFormat[currentIndex]
+       return pageSubmissionFiles[submissionIndex]  
+    },[currentIndex,orderFormat,pageSubmissionFiles])
 
 
     const next = () => {
@@ -90,6 +120,7 @@ export  default  function DesignSubmissions({submission}:DesignSubmissionsProps)
                     index={orderFormat.length > 0 ? currentIndex + 1 : 0}
                     fileName={currentFormat.name}
                     total={orderFormat.length}
+                    format={orderFormat[currentIndex]}
                 />
             </div>
         </div>

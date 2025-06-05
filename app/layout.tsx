@@ -32,6 +32,7 @@ export default function RootLayout({
               <StyledComponentsRegistry>
                 <AuthSocketProvider>
                 {children}
+                <div id="portal-root" />
                 </AuthSocketProvider>
               </StyledComponentsRegistry>
            </AuthContextProvider>

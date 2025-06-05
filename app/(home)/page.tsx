@@ -10,6 +10,7 @@ import { Suspense } from "react";
 import DesignCollectionLoader from "./components/loaders/DesignCollectionLoader";
 import BottomBar from "./BottomBar";
 
+export const revalidate = 60;
 
 export default async function Home() {
 	const res = await Designs.getDesignSamples();
@@ -17,10 +18,12 @@ export default async function Home() {
 	if (res?.status === "success" && res.data && res.data.designSamples) {
 		const designCollection = res.data.designSamples.filter(
 			(design: any) => design.category === "design-collection",
-		);
+		).sort((a:any,b:any)=>a.order - b.order);
 		const topDesign = res.data.designSamples.filter(
 			(design: any) => design.category === "top-designs",
-		);
+		).sort((a:any,b:any)=>a.order - b.order);
+
+		console.log({designCollection,topDesign})
 
 		return (
 			<>
@@ -64,7 +67,7 @@ export default async function Home() {
 		);
 	}
 	return (
-		<section className="">
+		<section className="px-[17px]">
 			<Searchbar />
 			<SelectDesignPlan />
 			<hr />

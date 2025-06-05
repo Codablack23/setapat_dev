@@ -28,7 +28,7 @@ export function NotificationBadge({ hasNotification, count }: NotificationBadgeP
 	if (!hasNotification) return null;
 	return (
 		<div className="absolute -top-1 -right-2 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
-			<p className="text-[16px] font-black text-white">
+			<p className="text-[14px] font-black text-white">
 				{count < 11 ? count : "10+"}
 			</p>
 		</div>
@@ -36,10 +36,9 @@ export function NotificationBadge({ hasNotification, count }: NotificationBadgeP
 }
 
 function AuthUserNav(props: AuthUserNavProps) {
+	const {user} = useContext(AuthContext)
 	const { notifications } = useContext(NotificationContext);
-
 	const { all } = notifications;
-
 	const hasNotifications = all.length > 0
 
 	if (props.isLoggedIn) {
@@ -65,7 +64,18 @@ function AuthUserNav(props: AuthUserNavProps) {
 				</div>
 				<div className="relative">
 					<Link href={"/profile/"}>
-						<AvatarIcon width={36} height={36} />
+						{user?.photoURL
+						?<div className="rounded-full bg-[#f0f0f0] h-9 w-9">
+							<Image 
+								src={user.photoURL}
+								preview={false}
+								className="object-cover rounded-full h-9 w-9" 
+								height={"100%"} 
+								width={"100%"}
+								alt="profile picture"
+							/>
+						</div>
+						:<AvatarIcon width={36} height={36} />}
 					</Link>
 					<NotificationBadge
 						hasNotification={hasNotifications}
@@ -78,10 +88,10 @@ function AuthUserNav(props: AuthUserNavProps) {
 	return (
 		<div className="flex flex-1 items-center justify-end font-[400]">
 			<Link href={"/accounts/create/"}>
-				<p className="cursor-pointer mr-5 text-base">Sign up</p>
+				<p className="mr-5 text-base cursor-pointer">Sign up</p>
 			</Link>
 			<Link href={"/accounts/login/"}>
-				<p className="cursor-pointer text-base ">Log in</p>
+				<p className="text-base cursor-pointer ">Log in</p>
 			</Link>
 		</div>
 	);
@@ -113,10 +123,10 @@ export default function Navbar() {
 						<div
 							className={`flex flex-1 items-center ${
 								user ? "justify-center" : null
-							} md:justify-start`}>
+							} lg:justify-start`}>
 							<button
 								onClick={openSidebar}
-								className="lg:inline-flex items-center hidden mr-4">
+								className="items-center hidden mr-4 lg:inline-flex">
 								<Image
 									src="/icons/menu.svg"
 									alt="menu"
@@ -139,15 +149,15 @@ export default function Navbar() {
 								</div>
 							</Link>
 						</div>
-						<div className="max-w-[600px] w-full hidden lg:flex lg:flex-col items-center justify-center">
+						<div className="max-w-[616px] w-full hidden lg:flex lg:flex-col items-center justify-center">
 							<SearchByDesignType togglePopUp={togglePopUp} />
 						</div>
 						<AuthUserNav isLoggedIn={getAuthStatus()} />
 					</div>
 
-					<div className="main-container hidden">
+					<div className="hidden main-container">
 						<div className="flex items-center w-full mx-auto">
-							<div className="flex 100 bg-gray-200 p-2 w-full rounded-md  items-center">
+							<div className="flex items-center w-full p-2 bg-gray-200 rounded-md 100">
 								<input
 									type="text"
 									placeholder="Search for Design Type"

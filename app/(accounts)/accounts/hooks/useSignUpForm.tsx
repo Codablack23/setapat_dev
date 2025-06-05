@@ -48,21 +48,10 @@ export default function useSignUpForm() {
         phone: "",
     }
 
-
     const [call_code, setCallCode] = useState("+234")
     const handleSelectCallCode = (value: string,) => {
         setCallCode(value)
     }
-    const [api, contextHolder] = notification.useNotification();
-
-    const openNotification = (message: ReactNode, description: ReactNode) => {
-        api.error({
-            message,
-            description,
-            duration: 10,
-        });
-    };
-
     const handleSubmit = async (values: FormValues) => {
         try {
             setIsLoading(true)
@@ -76,15 +65,14 @@ export default function useSignUpForm() {
             }
 
             setUser(res.data.user)
+            localStorage.setItem("SETAPAT_AUTH_TOKEN",res.data.token)
             router.push("/accounts/onboarding")
         } catch (error) {
+            setLoading(false)
             openAlert({
                 alertType: "error",
                 message:(error as Error).message ?? "An error occured in our servers please try again later"
             })
-        }
-        finally {
-            setLoading(false)
         }
 
     }
@@ -101,16 +89,15 @@ export default function useSignUpForm() {
                 return null
             }
             setUser(response.data.user)
+            localStorage.setItem("SETAPAT_AUTH_TOKEN",response.data.token)
             router.push("/")
 
         } catch (error) {
+            setIsLoading(false)
              openAlert({
                 alertType: "error",
                 message:(error as Error).message ?? "An error occured in our servers please try again later"
             })
-        }
-        finally {
-            setIsLoading(false)
         }
     }
 
@@ -165,7 +152,6 @@ export default function useSignUpForm() {
     }, [])
 
     return {
-        contextHolder,
         loading: isLoading,
         initialValues,
         validationSchema: validationSchema,

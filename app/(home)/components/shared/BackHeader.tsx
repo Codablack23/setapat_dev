@@ -7,6 +7,7 @@ import { ReactNode } from "react";
 
 interface HeaderProps {
 	title: ReactNode;
+	backButtonHidden?:boolean,
 	action?: () => void;
 }
 export default function BackHeader({ title, action }: HeaderProps) {
@@ -21,30 +22,30 @@ export default function BackHeader({ title, action }: HeaderProps) {
 			<button onClick={handleAction}>
 				<ArrowLeftIcon />
 			</button>
-			<p className="uppercase ml-8 text-sm text-setapat-black">{title}</p>
+			<p className="ml-8 text-sm uppercase text-setapat-black">{title}</p>
 		</div>
 	);
 }
 
-export function BackHeader2({ title, action }: HeaderProps) {
+export function BackHeader2({ title, action,backButtonHidden }: HeaderProps) {
 	const router = useRouter();
 	const handleAction = () => {
 		if (action) return action();
 		router.back();
 	};
 	return (
-		<div className="flex justify-between lg:justify-normal items-center w-full h-14 lg:h-[51px] ">
-			<div className="flex items-center gap-[15px]">
+		<div className="flex items-center w-full h-14 lg:h-[51px] ">
+			{(!backButtonHidden) && <div className="flex items-center gap-[15px]">
 				<button
 					onClick={handleAction}
 					className="flex items-center w-12 h-12 gap-4">
 					<ArrowLeftIcon className="w-12" />
 				</button>
-				<span className="lg:font-medium font-[400] text-[14px] lg:text-sm md:hidden">
+				<span className="lg:font-medium font-[400] text-[14px] lg:text-sm lg:hidden">
 					Back
 				</span>
-			</div>
-			<p className="uppercase  lg:ml-[115px]  lg:text-[18px] text-[14px] sm:text-base text-end font-[300] lg:font-medium text-[#000] pr-0">
+			</div>}
+			<p className="uppercase ml-auto  lg:ml-[115px]  lg:text-[18px] text-[14px] sm:text-base text-end font-[300] lg:font-medium text-[#000] pr-0">
 				{title}
 			</p>
 		</div>

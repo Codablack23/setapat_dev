@@ -9,7 +9,7 @@ interface ReasonProps {
 }
 const options = [
 	{ value: "SMEs", label: "SMEs" },
-	{ value: "Large Comapany ", label: "Large Comapany " },
+	{ value: "Large Company ", label: "Large Company " },
 	{ value: "Startup", label: "Startup" },
 	{ value: "Designer", label: "Designer" },
 	{ value: "Personal", label: "Personal" },
@@ -23,6 +23,7 @@ export default function Reason(props: ReasonProps) {
 				What are you using Setapat for?
 			</p>
 			<SetapatDropDown
+			    readonly={!props.isEditing}
 				options={options}
 				value={props.value}
 				onSelect={props.setValue}

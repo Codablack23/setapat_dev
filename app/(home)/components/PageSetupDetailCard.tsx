@@ -13,6 +13,7 @@ interface PageSetupProps {
 	unit: UnitsType;
 	pages: string | number;
 	rounded?: boolean;
+	isEdit?:boolean
 }
 
 export function PageSetupDetailCard({
@@ -22,11 +23,15 @@ export function PageSetupDetailCard({
 	unit,
 	paperType,
 	orientation,
+	isEdit,
 	pages,
 }: PageSetupProps) {
+
+	const bgColor = isEdit ? "bg-primary" :"bg-[#F0F0F0]"
+
 	return (
 		<section
-			className={`px-2 h-6 sm:h-11 text-gray-400 bg-[#F0F0F0] flex items-center gap-[1px] ${
+			className={`px-2 h-6 sm:h-11 text-gray-400 ${bgColor} flex items-center gap-[1px] ${
 				rounded ? "rounded-b-md" : ""
 			} `}>
 			<div className="h-4 flex items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] sm:text-base">

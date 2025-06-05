@@ -37,15 +37,15 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 	if(!props.designExtra) return null;
 
 	return (
-		<div className="main-container">
-			<div className="lg:max-w-[615px] mx-auto lg:mt-[102px] mt-[4px] lg:pl-3">
-				<header className="bg-[#333333] rounded-t-md flex items-center px-4 min-h-[24px] md:min-h-[44px] text-white uppercase text-xs lg:text-lg">
+		<div className="pt-1 lg:pt-14">
+			<div className="lg:max-w-[616px] mx-auto">
+				<header className="bg-[#333333] rounded-t-md flex items-center px-4 min-h-[24px] md:min-h-[51px] text-white uppercase text-xs lg:text-lg">
 					PAGE 1
 				</header>
 
 				<header className="flex items-center min-h-[24px] md:min-h-[44px] bg-[#E3E3E3] px-4 justify-between">
 					<p className="text-xs sm:text-lg">{props.designExtra.label}</p>
-					<p className="text-xs sm:text-lg font-black">
+					<p className="text-xs font-black sm:text-lg">
 						₦{props.designExtra.price.toLocaleString(undefined)}
 					</p>
 				</header>
@@ -99,7 +99,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 									options={props.designExtra.value !== "custom"?unitOptions:customUnitOptions}
 								/>
 							</div>
-							<div className="relative flex flex-row-reverse lg:flex-row gap-1 lg:gap-2 items-center justify-end sm:justify-normal">
+							<div className="relative flex flex-row-reverse items-center justify-end gap-1 lg:flex-row lg:gap-2 sm:justify-normal">
 								<div className="flex gap-2 sm:gap-2">
 									<button
 										type="button"

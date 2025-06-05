@@ -41,7 +41,7 @@ export default function useDesignSample() {
     };
 }
 
-type DesignSampleCategory = "design-sample" | "top-designs" | "design-collection"
+export type DesignSampleCategory = "design-sample" | "top-designs" | "design-collection"
 
 export function useDesignSamples(category?:DesignSampleCategory) {
 

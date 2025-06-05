@@ -4,11 +4,20 @@ import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import SetatpatLogoFull from "@/app/icons/full-logo";
 import { DateTime } from "luxon";
-import { useContext, useState } from "react";
+import { useContext, useRef, useState } from "react";
 import { v4 } from "uuid";
 import { getPagePrice } from "../../design-plan/one-off/lib/utils";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
-import {RecieptActionModal, ShareActionModal} from "../components/ReceiptActionModal";
+import useModal from "@/hooks/useModal";
+import { ReceiptActionModal } from "@/app/setapat-components/DownloadModal";
+import html2canvas from "html2canvas"
+import jsPDF from "jspdf"
+import { useAlert } from "@/app/contexts/Alert";
+import Spinner from "../../components/Spinner";
+import FirebaseService from '@/services/Firebase';
+import OrdersService from "@/services/OrdersService";
+import { defaultValue } from '../../../contexts/one-off-order/context-default';
+import { PageSetUp } from "@/lib/interfaces";
 
 
 interface OrderRecieptProps {
@@ -16,14 +25,17 @@ interface OrderRecieptProps {
 }
 
 export default function OrderReciept(props: OrderRecieptProps) {
-	const { order } = useContext(OrderDetailContext);
-	const [downloadOpened, setDownloadOpened] = useState(false);
-	const [shareOpened, setShareOpened] = useState(false);
 
-	const openDownloadModal = () => setDownloadOpened(true);
-	const closeDownloadModal = () => setDownloadOpened(false);
-	const openShareModal = () => setShareOpened(true);
-	const closeShareModal = () => setShareOpened(false);
+	const { openAlert } = useAlert()
+	const receiptRef = useRef<HTMLDivElement>(null)
+	const [generatingReceipt, startGeneration, stopGeneration] = useModal()
+	const [receiptFiles, setReceiptFiles] = useState({
+		image: "",
+		pdf: "",
+	})
+	const { order } = useContext(OrderDetailContext);
+	const [shareOpen, openShare, closeShare] = useModal()
+	const [downloadModalOpen, openDownloadModal, closeDownloadModal] = useModal()
 
 	const getMeridian = (rawDate: string) => {
 		const time = DateTime.fromISO(rawDate);
@@ -33,29 +45,106 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		new Date(order?.dateAssigned as string),
 	).toFormat("dd LLL yyyy | hh:mm");
 
+	async function generateReceiptAssets(callback: () => void) {
+
+		if(!order?.order_receipts || order?.order_receipts.length === 0) {
+			openAlert({
+				alertType:"error",
+				message:"No receipt has been generated yet"
+			})
+			return;
+		} 
+
+		const defaultReceipt = order.order_receipts[0]
+
+		if (!receiptRef.current) return;
+		// if(defaultReceipt.imageUrl && defaultReceipt.pdfUrl) {
+		// 	setReceiptFiles({
+		// 		image:defaultReceipt.imageUrl,
+		// 		pdf:defaultReceipt.pdfUrl,
+		// 	})
+		// 	callback()
+		// 	return;
+		// };
+
+		startGeneration();
+		try {
+			let imageUrl: string | null = null;
+			let pdfUrl: string | null = null;
+
+			const canvas = await html2canvas(receiptRef.current, {
+				scale: 2,
+				useCORS: true,
+			});
+
+			const imgData = canvas.toDataURL("image/png");
+			const imageBlob = await new Promise<Blob | null>((resolve) => {
+				canvas.toBlob((blob) => resolve(blob), "image/png");
+			});
+
+			if (!imageBlob) throw new Error("Could not create image blob");
+
+			const pdf = new jsPDF({
+				orientation: "portrait",
+				unit: "px",
+				format: [canvas.width, canvas.height],
+			});
+
+			pdf.addImage(imgData, "PNG", 0, 0, canvas.width, canvas.height);
+			const pdfBlob = pdf.output("blob");
+
+			// Wait for PDF to upload
+			pdfUrl = await FirebaseService.uploadFiles(pdfBlob);
+
+			// Wait for image to upload from Blob
+			
+
+			imageUrl = await FirebaseService.uploadFiles(imageBlob);
+
+			if (!imageUrl) throw new Error("Could not generate receipt image");
+			if (!pdfUrl) throw new Error("Could not generate receipt PDF");
+
+			// Now call the OrdersService
+			const res = await OrdersService.generateReceiptFiles(
+				order?.order_receipts[0].id ?? "",
+				{ pdfUrl, imageUrl }
+			);
+
+			if (res.status === "failed") {
+				throw new Error(res.message ?? "Could not generate receipt files");
+			}
+
+			setReceiptFiles({
+				image: imageUrl,
+				pdf: pdfUrl,
+			});
+
+			callback();
+		} catch (error) {
+			const message =
+				(error as Error).message ?? "Could not generate receipt, please try again later";
+			openAlert({ alertType: "error", message });
+		} finally {
+			stopGeneration();
+		}
+	}
+
+
+	const handleAction = (callback: () => void) => {
+		return async () => await generateReceiptAssets(callback)
+	}
+
+	if(!order) return null;
+
 	return (
 		<>
-			<RecieptActionModal
-				open={downloadOpened}
-				label={"Download"}
-				closeModal={closeDownloadModal}
-				title={"Download Reciept"}
-				galleryAction={() => {}}
-			/>
-			<ShareActionModal
-				open={shareOpened}
-				label="Share"
-				closeModal={closeShareModal}
-				title={"Share Reciept"}
-				galleryAction={() => {}}
-			/>
-			<section className="main-container"></section>
+			<section className=""></section>
 			<div className="">
-				<div className="main-container">
+				<div className="">
 					<BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
-					<div className="lg:max-w-[600px] mx-auto lg:pt-[32px]">
-						<header className="flex justify-between mb-4 pr-3">
-							<p className="text-xs sm:text-base font-black leading-6">
+					<div ref={receiptRef} className="lg:max-w-[616px] px-4 py-2 mx-auto lg:pt-[32px]">
+						<header className="flex justify-between pr-3 mb-4">
+							<p className="text-xs font-black leading-6 sm:text-base">
 								Design Order Reciept
 							</p>
 							<SetatpatLogoFull />
@@ -69,7 +158,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 						</header>
 						<div className="pb-4 pt-[14px] px-[15px] lg:pl-[22px] lg:pr-[25px] border-0 border-[#E3E3E3] sm:border">
 							<div className="flex items-center justify-between">
-								<p className="font-bold leading-6 text-xs sm:text-lg">
+								<p className="text-xs font-bold leading-6 sm:text-lg">
 									Order Number:
 								</p>
 								<p className="leading-6 text-[10px] sm:text-lg sm:font-bold">
@@ -77,7 +166,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								</p>
 							</div>
 							<div className="flex items-center pb-[8px] border-b sm:my-5 justify-between">
-								<p className="font-bold leading-6 text-xs lg:text-lg">
+								<p className="text-xs font-bold leading-6 lg:text-lg">
 									Design Type/Package:
 								</p>
 								<p className="leading-6 text-[10px] lg:text-lg font-normal tracking-tighter lg:tracking-normal capitalize">
@@ -100,34 +189,57 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							</div>
 						</div>
 						<div className="mb-[7px]">
-							{order?.pageSetup.map((setup, i) => {
-								const price = getPagePrice(
-									setup.designType,
-									order.designPackage as DesignPlanKeys,
-								);
-								return (
-									<div
-										key={v4()}
-										className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
-										<p className="leading-6 text-xs sm:text-lg">
-											1. {setup.designType} Design -{" "}
-											<span className="text-[10px] sm:text-sm font-light capitalize">
-												{order.designPackage}
-											</span>
-										</p>
-										<p className="leading-6 text-xs sm:text-lg font-black tracking-tighter sm:tracking-normal">
-											₦{price}
-										</p>
-									</div>
-								);
-							})}
+							{[...order?.pageSetup as PageSetUp[]]
+								.sort((pageA, pageB) => pageA.pageNumber - pageB.pageNumber)
+								.map((setup, i) => {
+									const price = getPagePrice(
+										setup.designType,
+										order.designPackage as DesignPlanKeys,
+									);
+									return (
+										<>
+											<div
+												key={v4()}
+												className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+												<p className="text-xs font-medium leading-6 sm:text-lg">
+													{setup.pageNumber}. {setup.designType} Design -{" "}
+													<span className="text-[10px] sm:text-sm font-light capitalize">
+														{order.designPackage}
+													</span>
+												</p>
+												<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+													₦{price}
+												</p>
+											</div>
+											{order.designExtras
+												.filter(extra => extra.page == setup.pageNumber)
+												.map(extra => {
+													return (
+														<div
+															key={v4()}
+															className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+															<p className="text-xs font-medium leading-6 sm:text-lg">
+																Resize Cost -
+																<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
+																	{extra.label}
+																</span>
+															</p>
+															<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+																₦{extra.price.toLocaleString()}
+															</p>
+														</div>
+													)
+												})}
+										</>
+									);
+								})}
 							{/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
 							<div className="border-y sm:border md:border-y-0 border-[#e3e3e3] h-6 sm:h-11"></div> */}
 							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[15px] lg:pl-[22px] lg:pr-[25px]">
 								<p className="leading-3 text-[10px] tracking-tighter sm:tracking-normal sm:text-lg">
 									TOTAL COST
 								</p>
-								<p className="leading-6 text-xs font-black tracking-tighter sm:tracking-normal sm:text-lg">
+								<p className="text-xs font-black leading-6 tracking-tighter sm:tracking-normal sm:text-lg">
 									₦
 									{order?.amount.toLocaleString(undefined, {
 										maximumFractionDigits: 2,
@@ -137,10 +249,10 @@ export default function OrderReciept(props: OrderRecieptProps) {
 						</div>
 						<div className="bg-primary text-black px-[15px] lg:px-[28px] pb-[14px] rounded-b-[7px] sm:pt-3">
 							<header className="flex items-center justify-between">
-								<p className="font-bold text-xs sm:text-lg leading-6">
+								<p className="text-xs font-bold leading-6 sm:text-lg">
 									Disclaimer:
 								</p>
-								{/* <p className="text-xs hidden sm:block sm:text-lg leading-6">{order?.designType} Design - <span className="capitalize">{order?.designPackage}</span></p> */}
+								{/* <p className="hidden text-xs leading-6 sm:block sm:text-lg">{order?.designType} Design - <span className="capitalize">{order?.designPackage}</span></p> */}
 							</header>
 							<p className="text-[10px] leading-3 md:leading-2 w-[287px] lg:w-[388px] sm:text-lg tracking-[0]">
 								This is a reminder that any design order you place with us are
@@ -151,21 +263,40 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								Thank you for choosing our design services.
 							</p>
 						</div>
-						<div className="lg:mt-7 mt-[49px] flex gap-[14px]">
+						
+					</div>
+					<div className="lg:mt-7 max-w-[616px] mx-auto px-4 mt-[49px] flex gap-[14px]">
 							<button
-								onClick={openDownloadModal}
-								className="bg-setapat-black text-sm sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-white flex-1">
-								Download
+								disabled={generatingReceipt}
+								onClick={handleAction(openDownloadModal)}
+								className="bg-setapat-black flex items-center justify-center text-sm sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-white flex-1">
+								{generatingReceipt ? <Spinner /> : <span>Download</span>}
 							</button>
 							<button
-								onClick={openShareModal}
-								className="bg-primary text-sm sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-setapat-black flex-1">
-								Share
+								disabled={generatingReceipt}
+								onClick={handleAction(openShare)}
+								className="bg-primary text-sm flex items-center justify-center sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-setapat-black flex-1">
+								{generatingReceipt ? <Spinner /> : <span>Share</span>}
 							</button>
 						</div>
-					</div>
 				</div>
 			</div>
+			<ReceiptActionModal
+				open={downloadModalOpen}
+				actionType="download"
+				closeModal={closeDownloadModal}
+				pdfUrl={receiptFiles.pdf}
+				imageUrl={receiptFiles.image}
+			/>
+			<ReceiptActionModal
+				open={shareOpen}
+				actionType="share"
+				closeModal={closeShare}
+				pdfUrl={receiptFiles.pdf}
+				imageUrl={receiptFiles.image}
+			/>
 		</>
 	);
 }
+
+

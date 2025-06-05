@@ -16,22 +16,24 @@ import ViewPageSetup from "./ViewPageSetup";
 import { Data } from "../interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
+import { useCopyAlert } from "@/app/contexts/CopyAlert";
+import BriefAttachmentItem from "@/app/(home)/design-plan/one-off/order-details/components/BriefAttachmentItem";
 
 export default function OrderDetails() {
+
+	const {openCopyAlert} = useCopyAlert()
+
 	const [open, setOpen] = useState(false);
 	const [promptShown, setPromptShown] = useState(false);
 	const [confidentialpromptShown, setConfidentialPromptShown] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
 	const pageSetup = order.pageSetup[0];
-	const designAssets = parseJSON<DesignAssets>(order?.designAssets as string, {
-		images: [],
-		designSamples: [],
-		preferences: [],
-	});
-	const designExtras = parseJSON<Data[]>(order.designExtras, []);
+	const designAssets = order.designAssets;
+
 	async function copyOrderId() {
 		await navigator.clipboard.writeText(order.order_id);
+		openCopyAlert()
 	}
 
 	if (open) {
@@ -70,6 +72,9 @@ export default function OrderDetails() {
 								style={{ wordBreak: "break-all" }}>
 								{order.designBrief}
 							</p>
+							{order.briefAttachments.map((item,index)=>{
+								return <BriefAttachmentItem key={item.id} item={item} id={index} hideClose/>
+							})}
 						</div>
 						<PageSetupDetailCard {...pageSetup} />
 					</div>
@@ -85,7 +90,7 @@ export default function OrderDetails() {
 						<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
 							total Cost
 						</p>
-						<p className="uppercase text-xs sm:text-lg font-bold">
+						<p className="text-xs font-bold uppercase sm:text-lg">
 							₦{order.amount.toLocaleString()}
 						</p>
 					</div>

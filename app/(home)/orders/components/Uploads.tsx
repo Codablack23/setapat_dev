@@ -2,10 +2,9 @@
 
 "use client";
 import { useContext } from "react";
-import { parseJSON } from "@/utils/helpers";
 import ViewPageSetup from "../[order_id]/components/ViewPageSetup";
 import ViewUploads from "../[order_id]/components/ViewUploads";
-import { DesignAssets, OrderDetailData } from "@/lib/interfaces";
+import { OrderDetailData } from "@/lib/interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import DesignSubmissions from "@/app/(home)/orders/[order_id]/components/completed/DesignSubmissions";
 
@@ -16,11 +15,7 @@ interface UploadsContainerProps {
 export default function UploadContainer(props: UploadsContainerProps) {
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
-	const designAssets = parseJSON<DesignAssets>(order?.designAssets as string, {
-		images: [],
-		designSamples: [],
-		preferences: [],
-	});
+	const designAssets = order.designAssets;
 
 	return (
 		<div className="relative">
@@ -36,7 +31,7 @@ export default function UploadContainer(props: UploadsContainerProps) {
 					<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
 						total Cost
 					</p>
-					<p className="uppercase text-xs sm:text-lg font-bold">
+					<p className="text-xs font-bold uppercase sm:text-lg">
 						₦{order.amount.toLocaleString()}
 					</p>
 				</div>

@@ -9,6 +9,7 @@ import OrdersService from "@/services/OrdersService";
 import { useAlert } from "@/app/contexts/Alert";
 import { FlutterWaveResponse } from "flutterwave-react-v3/dist/types";
 import { closePaymentModal } from "flutterwave-react-v3";
+import { usePaystackPayment } from "react-paystack";
 
 export default function useEditForm() {
 
@@ -105,12 +106,11 @@ export default function useEditForm() {
   }, [revisions, selectedPage, editExtras]);
 
 
-  const onFlutterWave = async (res: FlutterWaveResponse) => {
+  const onFlutterWave = async (res: any) => {
     try {
-      if (res.status === "error") {
+      if (res?.status === "error") {
         return;
       }
-      closePaymentModal()
       const response = await OrdersService.createEdit(order?.order_id ?? "", {
         resizeExtras: editExtras,
         revisions,
@@ -134,15 +134,11 @@ export default function useEditForm() {
     }
   };
 
-  const makPayment = usePayment({
-    amount: total,
-    orderID: order?.order_id ?? "",
-    userDetails: {
-      email: user?.email,
-      name: user?.name,
-    },
-    onClose: () => { },
-    callBack: onFlutterWave,
+  const makPayment = usePaystackPayment({
+    amount: total * 100,
+    reference: (new Date()).getTime().toString(),
+    email:user?.email,
+    publicKey:process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY ?? ""
   });
 
   const handleSubmit = async () => {
@@ -152,7 +148,10 @@ export default function useEditForm() {
       if (response.status !== "success") {
         throw new Error(response.message)
       }
-      makPayment();
+      makPayment({
+        onClose:()=>stopSubmitting(),
+        onSuccess:onFlutterWave
+      });
     } catch (error) {
       stopSubmitting()
       openAlert({

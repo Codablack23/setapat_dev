@@ -28,6 +28,7 @@ export interface ImageHolderProps {
 	hasPrev?: boolean;
 	next: () => void;
 	prev: () => void;
+	className?: string;
 }
 
 interface FullScreenImageHolderProps {
@@ -204,6 +205,7 @@ export function ImageHolder({
 	fileInfo,
 	downloadType,
 	attachments = [fileInfo],
+	className,
 }: ImageHolderProps) {
 	const [fullscreenOpen, openFullscreenImage, closeFullscreenImage] =
 		useModal(false);
@@ -242,14 +244,15 @@ export function ImageHolder({
 		return (
 			<div className="h-[80px] text-center w-[80px] relative">
 				<div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
-					<DownloadButtton fileName={fileInfo.name} url={fileInfo.downloadUrl ?? fileInfo.url}>
+					<DownloadButtton
+						fileName={fileInfo.name}
+						url={fileInfo.downloadUrl ?? fileInfo.url}>
 						<DownloadIcon height={24} width={24} fillColor="#ffffff" />
 					</DownloadButtton>
 				</div>
 				<Image
-					className="object-contain w-full h-[80px] rounded-md"
+					className="object-contain w-full rounded-md"
 					src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
-					height={"80px"}
 					alt={fileInfo.name}
 				/>
 			</div>
@@ -271,19 +274,17 @@ export function ImageHolder({
 					fileInfo={attachments[index]}
 				/>
 			)}
+
 			<div
 				onClick={() => {
 					if (fileInfo.format !== "pdf") {
 						openFullscreenImage();
 					}
 				}}
-				className="h-[80px] w-[80px] flex justify-center cursor-pointer relative">
+				className={`flex bg-slate-500 justify-center cursor-pointer relative ${className}`}>
 				<Image
-					className="object-contain w-full h-[80px] rounded-md"
-					src={
-						fileInfo.format !== "pdf" ? fileInfo.url : "/icons/documents.svg"
-					}
-					height={"80px"}
+					className={`object-contain rounded-md`}
+					src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
 					alt={fileInfo.name}
 					preview={false}
 				/>

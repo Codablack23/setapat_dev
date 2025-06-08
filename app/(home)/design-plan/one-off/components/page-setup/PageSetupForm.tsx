@@ -136,6 +136,7 @@ export default function PageSetupForm(props: Props) {
 
 			<div className="pb-4 lg:pl-3 lg:py-[30px] ">
 				<SetapatDropDown
+					
 					value={paperType}
 					containerClass="text-sm lg:text-xl"
 					onSelect={updatePaperType}

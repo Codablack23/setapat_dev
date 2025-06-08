@@ -135,7 +135,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 					className={`bg-black relative items-center lg:inline-block p-2 py-2 lg:min-w-[300px] ml-2 rounded-md `}>
 					<div className="flex gap-5">
 						<div className="">
-							<div className="flex items-center justify-center">
+							<div className="flex items-center justify-center w-[80px] h-[80px]">
 								<ImageHolder
 									next={() => {}}
 									prev={() => {}}

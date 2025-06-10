@@ -29,6 +29,7 @@ export interface ImageHolderProps {
 	next: () => void;
 	prev: () => void;
 	className?: string;
+	isPdf?: boolean;
 }
 
 interface FullScreenImageHolderProps {
@@ -206,6 +207,7 @@ export function ImageHolder({
 	downloadType,
 	attachments = [fileInfo],
 	className,
+	isPdf,
 }: ImageHolderProps) {
 	const [fullscreenOpen, openFullscreenImage, closeFullscreenImage] =
 		useModal(false);
@@ -240,10 +242,25 @@ export function ImageHolder({
 		if (updatedIndex !== -1) setIndex(updatedIndex);
 	}, [fullscreenOpen, fileInfo, attachments]);
 
+	if (isPdf) {
+		return (
+			<>
+				<div
+					className={`flex bg-[rgba(59,59,59,0.99)] backdrop-blur-[50px] rounded-md w-[80px] h-[80px] items-center justify-center cursor-pointer relative`}>
+					<Image
+						className={`object-contain backdrop-blur-[10px]`}
+						src={"/icons/document.svg"}
+						alt={fileInfo.name}
+					/>
+				</div>
+			</>
+		);
+	}
+	// download button:bg-[rgba(0,0,0,0.3)]
 	if (!downloadedFiles.includes(fileInfo.downloadUrl ?? fileInfo.url)) {
 		return (
-			<div className="h-[80px] text-center w-[80px] relative">
-				<div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
+			<div className="h-[80px] flex items-center justify-center text-center w-[80px] mb-4 relative">
+				<div className="absolute w-full h-[80px] bg-[rgba(0,0,0,0.3)] flex items-center justify-center z-[10] rounded-md  backdrop-blur-[2px]">
 					<DownloadButtton
 						fileName={fileInfo.name}
 						url={fileInfo.downloadUrl ?? fileInfo.url}>
@@ -281,10 +298,10 @@ export function ImageHolder({
 						openFullscreenImage();
 					}
 				}}
-				className={`flex bg-slate-500 justify-center cursor-pointer relative ${className}`}>
+				className={`flex items-center  justify-center w-[80px] mb-3 h-[80px] cursor-pointer relative ${className}`}>
 				<Image
-					className={`object-contain rounded-md`}
-					src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
+					className={`object-contain flex items-center w-full h-full rounded-md`}
+					src={fileInfo.url}
 					alt={fileInfo.name}
 					preview={false}
 				/>

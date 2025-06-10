@@ -47,19 +47,20 @@ export default function Payment({
                     <div className="hidden mx-auto mt-6 lg:mt-12 lg:block">
 						<div className="flex items-center w-full gap-4 mx-auto my-4">
 							<div className="h-16 rounded-md flex items-center justify-center gap-[15px] mx-auto">
-								<div className="w-[140px] h-[84px] shadow-md mx-auto flex items-center justify-center rounded-[7px]">
+								
+								<p className="text-[#A8A8A8] italic ml-auto text-base">
+									Payment secured by
+								</p>
+                                <div className="flex items-center justify-center mx-auto">
 									<Image
-										alt="flutterwave"
+										alt="paystack"
 										height={"84px"}
-										width={"96px"}
+										width={"138px"}
 										preview={false}
-										className="object-cover rounded-md"
-										src="/flutterwave-logo.svg"
+										className="rounded-md"
+										src="/icons/paystack.svg"
 									/>
 								</div>
-								<p className="text-[#A8A8A8] italic ml-auto text-base">
-									Payment secured by Flutterwave
-								</p>
 							</div>
 						</div>
 					</div>

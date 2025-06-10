@@ -68,6 +68,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 										size: attachment.size,
 										format: attachment.format,
 									}}
+									isPdf={true}
 									attachments={allAttachments}
 								/>
 							</div>
@@ -105,8 +106,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									/>
 									<ThreeDotsHorizontalIcon
 										className="hidden rotate-90 md:inline-block"
-										width={18}
-										height={18}
+										width={24}
 										fillColor="white"
 									/>
 								</button>
@@ -140,16 +140,16 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									next={() => {}}
 									prev={() => {}}
 									fileInfo={{
-										url:
-											attachment.format === "pdf" ||
-											attachment.name.endsWith(".pdf")
-												? "/icons/document.svg"
-												: attachment.fileURL,
+										url: attachment.fileURL,
 										name: attachment.name,
 										downloadUrl: attachment.fileURL,
 										size: attachment.size,
 										format: attachment.format,
 									}}
+									isPdf={
+										attachment.format === "pdf" ||
+										attachment.name.endsWith(".pdf")
+									}
 									attachments={allAttachments}
 								/>
 							</div>
@@ -185,8 +185,8 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 							/>
 							<ThreeDotsHorizontalIcon
 								className="hidden rotate-90 md:inline-block"
-								width={18}
-								height={18}
+								width={20}
+								height={20}
 								fillColor="white"
 							/>
 						</button>

@@ -97,6 +97,7 @@ export type OrderAssignments = OrderAssignment[]
 
 export interface FileInfo {
   url: string;
+  downloadUrl?:string,
   name: string;
   size: number;
   format: string,

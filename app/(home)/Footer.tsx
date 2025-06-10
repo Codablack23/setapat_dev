@@ -29,7 +29,7 @@ export default function Footer() {
 					</div>
 
 					<div className="flex items-start justify-center lg:justify-normal gap-[13px] md:gap-10 mb-10">
-						<div className="flex-1">
+						<div className="flex-[2]">
 							<ul className="w-full text-right md:text-left">
 								<li className="mb-3 md:mb-0 hover:text-primary">
 									<Link href={"/about"}>

@@ -37,7 +37,7 @@ export default function OrderSummary() {
 						<p className="font-normal lg:font-medium text-xs lg:text-[18px]">
 							Quick Delivery Cost {pageSetup.length > 1 && <span>({pageSetup.length})</span>}
 						</p>
-						<p className="text-xs font-bold lg:text-lg">
+						<p className="text-xs font-black lg:text-lg">
 							₦
 							{quickDeliveryAmount.toLocaleString(undefined, {
 								maximumFractionDigits: 4,

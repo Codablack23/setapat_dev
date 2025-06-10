@@ -67,7 +67,7 @@ export default function PageSetupModal(props: Props) {
 						))}
 					{newOrder.class === "A1" && <PageSetupForm pageNumber={1} />}
 
-					<div className="lg:max-w-[600px] mx-auto border-t border-[#A8A8A8] my-[7px] lg:my-[14px] ">
+					<div className="lg:max-w-[625px] mx-auto border-t border-[#A8A8A8] my-[7px] lg:my-[14px] ">
 						<div className=" flex items-center lg:justify-between gap-4 lg:gap-2 text-sm sm:text-base font-bold pl-2 lg:pl-3">
 							<div className="flex-[4] w-full lg:flex-[2]">
 								<PagesField pages={pageSetup.length} addPage={addExtraPage} />

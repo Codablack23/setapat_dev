@@ -12,28 +12,28 @@ export default function PaymentMethods() {
 						placeholder="Enter Voucher Code"
 						className="text-[10px] lg:text-lg"
 					/>
-					<button className="bg-gray-300 text-white text-sm sm:text-base px-8 rounded-r-md py-1">
+					<button className="px-8 py-1 text-sm text-white bg-gray-300 sm:text-base rounded-r-md">
 						Apply
 					</button>
 				</Space.Compact>
 			</div>
 
-			<div className="max-w-[242px] lg:max-w-[83.33%] lg:pt-[43px] mx-auto mt-6 hidden lg:block">
-				<div className="flex items-center my-4 gap-4 w-full mx-auto">
+			<div className="max-w-[242px] lg:max-w-[83.33%] lg:pt-6 mx-auto mt-6 hidden lg:block">
+				<div className="flex items-center w-full gap-4 mx-auto my-4">
 					<div className="sm:h-16 rounded-md flex items-center justify-center gap-[15px] mx-auto">
-						<div className="lg:w-[147px]  lg:h-[96px] shadow-md mx-auto flex items-center justify-center rounded-[7px]">
+						<p className="text-[#A8A8A8] italic ml-auto text-base">
+							Payment secured by
+						</p>
+						<div className="flex items-center">
 							<Image
-								alt="flutterwave"
+								alt="paystack-logo"
 								height={"95px"}
-								width={"96px"}
+								width={"138px"}
 								preview={false}
-								className="rounded-md object-cover"
-								src="/flutterwave-logo.svg"
+								className="rounded-md"
+								src="/icons/paystack.svg"
 							/>
 						</div>
-						<p className="text-[#A8A8A8] italic ml-auto text-xs">
-							Payment secured by Flutterwave
-						</p>
 					</div>
 				</div>
 			</div>

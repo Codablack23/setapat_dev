@@ -138,6 +138,8 @@ export interface PageSetUp{
   height: string | number,
   orientation:Orientation,
   pages:string | number,
+  pageNumber:number,
+  id:string,
   designType:string,
   paperType: string,
   unit: UnitsType
@@ -194,7 +196,8 @@ export interface DesignSamplesPickerProps{
 
 export interface BriefAttachmentItemProps{
   item:BriefAttachment,
-  id:number
+  id:number,
+  hideClose?:boolean
 }
 
 export interface BarsProps{

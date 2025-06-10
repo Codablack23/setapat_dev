@@ -1,8 +1,7 @@
 /** @format */
 
-import { data } from "autoprefixer";
-import axios, { Axios, AxiosError } from "axios";
-import { api, axiosHeaderConfig } from "./repo";
+import axios, { AxiosError } from "axios";
+import { api, getHeaderConfig } from "./repo";
 import { ApiResponseData } from "./type";
 
 interface OrderData {
@@ -15,6 +14,7 @@ export interface DesignSampleData{
 	designType: string;
 	designPackage: string;
 	likes: number;
+	order: number;
 	assetURL: string;
 	category: string;
 	createdAt: string; // Consider using `Date` if you parse it
@@ -32,6 +32,9 @@ export interface DesignSampleMetadata{
 
 export interface DesignSampleResponseData {
 	designSample:DesignSampleData
+}
+export interface DesignSamplesResponseData {
+	designSamples:DesignSampleData[]
 }
 export interface DesignSampleMetadataResponseData {
 	designSamplesMetaData:DesignSampleMetadata
@@ -75,12 +78,10 @@ class DesignService {
 	async getDesignSamples(params?:Params) {
 		const query = Query.buildQuery(params)
 
-		console.log({query})
-
 		try {
-			const res = await axios.get<APIResponse>(
+			const res = await axios.get<APIResponse<DesignSamplesResponseData>>(
 				`${this.api}/design-samples${query?query:""}`,
-				axiosHeaderConfig,
+				getHeaderConfig(),
 			);
 			return res.data;
 		} catch (err: any) {
@@ -93,7 +94,7 @@ class DesignService {
 		try {
 			const res = await axios.get<APIResponse<DesignSampleMetadataResponseData>>(
 				`${this.api}/design-samples/metadata${query?query:""}`,
-				axiosHeaderConfig,
+				getHeaderConfig(),
 			);
 			return res.data;
 		} catch (err: any) {
@@ -105,7 +106,7 @@ class DesignService {
 		try {
 			const res = await axios.get<APIResponse<DesignSampleResponseData>>(
 				`${this.api}/design-samples/${id}`,
-				axiosHeaderConfig,
+				getHeaderConfig(),
 			);
 			return res.data;
 			
@@ -120,7 +121,7 @@ class DesignService {
 				.post<ApiResponseData>(
 					`${this.api}/design-samples/reaction/${id}`,
 					{},
-					axiosHeaderConfig,
+					getHeaderConfig(),
 				)
 			return res.data;
 		} catch (err: any) {

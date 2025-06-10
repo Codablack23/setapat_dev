@@ -10,6 +10,7 @@ import { Image, message } from "antd"
 import { useParams } from "next/navigation"
 import { useContext, useState } from "react"
 import { Data } from "../../interfaces"
+import { OrderDetailContext } from "@/app/contexts/OrderContext"
 
 export function AttachmentButton(props:AttachmentButtonProps){
     return (
@@ -26,14 +27,14 @@ export function AttachmentButton(props:AttachmentButtonProps){
 
 
 export function AttachmentModal(props:AttachmentModalProps){
-    const {order} = useOrderDetail()
+    const {order} = useContext(OrderDetailContext)
     const {setMessage,message:caption,sendMessage,asset} = useContext(ChatContext)
 
     const handleSubmit = (assets:Data[])=>{
         sendMessage({
             message:caption,
             attachments:assets,
-            orderId:order?.id.toString() as string,
+            orderId:order?.id ?? "",
             sent:false,
             loading:true,
         })
@@ -61,8 +62,8 @@ export function AttachmentModal(props:AttachmentModalProps){
 
     }
     return (
-        <div className="bg-[rgba(0,0,0,0.3)] z-50 flex items-center justify-center fixed top-0 left-0 w-full h-full">
-            <div className="flex-1 max-w-[300px] py-4 bg-white card rounded-md">
+        <div className="bg-[rgba(0,0,0,0.3)] z-50 flex items-center px-4 justify-center fixed top-0 left-0 w-full h-full">
+            <div className="flex-1 max-w-[400px] py-4 bg-white card rounded-md">
                 <header className="flex items-center justify-between px-6">
                     <p className="text-lg font-semibold">Send Attachment</p>
                 </header>
@@ -74,12 +75,12 @@ export function AttachmentModal(props:AttachmentModalProps){
                     )}
                     <Image src={asset?.fileURL} preview={false} height={"100%"} className="h-[180px] w-full object-contain" alt={asset?.name} />
                 </div>
-                <div className="flex my-2 px-3">
-                    <input onChange={(e)=>setMessage(e.target.value)} value={caption} style={{outline:"none"}} type="text" placeholder="Add Caption" className="border-b text-base py-1 px-2 w-full border-gray-300"  />
+                <div className="flex px-3 my-2">
+                    <input onChange={(e)=>setMessage(e.target.value)} value={caption} style={{outline:"none"}} type="text" placeholder="Add Caption" className="w-full px-2 py-1 text-base border-b border-gray-300"  />
                 </div>
-                <div className="flex px-6 items-center font-bold justify-between">
-                    <button onClick={props.closeModal}>Cancel</button>
-                    <button onClick={handleAddAttachment}>Send</button>
+                <div className="flex items-center justify-between px-6 font-bold">
+                    <button disabled={uploading} onClick={props.closeModal} className="disabled:cursor-not-allowed">Cancel</button>
+                    <button disabled={uploading} onClick={handleAddAttachment} className="disabled:cursor-not-allowed">Send</button>
                 </div>
             </div>
         </div>

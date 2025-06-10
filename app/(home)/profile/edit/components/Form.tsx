@@ -80,9 +80,10 @@ export default function EditProfileForm(props: FormProps) {
 					<input
 						readOnly={!isEditing}
 						disabled={!isEditing}
-						className="block disabled:bg-transparent bg-[#F0F0F0] outline-none rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal"
-						value={telegramHandle ? `@${telegramHandle}` : "N/A"}
-						onChange={(e) => setTelegramHandle(`@${e.target.value}`)}
+						className="block disabled:bg-transparent placeholder:text-black bg-[#F0F0F0] outline-none rounded-md lg:p-2 lg:text-xl text-[14px] lg:font-bold font-normal"
+						value={telegramHandle}
+						placeholder="N/A"
+						onChange={(e) => setTelegramHandle(e.target.value)}
 					/>
 					<p className="lg:text-sm leading-[14px] text-gray-400 text-[10px] font-light lg:px-2">
 						TelegramHandle

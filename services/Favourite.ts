@@ -1,5 +1,5 @@
 import axios from "axios"
-import { api, axiosHeaderConfig } from "./repo"
+import { api, getHeaderConfig } from "./repo"
 
 interface APIResponse{
     status:"failed" | "success" | string,
@@ -14,7 +14,7 @@ interface APIResponse{
 
 class FavouriteService{
     private api:string = api as string
-    private config = axiosHeaderConfig
+    private config = getHeaderConfig
 
     async getFavourites(){
         let response:APIResponse = {
@@ -23,7 +23,7 @@ class FavouriteService{
         }
         try {
             const res = await axios
-            .get(`${this.api}/accounts/favourites`,this.config)
+            .get(`${this.api}/accounts/favourites`,this.config())
             .then((res)=>res.data)
             .catch((err)=>err.response.data)
             response.status = res.status ? res.status : "failed"
@@ -45,7 +45,7 @@ class FavouriteService{
             error_message:"could connect to server please check your internet and try again"
         }
         try {
-         const res = await axios.delete(`${this.api}/accounts/favourites/${id}`,this.config).then((res)=>{
+         const res = await axios.delete(`${this.api}/accounts/favourites/${id}`,this.config()).then((res)=>{
           return res
          }).catch((err)=>{
            return err.response
@@ -64,7 +64,7 @@ class FavouriteService{
             error_message:"could connect to server please check your internet and try again"
         }
         try {
-         const res = await axios.post(`${this.api}/accounts/favourites`,{designId},this.config).then((res)=>{
+         const res = await axios.post(`${this.api}/accounts/favourites`,{designId},this.config()).then((res)=>{
           return res
          }).catch((err)=>{
            return err.response

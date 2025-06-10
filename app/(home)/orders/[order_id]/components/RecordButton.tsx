@@ -16,17 +16,18 @@ export default function RecordButton(props: Props) {
 		return (
 			<button
 				type="button"
+				disabled
 				onClick={stop}
-				className="h-8 w-8 rounded-full bg-red-600 flex items-center justify-center">
+				className="flex items-center justify-center w-8 h-8 bg-red-600 rounded-full disabled:cursor-not-allowed">
 				<MicIcon2
 					width={24}
 					className="md:hidden"
-					fillColor="white"
+					fillColor={"#a8a8a8"}
 					height={24}
 				/>
 				<MicIcon2
-					className="md:inline-block hidden"
-					fillColor="white"
+					className="hidden md:inline-block"
+					fillColor={"#a8a8a8"}
 					height={28}
 					width={28}
 				/>
@@ -36,10 +37,21 @@ export default function RecordButton(props: Props) {
 	return (
 		<button
 			onClick={start}
+			disabled
 			type="button"
-			className="h-8 w-8 rounded-full flex items-center justify-center">
-			<MicIcon2 className="md:hidden" height={22} width={22} />
-			<MicIcon2 className="md:inline-block hidden" height={28} width={28} />
+			className="flex items-center justify-center w-8 h-8 rounded-full disabled:cursor-not-allowed">
+			<MicIcon2  
+			 	fillColor={"#a8a8a8"} 
+				className="md:hidden" 
+				height={22}
+				width={22} 
+			/>
+			<MicIcon2 
+				fillColor={"#a8a8a8"}
+				className="hidden md:inline-block" 
+				height={28} 
+				width={28} 
+			/>
 		</button>
 	);
 }

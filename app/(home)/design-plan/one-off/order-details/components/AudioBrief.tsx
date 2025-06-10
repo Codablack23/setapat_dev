@@ -77,7 +77,7 @@ export default function AudioBrief(props: BriefAttachmentItemProps) {
 				{/* Play/Pause button */}
 				<button
 					onClick={handlePlay}
-					className="h-9 w-6 items-center justify-center">
+					className="items-center justify-center w-6 h-9">
 					{/* If audio is playing, show pause icon; if paused, show play icon */}
 					{isPlaying ? (
 						<i className="bi bi-pause-fill text-xl text-[#A8A8A8]" />
@@ -106,7 +106,7 @@ export default function AudioBrief(props: BriefAttachmentItemProps) {
 				</div>
 
 				{/* Delete button for the audio attachment */}
-				<DeleteAttachmentButton id={props.id} />
+				{!props.hideClose && <DeleteAttachmentButton id={props.id} />}
 			</div>
 
 			{/* Display the current time of the audio (minutes:seconds) */}

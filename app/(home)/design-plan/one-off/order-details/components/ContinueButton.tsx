@@ -9,6 +9,7 @@ import OrdersService from "@/services/OrdersService";
 import { useRouter } from "next/navigation";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { FlutterWaveResponse } from "flutterwave-react-v3/dist/types";
+import { closePaymentModal } from "flutterwave-react-v3";
 
 interface Props {
 	isValid: boolean;
@@ -42,7 +43,7 @@ export default function ContinueButton(props: Props) {
 					Continue
 				</span>
 				{!isValid ? null : (
-					<span className="font-black pl-1 text-black">
+					<span className="pl-1 font-black text-black">
 						{" "}
 						₦
 						{total.toLocaleString(undefined, {
@@ -106,8 +107,11 @@ export function PaymentContinueBtn() {
 				description:
 					"Sorry an error occured could not process your payment please try again later",
 			});
+			closePaymentModal()
+			setLoading(false)
 			return;
 		}
+		closePaymentModal()
 		const response = await OrdersService.startOrder(orderDetail?.order_id);
 		if (response.status !== "success") {
 			setLoading(false);
@@ -129,7 +133,9 @@ export function PaymentContinueBtn() {
 			email: user?.email,
 			name: user?.name,
 		},
-		onClose: () => {},
+		onClose: () => {
+			setLoading(false)
+		},
 		callBack: onFlutterWave,
 	});
 
@@ -152,7 +158,7 @@ export function PaymentContinueBtn() {
 				) : (
 					<span className="">
 						<span>Pay</span>
-						<span className="font-black pl-2">
+						<span className="pl-2 font-black">
 							₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 						</span>
 					</span>

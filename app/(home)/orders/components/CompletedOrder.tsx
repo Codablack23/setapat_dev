@@ -60,7 +60,7 @@ export default function CompletedOrder(props: Props) {
 	}, [order]);
 
 	return (
-		<div className="w-full lg:px-4">
+		<div className="w-full">
 			{contextProvider}
 			<section className="bg-[#F0F0F0]  rounded-t-lg mx-auto">
 				<header className="bg-[#333333] text-white flex items-center justify-center h-6 md:h-11 rounded-t-lg text-center uppercase text-xs sm:text-base">
@@ -118,8 +118,8 @@ export default function CompletedOrder(props: Props) {
 								style={{ wordBreak: "break-word" }}>
 								{order.designBrief.slice(0, 100)}...
 							</p>
-							<div className="flex gap-3 lg:my-6 items-center">
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+							<div className="flex items-center gap-3 lg:my-6">
+								<button className="w-6 h-6 sm:h-8 sm:w-8">
 									<DownloadIcon className="sm:hidden" height={16} width={16} />
 									<DownloadIcon
 										className="hidden sm:inline-block"
@@ -127,7 +127,7 @@ export default function CompletedOrder(props: Props) {
 										width={24}
 									/>
 								</button>
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+								<button className="w-6 h-6 sm:h-8 sm:w-8">
 									<ShareIcon className="sm:hidden" height={17} width={17} />
 									<ShareIcon
 										className="hidden sm:inline-block"
@@ -136,7 +136,7 @@ export default function CompletedOrder(props: Props) {
 									/>
 								</button>
 								<Link href={`/orders/${order.order_id}/edit`}>
-									<button className="h-6 w-6 sm:h-8 sm:w-8">
+									<button className="w-6 h-6 sm:h-8 sm:w-8">
 										<EditIcon className="sm:hidden" height={17} width={17} />
 										<EditIcon
 											className="hidden sm:inline-block"

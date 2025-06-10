@@ -1,5 +1,5 @@
 import axios from "axios"
-import { api, axiosHeaderConfig } from "./repo"
+import { api, getHeaderConfig } from "./repo"
 import { Data } from "@/app/(home)/design-plan/one-off/interfaces"
 
 
@@ -44,7 +44,7 @@ interface ChatPayload{
 
 class ChatService{
     private api:string = `${api as string}/users`
-    private config = axiosHeaderConfig
+    private config = getHeaderConfig
 
     async getMessages(){
         let response:APIResponse = {
@@ -53,7 +53,7 @@ class ChatService{
         }
         try {
             const res = await axios
-            .get(`${this.api}/messages`,this.config)
+            .get(`${this.api}/messages`,this.config())
             .then((res)=>res.data)
             .catch((err)=>err.response.data)
             response.status = res.status ? res.status : "failed"
@@ -76,7 +76,7 @@ class ChatService{
         }
         try {
             const res = await axios
-            .get(`${this.api}/messages/${reciever}`,this.config)
+            .get(`${this.api}/messages/${reciever}`,this.config())
             .then((res)=>res.data)
             .catch((err)=>err.response.data)
             response.status = res.status ? res.status : "failed"
@@ -99,7 +99,7 @@ class ChatService{
         }
         try {
             const res = await axios
-            .get(`${this.api}/message/${id}`,this.config)
+            .get(`${this.api}/message/${id}`,this.config())
             .then((res)=>res.data)
             .catch((err)=>err.response.data)
             response.status = res.status ? res.status : "failed"
@@ -122,7 +122,7 @@ class ChatService{
         }
         try {
             const res = await axios
-            .post(`${this.api}/messages/`,data,this.config)
+            .post(`${this.api}/messages/`,data,this.config())
             .then((res)=>res.data)
             .catch((err)=>err.response.data)
             response.status = res.status ? res.status : "failed"

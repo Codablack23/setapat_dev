@@ -1,36 +1,80 @@
 /** @format */
 
 import { AuthContext } from "@/app/contexts/AuthContext";
-import { ChatData } from "@/services/Chat";
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useMemo, useRef } from "react";
 import AttachmentMessage from "./AttachmentMessage";
 import ChatMessage from "./ChatMessage";
 import { ChatContext } from "@/app/contexts/ChatContext";
 import SubmissionMessage from "./SubmissionMessage";
+import { DateTime } from "luxon";
+import { ChatData } from "@/services/Chat";
+
+interface DateMap {
+	[key: string]: {
+		chats: ChatData[],
+		date: string,
+	}
+}
 
 export default function ChatList() {
 	const { user } = useContext(AuthContext);
 	const { chats } = useContext(ChatContext);
-	const chatListRef = useRef<HTMLUListElement | null>(null);
 
-	useEffect(() => {
-		const scrollHeight = chatListRef.current?.scrollHeight as number;
-		chatListRef.current?.scrollBy(0, scrollHeight);
+	const groupedChats = useMemo(() => {
+		const dateMapRes: Record<string, { chats: ChatData[]; date: DateTime }> = {};
+
+		chats.forEach(chat => {
+			const createdAtDate = new Date(chat.createdAt ?? "");
+			const createdAt = DateTime.fromJSDate(createdAtDate);
+
+			// ✅ Skip if date is invalid
+			if (!createdAt.isValid) return;
+
+			const dateKey = createdAt.toISODate(); // Always valid now
+
+			if (!dateKey) return; // extra safety
+
+			if (!dateMapRes[dateKey]) {
+				dateMapRes[dateKey] = {
+					chats: [],
+					date: createdAt
+				};
+			}
+
+			dateMapRes[dateKey].chats.push(chat);
+		});
+
+		const sortedGroupedChats = Object.entries(dateMapRes)
+			.sort((a, b) => a[1].date.toMillis() - b[1].date.toMillis())
+			.map(([key, value]) => ({
+				key,
+				date: value.date,
+				chats: value.chats
+			}));
+
+		return sortedGroupedChats;
 	}, [chats]);
 
 	return (
 		<ul
-			ref={chatListRef}
-			className="h-[35vh] w-full pb-10 bg-[#F0F0F0] pl-[14px] lg:pl-[16px] max-h-[55vh] justify-end py-4 overflow-y-scroll">
-			{chats.map((chat) => {
-				console.log(chat);
-				if (chat.isSubmission) {
-					return <SubmissionMessage key={chat.chatId} user={user} {...chat} />;
-				}
-				if (chat.attachments) {
-					return <AttachmentMessage key={chat.chatId} user={user} {...chat} />;
-				}
-				return <ChatMessage key={chat.chatId} user={user} {...chat} />;
+			className="w-full bg-[#F0F0F0] pl-[14px] justify-end">
+			{groupedChats.map(groupChat => {
+				return (
+					<div key={groupChat.key}>
+						<p className="my-6 text-sm text-center md:text-lg">{groupChat.date.toFormat("MMM dd yyyy")}</p>
+						<div>
+							{groupChat.chats.map((chat) => {
+								if (chat.isSubmission) {
+									return <SubmissionMessage key={chat.chatId} user={user} {...chat} />;
+								}
+								if (chat.attachments) {
+									return <AttachmentMessage key={chat.chatId} user={user} {...chat} />;
+								}
+								return <ChatMessage key={chat.chatId} user={user} {...chat} />;
+							})}
+						</div>
+					</div>
+				)
 			})}
 		</ul>
 	);

@@ -3,11 +3,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Image } from "antd";
+import Image from "next/image";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
-import { useDesignSamples, useDesignSamplesMetadata } from "../samples/useDesignSample";
-import DesignCollectionLoader from "./loaders/DesignCollectionLoader";
 
 interface DCObject {
 	[key: string]: any;
@@ -25,22 +23,21 @@ function DesignCollection({ collection }: DCprops) {
 			<div className="lg:mb-[23px] mx-1 lg:mx-0 card p-1 lg:p-0 h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
 				<div className="h-[115px] w-[115px] block lg:hidden">
 					<Image
-						width={"100%"}
-						height={`115px`}
+						width={115}
+						height={115}
 						className="object-contain"
 						src={collection.assetURL}
 						alt={collection.designType}
-						preview={false}
+						loading="lazy"
 					/>
 				</div>
 				<div className="h-[227px] w-[227px] hidden lg:block">
 					<Image
-						width={"227px"}
-						height={`227px`}
+						width={227}
+						height={227}
 						className="object-contain"
 						src={collection.assetURL}
 						alt={collection.designType}
-						preview={false}
 					/>
 				</div>
 				<div className="lg:pl-[28px] lg:flex lg:flex-col lg:gap-[8px] pl-[9px] lg:pb-[24px] pb-[7px] lg:pt-[19px] pt-[3px] capitalize font-normal">

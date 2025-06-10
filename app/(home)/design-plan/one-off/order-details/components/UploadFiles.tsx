@@ -7,6 +7,7 @@ import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import Spinner from "@/app/(home)/components/Spinner";
 import StarIcon from "@/app/icons/star";
 import { BriefAttachment, BriefAttachmentType } from "../../interfaces";
+import { useAlert } from "@/app/contexts/Alert";
 
 interface UploadedFiles extends File {
 	uploadURL: string | null;
@@ -29,10 +30,12 @@ const getAttachmentType: AttachmentTypeHandler = (fileType: string) => {
 
 const useUpload: UseUpload = (onSuccess) => {
 	const [loading, setLoading] = useState(false);
+	const {openAlert} = useAlert()
 
 	const handleChange = async (selectedFiles: FileList | null) => {
 		setLoading(true);
-		const files = convertFileList(selectedFiles as FileList);
+		try {
+			const files = convertFileList(selectedFiles as FileList);
 		const promises = await Promise.all(
 			files.map(async (file) => {
 				const uploads = await Firebase.uploadFiles(file);
@@ -56,6 +59,18 @@ const useUpload: UseUpload = (onSuccess) => {
 		setLoading(false);
 
 		onSuccess(uploads as string[], uploadedFiles);
+		} catch (error) {
+
+			const message = (error as Error).message ?? "Sorry could not upload images at this time please try again later"
+
+			openAlert({
+				alertType:"error",
+				message
+			})
+		}
+		finally{
+			setLoading(false)
+		}
 	};
 
 	return [loading, handleChange];
@@ -162,7 +177,7 @@ export function UploadImage(props: UploadProps) {
 										alt="gallery-image"
 									/>
 								</div>
-								<div className="hidden lg:flex items-center">
+								<div className="items-center hidden lg:flex">
 									<Image
 										preview={false}
 										width={28}
@@ -182,7 +197,7 @@ export function UploadImage(props: UploadProps) {
 						
 						icon={
 							<div className="flex items-center">
-								<div className=" flex items-center lg:hidden">
+								<div className="flex items-center  lg:hidden">
 									<Image
 										preview={false}
 										height={20}
@@ -193,7 +208,7 @@ export function UploadImage(props: UploadProps) {
 									/>
 								</div>
 
-								<div className="hidden lg:flex items-center">
+								<div className="items-center hidden lg:flex">
 									<Image
 										preview={false}
 										height={28}
@@ -211,7 +226,7 @@ export function UploadImage(props: UploadProps) {
 						title={"From DropBox"}
 						icon={
 							<>
-								<div className="lg:hidden flex items-center">
+								<div className="flex items-center lg:hidden">
 									<Image
 										preview={false}
 										height={20}
@@ -222,7 +237,7 @@ export function UploadImage(props: UploadProps) {
 									/>
 								</div>
 
-								<div className="hidden lg:flex items-center">
+								<div className="items-center hidden lg:flex">
 									<Image
 										preview={false}
 										height={28}
@@ -332,7 +347,7 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 										alt="gallery-image"
 									/>
 								</div>
-								<div className="hidden lg:flex items-center">
+								<div className="items-center hidden lg:flex">
 									<Image
 										preview={false}
 										width={28}
@@ -361,7 +376,7 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 										alt="documents image"
 									/>
 								</div>
-								<div className="hidden lg:flex items-center">
+								<div className="items-center hidden lg:flex">
 									<Image
 										preview={false}
 										width={28}
@@ -422,7 +437,7 @@ export function UploadPreference(props: UploadProps) {
 										alt="gallery-image"
 									/>
 								</div>
-								<div className="hidden lg:flex items-center">
+								<div className="items-center hidden lg:flex">
 									<Image
 										preview={false}
 										width={28}
@@ -441,7 +456,7 @@ export function UploadPreference(props: UploadProps) {
 						title={"From Google Drive"}
 						icon={
 							<div className="flex items-center">
-								<div className=" flex items-center lg:hidden">
+								<div className="flex items-center  lg:hidden">
 									<Image
 										preview={false}
 										height={20}
@@ -452,7 +467,7 @@ export function UploadPreference(props: UploadProps) {
 									/>
 								</div>
 
-								<div className="hidden lg:flex items-center">
+								<div className="items-center hidden lg:flex">
 									<Image
 										preview={false}
 										height={28}
@@ -470,7 +485,7 @@ export function UploadPreference(props: UploadProps) {
 						title={"From DropBox"}
 						icon={
 							<>
-								<div className="lg:hidden flex items-center">
+								<div className="flex items-center lg:hidden">
 									<Image
 										preview={false}
 										height={20}
@@ -481,7 +496,7 @@ export function UploadPreference(props: UploadProps) {
 									/>
 								</div>
 
-								<div className="hidden lg:flex items-center">
+								<div className="items-center hidden lg:flex">
 									<Image
 										preview={false}
 										height={28}
@@ -499,11 +514,11 @@ export function UploadPreference(props: UploadProps) {
 						title={"From Favorites"}
 						icon={
 							<>
-								<div className="lg:hidden flex items-center">
+								<div className="flex items-center lg:hidden">
 									<StarIcon width={20} height={20} />
 								</div>
 
-								<div className="hidden lg:flex items-center">
+								<div className="items-center hidden lg:flex">
 									<StarIcon width={28} height={28} />
 								</div>
 							</>

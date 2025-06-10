@@ -16,7 +16,8 @@ body {
 }
 .main-container {
 	max-width: 1126px;
-	margin-inline: auto;
+	margin-left: auto;
+	margin-right: auto;
 }
 .main-transition {
 	transition: all ease 0.4s;
@@ -25,7 +26,10 @@ body {
 	font-family: "Roboto", sans-serif;
 	word-wrap: break-word;
 	text-wrap: wrap;
-	scroll-behavior: smooth;
+	// scroll-behavior: smooth;
+}
+.smooth-scroll, .smooth-scroll > * {
+  scroll-behavior: smooth;
 }
 *::placeholder {
 	font-family: "Roboto", sans-serif;

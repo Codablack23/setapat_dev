@@ -11,12 +11,11 @@ import Reason from "./components/Reason";
 import Accounts from "@/services/Accounts";
 import { message, notification } from "antd";
 import Spinner from "../../components/Spinner";
+import { BackHeader2 } from "../../components/shared/BackHeader";
 
 export default function Page() {
 	const [isLoading, setIsLoading] = useState(false);
-	const [gender, setGender] = useState("");
-	const [photoURL, setPhotoURL] = useState("");
-	const { loading, user: userDetail } = useContext(AuthContext);
+	const { loading, user: userDetail, setUser } = useContext(AuthContext);
 	const [firstName, setFirstName] = useState("");
 	const [lastName, setLastName] = useState("");
 	const [reason, setReason] = useState("");
@@ -29,12 +28,6 @@ export default function Page() {
 		if (!loading && !userDetail) {
 			window.location.assign(`/accounts/login?next=/profile/edit`);
 		} else {
-			if (userDetail?.gender) {
-				setGender(userDetail?.gender);
-			}
-			if (userDetail?.photoURL) {
-				setGender(userDetail?.photoURL);
-			}
 			setEmail(userDetail?.email);
 			setPhoneNumber(userDetail?.phoneNumber);
 			setLastName(userDetail?.lastName);
@@ -63,30 +56,37 @@ export default function Page() {
 			phoneNumber,
 			firstName,
 			telegramHandle,
+			reason
 		});
 		setIsLoading(false);
 		if (res.status === "success") {
 			message.success("Profile updated Successfully");
+			setUser({
+				...userDetail,
+				email,
+				lastName,
+				phoneNumber,
+				firstName,
+				telegramHandle,
+				reason
+			})
 			setIsEditing(false);
 		} else {
 			openNotification("Error", res.message);
 		}
 	};
+
+
 	return (
-		<section>
+		<section className="max-w-[1126px] mx-auto px-4">
 			{contextHolder}
-			<Header title="Profile" />
-			<section className="mt-4 mb-8 mx-3 md:mx-auto">
+			<BackHeader2 title="Profile" />
+			<section className="mt-4 mb-8 md:mx-auto">
 				{loading ? (
 					<Loader />
 				) : userDetail ? (
-					<div className="max-w-xl mx-auto text-left my-10">
-						<EditProfileHeader
-							gender={gender}
-							setGender={setGender}
-							setPhotoURL={setPhotoURL}
-							photoURL={photoURL}
-						/>
+					<div className="max-w-xl mx-auto my-10 text-left">
+						<EditProfileHeader />
 						<EditProfileForm
 							isEditing={isEditing}
 							firstName={firstName}
@@ -105,13 +105,13 @@ export default function Page() {
 							<button
 								onClick={handleSave}
 								disabled={isLoading}
-								className="my-5 disabled:cursor-not-allowed flex items-center justify-center text-center  w-full bg-dark text-white text-base lg:text-lg rounded-md py-2">
+								className="flex items-center justify-center w-full py-2 my-5 text-base text-center text-white rounded-md disabled:cursor-not-allowed disabled:bg-[#a8a8a8] bg-setapat-black lg:text-lg">
 								{isLoading ? <Spinner /> : <span>Save</span>}
 							</button>
 						) : (
 							<button
 								onClick={() => setIsEditing((prev) => !prev)}
-								className="my-5 w-full text-black border font-normal lg:font-semibold border-gray-600 text-base lg:text-lg rounded-md py-2">
+								className="w-full py-2 my-5 text-base font-normal text-black border border-gray-600 rounded-md lg:font-semibold lg:text-lg">
 								Edit Profile
 							</button>
 						)}

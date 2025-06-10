@@ -1,23 +1,18 @@
 "use client";
-import GoogleIcon from "@/app/icons/google";
+import GoogleLoginButton from "../components/GoogleLoginButton";
 import useSignUpForm from "../hooks/useSignUpForm";
 import CreateForm from "./components/CreateForm";
 
-
 export default function RegisterPage() {
-
-  const formData = useSignUpForm()
-
-  const { contextHolder } = formData
-
+  const {
+    handleGoogleSignup,
+    ...hookData
+  } = useSignUpForm()
+  
   return (
     <section className="my-4 mx-4 max-w-[550px] sm:mx-auto gap-3">
-      {contextHolder}
       <section className="max-w-[400px] mx-auto px-6">
-        <button className="w-full flex items-center gap-x-[7px] justify-center border border-[#707070] h-[51px] text-base md:text-lg font-medium sm:font-bold rounded-[7px]">
-          <GoogleIcon />
-          <span>Sign up With Google</span>
-        </button>
+        <GoogleLoginButton title="signup_with" onSuccess={handleGoogleSignup}/>
       </section>
       <div className="flex h-[16px] mt-3 py-2 items-center max-w-[400px] mx-auto gap-2 md:hidden">
         <div className="h-[1px] border-b border-[rgba(0,0,0,.2)] flex-1"></div>
@@ -26,7 +21,7 @@ export default function RegisterPage() {
       </div>
       <div>
         <CreateForm
-          {...formData}
+          {...hookData}
         />
       </div>
     </section>

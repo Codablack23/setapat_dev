@@ -12,6 +12,7 @@ import useDeleteNotification from "@/hooks/useDeleteNotifications";
 import useModal from "@/hooks/useModal";
 import SetapatConfirmationModal from "@/app/setapat-components/SetapatConfirmation";
 import { useAlert } from "@/app/contexts/Alert";
+import NotificationHeader from "./NotificationHeader";
 
 interface Props {
 	notifications: NotificationData[];
@@ -57,8 +58,8 @@ function NotificationCard(props: NotificationProps) {
 			loadingContinue={loading}
 		/>
 		<li className="bg-[#e3e3e3] lg:px-4 pl-[31px] my-[7px] py-[6px] md:py-[30px]">
-			<header className="flex items-center sm:items-start gap-2">
-				<div className="h-6 w-6 pt-6 sm:pt-0 sm:h-12 sm:w-12 flex items-center sm:items-start justify-center">
+			<header className="flex items-center gap-2 sm:items-start">
+				<div className="flex items-center justify-center w-6 h-6 pt-6 sm:pt-0 sm:h-12 sm:w-12 sm:items-start">
 					<SetapatLogo className="hidden md:inline-block" />
 					<SetapatLogo height={12} width={18} className="lg:hidden" />
 				</div>
@@ -79,13 +80,13 @@ function NotificationCard(props: NotificationProps) {
 					{notification.message}
 				</p>
 				<div className="flex text-[10px] leading-3 sm:text-base items-center mt-[32px] lg:mt-[18px]">
-					<p className="flex-1 font-normal lg:font-bold capitalize">
+					<p className="flex-1 font-normal capitalize lg:font-bold">
 						{date.toRelativeCalendar()}
 					</p>
 					<div className="flex-1">
 						{(notification.type === "ORDER" && notification.payload.order_id) && (
 							<Link href={`/orders/${notification.payload.order_id}`}>
-								<button className=" font-normal lg:font-bold">View Order</button>
+								<button className="font-normal lg:font-bold">View Order</button>
 							</Link>
 						)}
 					</div>
@@ -100,16 +101,10 @@ export default function Notifications(props: Props) {
 	const { notifications, loading,refetch } = props;
 
 	if (loading) return <Loader />;
-	if (notifications.length === 0) return <EmptyNotication />;
+	if (notifications.length == 0) return <EmptyNotication />;
 	return (
 		<div className="max-w-[724px] mx-auto">
-			<header className="my-[7px]">
-				<div className="flex items-center mx-4 h-14 sm:h-20 my-2 px-4 bg-[#e3e3e3]">
-					<NotificationBellICon className="hidden lg:inline-block" />
-					<NotificationBellICon height={24} width={24} className="lg:hidden" />
-					<p className="ml-2 text-base sm:text-lg font-bold">Notifications</p>
-				</div>
-			</header>
+			<NotificationHeader/>
 			<ul className="sm:px-4">
 				{notifications.map((notification) => (
 					<NotificationCard

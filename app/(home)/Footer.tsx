@@ -15,8 +15,9 @@ export default function Footer() {
 		<div className="mt-[136px] sm:mt-40">
 			<div className="border-t border-[#A8A8A8] mb-4 md:mb-9"></div>
 			<footer className="bg-[#333333] pt-12 sm:pt-8 pb-20 text-left text-[#E3E3E3] text-base md:text-lg w-full min-h-[520px] sm:min-h-[350px]">
-				<div className="main-container lg:pt-[67px]">
+				<div className="max-w-[1126px] mx-auto px-4 lg:pt-[67px]">
 					<div className="mb-4">
+						<Link href={"/"}>
 						<Image
 							alt="Setapat Logo"
 							src="/logo-light.png"
@@ -24,6 +25,7 @@ export default function Footer() {
 							preview={false}
 							className="max-w-[120px] sm:max-w-[150px] mx-auto md:mx-0"
 						/>
+						</Link>
 					</div>
 
 					<div className="flex items-start justify-center lg:justify-normal gap-[13px] md:gap-10 mb-10">
@@ -98,9 +100,9 @@ export default function Footer() {
 								<p className="font-bold text-[12px] lg:text-[18px]">
 									Connect with Us
 								</p>
-								<div className="flex gap-4 items-center">
+								<div className="flex items-center gap-4">
 									<Link href={"/"} className="hover:text-primary">
-										<i className="hover:text-primary text-white">
+										<i className="text-white hover:text-primary">
 											<FacebookIcon />
 										</i>
 									</Link>
@@ -109,7 +111,7 @@ export default function Footer() {
 										target="_blank"
 										href={"https://www.instagram.com/setapatofficial/"}
 										className="hover:text-primary">
-										<i className="hover:text-primary text-white">
+										<i className="text-white hover:text-primary">
 											<InstagramIcon />
 										</i>
 									</Link>
@@ -125,7 +127,7 @@ export default function Footer() {
 									<Link
 									target="_blank"
 									href={"https://www.linkedin.com/company/setapat/"}>
-										<i className="hover:text-primary text-white">
+										<i className="text-white hover:text-primary">
 											<LinkedinIcon />
 										</i>
 									</Link>
@@ -134,7 +136,7 @@ export default function Footer() {
 						</div>
 					</div>
 					<div className="flex-[3] flex md:hidden justify-center items-center gap-4">
-						<p className="text-sm sm:text-base font-semibold">
+						<p className="text-sm font-semibold sm:text-base">
 							Connect with Us
 						</p>
 						<div className="flex items-center">

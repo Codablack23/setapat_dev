@@ -11,8 +11,8 @@ export default function DesignContent() {
 	return (
 		<AuthCheck redirectURL="/design-plan/one-off">
 			<OneOffOrderContextProvider>
-				<div className="sm:mx-auto">
-					<div className="md:flex lg:my-8">
+				<div className="">
+					<div className="lg:flex lg:my-8">
 						<div className="flex-[4]">
 							<div className="w-full">
 								<DesignSetUp />

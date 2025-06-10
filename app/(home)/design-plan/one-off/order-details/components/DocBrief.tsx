@@ -21,20 +21,22 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 			</div>
 			<div className="text-white">
 				<p
-					className="text-lg hidden lg:block"
+					className="hidden text-lg lg:block"
 					style={{ wordBreak: "break-word" }}>
 					{item.name.slice(0, 20)}...
 				</p>
-				<p className="text-lg lg:hidden" style={{ wordBreak: "break-word" }}>
+				<p className="text-sm lg:hidden" style={{ wordBreak: "break-word" }}>
 					{item.name.slice(0, 10)}...
 				</p>
-				<p className="text-sm font-light">
+				<p className="text-xs font-light lg:text-sm">
 					{size} <span className="uppercase">{item.extension}</span>
 				</p>
 			</div>
-			<div className="ml-auto">
+			{!props.hideClose && (
+				<div className="ml-auto">
 				<DeleteAttachmentButton id={props.id} />
 			</div>
+			)}
 		</div>
 	);
 }

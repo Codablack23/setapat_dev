@@ -68,15 +68,18 @@ export function CustomErrorAlert({ seconds = 5, onClose, message, start }: Props
         <div
             style={{ transition: "all ease 0.4s" }}
             ref={alertRef}
-            className="relative bg-error text-white shadow-sm rounded-md p-4 py-5 font-medium text-sm z-[1000000]"
+            className="relative md:w-full bg-error text-white shadow-sm rounded-md p-4 py-5 font-medium text-sm z-[1000000]"
         >
             <div className="flex items-center gap-x-2">
-                <div className="flex items-center justify-center">
+                <div className="items-center justify-center hidden lg:flex">
                     <CircleCloseIcon height={36} width={36} fillColor="#fff" />
                 </div>
-                <div>
-                    <p className="text-lg font-semibold">Error!</p>
-                    <p>{message}</p>
+                 <div className="flex items-center justify-center lg:hidden">
+                    <CircleCloseIcon height={24} width={24} fillColor="#fff" />
+                </div>
+                <div className="md:max-w-[320px] px-5">
+                    <p className="text-sm font-semibold sm:text-lg">Error!</p>
+                    <p className="text-xs sm:text-sm">{message}</p>
                 </div>
             </div>
             <button onClick={onClose} className="absolute top-2 right-2">

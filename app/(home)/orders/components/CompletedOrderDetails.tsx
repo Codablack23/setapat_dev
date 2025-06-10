@@ -23,7 +23,10 @@ import ViewPageSetup from "../[order_id]/components/ViewPageSetup";
 import ViewUploads, { UploadModal } from "../[order_id]/components/ViewUploads";
 import { DesignAssets, OrderDetailData } from "@/lib/interfaces";
 import ConfidentialButton from "../[order_id]/components/ConfidentialButton";
-import { CustomCopiedAlert } from "@/app/contexts/Alert/components/CopiedAlert";
+import { useCopyAlert } from "@/app/contexts/CopyAlert";
+import { useAlert } from "@/app/contexts/Alert";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface ReceiptButtonProps {
 	isReceiptGenerated: boolean;
@@ -76,7 +79,14 @@ function ReceiptButton(props: ReceiptButtonProps) {
 					onClick={generateReceipt}
 					disabled={generating}
 					className="bg-setapat-black flex items-center justify-center min-w-[156px] disabled:opacity-60 h-6 sm:h-[51px] sm:w-full text-sm sm:text-xl px-6 rounded-[7px] text-white">
-					{generating ? <Spinner /> : <span>Generate Receipt</span>}
+					{generating 
+					? (
+						<>
+						<Spinner clasName="lg:hidden" height={18} width={18}/>
+						<Spinner clasName="hidden lg:inline-block"/>
+						</>
+					) 
+					: <span>Generate Receipt</span>}
 				</button>
 			</div>
 		</>
@@ -84,20 +94,18 @@ function ReceiptButton(props: ReceiptButtonProps) {
 }
 
 export default function CompletedOrderDetails() {
+
+	const pathname = usePathname()
+	const {openCopyAlert} = useCopyAlert()
+	const {openAlert} = useAlert()
+
 	const { order } = useContext(OrderDetailContext);
 	const [promptShown, setPromptShown] = useState(false);
 	const [uploadOpen, setUploadOpen] = useState(false);
 	const [receiptOpen, setRecieptOpen] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const uploadorder = orderDetail as OrderDetailData;
-	const designAssets = parseJSON<DesignAssets>(
-		uploadorder?.designAssets as string,
-		{
-			images: [],
-			designSamples: [],
-			preferences: [],
-		},
-	);
+	const designAssets = uploadorder.designAssets
 
 	if (!order) {
 		return null;
@@ -141,10 +149,22 @@ export default function CompletedOrderDetails() {
 		);
 	}
 
+	const copyOrderNumber = async(orderNumber:string)=>{
+		try {
+			await navigator.clipboard.writeText(orderNumber)
+			openCopyAlert()
+		} catch (error) {
+			openAlert({
+				alertType:"error",
+				message:(error as Error).message ?? "An Error occured could not copy order number"
+			})
+		}
+	}
+
 	return (
 		<>
 			<BackHeader2 title="Design Summary" />
-			<section className="lg:px-4">
+			<section className="">
 				<header className="max-w-[800px] mx-auto">
 					<OrdersTabHeader setActiveTab={() => {}} activeTab="order history" />
 				</header>
@@ -154,27 +174,29 @@ export default function CompletedOrderDetails() {
 					</div>
 					<div></div>
 					<div className="sm:col-span-3 mt-[38px] lg:mt-0 lg:w-full">
-						<header className="flex lg:block justify-between">
-							<header className="sm:flex items-center sm:font-light justify-between lg:mb-10">
+						<header className="flex justify-between lg:block">
+							<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
 								<p className="text-[10px] lg:text-2xl leading-3">
 									{order?.designType} Design -{" "}
 									<span className="capitalize">{order?.designPackage}</span>
 								</p>
-								<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
-									<p className="text-right lg:font-normal">Edit Order</p>
-									<EditIcon
-										className="ml-4 sm:hidden"
-										height={"18px"}
-										width={"18px"}
-									/>
-									<EditIcon
-										className="ml-4 hidden sm:inline"
-										height={"24px"}
-										width={"24px"}
-									/>
-								</button>
+								<Link href={`${pathname}/edit`}>
+									<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
+										<p className="text-right lg:font-normal">Edit Order</p>
+										<EditIcon
+											className="ml-4 sm:hidden"
+											height={"18px"}
+											width={"18px"}
+										/>
+										<EditIcon
+											className="hidden ml-4 sm:inline"
+											height={"24px"}
+											width={"24px"}
+										/>
+									</button>
+								</Link>
 							</header>
-							<header className="sm:flex items-center justify-between">
+							<header className="items-center justify-between sm:flex">
 								<p className="text-[10px] lg:text-base sm:font-bold leading-3 text-end sm:text-left">
 									Order Number
 								</p>
@@ -182,7 +204,9 @@ export default function CompletedOrderDetails() {
 									<p className="text-[10px] text-black sm:text-xl leading-3">
 										{order?.order_id}
 									</p>
-									<CopyIcon className="ml-8" height={"24px"} width={"24px"} />
+									<button onClick={()=>copyOrderNumber(order.order_id)}>
+										<CopyIcon className="ml-8" height={"24px"} width={"24px"} />
+									</button>
 								</div>
 							</header>
 						</header>
@@ -203,7 +227,7 @@ export default function CompletedOrderDetails() {
 								<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
 									total Cost
 								</p>
-								<p className="uppercase text-xs sm:text-lg font-bold">
+								<p className="text-xs font-bold uppercase sm:text-lg">
 									₦{order.amount.toLocaleString()}
 								</p>
 							</div>
@@ -269,7 +293,6 @@ export default function CompletedOrderDetails() {
 						)}
 					</div>
 				</div>
-				<CustomCopiedAlert />
 			</section>
 		</>
 	);

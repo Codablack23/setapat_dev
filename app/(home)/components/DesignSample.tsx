@@ -1,8 +1,7 @@
 /** @format */
 
-import FavouriteContext from "@/app/contexts/favourite/FavouriteContext";
 import ShareIcon from "@/app/icons/share";
-import { Image } from "antd";
+import Image from "next/image";
 import {useContext, useEffect, useState} from "react";
 import { LikeButton } from "../profile/favorite/components/LikeButton";
 import { Favourite } from "@/lib/interfaces";
@@ -10,6 +9,7 @@ import StarIcon from "@/app/icons/star";
 import {AuthContext} from "@/app/contexts/AuthContext";
 import {AlertContext} from "@/app/contexts/Alert";
 import useSampleReaction from "@/hooks/useReaction";
+import Link from "next/link";
 
 export default function DesignSample(props: Favourite) {
 	const [loadingReaction,setLoadingReaction] = useState(false);
@@ -76,32 +76,29 @@ export default function DesignSample(props: Favourite) {
 	return (
 		<>
 			<div className="min-h-[228px] p-[2px] gap-4 card rounded-b-md">
-				<div
-					onClick={props.showFavourite}
-					className="h-[150px] cursor-pointer mx-auto sm:w-[250px] sm:h-[250px] rounded-md">
+				<Link href={`/samples/${props.id}?category=design-sample`}
+					className="h-[150px] relative block cursor-pointer mx-auto sm:w-[250px] sm:h-[250px] rounded-md">
 					<Image
 						src={props.assetURL}
-						width={"100%"}
-						height={"100%"}
-						className="object-contain z-10"
-						preview={false}
+						fill={true}
+						className="z-10 object-contain"
 						alt={`${props.designType} - ${props.designPackage}`}
 					/>
-				</div>
+				</Link>
 				<div className="px-[7px] py-[2px]">
-					<p className="text-xs sm:text-base sm:font-bold capitalize">
+					<p className="text-xs capitalize sm:text-base sm:font-bold">
 						{props.designType}
 					</p>
-					<p className="text-xs sm:text-base sm:font-bold capitalize">
+					<p className="text-xs capitalize sm:text-base sm:font-bold">
 						({props.designPackage})
 					</p>
-					<div className="flex gap-3 items-center my-2">
-						<div className="flex gap-2 items-center">
+					<div className="flex items-center gap-4 my-2">
+						<div className="flex lg:min-w-[90px] items-center gap-2">
 							<LikeButton handleClick={handleReaction} liked={liked} />
-							<p className="text-sm sm:text-base mt-1">{likes}</p>
+							<p className="mt-1 text-sm sm:text-lg">{likes}</p>
 						</div>
-						<button onClick={handleToggleFavourite} className="ml-auto sm:ml-0">
-							{/* <i className="bi text-xl text-yellow-500 bi-star-fill"></i> */}
+						<button onClick={handleToggleFavourite} className="flex items-center ml-auto sm:ml-0">
+							{/* <i className="text-xl text-yellow-500 bi bi-star-fill"></i> */}
 							<span className="sm:hidden">
 								<StarIcon height={20} width={20} fillColor={isFavourite?"#ffcc00":undefined} />
 							</span>
@@ -109,7 +106,7 @@ export default function DesignSample(props: Favourite) {
 								<StarIcon height={24} width={24} fillColor={isFavourite?"#ffcc00":undefined} />
 							</span>
 						</button>
-						<button className="">
+						<button className="flex items-center">
 							<span className="sm:hidden">
 								<ShareIcon height={20} width={20} />
 							</span>

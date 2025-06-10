@@ -36,7 +36,7 @@ export default function AuthCheck(props:AuthCheckProps){
     return (
         <section>
            {loading?
-           <div className="my-6">
+           <div className="my-6 max-w-[1126px] mx-auto px-4">
              <MainLoader/>
            </div>
            :<>

@@ -42,7 +42,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 			<>
 				<li key={v4()} className="relative my-2 lg:ml-2">
 					<div className="chat-angle-left" />
-					<div className="bg-[#000] inline-block w-full lg:max-w-[305px] rounded-lg lg:mr-2">
+					<div className="bg-[#000] inline-block w-full  lg:max-w-[305px] rounded-lg lg:mr-2">
 						{/* Header */}
 						<div className="bg-primary h-6 md:h-11 rounded-t-lg flex items-center justify-between px-[14px] lg:px-4">
 							<p className="text-xs font-medium text-setapat-black lg:text-base">
@@ -85,6 +85,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 									<div key={v4()} className="flex gap-5 my-1 mr-2">
 										<div>
 											<ImageHolder
+												isPdf={format === "pdf" || format.endsWith(".pdf")}
 												next={() => {}}
 												downloadType="all"
 												prev={() => {}}

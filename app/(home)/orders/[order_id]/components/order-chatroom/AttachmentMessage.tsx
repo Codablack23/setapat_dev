@@ -140,17 +140,16 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									next={() => {}}
 									prev={() => {}}
 									fileInfo={{
-										url:
-											attachment.format === "pdf" ||
-											attachment.name.endsWith(".pdf")
-												? "/icons/document.svg"
-												: attachment.fileURL,
+										url: attachment.fileURL,
 										name: attachment.name,
 										downloadUrl: attachment.fileURL,
 										size: attachment.size,
 										format: attachment.format,
 									}}
-									isPdf={true}
+									isPdf={
+										attachment.format === "pdf" ||
+										attachment.name.endsWith(".pdf")
+									}
 									attachments={allAttachments}
 								/>
 							</div>

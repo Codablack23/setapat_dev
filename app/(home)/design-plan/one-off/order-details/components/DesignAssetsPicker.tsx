@@ -36,17 +36,17 @@ function AssetOption({
 				</span>
 			</button>
 			{designUploads > 0 ? (
-				<div className="flex-1 lg:pt-[12px]">
-					<p className="text-[10px] leading-[1.25] lg:leading-[22px] lg:text-base font-normal">
+				<div className="flex-1 lg:pt-[5px]">
+					<p className="text-[10px] leading-[1.25] lg:leading-[16px] lg:text-base font-normal">
 						Uploaded
 					</p>
-					<p className="text-[10px] leading-[1.25] lg:leading-[22px] lg:text-base font-normal">
+					<p className="text-[10px] leading-[1.25] lg:leading-[16px] lg:text-base font-normal">
 						({designUploads} Item{designUploads > 1 && "s"})
 					</p>
 				</div>
 			) : (
-				<div className="flex-1 lg:pt-[12px]">
-					<p className="text-[10px] lg:w-[70%] w-[80%] leading-[1.25] lg:leading-[22px] sm:text-base font-normal my-[1px]">
+				<div className="flex-1 lg:pt-[5px]">
+					<p className="text-[10px] lg:w-[70%] w-[80%] leading-[1.25] lg:leading-[16px] sm:text-base font-normal my-[1px]">
 						Upload images/pictures to be used in the design
 					</p>
 				</div>
@@ -108,7 +108,7 @@ export default function DesignAssetPicker(props: Props) {
 				) : null}
 				<div></div>
 			</CustomModal>
-			<div className="mb-[1px] mt-[7px] sm:my-3">
+			<div className="mb-[1px] mt-[7px] lg:flex lg:flex-col lg:gap-3 lg:mt-0 ">
 				<AssetOption
 					title="Upload Images"
 					handleClick={handleOpenUploadImage}

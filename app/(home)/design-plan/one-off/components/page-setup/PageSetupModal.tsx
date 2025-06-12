@@ -1,7 +1,7 @@
 /** @format */
 
 import { OneOffOrderContext } from "@/app/contexts/one-off-order/OneOffOrderContext";
-import { useContext, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import { PagesField } from "./components";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import PageSetupTerms from "./PageSetupTerms";
@@ -39,6 +39,7 @@ export default function PageSetupModal(props: Props) {
 	};
 
 	// const pageCount = newOrder.class.toLowerCase() === "a1" ? 4 : pageSetup.length
+	const pages = useMemo(()=>pageSetup,[pageSetup])
 
 	return (
 		<>
@@ -52,23 +53,24 @@ export default function PageSetupModal(props: Props) {
 				/>
 			)}
 			<div className="fixed pt-[60px] lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0">
-				<div className="main-container px-4 lg:px-0 w-full">
+				<div className="w-full px-4 main-container lg:px-0">
 					<div className="mt-[13px]  lg:mt-[20px]">
 						<BackHeader2 title="Page Setup" action={props.closeModal} />
 					</div>
 					{newOrder.class !== "A1" &&
-						pageSetup.map((page, pageNumber) => (
-							<div key={pageNumber} className="max-w-[650px] mx-auto lg:pl-3">
+						pages.map((page, pageIndex) => (
+							<div key={pageIndex} className="max-w-[650px] mx-auto lg:pl-3">
 								<PageSetupForm
-									pageNumber={pageNumber + 1}
+									pageNumber={pageIndex + 1}
+									pageIndex={pageIndex}
 									key={`page-setup-${page}`}
 								/>
 							</div>
 						))}
-					{newOrder.class === "A1" && <PageSetupForm pageNumber={1} />}
+					{newOrder.class === "A1" && <PageSetupForm pageIndex={0} pageNumber={1} />}
 
 					<div className="lg:max-w-[600px] mx-auto border-t border-[#A8A8A8] my-[7px] lg:my-[14px] ">
-						<div className=" flex items-center lg:justify-between gap-4 lg:gap-2 text-sm sm:text-base font-bold pl-2 lg:pl-3">
+						<div className="flex items-center gap-4 pl-2 text-sm font-bold lg:justify-between lg:gap-2 sm:text-base lg:pl-3">
 							<div className="flex-[4] w-full lg:flex-[2]">
 								<PagesField pages={pageSetup.length} addPage={addExtraPage} />
 							</div>

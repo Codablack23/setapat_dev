@@ -56,7 +56,7 @@ export default function DesignOrderSummary() {
 				</p>
 			</div>
 			<ContinueButton
-				isValid={designBrief.trim().length > 1 && designBrief.length > 80}
+				isValid={designBrief.trim().length > 1}
 			/>
 		</div>
 	);

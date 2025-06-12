@@ -9,10 +9,12 @@ import { useRouter } from "next/navigation";
 
 interface DesignTypeProps {
 	designType: DesignType;
+	origin?:"dropdown" | "page"
 	togglePopUp: () => void;
 }
 interface DesignTypeModalProps {
 	togglePopUp: () => void;
+	
 }
 function DesignTypeOption(props: DesignTypeProps) {
 	const router = useRouter();
@@ -21,6 +23,7 @@ function DesignTypeOption(props: DesignTypeProps) {
 	const { designType } = props;
 
 	const goToDesignType: MouseEventHandler<HTMLElement> = (e) => {
+		if(props.origin == "page") return;
 		e.stopPropagation();
 		router.push(
 			`/design-plan/one-off/?design_type=${designType.name.toLowerCase()}`,
@@ -39,7 +42,7 @@ function DesignTypeOption(props: DesignTypeProps) {
 							: "border-[#E3E3E3]"
 						: "border-[#E3E3E3] hover:bg-[#A8A8A8] hover:text-white"
 				} items-center justify-between  text-sm font-bold`}>
-				<p className="text-sm lg:text-base font-normal lg:font-bold">
+				<p className="text-sm font-normal lg:text-base lg:font-bold">
 					{designType.name}
 				</p>
 
@@ -94,14 +97,14 @@ export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 					<header
 						onClick={props.togglePopUp}
 						className="border cursor-pointer h-[36px] lg:h-[51px] hover:bg-[#E3E3E3] border-[#333333] pl-3 pr-[14px] lg:pr-[20px] justify-between rounded-md flex items-center">
-						<p className="font-normal lg:font-light text-sm lg:text-base">
+						<p className="text-sm font-normal lg:font-light lg:text-base">
 							Select Design Type
 						</p>
 						<button className="ml-auto rotate-180">
 							<ChevronDown
 								height={11}
 								width={18}
-								className=" hidden lg:block"
+								className="hidden lg:block"
 							/>
 							<ChevronDown height={12} width={13} className=" lg:hidden" />
 						</button>
@@ -130,6 +133,7 @@ export function DesignTypeList() {
 							<DesignTypeOption
 								togglePopUp={() => {}}
 								key={designType.id}
+								origin="page"
 								designType={designType}
 							/>
 						))}

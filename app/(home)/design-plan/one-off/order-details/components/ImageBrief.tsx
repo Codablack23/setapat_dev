@@ -3,8 +3,8 @@
 import { Image } from "antd";
 import { convertByte } from "@/utils/helpers";
 import { BriefAttachmentItemProps } from "../../interfaces";
-import CircleCloseIcon from "@/app/icons/close-circle";
 import DeleteAttachmentButton from "./DeleteAttachment";
+import { ImageHolder } from "@/app/(home)/orders/[order_id]/components/order-chatroom/ImageHolder";
 
 export default function ImageBrief(props: BriefAttachmentItemProps) {
 	const { item } = props;
@@ -12,13 +12,11 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 	return (
 		<div className="p-2 my-[7px] rounded-md gap-4 flex bg-black">
 			<div className="h-[70px] cursor-pointer w-[70px] rounded-md">
-				<Image
-					preview={false}
-					height={"100%"}
-					width={"100%"}
-					className="object-cover rounded-md h-[100px] w-[100px]"
-					src={props.item.fileURL}
-					alt="attachment"
+				<ImageHolder
+					visible
+					fileInfo={{ url: item.fileURL, name: item.name, format: item.extension ?? "", size: item.fileSize }}
+					next={() => { }}
+					prev={() => { }}
 				/>
 			</div>
 			<div className="text-white">
@@ -31,8 +29,8 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 			</div>
 			{!props.hideClose && (
 				<div className="ml-auto">
-				<DeleteAttachmentButton id={props.id} />
-			</div>
+					<DeleteAttachmentButton id={props.id} />
+				</div>
 			)}
 		</div>
 	);

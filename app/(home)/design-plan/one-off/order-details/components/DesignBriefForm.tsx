@@ -74,7 +74,7 @@ export default function DesignBriefForm(props: Props) {
 				ref.current?.classList.add("flex");
 			}
 		}
-	}, [text]);
+	}, [text,designBrief]);
 
 	/**
 	 * Adds the current input text to the design brief.
@@ -128,10 +128,6 @@ export default function DesignBriefForm(props: Props) {
 					))}
 				</div>
 
-				{/* Display design brief text */}
-				{designBrief && (
-					<p className="pt-4 text-xs md:text-lg">{designBrief}</p>
-				)}
 
 				{/* Attachment preview (desktop) */}
 				<div className="max-h-[300px] overflow-y-auto hidden lg:block">
@@ -139,6 +135,11 @@ export default function DesignBriefForm(props: Props) {
 						<BriefAttachmentItem id={id} item={attachment} key={v4()} />
 					))}
 				</div>
+				
+				{/* Display design brief text */}
+				{readOnly && designBrief && (
+					<p className="pt-4 text-xs whitespace-pre-wrap md:text-lg">{designBrief}</p>
+				)}
 
 				{/* Input section */}
 				{!readOnly && (
@@ -146,8 +147,6 @@ export default function DesignBriefForm(props: Props) {
 						ref={ref}
 						className="bg-[#F0F0F0] placeholder:relative w-full flex items-center rounded-md"
 					>
-						{/* Textarea or recording timer */}
-						{!isRecording ? (
 							<textarea
 								readOnly={readOnly}
 								ref={inputRef}
@@ -156,23 +155,19 @@ export default function DesignBriefForm(props: Props) {
 									wordBreak: "break-word",
 									textWrap: "wrap",
 								}}
-								onChange={(e) => setText(e.target.value)}
+								onChange={(e) => setDesignBrief(e.target.value)}
 								rows={1}
-								value={text}
+								value={designBrief}
 								placeholder="Add Text..."
 								className="placeholder:text-gray-500 text-xs text-black font-normal sm:text-base bg-[#F0F0F0] rounded-md pt-2 resize-none w-full"
 							/>
-						) : (
-							<div className="flex-1">
+						<div className="flex items-center">
+							{isRecording && (<div className="flex-1">
 								<p>
 									{recordingMinutes}:{recordingSeconds}
 								</p>
-							</div>
-						)}
-
-						{/* Controls: Attachments or Send */}
-						{text.length < 1 ? (
-							<div className="flex justify-end items-center h-12">
+							</div>)}
+							<div className="flex items-center h-12 ml-auto">
 								{!isRecording && <AddAttachmentBrief />}
 								<AddAudioBrief
 									isRecording={hookData.isRecording}
@@ -180,16 +175,7 @@ export default function DesignBriefForm(props: Props) {
 									stop={stopRecord}
 								/>
 							</div>
-						) : (
-							<div className="flex items-center justify-end">
-								<button
-									onClick={addBrief}
-									className="h-12 w-9 ml-auto inline-flex items-center justify-center"
-								>
-									<SendIcon width={24} height={24} />
-								</button>
-							</div>
-						)}
+						</div>
 					</div>
 				)}
 			</div>

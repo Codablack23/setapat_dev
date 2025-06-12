@@ -16,6 +16,7 @@ import Portal from "@/app/setapat-components/Portal";
 
 export interface ImageHolderProps {
     fileInfo: FileInfo;
+    visible?:boolean,
     attachments?: FileInfo[],
     downloadType?:"single" | "all",
     hasNext?: boolean,
@@ -166,7 +167,7 @@ function FullScreenImageHolder({ isOpen,downloadType, closeFullScreen, fileInfo,
 }
 
 // 👁️ Main Preview Holder Component
-export function ImageHolder({ fileInfo,downloadType ,attachments = [fileInfo] }: ImageHolderProps) {
+export function ImageHolder({ fileInfo,downloadType,visible=false ,attachments = [fileInfo] }: ImageHolderProps) {
     const [fullscreenOpen, openFullscreenImage, closeFullscreenImage] = useModal(false);
     const { downloadedFiles } = useContext(DownloadContext);
 
@@ -190,6 +191,42 @@ export function ImageHolder({ fileInfo,downloadType ,attachments = [fileInfo] }:
         const updatedIndex = attachments.findIndex(item => item.url === fileInfo.url);
         if (updatedIndex !== -1) setIndex(updatedIndex);
     }, [fullscreenOpen, fileInfo, attachments]);
+
+    if(visible){
+        return (
+            <>
+            {fullscreenOpen && (
+                <FullScreenImageHolder
+                    isOpen={fullscreenOpen}
+                    closeFullScreen={closeFullscreenImage}
+                    hasNext={hasNext}
+                    hasPrev={hasPrev}
+                    downloadType={downloadType}
+                    next={next}
+                    prev={prev}
+                    attachments={attachments}
+                    fileInfo={attachments[index]}
+                />
+            )}
+            <div
+                onClick={() => {
+                    if (fileInfo.format !== "pdf") {
+                        openFullscreenImage();
+                    }
+                }}
+                className="h-[60px] w-[60px] flex justify-center cursor-pointer relative"
+            >
+                <Image
+                    className="object-contain w-full h-[80px] rounded-md"
+                    src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
+                    height={"80px"}
+                    alt={fileInfo.name}
+                    preview={false}
+                />
+            </div>
+        </>
+        )
+    }
 
     if (!downloadedFiles.includes(fileInfo.url)) {
         return (

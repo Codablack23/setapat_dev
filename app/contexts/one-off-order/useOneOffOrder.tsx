@@ -1,5 +1,5 @@
 import { designPlans, designTypes, } from "@/app/constants";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { DesignPackage,} from "./interface";
 import { getDefaultDesignType, getDesignTypeDetails, getDesignTypeDetailsByName } from "@/app/constants/designTypes";
 import { NewOrderData, NewOrderDesignPackage, NewOrderPageSetUp,PageSetupUpdateData } from "@/lib/interfaces";
@@ -91,7 +91,7 @@ export default function useOneOffOrder(){
 
     },[searchParams,design_type])
 
-    function updateCurrentPage(id:string | number,data:PageSetupUpdateData){
+    const updateCurrentPage = useCallback((id:string | number,data:PageSetupUpdateData)=>{
         setPageSetup(prev=>{
             return prev.map((page,index)=>{
                 const pageNumber = index + 1
@@ -99,15 +99,13 @@ export default function useOneOffOrder(){
                 return {...page,...data}
             })
         })
-    }
+    },[])
 
-    const removePage =(pageNumber:string | number)=>{
-        setPageSetup(prev=> {
-            return prev.filter((page,pageIndex)=>{
-                return (pageIndex + 1) != pageNumber
-            })
-        })
-    }
+    const removePage = useCallback((pageIndex:number)=>{
+        setPageSetup(prev=>prev.filter((_,index)=>{
+                return pageIndex != index
+            }))
+    },[])
 
     function getExtraDeliveryTime(extraPages:number,quickDelivery = false){
         if(extraPages == 0) return 0

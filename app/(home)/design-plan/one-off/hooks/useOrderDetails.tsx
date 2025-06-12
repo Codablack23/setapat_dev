@@ -1,7 +1,7 @@
 import OrdersService from "@/services/OrdersService";
-import { useParams, usePathname, useSearchParams } from "next/navigation";
-import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useParams, usePathname, useSearchParams, useRouter } from "next/navigation";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import lodash from "lodash";
 import {
   BriefAttachment,
   Data,
@@ -12,7 +12,7 @@ import {
 } from "../interfaces";
 
 export const useOrderDetails: UseOrderDetailFunction = () => {
-  // Router and Navigation Hooks
+  // ─── Routing & Params ─────────────────────────────────────────────
   const pathName = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -20,7 +20,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   const orderId = params.oid as string;
   const stepParams = searchParams.get("step");
 
-  // State Management
+  // ─── State ────────────────────────────────────────────────────────
   const [step, setStep] = useState(1);
   const [completedStep, setCompletedStep] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
@@ -36,15 +36,16 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   const [pageSetup, setPageSetup] = useState<PageSetUp[]>([]);
   const [briefAttachment, setBriefAttachment] = useState<BriefAttachment[]>([]);
 
-  // Navigation Helpers
-  const nextStep = () => setStep((prev) => prev + 1);
+  const lastSavedPayload = useRef<string>(""); // Prevents unnecessary API calls
 
+  // ─── Step Navigation ──────────────────────────────────────────────
+  const nextStep = () => setStep((prev) => prev + 1);
   const goToStep = (_step: number) => {
     setStep(_step);
     router.push(`${pathName}?step=${_step}`);
   };
 
-  // Data Updaters
+  // ─── Updaters ─────────────────────────────────────────────────────
   const updateDesignSamples = (_samples: string[]) => setDesignSamples(_samples);
   const updateDesignPreference = (_preferences: string[]) =>
     setDesignPreferences((prev) => [...prev, ..._preferences]);
@@ -52,9 +53,10 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
     setDesignUploads((prev) => [...prev, ..._uploads]);
   const updateDesignExtras = (_extras: Data[]) => setDesignExtras(_extras);
 
-  // Fetch order details
+  // ─── Fetch Order Details ─────────────────────────────────────────
   useEffect(() => {
     const getOrder = async () => {
+      setLoading(true);
       const res = await OrdersService.getOrder(orderId);
       setLoading(false);
 
@@ -62,22 +64,13 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
         const order = res.data?.order;
         setOrderDetail(order);
 
-        // Set page setup sorted by page number
-        setPageSetup(
-          order.pageSetup
-            ? order.pageSetup.sort(
-                (page1: any, page2: any) => page1.pageNumber - page2.pageNumber
-              )
-            : []
-        );
+        setPageSetup(order?.pageSetup.sort((a:PageSetUp, b:PageSetUp) => a.pageNumber - b.pageNumber) || []);
 
         if (order.designBrief) setDesignBrief(order.designBrief);
         if (order.designExtras) setDesignExtras(order.designExtras);
 
         if (order.designAssets) {
-          const { designSamples: samples, images, preferences } =
-            order.designAssets;
-
+          const { designSamples: samples, images, preferences } = order.designAssets;
           if (samples?.length) setDesignSamples(samples);
           if (images) setDesignUploads(images);
           if (preferences) setDesignPreferences(preferences);
@@ -87,14 +80,13 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
     getOrder();
   }, [orderId]);
 
-  // Sync step from URL
+  // ─── Sync Step From URL ──────────────────────────────────────────
   useEffect(() => {
-    if (parseFloat(stepParams as string)) {
-      setStep(parseFloat(stepParams as string));
-    }
+    const stepFromURL = parseFloat(stepParams as string);
+    if (!isNaN(stepFromURL)) setStep(stepFromURL);
   }, [stepParams]);
 
-  // Track completed steps
+  // ─── Track Completed Steps ───────────────────────────────────────
   useEffect(() => {
     const updateCompletedSteps = () => {
       if (step === 2) setCompletedStep([1]);
@@ -104,7 +96,61 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
     updateCompletedSteps();
   }, [step]);
 
-  // Add or update design brief data
+  // ─── Draft-Saving Logic ──────────────────────────────────────────
+  const updateDesignBrief = useCallback(async () => {
+    if (!orderDetail?.order_id) return;
+
+    const payloadObj = {
+      designBrief,
+      briefAttachment,
+      amount: orderDetail.amount + designExtras.length * 1000,
+      designExtras,
+      designAssets: {
+        images: designUploads,
+        preferences: designPreference,
+        designSamples,
+      },
+    };
+
+    const payload = JSON.stringify(payloadObj);
+    if (payload === lastSavedPayload.current) return;
+
+    setSubmitting(true);
+    await OrdersService.addDesignBrief(orderDetail.order_id, payloadObj);
+    lastSavedPayload.current = payload;
+    setSubmitting(false);
+  }, [
+    briefAttachment,
+    designBrief,
+    designExtras,
+    designPreference,
+    designSamples,
+    designUploads,
+    orderDetail?.amount,
+    orderDetail?.order_id,
+  ]);
+
+  // Memoized debounce function
+  const debouncedUpdate = useMemo(() => lodash.debounce(updateDesignBrief, 1000), [updateDesignBrief]);
+
+  // Auto-save on relevant state changes
+  useEffect(() => {
+    debouncedUpdate();
+
+    return () => {
+      debouncedUpdate.cancel();
+    };
+  }, [
+    designBrief,
+    debouncedUpdate,
+    briefAttachment,
+    designExtras,
+    designUploads,
+    designPreference,
+    designSamples,
+  ]);
+
+  // ─── Manual Submit Handlers ───────────────────────────────────────
   const addDesignBrief = async (onError: ErrorHandle) => {
     setSubmitting(true);
     const response = await OrdersService.addDesignBrief(orderDetail?.order_id, {
@@ -127,7 +173,6 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
     }
   };
 
-  // Submit confidentiality selection
   const submitDesignReview = async (onError: ErrorHandle) => {
     setSubmitting(true);
     const response = await OrdersService.update(orderDetail?.order_id, {
@@ -142,7 +187,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
     }
   };
 
-  // Hook return API
+  // ─── Return Hook API ─────────────────────────────────────────────
   return {
     step,
     nextStep,

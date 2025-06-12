@@ -11,10 +11,13 @@ import PageSetupDesignType from "./PageSetupDesignType";
 
 interface Props {
 	pageNumber: number;
+	pageIndex: number;
 }
 
 interface PageSetupFormHeaderProps {
 	pageNumber: number;
+	pageIndex: number;
+	removePage:(pageIndex:number)=>void
 }
 
 interface PageSetupFormDesignTypeProps {
@@ -25,8 +28,8 @@ interface PageSetupFormDesignTypeProps {
 
 function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	const [isOpen, setIsOpen] = useState(false);
-	const { pageNumber } = props;
-	const { removePage, pageSetup: allPagesSetup } =
+	const { pageNumber,pageIndex,removePage } = props;
+	const { pageSetup: allPagesSetup } =
 		useContext(OneOffOrderContext);
 	const pages = allPagesSetup.length;
 	if (pageNumber > 1) {
@@ -40,7 +43,7 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 							setIsOpen(false);
 						}}
 						onContinue={() => {
-							removePage(pageNumber);
+							removePage(pageIndex);
 							setIsOpen(false);
 						}}
 					/>
@@ -103,8 +106,7 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 }
 
 export default function PageSetupForm(props: Props) {
-	const { pageNumber } = props;
-
+	const { pageNumber,pageIndex } = props;
 	const {
 		width,
 		height,
@@ -118,14 +120,16 @@ export default function PageSetupForm(props: Props) {
 		updateDesignType,
 		designType,
 		updateUnit,
+		removePage,
 		setOrientation,
 	} = usePageSetup(props.pageNumber);
+
 	const data = getDesignOptions();
 
 	return (
 		<div className="max-w-[600px] lg:pt-14 mx-auto">
 			<div className="">
-				<PageSetupFormHeader pageNumber={pageNumber} />
+				<PageSetupFormHeader removePage={removePage} pageIndex={pageIndex} pageNumber={pageNumber} />
 			</div>
 
 			<PageSetupFormDesignType
@@ -147,7 +151,7 @@ export default function PageSetupForm(props: Props) {
 			</div>
 
 			<div className="pl-2 grid grid-cols-2 gap-2 lg:pl-[16px]">
-				<div className="text-sm sm:text-base font-bold">
+				<div className="text-sm font-bold sm:text-base">
 					<WidthField
 						paperType={paperType}
 						handleInput={setWidth}
@@ -182,7 +186,7 @@ export default function PageSetupForm(props: Props) {
 						/>
 					</div>
 					<div className="mb-[7px] sm:mb-[14px]"></div>
-					<div className="lg:flex-1 text-sm sm:text-base">
+					<div className="text-sm lg:flex-1 sm:text-base">
 						<OrientationField
 							orientation={orientation}
 							changeOrientation={setOrientation}

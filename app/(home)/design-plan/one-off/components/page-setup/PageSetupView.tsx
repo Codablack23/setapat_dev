@@ -40,8 +40,8 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 					- {props.designPackage}
 				</p>
 			</div>
-			<p className="font-bold text-[12px] lg:text-[18px]">
-				N{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
+			<p className="font-black text-[12px] lg:text-[18px]">
+				₦{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
 	);

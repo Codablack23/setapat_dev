@@ -1,22 +1,22 @@
 /** @format */
 
 "use client";
-import useAdjustDesign, { AdjustDesignExtraProps } from "../hooks/useAdjustDesignExtra";
+import useAdjustDesign, {
+	AdjustDesignExtraProps,
+} from "../hooks/useAdjustDesignExtra";
 import EditIcon from "@/app/icons/edit";
 import { SetapatDropDown } from "@/app/(home)/components/shared/SetapatDropDown";
-
-
 
 export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 	const unitOptions = [
 		{ value: "ft", label: "Feet", conversion: 0.0032808399 },
 	];
 	const customUnitOptions = [
-		{value:"mm",label:"Millimeter",conversion:1},
-		{value:"cm",label:"Centimeter",conversion:0.1},
-		{value: "ft", label: "Feet", conversion: 0.0032808399 },
-		{value:"px",label:"Pixels",conversion:3.780},
-		{value:"inch",label:"Inches",conversion:0.0393700787},
+		{ value: "mm", label: "Millimeter", conversion: 1 },
+		{ value: "cm", label: "Centimeter", conversion: 0.1 },
+		{ value: "ft", label: "Feet", conversion: 0.0032808399 },
+		{ value: "px", label: "Pixels", conversion: 3.78 },
+		{ value: "inch", label: "Inches", conversion: 0.0393700787 },
 	];
 
 	/**
@@ -34,7 +34,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 		handleInput,
 	} = useAdjustDesign(props);
 
-	if(!props.designExtra) return null;
+	if (!props.designExtra) return null;
 
 	return (
 		<div className="pt-1 lg:pt-14">
@@ -96,7 +96,11 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 								<SetapatDropDown
 									value={unit}
 									onSelect={handleSelect}
-									options={props.designExtra.value !== "custom"?unitOptions:customUnitOptions}
+									options={
+										props.designExtra.value !== "custom"
+											? unitOptions
+											: customUnitOptions
+									}
 								/>
 							</div>
 							<div className="relative flex flex-row-reverse items-center justify-end gap-1 lg:flex-row lg:gap-2 sm:justify-normal">

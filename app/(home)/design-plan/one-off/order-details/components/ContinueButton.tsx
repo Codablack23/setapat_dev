@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { FlutterWaveResponse } from "flutterwave-react-v3/dist/types";
 import { closePaymentModal } from "flutterwave-react-v3";
+import {usePaystackPayment} from "react-paystack"
 
 interface Props {
 	isValid: boolean;
@@ -100,18 +101,16 @@ export function PaymentContinueBtn() {
 	const total = orderDetail?.amount + designExtras.length * 1000;
 
 	const onFlutterWave = async (res: FlutterWaveResponse) => {
-		if (res.status === "error") {
+		if (res?.status === "error") {
 			setLoading(false);
 			api.error({
 				message: "An Error Occurred",
 				description:
 					"Sorry an error occured could not process your payment please try again later",
 			});
-			closePaymentModal()
 			setLoading(false)
 			return;
 		}
-		closePaymentModal()
 		const response = await OrdersService.startOrder(orderDetail?.order_id);
 		if (response.status !== "success") {
 			setLoading(false);
@@ -126,22 +125,19 @@ export function PaymentContinueBtn() {
 		);
 	};
 
-	const makPayment = usePayment({
-		amount: total,
-		orderID: orderDetail?.order_id,
-		userDetails: {
-			email: user?.email,
-			name: user?.name,
-		},
-		onClose: () => {
-			setLoading(false)
-		},
-		callBack: onFlutterWave,
+	const makPayment = usePaystackPayment({
+		reference: (new Date()).getTime().toString(),
+		amount: total * 100,
+		email:user?.email,
+		publicKey:process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY ?? ""
 	});
 
 	const handleSubmit = () => {
 		setLoading(true);
-		makPayment();
+		makPayment({
+			onSuccess:onFlutterWave,
+			onClose:()=>{setLoading(false)},
+		});
 	};
 
 	return (

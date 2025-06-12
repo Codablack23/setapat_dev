@@ -95,7 +95,7 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 	}
 	return (
 		<header className="flex items-center justify-between pt-[7px] lg:pt-0">
-			<p className="text-lg pl-2 mb-[10px] lg:mb-[13px] sm:pl-0 lg:text-[48px] lg:font-light font-normal text-black lg:text-setapat-black">
+			<p className="text-lg pl-2 lg:pl-3 mb-[10px] lg:mb-[13px] sm:pl-0 lg:text-[48px] lg:font-light font-normal text-black lg:text-setapat-black">
 				{props.designType}
 			</p>
 		</header>
@@ -123,19 +123,20 @@ export default function PageSetupForm(props: Props) {
 	const data = getDesignOptions();
 
 	return (
-		<div className="max-w-[600px] lg:pt-14 mx-auto">
+		<div className="max-w-[622px]  lg:pr-2 lg:pt-14 mx-auto">
 			<div className="">
 				<PageSetupFormHeader pageNumber={pageNumber} />
+
+				<PageSetupFormDesignType
+					updateDesignType={updateDesignType}
+					pageNumber={pageNumber}
+					designType={designType}
+				/>
 			</div>
 
-			<PageSetupFormDesignType
-				updateDesignType={updateDesignType}
-				pageNumber={pageNumber}
-				designType={designType}
-			/>
-
-			<div className="pb-4 lg:py-[30px] lg:ml-2">
+			<div className="pb-4 lg:pl-3 lg:py-[30px] ">
 				<SetapatDropDown
+					
 					value={paperType}
 					containerClass="text-sm lg:text-xl"
 					onSelect={updatePaperType}

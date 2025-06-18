@@ -12,7 +12,7 @@ export default function DesignSetUp(){
         <div>
             <DesignTypeSelector handleSelectDesignType={handleSelectDesignType}/>
             <PageSetup/>
-            <p className="my-2 sm:my-4 text-xs sm:text-base font-normal">Select a package that reflects your budget and style. Design is one sided design, use <span className="font-bold">Page Setup</span> to add more.</p>
+            <p className="my-2 sm:my-4 text-xs sm:text-base font-normal">Click on <span className="font-bold">Page Setup</span> to add <span className="font-bold">more pages/design types</span> and adjust page size/unit.</p>
         </div>
     )
 }

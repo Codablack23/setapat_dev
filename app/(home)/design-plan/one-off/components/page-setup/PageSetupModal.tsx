@@ -93,9 +93,8 @@ export default function PageSetupModal(props: Props) {
 							/>
 						</div>
 					</div>
-
-					<Footer />
 				</div>
+								<Footer />
 			</div>
 
 			<PageSetupPreviewModal

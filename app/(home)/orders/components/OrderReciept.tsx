@@ -27,6 +27,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 	const { openAlert } = useAlert();
 	const receiptRef = useRef<HTMLDivElement>(null);
 	const [generatingReceipt, startGeneration, stopGeneration] = useModal();
+	const [sharingReceipt, startSharing, stopSharing] = useModal();
 	const [receiptFiles, setReceiptFiles] = useState({
 		image: "",
 		pdf: "",
@@ -43,7 +44,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		new Date(order?.dateAssigned as string),
 	).toFormat("dd LLL yyyy | hh:mm");
 
-	async function generateReceiptAssets(callback: () => void) {
+	async function generateReceiptAssets(callback: () => void,startLoading:()=>void,stopLoading:()=>void) {
 		if (!order?.order_receipts || order?.order_receipts.length === 0) {
 			openAlert({
 				alertType: "error",
@@ -64,7 +65,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		// 	return;
 		// };
 
-		startGeneration();
+		startLoading();
 		try {
 			let imageUrl: string | null = null;
 			let pdfUrl: string | null = null;
@@ -122,12 +123,12 @@ export default function OrderReciept(props: OrderRecieptProps) {
 				"Could not generate receipt, please try again later";
 			openAlert({ alertType: "error", message });
 		} finally {
-			stopGeneration();
+			stopLoading();
 		}
 	}
 
-	const handleAction = (callback: () => void) => {
-		return async () => await generateReceiptAssets(callback);
+	const handleAction = (callback: () => void,startLoading = startGeneration,stopLoading = stopGeneration) => {
+		return async () => await generateReceiptAssets(callback,startLoading,stopLoading);
 	};
 
 	if (!order) return null;
@@ -264,16 +265,26 @@ export default function OrderReciept(props: OrderRecieptProps) {
 					</div>
 					<div className="lg:mt-7 max-w-[635px] mx-auto px-4 mt-[49px] flex gap-[14px]">
 						<button
-							disabled={generatingReceipt}
+							disabled={generatingReceipt || sharingReceipt}
 							onClick={handleAction(openDownloadModal)}
 							className="bg-setapat-black flex items-center justify-center text-sm sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-white flex-1">
-							{generatingReceipt ? <Spinner /> : <span>Download</span>}
+							{generatingReceipt ? (
+								<>
+									<Spinner clasName="lg:hidden" width={18} height={18} />
+									<Spinner clasName="hidden lg:inline-block" />
+								</>
+							) : <span>Download</span>}
 						</button>
 						<button
-							disabled={generatingReceipt}
-							onClick={handleAction(openShare)}
+							disabled={generatingReceipt || sharingReceipt}
+							onClick={handleAction(openShare,startSharing,stopSharing)}
 							className="bg-primary text-sm flex items-center justify-center sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-setapat-black flex-1">
-							{generatingReceipt ? <Spinner /> : <span>Share</span>}
+							{sharingReceipt?
+								<>
+									<Spinner clasName="lg:hidden" width={18} height={19} />
+									<Spinner clasName="hidden lg:inline-block" />
+								</>
+								: <span>Share</span>}
 						</button>
 					</div>
 				</div>

@@ -97,10 +97,11 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 		);
 	}
 	return (
-		<header className="flex items-center justify-between pt-[7px] lg:pt-0">
-			<p className="text-lg pl-2 mb-[10px] lg:mb-[13px] sm:pl-0 lg:text-[48px] lg:font-light font-normal text-black lg:text-setapat-black">
+		<header className="flex items-center mb-[10px] lg:mb-[13px] justify-between pt-[7px] lg:pt-0">
+			<p className="text-lg pl-2 sm:pl-0 lg:text-[48px] lg:font-light font-normal text-black lg:text-setapat-black">
 				{props.designType}
 			</p>
+			<p className="text-sm sm:text-base"><i>Default</i></p>
 		</header>
 	);
 }

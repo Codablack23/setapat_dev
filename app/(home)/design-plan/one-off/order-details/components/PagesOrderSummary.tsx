@@ -20,16 +20,15 @@ function ResizeSummaryItem({ extra }: ResizeSummaryItemProps) {
 		<li
 			className="flex items-center justify-between h-[24px] lg:h-[44px] sm:text-base lg:py-2 px-[10px] lg:px-[28px] sm:border border-gray-200"
 			key={extra.value}>
-			<div className="r">
+			<div className="flex-1">
 				<p className="text-xs lg:text-lg font-normal lg:font-medium lg:leading-[16px]">
-					Resize Cost - <span></span>
-				</p>
-				<p className="font-light text-[10px] lg:text-base lg:leading-[16px]">
+					Resize Cost - <span className="font-light text-[10px] lg:text-base lg:leading-[16px]">
 					{extra.label} ({extra.height}x{extra.width}
 					<span className="lowercase">{generateFullUnit(extra.unit)}</span>)
+				</span>
 				</p>
 			</div>
-			<p className="text-xs lg:text-lg font-black">
+			<p className="text-xs font-black lg:text-lg">
 				₦{extra.price.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>
@@ -61,7 +60,7 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 					- {props.designPackage}
 				</p>
 			</div>
-			<p className="font-black text-xs lg:text-lg">
+			<p className="text-xs font-black lg:text-lg">
 				₦{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</li>

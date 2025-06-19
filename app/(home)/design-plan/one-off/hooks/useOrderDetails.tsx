@@ -46,11 +46,12 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   };
 
   // ─── Updaters ─────────────────────────────────────────────────────
-  const updateDesignSamples = (_samples: string[]) => setDesignSamples(_samples);
-  const updateDesignPreference = (_preferences: string[]) =>
-    setDesignPreferences((prev) => [...prev, ..._preferences]);
-  const updateDesignUploads = (_uploads: string[]) =>
-    setDesignUploads((prev) => [...prev, ..._uploads]);
+  const updateDesignSamples = (_samples: string[]) => {
+    console.log(_samples)
+    setDesignSamples(_samples)
+  };
+  const updateDesignPreference = (_preferences: string[]) =>setDesignPreferences(_preferences);
+  const updateDesignUploads = (_uploads: string[]) => setDesignUploads(_uploads);
   const updateDesignExtras = (_extras: Data[]) => setDesignExtras(_extras);
 
   // ─── Fetch Order Details ─────────────────────────────────────────

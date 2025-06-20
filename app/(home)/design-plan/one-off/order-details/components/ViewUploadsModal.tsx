@@ -109,7 +109,7 @@ const UploadItem = (props: UploadProps) => {
             {confirmationOpen && (
                 <ConfirmationModal
                     onCancel={closeConfirmation}
-                    onContinue={props.addUpload}
+                    onContinue={props.removeUpload}
                     title={"Remove Upload"}
                     description={"Are you sure you want to remove this upload file?"}
                 />

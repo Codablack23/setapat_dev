@@ -64,6 +64,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
       if (res.status === "success") {
         const order = res.data?.order;
         setOrderDetail(order);
+        setBriefAttachment(order.briefAttachments)
 
         setPageSetup(order?.pageSetup.sort((a:PageSetUp, b:PageSetUp) => a.pageNumber - b.pageNumber) || []);
 
@@ -134,6 +135,20 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   // Memoized debounce function
   const debouncedUpdate = useMemo(() => lodash.debounce(updateDesignBrief, 1000), [updateDesignBrief]);
 
+
+   const baseOrderAmount = useMemo(()=>{
+    return orderDetail ? orderDetail?.designPackageDetails.price[orderDetail?.designClass] as number : 5000
+  },[orderDetail])
+
+
+  const amount = useMemo(()=>{
+      const total = (baseOrderAmount * pageSetup.length) + (designExtras.length * 1000)
+      if(orderDetail?.quickDelivery){
+        return total + (baseOrderAmount * 0.25)
+      }
+      return total;
+  },[pageSetup,designExtras,baseOrderAmount,orderDetail])
+
   // Auto-save on relevant state changes
   useEffect(() => {
     debouncedUpdate();
@@ -151,13 +166,15 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
     designSamples,
   ]);
 
+ 
+
   // ─── Manual Submit Handlers ───────────────────────────────────────
   const addDesignBrief = async (onError: ErrorHandle) => {
     setSubmitting(true);
     const response = await OrdersService.addDesignBrief(orderDetail?.order_id, {
       designBrief,
       briefAttachment,
-      amount: orderDetail?.amount + designExtras.length * 1000,
+      amount,
       designExtras,
       designAssets: {
         images: designUploads,
@@ -214,5 +231,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
     setBriefAttachment,
     addDesignBrief,
     submitDesignReview,
+    baseOrderAmount,
+    amount,
   };
 };

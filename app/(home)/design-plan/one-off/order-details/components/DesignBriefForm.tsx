@@ -124,7 +124,7 @@ export default function DesignBriefForm(props: Props) {
 				{/* Attachment preview (mobile first) */}
 				<div className="max-h-[300px] overflow-y-auto lg:hidden">
 					{briefAttachment.map((attachment, id) => (
-						<BriefAttachmentItem id={id} item={attachment} key={v4()} />
+						<BriefAttachmentItem hideClose={readOnly} id={id} item={attachment} key={v4()} />
 					))}
 				</div>
 
@@ -132,7 +132,7 @@ export default function DesignBriefForm(props: Props) {
 				{/* Attachment preview (desktop) */}
 				<div className="max-h-[300px] overflow-y-auto hidden lg:block">
 					{briefAttachment.map((attachment, id) => (
-						<BriefAttachmentItem id={id} item={attachment} key={v4()} />
+						<BriefAttachmentItem hideClose={readOnly} id={id} item={attachment} key={v4()} />
 					))}
 				</div>
 				

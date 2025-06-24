@@ -97,6 +97,7 @@ export default function DesignAssetPicker(props: Props) {
 			<ViewUploadModal
 			  open={uploadModalOpen}
 			  onClose={closeUploadModal}
+			  readonly={props.readonly}
 			//   designAssets={{
 			// 	images:designUploads,
 			// 	designSamples:selectedDesignSamples,

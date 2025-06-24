@@ -19,7 +19,7 @@ interface Props {
 export default function ContinueButton(props: Props) {
 	const [api, contextHolder] = notification.useNotification();
 	const { isValid } = props;
-	const { addDesignBrief, orderDetail, designExtras } =
+	const { addDesignBrief, orderDetail, designExtras,amount } =
 		useContext(OrderDetailsContext);
 	const handleSubmit = () => {
 		addDesignBrief((error) => {
@@ -29,7 +29,7 @@ export default function ContinueButton(props: Props) {
 			});
 		});
 	};
-	const total = orderDetail?.amount + designExtras.length * 1000;
+	const total = amount
 	return (
 		<>
 			{contextHolder}
@@ -58,7 +58,7 @@ export default function ContinueButton(props: Props) {
 }
 export function DesignReviewContinueBtn() {
 	const [api, contextHolder] = notification.useNotification();
-	const { submitDesignReview, submitting, orderDetail, designExtras } =
+	const { submitDesignReview, submitting, orderDetail,amount:total, designExtras } =
 		useContext(OrderDetailsContext);
 	const handleSubmit = () => {
 		submitDesignReview((error) => {
@@ -68,7 +68,6 @@ export function DesignReviewContinueBtn() {
 			});
 		});
 	};
-	const total = orderDetail?.amount + designExtras.length * 1000;
 	return (
 		<>
 			{contextHolder}
@@ -96,9 +95,9 @@ export function PaymentContinueBtn() {
 	const router = useRouter();
 	const [loading, setLoading] = useState(false);
 	const [api, contextHolder] = notification.useNotification();
-	const { orderDetail, designExtras } = useContext(OrderDetailsContext);
+	const { orderDetail, amount:total } = useContext(OrderDetailsContext);
 	const { user } = useContext(AuthContext);
-	const total = orderDetail?.amount + designExtras.length * 1000;
+	
 
 	const onFlutterWave = async (res: FlutterWaveResponse) => {
 		if (res?.status === "error") {

@@ -66,11 +66,11 @@ function AuthUserNav(props: AuthUserNavProps) {
 					<Link href={"/profile/"}>
 						{user?.photoURL
 						?<div className="rounded-full bg-[#f0f0f0] h-9 w-9">
-							<Image 
+							<Image
 								src={user.photoURL}
 								preview={false}
-								className="object-cover rounded-full h-9 w-9" 
-								height={"100%"} 
+								className="object-cover rounded-full h-9 w-9"
+								height={"100%"}
 								width={"100%"}
 								alt="profile picture"
 							/>

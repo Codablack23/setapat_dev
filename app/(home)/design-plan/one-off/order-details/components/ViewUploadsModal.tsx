@@ -25,6 +25,7 @@ interface UploadProps {
     index: number;
     removeUpload: () => void;
     addUpload: () => void;
+    readonly?:boolean
 }
 interface Props {
     designAssets: DesignAssets;
@@ -33,6 +34,7 @@ interface Props {
 }
 interface UploadModalProps {
     open: boolean;
+    readonly?: boolean;
     onClose: () => void;
 }
 interface HeaderProps {
@@ -86,15 +88,8 @@ const EmptyUpload = ({ addUpload }: { addUpload: () => void }) => (
                     preview={false}
                 />
             </div>
-            <div className="bg-setapat-black lg:bg-black text-white px-[6px] w-[48px] h-[12px] lg:w-[66px] lg:h-[42px] lg:px-4 absolute bottom-2 rounded-md left-2 text-xs lg:text-lg flex items-center justify-center mx-auto">
+             <div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-4 rounded-md left-3 text-[10px] sm:text-base">
                 0/0
-            </div>
-        </div>
-        <div className="mt-6 lg:mt-3 items-center gap-x-[14px] lg:gap-x-[100px] justify-between">
-            <div className="">
-                <button onClick={addUpload} className="flex items-center justify-center w-full h-6 text-sm rounded-lg lg:h-12 md:text-lg bg-primary">
-                    Add
-                </button>
             </div>
         </div>
     </>
@@ -114,7 +109,7 @@ const UploadItem = (props: UploadProps) => {
                     description={"Are you sure you want to remove this upload file?"}
                 />
             )}
-            <div className="sm:w-[80%] lg:w-full mx-auto">
+            <div className="sm:w-[90%] lg:w-full mx-auto">
                 <div className="h-[340px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
                     <div className="lg:hidden">
                         <Image
@@ -140,18 +135,20 @@ const UploadItem = (props: UploadProps) => {
                         {props.index}/{props.total}
                     </div>
                 </div>
-                <div className="flex mt-6 lg:mt-3 items-center gap-x-[14px] lg:gap-x-[100px] justify-between">
-                    <div className="flex-1">
-                        <button onClick={openConfirmation} className="flex items-center justify-center w-full h-6 text-sm text-white rounded-lg lg:h-12 md:text-lg bg-setapat-black">
+               {!props.readonly && (
+                 <div className="flex mt-6 lg:mt-3 items-center gap-x-[14px] lg:gap-x-[100px] justify-between">
+                    <div className="flex-1 max-w-[250px]">
+                        <button onClick={openConfirmation} className="flex items-center justify-center w-full h-6 text-sm font-normal text-white rounded-lg lg:h-12 md:text-lg bg-setapat-black">
                             Remove
                         </button>
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 max-w-[250px]">
                         <button onClick={props.addUpload} className="flex items-center justify-center w-full h-6 text-sm rounded-lg lg:h-12 md:text-lg bg-primary">
                             Add
                         </button>
                     </div>
                 </div>
+               )}
             </div>
         </>
     );
@@ -213,29 +210,30 @@ export function ViewUploadModal(props: UploadModalProps) {
         const filteredPreferences = designPreference.filter((_, index) => index != id)
         const filteredUploads = designUploads.filter((_, index) => id != index)
 
-        console.log({
-            id,
-            filteredPreferences,
-            designPreference,
-            filteredSamples,
-            selectedDesignSamples,
-            filteredUploads,
-            designUploads,
-        })
         const tab = activeTab as AssetsKeys
-        if (tab === "designSamples") return updateDesignSamples(filteredSamples);
-        if (tab === "preferences") return updateDesignPreference(filteredPreferences);
+        if (tab === "designSamples") {
+            updateDesignSamples(filteredSamples)
+            return closeSampleModal();
+        };
+        if (tab === "preferences") {
+            updateDesignPreference(filteredPreferences)
+            return closePrefUpload()
+        };
         updateDesignUploads(filteredUploads)
+        return closeImageUpload();
     }
+
+
+    
 
 
     if (!props.open) return null;
     return (
         <>
-            <div className="fixed top-0 pt-[70px] left-0 w-full z-[100] h-full bg-white px-4">
+            <div className="fixed top-0 overflow-auto pt-[70px] md:pt-[100px] left-0 w-full z-[100] h-full bg-white px-4">
                 <div className="main-container">
                     <BackHeader2 action={props.onClose} title="VIEW IMAGE UPLOADS" />
-                    <div className="max-w-[756px] mx-auto">
+                    <div className="max-w-[600px] mx-auto">
                         <UploadsHeader changeTab={setActiveTab} activeTab={activeTab} />
                         <div className="relative mt-8">
                             <button
@@ -256,6 +254,7 @@ export function ViewUploadModal(props: UploadModalProps) {
                             </button>
                             {uploads.length > 0 ? (
                                 <UploadItem
+                                    readonly={props.readonly}
                                     src={uploads[currentItem]}
                                     index={currentItem + 1}
                                     removeUpload={() => removeUpload(currentItem)}

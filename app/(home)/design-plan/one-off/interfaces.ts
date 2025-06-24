@@ -112,6 +112,8 @@ export interface OrderDetailsObject{
   confidential:boolean,
   setConfidential:VoidFunctionWithParams<boolean>,
   step:number,
+  baseOrderAmount:number,
+  amount:number,
   loading:boolean,
   orderDetail:OrderDetail | null,
   designExtras:Data[],

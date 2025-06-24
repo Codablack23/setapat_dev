@@ -138,9 +138,9 @@ export function UploadOption(props: UploadOptionProps) {
 }
 
 export function UploadImage(props: UploadProps) {
-	const { updateDesignUploads } = useContext(OrderDetailsContext);
+	const { updateDesignUploads,designUploads } = useContext(OrderDetailsContext);
 	const [loading, handleChange] = useUpload((files) => {
-		updateDesignUploads(files);
+		updateDesignUploads([...files,...designUploads]);
 		props.closeModal();
 	});
 
@@ -197,7 +197,7 @@ export function UploadImage(props: UploadProps) {
 						
 						icon={
 							<div className="flex items-center">
-								<div className="flex items-center  lg:hidden">
+								<div className="flex items-center lg:hidden">
 									<Image
 										preview={false}
 										height={20}
@@ -401,9 +401,9 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 }
 
 export function UploadPreference(props: UploadProps) {
-	const { updateDesignPreference } = useContext(OrderDetailsContext);
+	const { updateDesignPreference,designPreference } = useContext(OrderDetailsContext);
 	const [loading, handleChange] = useUpload((files) => {
-		updateDesignPreference(files);
+		updateDesignPreference([...files,...designPreference]);
 		props.closeModal();
 	});
 	return (
@@ -456,7 +456,7 @@ export function UploadPreference(props: UploadProps) {
 						title={"From Google Drive"}
 						icon={
 							<div className="flex items-center">
-								<div className="flex items-center  lg:hidden">
+								<div className="flex items-center lg:hidden">
 									<Image
 										preview={false}
 										height={20}

@@ -1,243 +1,172 @@
-import {OneOffOrderContext} from "@/app/contexts/one-off-order/OneOffOrderContext"
-import { useContext, useEffect, useState } from "react"
+import { useCallback, useContext, useEffect, useState } from "react"
+import { OneOffOrderContext } from "@/app/contexts/one-off-order/OneOffOrderContext"
 import { designTypes } from "@/app/constants"
-import { Orientation } from "../interfaces"
 import { getConversionByDefaultUnit, getDefaultDesignType, getDesignTypeDetails } from "@/app/constants/designTypes"
-import { UnitsType } from "@/lib/interfaces"
+import { NewOrderPageSetUp, UnitsType } from "@/lib/interfaces"
+import { Orientation } from "../interfaces"
 
-export default function usePageSetup(pageNumber:number){
-    const {pageSetup,updateCurrentPage,setShowPageErr} = useContext(OneOffOrderContext)
+export default function usePageSetup(pageNumber: number) {
+    const { pageSetup, updateCurrentPage, setShowPageErr, removePage } = useContext(OneOffOrderContext)
 
-    const getPageSetupDetails = ()=>{
-        const page = pageSetup.find((page,index)=>(index+1) == pageNumber)
-        if(page != null) return page;
-        return pageSetup[0]
-    }
+    // Get current page setup based on index or fallback to first page
+    const getPageSetupDetails = useCallback(() => {
+        const page = pageSetup.find((_, index) => index + 1 === pageNumber)
+        return page || pageSetup[0]
+    }, [pageSetup, pageNumber])
 
     const currentPage = getPageSetupDetails()
+    const [currentPageSetup, setCurrentPageSetup] = useState(currentPage)
+    const [pageEdit, setPageEdit] = useState(false)
 
-    const [currentPageSetup,setCurrentPageSetup] = useState(currentPage)
-
-    const handleUpdatePageSetup = (key:string,value:string | number | boolean)=>{
-        const updatedPageSeup = {
-            ...currentPageSetup,
-            [key]:value
-        }
-        setCurrentPageSetup(updatedPageSeup)
-        updateCurrentPage(pageNumber,updatedPageSeup)
-
-    }
-
-    const [pageEdit,setPageEdit] = useState(false)
-
-
-
-    const updateDesignType = (designType:string)=>{
-
-        const selectedDesignType = designTypes.find(type=>type.name === designType)
-        if(!selectedDesignType) return;
-
-        const {_unit,_paperType,_width,_height,_name,_class} = getDesignTypeDetails(selectedDesignType)
-
-
-        if(_class === "A1") {
-            setShowPageErr(true)
-            return;
-        };
-
+    // Util to update current page setup locally and in context
+    const handleUpdatePageSetup = (pageSetupUpdate: Partial<NewOrderPageSetUp>) => {
         const updatedPageSetup = {
             ...currentPageSetup,
-            width:_width,
-            unit:_unit,
-            height:_height,
-            paperType:_paperType,
-            designType:_name
+            ...pageSetupUpdate,
         }
 
         setCurrentPageSetup(updatedPageSetup)
-        updateCurrentPage(pageNumber,updatedPageSetup)
-
-
+        updateCurrentPage(pageNumber, updatedPageSetup)
     }
 
-    const updatePaperType = (paper:string)=>{
+    // Update selected design type and update page with its details
+    const updateDesignType = (designType: string) => {
+        const selectedDesignType = designTypes.find(type => type.name === designType)
+        if (!selectedDesignType) return
 
-        if(paper.toLowerCase() === "custom"){
-            const updatedPageSetup = {
-                ...currentPageSetup,
-                paperType:paper,
-            }
-            setCurrentPageSetup(updatedPageSetup)
-            updateCurrentPage(pageNumber,updatedPageSetup)
-            return;
+        const { _unit, _paperType, _width, _height, _name, _class } = getDesignTypeDetails(selectedDesignType)
+
+        // Block A1 type if needed
+        if (_class === "A1") {
+            setShowPageErr(true)
+            return
         }
 
+        handleUpdatePageSetup({
+            width: _width,
+            unit: _unit,
+            height: _height,
+            paperType: _paperType,
+            designType: _name,
+        })
+    }
 
-        const selectedDesignType = designTypes.find(type=>type.name === currentPageSetup.designType)
-        if(!selectedDesignType) return;
+    // Update paper type and auto-set corresponding dimensions if not custom
+    const updatePaperType = (paper: string) => {
+        if (paper.toLowerCase() === "custom") {
+            handleUpdatePageSetup({ paperType: paper })
+            return
+        }
+
+        const selectedDesignType = designTypes.find(type => type.name === currentPageSetup.designType)
+        if (!selectedDesignType) return
 
         const { _paperSizes } = getDesignTypeDetails(selectedDesignType)
-        const _paper = _paperSizes.find(size=>size.slug === paper)
-
-
-        if(!_paper) return;
+        const _paper = _paperSizes.find(size => size.slug === paper)
+        if (!_paper) return
 
         const dimensions = _paper.dimensions[currentPageSetup.unit]
-        if(!dimensions) return;
+        if (!dimensions) return
 
-
-        const [w,h] = dimensions
-
-        const updatedPageSetup = {
-            ...currentPageSetup,
-            width:w,
-            height:h,
-            paperType:_paper.slug,
-        }
-
-        setCurrentPageSetup(updatedPageSetup)
-        updateCurrentPage(pageNumber,updatedPageSetup)
-
+        const [w, h] = dimensions
+        handleUpdatePageSetup({ width: w, height: h, paperType: _paper.slug })
     }
 
-    const updateUnit = (designUnit:UnitsType)=>{
-        const selectedDesignType = designTypes.find(type=>type.name === currentPageSetup.designType)
+    // Convert to a different unit system, handling custom vs. fixed paper sizes
+    const updateUnit = (designUnit: UnitsType) => {
+        const selectedDesignType = designTypes.find(type => type.name === currentPageSetup.designType)
         const conversion = getConversionByDefaultUnit(designUnit, currentPageSetup.unit)
-        if(currentPageSetup.paperType == "custom"){
 
-            const updatedPageSetup = {
+        if (currentPageSetup.paperType === "custom") {
+            handleUpdatePageSetup({
+                width: (parseFloat(currentPageSetup.width as string) * conversion).toFixed(2),
+                height: (parseFloat(currentPageSetup.height as string) * conversion).toFixed(2),
+                unit: designUnit,
+            })
+            return
+        }
+
+        if (!selectedDesignType) return
+
+        const { _units, _paperSizes } = getDesignTypeDetails(selectedDesignType)
+        if (!_units.includes(designUnit)) return
+
+        const _paper = _paperSizes.find(size => size.slug === currentPageSetup.paperType)
+        if (!_paper) return
+
+        const dimensions = _paper.dimensions[designUnit]
+        if (!dimensions) return
+
+        const [w, h] = dimensions
+        handleUpdatePageSetup({ width: w, height: h, unit: designUnit })
+    }
+
+    // Get detailed design configuration options for current page
+    const getDesignOptions = () => {
+        const selectedDesignType = designTypes.find(type => type.name === currentPageSetup.designType)
+        return selectedDesignType ? getDesignTypeDetails(selectedDesignType) : getDefaultDesignType()
+    }
+
+    // Update width and determine orientation
+    const setWidth = (width: number | string) => {
+        const orientation = parseFloat(currentPageSetup.height.toString()) > parseFloat(width.toString())
+            ? "portrait"
+            : "landscape"
+
+        handleUpdatePageSetup({ width, orientation })
+    }
+
+    // Update height and determine orientation
+    const setHeight = (height: number | string) => {
+        const orientation = parseFloat(height.toString()) > parseFloat(currentPage.width.toString())
+            ? "portrait"
+            : "landscape"
+
+        handleUpdatePageSetup({ height, orientation })
+    }
+
+    // Force set orientation and swap dimensions if needed
+    const setOrientation = (orientation: Orientation) => {
+        const shouldSwap =
+            (orientation === "portrait" && currentPageSetup.width > currentPageSetup.height) ||
+            (orientation === "landscape" && currentPageSetup.height > currentPageSetup.width)
+
+        if (shouldSwap) {
+            const swappedSetup = {
                 ...currentPageSetup,
-                width:(parseFloat(currentPageSetup.width as string) * conversion).toFixed(2),
-                height:(parseFloat(currentPageSetup.height as string) * conversion).toFixed(2),
-                unit:designUnit,
+                orientation,
+                width: currentPageSetup.height,
+                height: currentPageSetup.width,
             }
 
-            setCurrentPageSetup(updatedPageSetup)
-            updateCurrentPage(pageNumber,updatedPageSetup)
-            return;
+            setCurrentPageSetup(swappedSetup)
+            updateCurrentPage(pageNumber, swappedSetup)
+            return
         }
 
-        if(!selectedDesignType) return;
-
-        const { _units,_paperSizes } = getDesignTypeDetails(selectedDesignType)
-        const _unit = _units.find(size=>size == designUnit)
-        if(!_unit) return;
-
-        const _paper = _paperSizes.find(size=>size.slug === currentPageSetup.paperType)
-        if(!_paper) return;
-
-        const dimensions = _paper.dimensions[_unit]
-
-        if(!dimensions) return;
-
-        const [w,h] = dimensions
-
-        const updatedPageSetup = {
-            ...currentPageSetup,
-            width:w,
-            height:h,
-            unit:_unit,
-        }
-
-
-        setCurrentPageSetup(updatedPageSetup)
-        updateCurrentPage(pageNumber,updatedPageSetup)
+        setCurrentPageSetup(prev => ({ ...prev, orientation }))
     }
 
-    const getDesignOptions = ()=>{
-        const selectedDesignType = designTypes.find(type=>type.name === currentPageSetup.designType)
-        if(!selectedDesignType) return getDefaultDesignType();
-        return getDesignTypeDetails(selectedDesignType)
+    // Remove the page from context
+    const handleRemovePage = (pageIndex: number) => {
+        removePage(pageIndex)
     }
 
-
-    const setWidth = (width:number | string)=>{
-        handleUpdatePageSetup("width",width)
-    }
-    const setHeight =(height:number | string)=>{
-        handleUpdatePageSetup("height",height)
-    }
-    const  setOrientation = (orientation:Orientation)=>{
-        if(orientation == "portrait" && currentPageSetup.width > currentPageSetup.height){
-            setCurrentPageSetup(prev=>{
-                updateCurrentPage(pageNumber,{
-                    ...prev,
-                    orientation:orientation,
-                    height:currentPageSetup.width,
-                    width:currentPageSetup.height,
-                })
-                return {
-                    ...prev,
-                    orientation:orientation,
-                    height:currentPageSetup.width,
-                    width:currentPageSetup.height,
-                }
-            })
-            return;
-        }
-        if(orientation == "landscape" && currentPageSetup.height > currentPageSetup.width){
-            setCurrentPageSetup(prev=>{
-                updateCurrentPage(pageNumber,{
-                    ...prev,
-                    orientation:orientation,
-                    height:currentPageSetup.width,
-                    width:currentPageSetup.height,
-                })
-                return {
-                    ...prev,
-                    orientation:orientation,
-                    height:currentPageSetup.width,
-                    width:currentPageSetup.height,
-                }
-            })
-            return;
-        }
-        setCurrentPageSetup(prev=>{
-            return {
-                ...prev,
-                orientation:orientation,
-            }
-        })
-    }
-
-    useEffect(()=>{
-        if(currentPageSetup.height > currentPageSetup.width){
-            setCurrentPageSetup(prev=>{
-                updateCurrentPage(pageNumber,{
-                    ...prev,
-                    orientation:"portrait"
-                })
-                return({
-                ...prev,
-                orientation:"portrait"
-            })})
-           return;
-        }
-        setCurrentPageSetup(prev=>{
-            updateCurrentPage(pageNumber,{
-                ...prev,
-                orientation:"landscape"
-            })
-            return({
-                ...prev,
-                orientation:"landscape"
-            })
-        })
-
-
-    },[currentPageSetup.height,currentPageSetup.width,updateCurrentPage,pageNumber])
+    useEffect(() => {
+        setCurrentPageSetup(getPageSetupDetails())
+    }, [getPageSetupDetails])
 
     return {
         ...currentPageSetup,
         updateDesignType,
-        pageEdit,
+        updatePaperType,
+        updateUnit,
+        getDesignOptions,
         setWidth,
         setHeight,
-        updateUnit,
+        setOrientation,
+        pageEdit,
         setPageEdit,
-       setOrientation,
-        updatePaperType,
-        getDesignOptions,
+        removePage: handleRemovePage,
     }
-
 }

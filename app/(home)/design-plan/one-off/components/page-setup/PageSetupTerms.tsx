@@ -41,7 +41,7 @@ export default function PageSetupTerms(props: Props) {
 							- {newOrder.designPackage}
 						</p>
 					</div>
-					<p className="font-bold text-xs lg:text-lg">
+					<p className="text-xs font-bold lg:text-lg">
 						₦
 						{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 					</p>
@@ -64,7 +64,7 @@ export default function PageSetupTerms(props: Props) {
 
 	if (pages > 1) {
 		return (
-			<div className="mt-8 w-full">
+			<div className="w-full mt-8">
 				<button
 					onClick={seePreview}
 					className="bg-setapat-black h-12 lg:h-[51px] flex items-center justify-center mt-8 w-full rounded-md text-base lg:text-[20px] py-[11px] text-white">
@@ -86,21 +86,17 @@ export default function PageSetupTerms(props: Props) {
 				</p>
 			</header>
 			<div className="lg:my-0 pt-[7px] text-black text-xs sm:text-xl">
-				<p>
-					<span className="capitalize">{newOrder.designType}</span> Design is
-					exclusive to one page (one sided design). Were more than one design
-					under the same order, use the <b>plus</b> icon button to add more
-					design pages <b>(Charges Apply)</b> and specify in the “Design Brief”
+				<p>Design is one page (one-sided). Use the <b>Plus Icon</b> button to add more pages <b>(Charges Apply)</b> and specify in the corresponding contents in the <b>“Design Brief”</b> text
 					field.
 				</p>
 				<p className="lg:mt-6 my-[14px]">
-					<b>NB:</b> Every extra page will add an six hour (6hrs) to the default
-					delivery time across this plan&apos;s packages. That is 6 hours per
-					page.
+					<b>NB:</b>  Every extra page will incur additional <b>six hours (6hrs)</b> to the default delivery time across packages.
+					<br />That is <b>six hours 6 hours per extra page.</b>
 				</p>
 
 				<p className="text-[12px] lg:text-[20px] font-normal pb-[14px] lg:pb-[25px]">
-					<b>Quick Delivery</b> charges apply per page.
+					<b>Quick Delivery</b> charges apply per page at <b>four hours (4hrs) per extra page</b>.
+
 				</p>
 			</div>
 		</div>

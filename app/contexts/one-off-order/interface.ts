@@ -24,7 +24,7 @@ export interface OneOffOrderContextObject{
     packageDetails:NewOrderDesignPackage,
     addPage:(data:NewOrderPageSetUp)=>void,
     addPages:(data:NewOrderPageSetUp[])=>void,
-    removePage:(id:string | number)=>void,
+    removePage:(id:number)=>void,
     updateCurrentPage:(id:string | number,data:PageSetupUpdateData)=>void,
     updateOrder:<T>(key:string,value:T)=>void,
     showPageErr:boolean,

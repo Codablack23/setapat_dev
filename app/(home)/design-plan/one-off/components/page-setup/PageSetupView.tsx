@@ -53,10 +53,10 @@ function PageSetupSummary() {
 	const orderTotal = getOrderTotal(newOrder, pageSetup.length);
 	const quickDeliveryCost = getQuickDeliveryCost(newOrder, pageSetup.length);
 	return (
-		<div>
+		<div className="mx-auto lg:lg:max-w-[620px] lg:pl-1">
 			{pageSetup.map((page, pageNumber) => {
 				return (
-					<div className="lg:max-w-[630px] lg:px-1" key={v4()}>
+					<div className="" key={v4()}>
 						<PageSetupSummaryItem
 							border
 							pageNumber={pageNumber + 1}
@@ -84,7 +84,7 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 	const { newOrder } = useContext(OneOffOrderContext);
 	const { pageSetup, pageNumber } = props;
 	return (
-		<div className="lg:pt-14 pb-[30px] lg:pb-0 mx-auto lg:max-w-[600px]">
+		<div className="lg:pt-14 pb-[30px] lg:pb-0 mx-auto lg:max-w-[618px] lg:pl-1">
 			<header className="h-6 md:h-12 bg-[#333333] flex items-center px-4 rounded-t-[7px] capitalize text-white">
 				<p className="text-xs uppercase lg:text-lg">page {pageNumber}</p>
 			</header>
@@ -104,11 +104,11 @@ export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 	const { pageSetup } = useContext(OneOffOrderContext);
 	return (
 		<div className="fixed pt-[60px] lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0 right-0">
-			<div className="main-container px-[px]">
+			<div className="main-container px-[14px] lg:px-0">
 				<div className="pt-[13px] lg:pt-[5px] lg:mt-3  pr-[14px] lg:pr-0">
 					<BackHeader2 title="Page Setup View" action={props.closeModal} />
 				</div>
-				<section className="max-w-[630px] mx-auto px-[14px] lg:px-0 lg:pl-3">
+				<section className="max-w-[650px] mx-auto px-[14px] lg:px-0 lg:pl-2">
 					{pageSetup.map((page, pageIndex) => (
 						<PageSetupPreviewItem
 							key={""}

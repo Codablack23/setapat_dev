@@ -8,6 +8,9 @@ import { UploadImage, UploadPreference } from "./UploadFiles";
 import DesignSamplesPicker from "./DesignSamplesPicker";
 import useDesignSamples from "../hooks/useDesignSamples";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
+import ViewUploads, { UploadModal } from "@/app/(home)/orders/[order_id]/components/ViewUploads";
+import useModal from "@/hooks/useModal";
+import { AssetsKeys, ViewUploadModal } from "./ViewUploadsModal";
 
 interface Props {
 	readonly?: boolean;
@@ -68,6 +71,7 @@ export default function DesignAssetPicker(props: Props) {
 	const closeSampleModal = () => {
 		setSampleModalOpen(false);
 	};
+	const [uploadModalOpen,openUploadModal,closeUploadModal] = useModal(false)
 
 	const handleOpenUploadImage = () => {
 		if (!props.readonly) {
@@ -84,8 +88,22 @@ export default function DesignAssetPicker(props: Props) {
 			setSampleModalOpen(true);
 		}
 	};
+
+	const allUploads = selectedDesignSamples.length + designPreference.length + designUploads.length
+
+
 	return (
 		<>
+			<ViewUploadModal
+			  open={uploadModalOpen}
+			  onClose={closeUploadModal}
+			  readonly={props.readonly}
+			//   designAssets={{
+			// 	images:designUploads,
+			// 	designSamples:selectedDesignSamples,
+			// 	preferences:designPreference
+			//   }}
+			/>
 			<UploadImage
 				open={uploadImageModalOpen}
 				closeModal={() => setUploadImageModalOpen(false)}
@@ -146,6 +164,25 @@ export default function DesignAssetPicker(props: Props) {
 					}
 					designUploads={selectedDesignSamples.length}
 				/>
+				{allUploads > 0 && (
+					<div className="py-2 my-2 border-y border-[#A8A8A8]">
+						<AssetOption
+							title="View Image Upload"
+							handleClick={openUploadModal}
+							icon={
+								<>
+									<span className="hidden md:inline-block">
+										<i className="bi bi-eye-fill"/>
+									</span>
+									<span className="md:hidden">
+										<i className="bi bi-eye-fill"/>
+									</span>
+								</>
+							}
+							designUploads={allUploads}
+						/>
+					</div>
+				)}
 			</div>
 		</>
 	);

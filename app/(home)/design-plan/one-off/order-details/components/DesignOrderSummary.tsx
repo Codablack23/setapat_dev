@@ -14,6 +14,7 @@ export default function DesignOrderSummary() {
 		orderDetail: orderDetails,
 		designExtras,
 		designBrief,
+		amount,
 		pageSetup,
 	} = useContext(OrderDetailsContext);
 
@@ -25,8 +26,8 @@ export default function DesignOrderSummary() {
 	const price = designPlans[designPlan].price[designClass];
 
 	const quickDeliveryAmount = price * 0.25 * pageSetup.length;
-	const designExtrasTotal = designExtras.length * 1000;
-	const total = orderDetails?.amount + designExtrasTotal;
+	// const designExtrasTotal = designExtras.length * 1000;
+	const total = amount;
 	return (
 		<div>
 			<div className="items-center justify-center hidden w-full py-2 bg-gray-300 border-b-4 border-gray-500 md:flex font-meduim">
@@ -56,7 +57,7 @@ export default function DesignOrderSummary() {
 				</p>
 			</div>
 			<ContinueButton
-				isValid={designBrief.trim().length > 1 && designBrief.length > 80}
+				isValid={designBrief.trim().length > 1}
 			/>
 		</div>
 	);

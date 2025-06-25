@@ -27,6 +27,8 @@ const defaultContext:OrderDetailsObject  = {
     designPreference:[],
     designSamples:[],
     designUploads:[],
+    amount:5000,
+    baseOrderAmount:5000,
     briefAttachment:[],
     setBriefAttachment:(value)=>{
         console.log(value)

@@ -11,10 +11,13 @@ import PageSetupDesignType from "./PageSetupDesignType";
 
 interface Props {
 	pageNumber: number;
+	pageIndex: number;
 }
 
 interface PageSetupFormHeaderProps {
 	pageNumber: number;
+	pageIndex: number;
+	removePage:(pageIndex:number)=>void
 }
 
 interface PageSetupFormDesignTypeProps {
@@ -25,8 +28,8 @@ interface PageSetupFormDesignTypeProps {
 
 function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	const [isOpen, setIsOpen] = useState(false);
-	const { pageNumber } = props;
-	const { removePage, pageSetup: allPagesSetup } =
+	const { pageNumber,pageIndex,removePage } = props;
+	const { pageSetup: allPagesSetup } =
 		useContext(OneOffOrderContext);
 	const pages = allPagesSetup.length;
 	if (pageNumber > 1) {
@@ -40,7 +43,7 @@ function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 							setIsOpen(false);
 						}}
 						onContinue={() => {
-							removePage(pageNumber);
+							removePage(pageIndex);
 							setIsOpen(false);
 						}}
 					/>
@@ -94,17 +97,17 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 		);
 	}
 	return (
-		<header className="flex items-center justify-between pt-[7px] lg:pt-0">
-			<p className="text-lg pl-2 lg:pl-3 mb-[10px] lg:mb-[13px] sm:pl-0 lg:text-[48px] lg:font-light font-normal text-black lg:text-setapat-black">
+		<header className="flex items-center mb-[10px] lg:mb-[13px] justify-between pt-[7px] lg:pt-0">
+			<p className="text-lg pl-2 sm:pl-0 lg:text-[48px] lg:font-light font-normal text-black lg:text-setapat-black">
 				{props.designType}
 			</p>
+			<p className="text-sm sm:text-base"><i>Default</i></p>
 		</header>
 	);
 }
 
 export default function PageSetupForm(props: Props) {
-	const { pageNumber } = props;
-
+	const { pageNumber,pageIndex } = props;
 	const {
 		width,
 		height,
@@ -118,25 +121,26 @@ export default function PageSetupForm(props: Props) {
 		updateDesignType,
 		designType,
 		updateUnit,
+		removePage,
 		setOrientation,
 	} = usePageSetup(props.pageNumber);
+
 	const data = getDesignOptions();
 
 	return (
-		<div className="max-w-[622px]  lg:pr-2 lg:pt-14 mx-auto">
+		<div className="max-w-[630px] lg:pt-14 mx-auto">
 			<div className="">
-				<PageSetupFormHeader pageNumber={pageNumber} />
-
-				<PageSetupFormDesignType
-					updateDesignType={updateDesignType}
-					pageNumber={pageNumber}
-					designType={designType}
-				/>
+				<PageSetupFormHeader removePage={removePage} pageIndex={pageIndex} pageNumber={pageNumber} />
 			</div>
 
-			<div className="pb-4 lg:pl-3 lg:py-[30px] ">
+			<PageSetupFormDesignType
+				updateDesignType={updateDesignType}
+				pageNumber={pageNumber}
+				designType={designType}
+			/>
+
+			<div className="pb-4 lg:py-[30px] lg:ml-2">
 				<SetapatDropDown
-					
 					value={paperType}
 					containerClass="text-sm lg:text-xl"
 					onSelect={updatePaperType}
@@ -148,7 +152,7 @@ export default function PageSetupForm(props: Props) {
 			</div>
 
 			<div className="pl-2 grid grid-cols-2 gap-2 lg:pl-[16px]">
-				<div className="text-sm sm:text-base font-bold">
+				<div className="text-sm font-bold sm:text-base">
 					<WidthField
 						paperType={paperType}
 						handleInput={setWidth}
@@ -183,7 +187,7 @@ export default function PageSetupForm(props: Props) {
 						/>
 					</div>
 					<div className="mb-[7px] sm:mb-[14px]"></div>
-					<div className="lg:flex-1 text-sm sm:text-base">
+					<div className="text-sm lg:flex-1 sm:text-base">
 						<OrientationField
 							orientation={orientation}
 							changeOrientation={setOrientation}

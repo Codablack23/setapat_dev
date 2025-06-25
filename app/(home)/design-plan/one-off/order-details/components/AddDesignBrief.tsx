@@ -35,7 +35,7 @@ export default function AddDesignBrief() {
 		}
 	}, [extraSelectorShown]);
 
-	const isValid = designBrief.trim().length > 1 && designBrief.length > 80;
+	const isValid = designBrief.trim().length > 1;
 
 	if (extraSelectorShown) {
 		return (

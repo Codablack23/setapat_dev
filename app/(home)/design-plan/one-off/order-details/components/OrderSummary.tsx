@@ -11,6 +11,7 @@ export default function OrderSummary() {
 	const {
 		orderDetail: orderDetails,
 		designExtras,
+		amount,
 		pageSetup,
 	} = useContext(OrderDetailsContext);
 
@@ -23,7 +24,7 @@ export default function OrderSummary() {
 
 	const quickDeliveryAmount = price * 0.25;
 	const designExtrasTotal = designExtras.length * 1000;
-	const total = orderDetails?.amount + designExtrasTotal;
+	const total = amount
 
 	return (
 		<div>
@@ -39,7 +40,7 @@ export default function OrderSummary() {
 						</p>
 						<p className="text-xs font-black lg:text-lg">
 							₦
-							{quickDeliveryAmount.toLocaleString(undefined, {
+							{(quickDeliveryAmount * pageSetup.length).toLocaleString(undefined, {
 								maximumFractionDigits: 4,
 							})}
 						</p>

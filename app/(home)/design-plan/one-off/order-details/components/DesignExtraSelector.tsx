@@ -33,7 +33,7 @@ function DesignExtraItem({
 				<p className="text-xs sm:font-medium sm:text-base">{extra.label}</p>
 
 				<div className="flex items-center gap-[14px]">
-					<p className="font-black ml-auto text-xs sm:text-base">
+					<p className="ml-auto text-xs font-black sm:text-base">
 						₦
 						{parseFloat(extra.price).toLocaleString(undefined, {
 							maximumFractionDigits: 4,
@@ -42,7 +42,7 @@ function DesignExtraItem({
 					<div className="">
 						<button
 							onClick={() => removeDesignExtra(index)}
-							className="h-6 w-6 flex items-center justify-center">
+							className="flex items-center justify-center w-6 h-6">
 							<CircleCloseIcon
 								height={26}
 								width={26}
@@ -104,7 +104,7 @@ export default function DesignExtraSelector(props:DesignExtraSelectorProps) {
 			</p>
 			<div className="my-2">
 				<PageDesignExtraSelector
-					disabled={designBrief.length < 10}
+					disabled={designBrief.trim().length < 1}
 					openSelector={props.openExtraSelector}
 				/>
 			</div>
@@ -118,7 +118,7 @@ export default function DesignExtraSelector(props:DesignExtraSelectorProps) {
 					/>
 				))}
 			{designExtras.length > 0 && (
-				<ContinueButton isValid={designBrief.length > 80} />
+				<ContinueButton isValid={designBrief.trim().length > 1} />
 			)}
 		</div>
 	);

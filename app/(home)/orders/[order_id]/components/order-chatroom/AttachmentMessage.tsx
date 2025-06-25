@@ -68,7 +68,10 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 										size: attachment.size,
 										format: attachment.format,
 									}}
-									isPdf={true}
+									isPdf={
+										attachment.format === "pdf" ||
+										attachment.name.endsWith(".pdf")
+									}
 									attachments={allAttachments}
 								/>
 							</div>

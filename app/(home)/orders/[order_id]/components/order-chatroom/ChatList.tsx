@@ -20,10 +20,56 @@ export default function ChatList() {
 	const { user } = useContext(AuthContext);
 	const { chats } = useContext(ChatContext);
 
+	const sortedChats = useMemo(() => {
+		const originalsMap = new Map<number, ChatData>() as any; // pageNumber -> original chat
+		const resizesMap = new Map<number, ChatData[]>(); // designPage -> [resizes]
+
+		for (const chat of chats) {
+			const attachment = chat.submissionAttachments?.[0];
+			if (!attachment) continue;
+
+			if (attachment.isResize) {
+				const designPage = attachment.designPage;
+				if (designPage !== undefined) {
+					if (!resizesMap.has(designPage)) {
+						resizesMap.set(designPage, []);
+					}
+					resizesMap.get(designPage)!.push(chat);
+				}
+			} else {
+				const pageNumber = attachment.pageNumber;
+				if (pageNumber !== undefined) {
+					originalsMap.set(pageNumber, chat);
+				}
+			}
+		}
+
+		const sortedChats: ChatData[] = [];
+
+		// Sort by original page number
+		const sortedPages = [...originalsMap.keys()].sort((a, b) => a - b);
+
+		for (const page of sortedPages) {
+			const original = originalsMap.get(page);
+			if (original) sortedChats.push(original);
+
+			const resizes = resizesMap.get(page) || [];
+			const sortedResizes = resizes.sort((a, b) => {
+				const aNum = a.submissionAttachments?.[0]?.pageNumber || 0;
+				const bNum = b.submissionAttachments?.[0]?.pageNumber || 0;
+				return aNum - bNum;
+			});
+
+			sortedChats.push(...sortedResizes);
+		}
+
+		return sortedChats;
+	}, [chats]);
+
 	const groupedChats = useMemo(() => {
 		const dateMapRes: Record<string, { chats: ChatData[]; date: DateTime }> = {};
 
-		chats.forEach(chat => {
+		sortedChats.forEach(chat => {
 			const createdAtDate = new Date(chat.createdAt ?? "");
 			const createdAt = DateTime.fromJSDate(createdAtDate);
 
@@ -53,7 +99,7 @@ export default function ChatList() {
 			}));
 
 		return sortedGroupedChats;
-	}, [chats]);
+	}, [sortedChats]);
 
 	return (
 		<ul

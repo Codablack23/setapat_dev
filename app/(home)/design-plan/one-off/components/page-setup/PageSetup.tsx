@@ -25,7 +25,7 @@ export default function PageSetup() {
 				<PageSetupViewModal closeModal={closePageSetupView} />
 			)}
 			<div className="my-[14px] mt-[14px] lg:mt-[16px] text-xs">
-				<header className="flex items-center px-2 h-6 sm:h-[51px] text-base bg-[#E3E3E3]">
+				<header className="flex items-center px-2 lg:px-[14px] h-6 sm:h-[51px] text-base bg-[#E3E3E3]">
 					<p className="text-xs sm:text-base lg:text-[#707070]">
 						{newOrder.designType} Design
 					</p>

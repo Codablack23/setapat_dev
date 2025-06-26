@@ -128,7 +128,7 @@ export default function PageSetupForm(props: Props) {
 	const data = getDesignOptions();
 
 	return (
-		<div className="max-w-[600px] lg:pt-14 mx-auto">
+		<div className="max-w-[630px] lg:pt-14 mx-auto">
 			<div className="">
 				<PageSetupFormHeader removePage={removePage} pageIndex={pageIndex} pageNumber={pageNumber} />
 			</div>

@@ -30,7 +30,7 @@ export function PageSetupDetailCard({
 
 	return (
 		<section
-			className={`px-2 h-6 sm:h-11 text-gray-400 ${bgColor} flex items-center gap-[1px] ${
+			className={`px-2 lg:px-[14px] h-6 sm:h-11 text-gray-400 ${bgColor} flex items-center gap-[1px] ${
 				rounded ? "rounded-b-xl" : ""
 			} `}>
 			<div className="h-4 flex items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] sm:text-base">

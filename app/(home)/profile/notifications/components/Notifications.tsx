@@ -106,7 +106,14 @@ export default function Notifications(props: Props) {
 		<div className="max-w-[724px] mx-auto">
 			<NotificationHeader/>
 			<ul className="sm:px-4">
-				{notifications.map((notification) => (
+				{notifications
+				.sort((a,b)=>{
+					const dateA = new Date(a.createdAt).getTime()
+					const dateB = new Date(b.createdAt).getTime()
+
+					return dateB - dateA
+				})
+				.map((notification) => (
 					<NotificationCard
 						key={notification.id}
 						notification={notification}

@@ -21,12 +21,19 @@ export default function ChatList() {
 	const { chats } = useContext(ChatContext);
 
 	const sortedChats = useMemo(() => {
+
+		const sortedChats: ChatData[] = [];
+
+
 		const originalsMap = new Map<number, ChatData>() as any; // pageNumber -> original chat
 		const resizesMap = new Map<number, ChatData[]>(); // designPage -> [resizes]
 
 		for (const chat of chats) {
 			const attachment = chat.submissionAttachments?.[0];
-			if (!attachment) continue;
+			if (!attachment) {
+				sortedChats.push(chat)
+				continue
+			};
 
 			if (attachment.isResize) {
 				const designPage = attachment.designPage;
@@ -44,7 +51,6 @@ export default function ChatList() {
 			}
 		}
 
-		const sortedChats: ChatData[] = [];
 
 		// Sort by original page number
 		const sortedPages = [...originalsMap.keys()].sort((a, b) => a - b);

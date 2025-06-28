@@ -20,7 +20,15 @@ export default function AllOrders(props: Props) {
     return (
         <section>
             <div className="lg:px-4">
-                {props.orders.map((order:OrderDetailData)=>(
+                {props
+                .orders
+                .sort((a,b)=>{
+                    const dateA = new Date(a.createdAt).getTime()
+                    const dateB = new Date(b.createdAt).getTime()
+
+                    return dateB - dateA
+                })
+                .map((order:OrderDetailData)=>(
                     <Order refetch={props.refetch} key={order.order_id} order={order}/>
                 ))}
             </div>

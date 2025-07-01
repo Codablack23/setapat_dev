@@ -54,8 +54,10 @@ export default function CompletedOrder(props: Props) {
 
 				return [...allFormats, ...formats];
 			}, [] as any[]);
-
-			setUploads(designs.map((item) => item.url));
+			setUploads(designs.map((item) => {
+				return item.url
+			}));
+			
 		}
 	}, [order]);
 
@@ -76,7 +78,7 @@ export default function CompletedOrder(props: Props) {
 									width={"100%"}
 									preview={false}
 									src={
-										uploads.length > 0 ? uploads[1] : "/images/image-holder.png"
+										uploads.length > 0 ? uploads[0] : "/images/image-holder.png"
 									}
 									alt="order-image-placeholder"
 								/>

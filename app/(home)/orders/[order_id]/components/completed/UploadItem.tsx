@@ -10,10 +10,13 @@ import { ShareModal } from "@/app/setapat-components/ShareModal";
 import { useAlert } from "@/app/contexts/Alert";
 import Spinner from "@/app/(home)/components/Spinner";
 import { shareDataNative, validateDeviceType } from "@/utils/helpers";
+import { DownloadModal } from "@/app/setapat-components/DownloadModal";
+import { PageSetUp } from "@/lib/interfaces";
 
 export interface UploadProps {
 	fileName: string;
 	src: string;
+	pageSetup:PageSetUp,
 	total: number;
 	format: string;
 	index: number;
@@ -23,6 +26,7 @@ export const UploadItem = (props: UploadProps) => {
 	const [loadingShare, setLoadingShare] = useState(false);
 	const { openAlert } = useAlert();
 	const [open, setOpen] = useState(false);
+	const [downloadOpen, setDownloadOpen] = useState(false);
 
 	const openModal = () => setOpen(true);
 	const closeModal = () => setOpen(false);
@@ -58,8 +62,6 @@ export const UploadItem = (props: UploadProps) => {
 		handleNativeShare();
 	};
 
-	console.log({ format: props.format });
-
 	return (
 		<>
 			<div className="hidden lg:block">
@@ -86,40 +88,30 @@ export const UploadItem = (props: UploadProps) => {
 								preview={false}
 							/>
 						)}
-						<div className="bg-black card flex items-center justify-center w-6 h-[14px] sm:w-[53px] sm:h-9  text-white absolute lg:bottom-3 rounded-[4px] sm:rounded-md left-2 text-[10px] leading-3 sm:text-lg">
+						<div className="bg-black card flex items-center justify-center w-6 h-[14px] sm:w-[53px] sm:h-9  text-white absolute bottom-3 rounded-[4px] sm:rounded-md left-2 text-[10px] leading-3 sm:text-lg">
 							{props.index}/{props.total}
 						</div>
 					</div>
 				</div>
 				<PageSetupDetailCard
-					width={240}
-					height={640}
-					orientation="landscape"
-					unit="mm"
-					pages={1}
-					paperType="A5"
+					width={props.pageSetup.width}
+					height={props.pageSetup.height}
+					orientation={props.pageSetup.orientation}
+					unit={props.pageSetup.unit}
+					pages={props.pageSetup.pageNumber}
+					paperType={props.pageSetup.designType}
 				/>
 				<div className="flex items-center gap-4">
-					<DownloadButtton
-						spinnerProps={{
-							width: 36,
-							height: 36,
-						}}
-						fileName={props.fileName}
-						url={props.src}
+					<button
+						onClick={()=>setDownloadOpen(true)}
 						className="bg-setapat-black text-white lg:inline-flex hidden justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 lg:h-[51px] w-full rounded-md">
 						Download
-					</DownloadButtton>
-					<DownloadButtton
-						spinnerProps={{
-							width: 14,
-							height: 14,
-						}}
-						fileName={props.fileName}
-						url={props.src}
+					</button>
+					<button
+						onClick={()=>setDownloadOpen(true)}
 						className="bg-setapat-black text-white inline-flex lg:hidden justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 lg:h-[51px] w-full rounded-md">
 						Download
-					</DownloadButtton>
+					</button>
 					<button
 						// disabled={loadingShare}
 						onClick={openModal}
@@ -143,6 +135,7 @@ export const UploadItem = (props: UploadProps) => {
 				</div>
 			</div>
 			<ShareModal open={open} closeModal={closeModal} url={props.src} />
+			<DownloadModal fileName={props.fileName} open={downloadOpen} closeModal={()=>setDownloadOpen(false)} url={props.src} />
 		</>
 	);
 };

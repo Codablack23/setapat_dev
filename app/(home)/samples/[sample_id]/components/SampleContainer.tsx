@@ -140,6 +140,7 @@ export function SampleContainer({
 			<div className="w-[350px] p-1 lg:p-[9px] rounded-md mx-auto card min-h-[415px]">
 				<div className="w-full relative h-[350px]">
 					<Image
+						preview={false}
 						src={sample.assetURL}
 						alt={sample.designPackage}
 						height={"100%"}

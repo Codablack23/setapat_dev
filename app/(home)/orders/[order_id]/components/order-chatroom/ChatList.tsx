@@ -21,55 +21,82 @@ export default function ChatList() {
 	const { chats } = useContext(ChatContext);
 
 	const sortedChats = useMemo(() => {
+		const MAX_TIME_DIFF_MS = 1 * 60 * 1000; // ✅ 1-minute time window
+		const seenIds = new Set<string>();
 
-		const sortedChats: ChatData[] = [];
+		// Step 1: sort by createdAt
+		const sortedByDate = [...chats].sort(
+			(a, b) => new Date(a.createdAt as string).getTime() - new Date(b.createdAt as string).getTime()
+		);
 
+		const result: ChatData[] = [];
+		let tempAttachmentGroup: ChatData[] = [];
+		let lastAttachmentTime: Date | null = null;
 
-		const originalsMap = new Map<number, ChatData>() as any; // pageNumber -> original chat
-		const resizesMap = new Map<number, ChatData[]>(); // designPage -> [resizes]
+		const flushAttachmentGroup = () => {
+			if (tempAttachmentGroup.length === 0) return;
 
-		for (const chat of chats) {
+			// Group by pageNumber
+			const pageGroups = new Map<number, ChatData[]>();
+
+			for (const chat of tempAttachmentGroup) {
+				const page = chat.submissionAttachments?.[0]?.pageNumber;
+				if (page === undefined) continue;
+
+				if (!pageGroups.has(page)) pageGroups.set(page, []);
+				pageGroups.get(page)!.push(chat);
+			}
+
+			const sortedPages = [...pageGroups.keys() as any].sort((a, b) => a - b);
+
+			for (const page of sortedPages) {
+				const group = pageGroups.get(page)!;
+
+				// Sort: original before resize, then by createdAt
+				group.sort((a, b) => {
+					const aIsResize = a.submissionAttachments?.[0]?.isResize ? 1 : 0;
+					const bIsResize = b.submissionAttachments?.[0]?.isResize ? 1 : 0;
+
+					if (aIsResize !== bIsResize) return aIsResize - bIsResize;
+					return new Date(a.createdAt as string).getTime() - new Date(b.createdAt as string).getTime();
+				});
+
+				result.push(...group);
+			}
+
+			tempAttachmentGroup = [];
+			lastAttachmentTime = null;
+		};
+
+		for (const chat of sortedByDate) {
+			if (seenIds.has(chat.id)) continue;
+			seenIds.add(chat.id);
+
 			const attachment = chat.submissionAttachments?.[0];
-			if (!attachment) {
-				sortedChats.push(chat)
-				continue
-			};
+			const hasAttachment = !!attachment;
 
-			if (attachment.isResize) {
-				const designPage = attachment.designPage;
-				if (designPage !== undefined) {
-					if (!resizesMap.has(designPage)) {
-						resizesMap.set(designPage, []);
-					}
-					resizesMap.get(designPage)!.push(chat);
+			if (hasAttachment) {
+				const createdAt = new Date(chat.createdAt as string);
+
+				// If too much time has passed between submission messages, flush current group
+				if (
+					lastAttachmentTime &&
+					createdAt.getTime() - lastAttachmentTime.getTime() > MAX_TIME_DIFF_MS
+				) {
+					flushAttachmentGroup();
 				}
+
+				tempAttachmentGroup.push(chat);
+				lastAttachmentTime = createdAt;
 			} else {
-				const pageNumber = attachment.pageNumber;
-				if (pageNumber !== undefined) {
-					originalsMap.set(pageNumber, chat);
-				}
+				flushAttachmentGroup(); // flush any ongoing group before pushing normal message
+				result.push(chat);
 			}
 		}
 
+		flushAttachmentGroup(); // flush at the end
 
-		// Sort by original page number
-		const sortedPages = [...originalsMap.keys()].sort((a, b) => a - b);
-
-		for (const page of sortedPages) {
-			const original = originalsMap.get(page);
-			if (original) sortedChats.push(original);
-
-			const resizes = resizesMap.get(page) || [];
-			const sortedResizes = resizes.sort((a, b) => {
-				const aNum = a.submissionAttachments?.[0]?.pageNumber || 0;
-				const bNum = b.submissionAttachments?.[0]?.pageNumber || 0;
-				return aNum - bNum;
-			});
-
-			sortedChats.push(...sortedResizes);
-		}
-
-		return sortedChats;
+		return result;
 	}, [chats]);
 
 	const groupedChats = useMemo(() => {

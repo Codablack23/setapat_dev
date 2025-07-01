@@ -38,13 +38,13 @@ export default function ConfidentialButton(props: Props) {
 				{/* ====>====>====> POP-UP BACKGROUND ===>====>====> */}
 				<div
 					className={`fixed helper ${
-						props.promptShown ? "modal-shown" : "modal-hidden"
+						props.promptShown ? "z-[1000] block" : "hidden"
 					} top-0  left-0 w-full h-full bg-white sm:bg-[rgba(250,250,250,0.8)]`}></div>
 
 				{/* ====>====>====>====> POP-UP DESIGN ====>====>====> */}
 				<div
-					className={` fixed w-full h-full flex items-center justify-center mx-auto top-0 bottom-0 right-0 left-0 sm:w-[350px] ${
-						props.promptShown ? "modal-shown" : "modal-hidden"
+					className={` fixed z-[10001] w-full h-full flex items-center justify-center mx-auto top-0 bottom-0 right-0 left-0 sm:w-[350px] ${
+						props.promptShown ? "translate-y-0" : "translate-y-[100%]"
 					} helper top-0 right-0 text-left`}>
 					<div className="px-4">
 						{/* ===>====>====> POP-UP CLOSE BUTTON ICON ====>====>===> */}

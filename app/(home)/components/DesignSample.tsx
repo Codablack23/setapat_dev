@@ -81,6 +81,7 @@ export default function DesignSample(props: Favourite) {
 					<Image
 						src={props.assetURL}
 						height={"100%"}
+						preview={false}
 						className="z-10 object-contain"
 						alt={`${props.designType} - ${props.designPackage}`}
 					/>

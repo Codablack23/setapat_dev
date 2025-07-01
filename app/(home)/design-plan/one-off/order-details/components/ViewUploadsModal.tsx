@@ -99,12 +99,17 @@ const UploadItem = (props: UploadProps) => {
 
     const [confirmationOpen, openConfirmation, closeConfirmation] = useModal()
 
+    const handleRemoveUpload = ()=>{
+        props.removeUpload()
+        closeConfirmation()
+    }
+
     return (
         <>
             {confirmationOpen && (
                 <ConfirmationModal
                     onCancel={closeConfirmation}
-                    onContinue={props.removeUpload}
+                    onContinue={handleRemoveUpload}
                     title={"Remove Upload"}
                     description={"Are you sure you want to remove this upload file?"}
                 />
@@ -217,7 +222,8 @@ export function ViewUploadModal(props: UploadModalProps) {
         };
         if (tab === "preferences") {
             updateDesignPreference(filteredPreferences)
-            return closePrefUpload()
+            closePrefUpload()
+            
         };
         updateDesignUploads(filteredUploads)
         return closeImageUpload();

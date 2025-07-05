@@ -144,7 +144,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   const amount = useMemo(()=>{
       const total = (baseOrderAmount * pageSetup.length) + (designExtras.length * 1000)
       if(orderDetail?.quickDelivery){
-        return total + (baseOrderAmount * 0.25)
+        return total + (baseOrderAmount * 0.25 * pageSetup.length)
       }
       return total;
   },[pageSetup,designExtras,baseOrderAmount,orderDetail])

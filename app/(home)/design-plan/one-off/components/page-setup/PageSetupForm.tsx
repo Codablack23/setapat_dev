@@ -8,6 +8,8 @@ import { useContext, useEffect, useState } from "react";
 import CircleCloseIcon from "@/app/icons/close-circle";
 import ConfirmationModal from "../PackageModal";
 import PageSetupDesignType from "./PageSetupDesignType";
+import useModal from "@/hooks/useModal";
+import Link from "next/link";
 
 interface Props {
 	pageNumber: number;
@@ -17,7 +19,7 @@ interface Props {
 interface PageSetupFormHeaderProps {
 	pageNumber: number;
 	pageIndex: number;
-	removePage:(pageIndex:number)=>void
+	removePage: (pageIndex: number) => void
 }
 
 interface PageSetupFormDesignTypeProps {
@@ -28,7 +30,7 @@ interface PageSetupFormDesignTypeProps {
 
 function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	const [isOpen, setIsOpen] = useState(false);
-	const { pageNumber,pageIndex,removePage } = props;
+	const { pageNumber, pageIndex, removePage } = props;
 	const { pageSetup: allPagesSetup } =
 		useContext(OneOffOrderContext);
 	const pages = allPagesSetup.length;
@@ -107,7 +109,8 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 }
 
 export default function PageSetupForm(props: Props) {
-	const { pageNumber,pageIndex } = props;
+	const {newOrder} = useContext(OneOffOrderContext)
+	const { pageNumber, pageIndex } = props;
 	const {
 		width,
 		height,
@@ -121,84 +124,106 @@ export default function PageSetupForm(props: Props) {
 		updateDesignType,
 		designType,
 		updateUnit,
+		designClassConfirmation,
+		closeConfirmation,
+		selectDesignType,
+		stagedDesignClass,
+		stagedDesignPrice,
+		stagedDesignType,
 		removePage,
 		setOrientation,
 	} = usePageSetup(props.pageNumber);
 
 	const data = getDesignOptions();
 
-	const hasCustom = data._paperSizesOptions.map(item=>item.value).includes("custom")
+	const hasCustom = data._paperSizesOptions.map(item => item.value).includes("custom")
 
 	return (
-		<div className="max-w-[630px] lg:pt-14 mx-auto">
-			<div className="">
-				<PageSetupFormHeader removePage={removePage} pageIndex={pageIndex} pageNumber={pageNumber} />
-			</div>
-
-			<PageSetupFormDesignType
-				updateDesignType={updateDesignType}
-				pageNumber={pageNumber}
-				designType={designType}
-			/>
-
-			<div className="pb-4 lg:py-[30px] lg:ml-2">
-				<SetapatDropDown
-					value={paperType}
-					containerClass="text-sm lg:text-xl"
-					onSelect={updatePaperType}
-					options={
-						[
-							...data?._paperSizesOptions,
-							...(!hasCustom?[{ label: "Custom", value: "custom" }]:[]),
-						]
-				   }
+		<>
+			{designClassConfirmation && (
+				<ConfirmationModal
+					title="Different Design Class"
+					description={
+						<>
+						<p>This design type falls under a different class, pricing & all extra charges apply.</p>
+						<Link href={"/plans-pricing"}><button className="underline">See our Plans & Pricing For Details</button></Link>
+						</>
+					}
+					onCancel={closeConfirmation}
+					showCancelButton={true}
+					onContinue={selectDesignType}
 				/>
-			</div>
+			)}
+			<div className="max-w-[630px] lg:pt-14 mx-auto">
+				<div className="">
+					<PageSetupFormHeader removePage={removePage} pageIndex={pageIndex} pageNumber={pageNumber} />
+				</div>
 
-			<div className="pl-2 grid grid-cols-2 gap-2 lg:pl-[16px]">
-				<div className="text-sm font-bold sm:text-base">
-					<WidthField
-						paperType={paperType}
-						handleInput={setWidth}
-						value={width}
-					/>
-					<div className="mb-[7px] sm:mb-[14px]"></div>
-					<HeightField
-						paperType={paperType}
-						handleInput={setHeight}
-						value={height}
+				<PageSetupFormDesignType
+					updateDesignType={updateDesignType}
+					pageNumber={pageNumber}
+					designType={designType}
+				/>
+
+				<div className="pb-4 lg:py-[30px] lg:ml-2">
+					<SetapatDropDown
+						value={paperType}
+						containerClass="text-sm lg:text-xl"
+						onSelect={updatePaperType}
+						options={
+							[
+								...data?._paperSizesOptions,
+								...(!hasCustom ? [{ label: "Custom", value: "custom" }] : []),
+							]
+						}
 					/>
 				</div>
 
-				<div className="text-xs lg:text-lg ">
-					<div className="flex-1 font-normal lg:font-bold">
-						<SetapatDropDown
-							value={unit}
-							containerClass="text-[12px] lg:text-[18px]"
-							onSelect={(value, option) => {
-								if (option?.disabled) return false;
-								updateUnit(value);
-							}}
-							options={[
-								...data._unitsOptions.map((option) => {
-									if (option?.disabled && paperType !== "custom") return option;
-									return {
-										...option,
-										disabled: false,
-									};
-								}),
-							]}
+				<div className="pl-2 grid grid-cols-2 gap-2 lg:pl-[16px]">
+					<div className="text-sm font-bold sm:text-base">
+						<WidthField
+							paperType={paperType}
+							handleInput={setWidth}
+							value={width}
+						/>
+						<div className="mb-[7px] sm:mb-[14px]"></div>
+						<HeightField
+							paperType={paperType}
+							handleInput={setHeight}
+							value={height}
 						/>
 					</div>
-					<div className="mb-[7px] sm:mb-[14px]"></div>
-					<div className="text-sm lg:flex-1 sm:text-base">
-						<OrientationField
-							orientation={orientation}
-							changeOrientation={setOrientation}
-						/>
+
+					<div className="text-xs lg:text-lg ">
+						<div className="flex-1 font-normal lg:font-bold">
+							<SetapatDropDown
+								value={unit}
+								containerClass="text-[12px] lg:text-[18px]"
+								onSelect={(value, option) => {
+									if (option?.disabled) return false;
+									updateUnit(value);
+								}}
+								options={[
+									...data._unitsOptions.map((option) => {
+										if (option?.disabled && paperType !== "custom") return option;
+										return {
+											...option,
+											disabled: false,
+										};
+									}),
+								]}
+							/>
+						</div>
+						<div className="mb-[7px] sm:mb-[14px]"></div>
+						<div className="text-sm lg:flex-1 sm:text-base">
+							<OrientationField
+								orientation={orientation}
+								changeOrientation={setOrientation}
+							/>
+						</div>
 					</div>
 				</div>
 			</div>
-		</div>
+		</>
 	);
 }

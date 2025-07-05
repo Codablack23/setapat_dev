@@ -162,7 +162,7 @@ export const designTypes:DesignType[] = [
     {
         name: "Certificate",
         slug: "certificate",
-        class:"A",
+        class:"B",
         units:["mm","cm","in","px"],
         defaultUnit: "mm",
         id:"10",
@@ -210,7 +210,7 @@ export const designTypes:DesignType[] = [
         defaultSize:paperSizes.a4,
     },
     {
-        class:"A",
+        class:"C",
         name: "Book Cover",
         slug: "book-cover",
         units:["mm","cm","in","px"],
@@ -221,7 +221,7 @@ export const designTypes:DesignType[] = [
         sizes:[paperSizes.a4,paperSizes.a5]
     },
     {
-        class:"A",
+        class:"C",
         name: "Cover Art",
         slug: "cover-art",
         units:["mm","cm","in","px"],
@@ -242,7 +242,7 @@ export const designTypes:DesignType[] = [
         defaultSize:paperSizes.a4_doc,
         sizes:[paperSizes.a4_doc]
     },{
-        class:"A",
+        class:"C",
         name: "Product Label",
         slug: "product-label",
         units:["mm","cm","in","px","ft"],
@@ -269,7 +269,7 @@ export const designTypes:DesignType[] = [
         ]
     },
     {
-        class:"A",
+        class:"D",
         name: "Product Pack",
         slug: "product-pack",
         id:"17",

@@ -138,7 +138,7 @@ export default function ProfileDetails() {
 		  onContinue={logout}
 		/>
 		<section className="min-h-[75vh] sm:min-h-[100vh]">
-			<header className="max-w-[1126px] mx-auto px-4">
+			<header className="max-w-[1126px] mx-auto">
 				<Header title="Profile" />
 			</header>
 			<section className="text-[#333333] mt-7">

@@ -1,12 +1,14 @@
 import { useCallback, useContext, useEffect, useState } from "react"
 import { OneOffOrderContext } from "@/app/contexts/one-off-order/OneOffOrderContext"
-import { designTypes } from "@/app/constants"
+import { designPlans, designTypes } from "@/app/constants"
 import { getConversionByDefaultUnit, getDefaultDesignType, getDesignTypeDetails } from "@/app/constants/designTypes"
 import { NewOrderPageSetUp, UnitsType } from "@/lib/interfaces"
 import { Orientation } from "../interfaces"
+import useModal from "@/hooks/useModal"
 
 export default function usePageSetup(pageNumber: number) {
-    const { pageSetup, updateCurrentPage, setShowPageErr, removePage } = useContext(OneOffOrderContext)
+	const [designClassConfirmation,openConfirmation,closeConfirmation] = useModal()
+    const { pageSetup, newOrder,updateCurrentPage, setShowPageErr, removePage } = useContext(OneOffOrderContext)
 
     // Get current page setup based on index or fallback to first page
     const getPageSetupDetails = useCallback(() => {
@@ -17,6 +19,9 @@ export default function usePageSetup(pageNumber: number) {
     const currentPage = getPageSetupDetails()
     const [currentPageSetup, setCurrentPageSetup] = useState(currentPage)
     const [pageEdit, setPageEdit] = useState(false)
+    const [stagedDesignType,setStagedDesignType] = useState<string|null>(null)
+    const [stagedDesignClass,setStagedDesignClass] = useState<string|null>(null)
+    const [stagedDesignPrice,setStagedDesignPrice] = useState<string|null>(null)
 
     // Util to update current page setup locally and in context
     const handleUpdatePageSetup = (pageSetupUpdate: Partial<NewOrderPageSetUp>) => {
@@ -32,6 +37,7 @@ export default function usePageSetup(pageNumber: number) {
     // Update selected design type and update page with its details
     const updateDesignType = (designType: string) => {
         const selectedDesignType = designTypes.find(type => type.name === designType)
+        const firstPageSetup = pageSetup[0]
         if (!selectedDesignType) return
 
         const { _unit, _paperType, _width, _height, _name, _class } = getDesignTypeDetails(selectedDesignType)
@@ -42,13 +48,47 @@ export default function usePageSetup(pageNumber: number) {
             return
         }
 
+        if(pageSetup.length > 0 && ( newOrder.class != _class)){
+
+            const price = designPlans[newOrder.designPackage].price[_class] ?? designPlans[newOrder.designPackage].price.A
+
+            openConfirmation()
+            setStagedDesignType(designType)
+            setStagedDesignClass(_class)
+            setStagedDesignPrice(price.toLocaleString())
+            return;
+        }
+
         handleUpdatePageSetup({
             width: _width,
             unit: _unit,
             height: _height,
             paperType: _paperType,
             designType: _name,
+            orientation:_width > _height ? "landscape" :"portrait"
         })
+    }
+    const selectDesignType = () => {
+
+        if(!stagedDesignType){
+            closeConfirmation()
+            return;
+        }
+
+        const selectedDesignType = designTypes.find(type => type.name === stagedDesignType)
+        if (!selectedDesignType) return
+
+        const { _unit, _paperType, _width, _height, _name, _class } = getDesignTypeDetails(selectedDesignType)
+
+        handleUpdatePageSetup({
+            width: _width,
+            unit: _unit,
+            height: _height,
+            paperType: _paperType,
+            designType: _name,
+            orientation:_width > _height ? "landscape" :"portrait"
+        })
+        closeConfirmation()
     }
 
     // Update paper type and auto-set corresponding dimensions if not custom
@@ -168,5 +208,15 @@ export default function usePageSetup(pageNumber: number) {
         pageEdit,
         setPageEdit,
         removePage: handleRemovePage,
+        designClassConfirmation,
+        openConfirmation,
+        closeConfirmation:()=>{
+            setStagedDesignType(null)
+            closeConfirmation()
+        },
+        selectDesignType,
+        stagedDesignClass,
+        stagedDesignPrice,
+        stagedDesignType,
     }
 }

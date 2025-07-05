@@ -27,7 +27,7 @@ function DesignTypeOption(props: DesignTypeProps) {
 
 export function DesignTypeModal(props: DesignTypeModalProps) {
 	return (
-		<div className="fixed top-0 z-[900] mx-auto lg:mx-0 px-0 left-0 w-full overflow-auto h-full">
+		<div className="fixed top-0 z-[900] mx-auto lg:mx-0 px-0 left-0 pb-[80px] w-full overflow-auto h-full">
 			<div className="bg-white fixed z-[899] top-0 left-0 w-full h-full"></div>
 
 			<div className="main-container mt-[130px] lg:mt-[155px]">
@@ -48,7 +48,7 @@ export function DesignTypeModal(props: DesignTypeModalProps) {
 								</button>
 
 								{/* ===>===>===> CHEVRONDOWN ICON FOR BIGGER SCREEN */}
-								<button className="ml-auto rotate-180 hidden lg:block">
+								<button className="hidden ml-auto rotate-180 lg:block">
 									<ChevronDown />
 								</button>
 							</header>
@@ -103,11 +103,11 @@ export default function DesignTypeSelector(props: Props) {
 				</p>
 
 				{/* ===>===>====> CHEVRONDOWN ICON FOR MOBILE SCREEN  */}
-				<button className="ml-auto  md:hidden ">
+				<button className="ml-auto md:hidden ">
 					<ChevronDownIconMobile />
 				</button>
 				{/* ===>===>===> CHEVRONDOWN ICON FOR BIGGER SCREEN */}
-				<button className="ml-auto p-2 hidden md:block">
+				<button className="hidden p-2 ml-auto md:block">
 					<ChevronDown />
 				</button>
 			</div>

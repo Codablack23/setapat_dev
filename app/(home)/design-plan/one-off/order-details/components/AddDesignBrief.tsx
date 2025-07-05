@@ -54,7 +54,7 @@ export default function AddDesignBrief() {
 			{submitting && <SetapatLoader />}
 			<div className="grid my-2 lg:grid-cols-8 sm:my-8">
 				{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
-				<div className="w-full col-span-4">
+				<div className="w-full lg:col-span-4">
 					<DesignBriefForm />
 					<PageSetupDetailCard {...pageSetup[0]} pages={1} />
 					<DesignAssetPicker />
@@ -72,7 +72,7 @@ export default function AddDesignBrief() {
 				<div></div>
 
 				{/* ===>===>ORDER SUMMARY ON DESIGN BRIEF ===>===> */}
-				<div className="hidden col-span-3 my-20 sm:block md:my-1">
+				<div className="hidden my-20 lg:col-span-3 sm:block md:my-1">
 					<DesignOrderSummary />
 				</div>
 			</div>

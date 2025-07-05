@@ -23,14 +23,14 @@ export default function Footer() {
 							src="/logo-light.png"
 							width={"100%"}
 							preview={false}
-							className="max-w-[120px] sm:max-w-[150px] mx-auto md:mx-0"
+							className="max-w-[120px] lg:max-w-[150px] mx-auto lg:mx-0"
 						/>
 						</Link>
 					</div>
 
-					<div className="flex items-start justify-center lg:justify-normal gap-[13px] md:gap-10 mb-10">
-						<div className="flex-[2]">
-							<ul className="w-full text-right md:text-left">
+					<div className="flex items-start justify-center mx-auto lg:justify-normal gap-[13px] md:gap-10 mb-10">
+						<div className="flex-1 lg:flex-[2]">
+							<ul className="w-full text-right lg:text-left">
 								<li className="mb-3 md:mb-0 hover:text-primary">
 									<Link href={"/about"}>
 										<p className="lg:text-[18px] text-[10px] sm:text-base">
@@ -96,7 +96,7 @@ export default function Footer() {
 							</div>
 
 							{/*  */}
-							<div className="flex-[3] hidden md:flex items-center gap-8">
+							<div className="flex-[3] hidden lg:flex items-center gap-8">
 								<p className="font-bold text-[12px] lg:text-[18px]">
 									Connect with Us
 								</p>
@@ -135,7 +135,7 @@ export default function Footer() {
 							</div>
 						</div>
 					</div>
-					<div className="flex-[3] flex md:hidden justify-center items-center gap-4">
+					<div className="flex-[3] flex lg:hidden justify-center items-center gap-4">
 						<p className="text-sm font-semibold sm:text-base">
 							Connect with Us
 						</p>

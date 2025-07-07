@@ -38,7 +38,7 @@ export default function AuthContextProvider(props: { children: ReactNode }) {
 
   useEffect(() => {
     getUser()
-  }, [])
+  }, [getUser])
 
   const logOutUser = () => setUser(null)
 

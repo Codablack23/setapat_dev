@@ -1,7 +1,7 @@
 /** @format */
 
 "use client";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import OrdersLoader from "./components/OrdersLoader";
 import OrdersTabHeader from "./components/OrdersTabHeader";
 import AllOrders from "./components/AllOrders";
@@ -24,7 +24,6 @@ export default function Page() {
 				const isActiveEdit = !!order.activeEdit;
 				const isPending = order.orderStatus === "pending";
 				const isIncomplete = !order.completed;
-				
 				return isActiveEdit || isPending || isIncomplete;
 			});
 

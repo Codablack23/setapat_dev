@@ -7,6 +7,7 @@ import SocketProvider from "@/services/Socket";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import {message as Message} from "antd";
 import { DateTime } from "luxon";
+import { v4 } from "uuid";
 
 
 export default function useChat(){
@@ -51,12 +52,13 @@ export default function useChat(){
     },[getChats])
 
     const sendMessage = async(data:ChatData)=>{
-        const chatId = (chats.length).toString()
+        const chatId = v4()
         const message:ChatData = {
             ...data,
             senderRole:"user",
             createdAt: DateTime.now().toString(),
-            chatId
+            chatId,
+            id:chatId
         }
         setChats(prev=>[...prev,message])
         setMessage("")

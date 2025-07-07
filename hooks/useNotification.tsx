@@ -17,7 +17,7 @@ export default function useNotification() {
 			description: (
 				<div>
 					<p className="my-4">{data?.message}</p>
-					<Link href={`/orders/${data?.payload.order_id}`}>
+					<Link href={`/orders/${data?.order_id}`}>
 						<button
 							style={{ background: "#000000", color: "#ffffff" }}
 							className="px-6 py-2 text-sm font-medium rounded-md">

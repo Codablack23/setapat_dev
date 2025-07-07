@@ -34,9 +34,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 	) => {
 		const formats = Object.keys(files);
 
-		const downloads = formats
-			.filter((f) => f !== "pdf")
-			.map((f) => files[f].url);
+		const downloads = formats.map((f) => files[f].url);
 
 		return (
 			<>
@@ -48,7 +46,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 							<p className="text-[10px] font-medium text-setapat-black lg:text-base">
 								EXPORT FORMATS{" "}
 							</p>
-							<p className="px-1 font-normal text-[7px] text-sm">
+							<p className="px-1 font-normal text-[7px] lg:text-sm">
 								Page {pageNumber}
 								{isResize && <span>(Resize - {resizeIndex})</span>}
 							</p>
@@ -129,8 +127,6 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 	return (
 		<>
 			{submissionAttachments.map((attachment) => {
-				console.log({ attachment });
-
 				return (
 					<>
 						{/* Main submission */}

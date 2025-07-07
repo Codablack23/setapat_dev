@@ -142,7 +142,7 @@ function FullScreenMobile({
                 isOpen={moreOpen}
                 closeModal={closeMore}
                 url={fileInfo.url}
-                downloadType={downloadType}
+                downloadType={"single"}
                 downloads={attachments?.map((item) => item.url)}
             />
         </>
@@ -203,7 +203,16 @@ function FullScreenImageHolder({
 }
 
 // 👁️ Main Preview Holder Component
-export function ImageHolder({ fileInfo, downloadType, className,isPdf, visible = false, attachments = [fileInfo] }: ImageHolderProps) {
+export function ImageHolder({ fileInfo, downloadType, className, isPdf, visible = false, attachments = [fileInfo] }: ImageHolderProps) {
+
+
+    console.log(fileInfo)
+
+    const openPdf = () => {
+
+        console.log(fileInfo.url)
+        window.open(fileInfo.url, "_blank");
+    };
 
     const [fullscreenOpen, openFullscreenImage, closeFullscreenImage] =
         useModal(false);
@@ -255,17 +264,13 @@ export function ImageHolder({ fileInfo, downloadType, className,isPdf, visible =
                     />
                 )}
                 <div
-                    onClick={() => {
-                        if (fileInfo.format !== "pdf") {
-                            openFullscreenImage();
-                        }
-                    }}
+                    onClick={isPdf ? openPdf : openFullscreenImage}
                     className="h-[60px] w-[60px] flex justify-center cursor-pointer relative"
                 >
                     <Image
-                        className="object-contain w-full h-[80px] rounded-md"
-                        src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
-                        height={"80px"}
+                        className="object-contain w-full h-[60px] rounded-md"
+                        src={fileInfo.url}
+                        height={"60px"}
                         alt={fileInfo.name}
                         preview={false}
                     />
@@ -274,18 +279,18 @@ export function ImageHolder({ fileInfo, downloadType, className,isPdf, visible =
         )
     }
 
-    if (!downloadedFiles.includes(fileInfo.url)) {
+    if (!downloadedFiles.includes(fileInfo.downloadUrl ?? fileInfo.url)) {
         return (
-            <div className="h-[80px] text-center w-[80px] relative">
+            <div className="h-[60px] text-center w-[60px] relative">
                 <div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
-                    <DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
+                    <DownloadButtton fileName={fileInfo.name} url={fileInfo.downloadUrl ?? fileInfo.url}>
                         <DownloadIcon height={24} width={24} fillColor="#ffffff" />
                     </DownloadButtton>
                 </div>
                 <Image
-                    className="object-contain w-full h-[80px] rounded-md"
-                    src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
-                    height={"80px"}
+                    className="object-contain w-full h-[60px] rounded-md"
+                    src={fileInfo.url}
+                    height={"60px"}
                     alt={fileInfo.name}
                 />
             </div>
@@ -295,11 +300,13 @@ export function ImageHolder({ fileInfo, downloadType, className,isPdf, visible =
         return (
             <>
                 <div
-                    className={`flex bg-[rgba(59,59,59,0.99)] backdrop-blur-[50px] rounded-md w-[80px] h-[80px] items-center justify-center cursor-pointer relative`}>
+                    onClick={openPdf}
+                    className={`flex bg-[rgba(59,59,59,0.99)] backdrop-blur-[50px] rounded-md w-[60px] h-[60px] items-center justify-center cursor-pointer relative`}>
                     <Image
                         className={`object-contain backdrop-blur-[10px]`}
                         src={"/icons/document.svg"}
                         alt={fileInfo.name}
+                        preview={false}
                     />
                 </div>
             </>
@@ -318,7 +325,7 @@ export function ImageHolder({ fileInfo, downloadType, className,isPdf, visible =
                 </div>
                 <Image
                     className="object-contain w-full rounded-md"
-                    src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
+                    src={fileInfo.url}
                     alt={fileInfo.name}
                 />
             </div>
@@ -342,12 +349,8 @@ export function ImageHolder({ fileInfo, downloadType, className,isPdf, visible =
             )}
 
             <div
-                onClick={() => {
-                    if (fileInfo.format !== "pdf") {
-                        openFullscreenImage();
-                    }
-                }}
-                className={`flex items-center  justify-center w-[80px] mb-3 h-[80px] cursor-pointer relative ${className}`}>
+                onClick={isPdf ? openPdf : openFullscreenImage}
+                className={`flex items-center  justify-center w-[60px] mb-3 h-[60px] cursor-pointer relative ${className}`}>
                 <Image
                     className={`object-contain flex items-center w-full h-full rounded-md`}
                     src={fileInfo.url}

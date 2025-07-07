@@ -134,6 +134,7 @@ export default function ChatList() {
 		return sortedGroupedChats;
 	}, [sortedChats]);
 
+
 	return (
 		<ul
 			className="w-full bg-[#F0F0F0] pl-[14px] justify-end">

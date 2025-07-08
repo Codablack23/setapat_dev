@@ -145,8 +145,8 @@ export default function PageSetupForm(props: Props) {
 					title="Different Design Class"
 					description={
 						<>
-						<p>This design type falls under a different class, pricing & all extra charges apply.</p>
-						<Link href={"/plans-pricing"}><button className="underline">See our Plans & Pricing For Details</button></Link>
+						<p className="text-sm lg:text-lg">This design type falls under a different class, pricing & all extra charges apply.</p>
+						<Link href={"/plans-pricing"}><button className="text-sm lg:text-lg">See our <span className="underline">Plans & Pricing</span> For Details</button></Link>
 						</>
 					}
 					onCancel={closeConfirmation}

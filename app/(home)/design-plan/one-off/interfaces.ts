@@ -101,6 +101,7 @@ export interface OrderDetailsObject{
   addDesignBrief:AddDesignBriefFunction,
   submitDesignReview:VoidSubmitFormFunction
   submitting:boolean,
+  quickDeliveryAmount:number,
   completedStep:number[]
   goToStep:VoidFunctionWithParams<number>,
   updateDesignExtras:VoidFunctionWithParams<Data[]>,

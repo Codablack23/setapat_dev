@@ -7,9 +7,14 @@ import {
   Data,
   ErrorHandle,
   OrderDetail,
+  OrderDetailsObject,
   PageSetUp,
   UseOrderDetailFunction,
 } from "../interfaces";
+import { designPlans, designTypes } from "@/app/constants";
+import { getDesignTypeDetails } from "@/app/constants/designTypes";
+import { DesignPackage } from "@/app/contexts/one-off-order/interface";
+import { OrderDetailData } from "@/lib/interfaces";
 
 export const useOrderDetails: UseOrderDetailFunction = () => {
   // ─── Routing & Params ─────────────────────────────────────────────
@@ -137,17 +142,43 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
 
 
    const baseOrderAmount = useMemo(()=>{
-    return orderDetail ? orderDetail?.designPackageDetails.price[orderDetail?.designClass] as number : 5000
+
+    if(orderDetail){
+      const order = orderDetail as OrderDetailData
+      return order.pageSetup.reduce((total,page)=>{
+        const designType = designTypes.find((dType)=>dType.name.toLowerCase() == page.designType.toLowerCase())
+
+        if(designType){
+          const {_class} = getDesignTypeDetails(designType)
+          const designPrice = designPlans[order.designPackage as DesignPackage].price[_class]
+
+          return total + designPrice
+
+        }
+
+        const designPrice = designPlans[order.designPackage as DesignPackage].price.A
+
+        return total + designPrice
+
+      },0)
+    }
+
+    return 5000;
   },[orderDetail])
+
+  
+  const quickDeliveryAmount = useMemo(()=>{
+    return baseOrderAmount * 0.25;
+  },[baseOrderAmount])
 
 
   const amount = useMemo(()=>{
-      const total = (baseOrderAmount * pageSetup.length) + (designExtras.length * 1000)
+      const total = (baseOrderAmount) + (designExtras.length * 1000)
       if(orderDetail?.quickDelivery){
-        return total + (baseOrderAmount * 0.25 * pageSetup.length)
+        return total + (baseOrderAmount * 0.25)
       }
       return total;
-  },[pageSetup,designExtras,baseOrderAmount,orderDetail])
+  },[designExtras,baseOrderAmount,orderDetail])
 
   // Auto-save on relevant state changes
   useEffect(() => {
@@ -208,6 +239,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   // ─── Return Hook API ─────────────────────────────────────────────
   return {
     step,
+    quickDeliveryAmount,
     nextStep,
     goToStep,
     completedStep,

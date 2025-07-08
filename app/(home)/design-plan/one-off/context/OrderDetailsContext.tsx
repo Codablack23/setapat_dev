@@ -2,7 +2,7 @@
 import { createContext } from "react";
 import { ContextProvider, OrderDetailsObject } from "../interfaces";
 import { useOrderDetails } from "../hooks/useOrderDetails";
-import { Value } from "sass";
+
 
 const defaultContext:OrderDetailsObject  = {
     nextStep:()=>{},
@@ -29,6 +29,7 @@ const defaultContext:OrderDetailsObject  = {
     designUploads:[],
     amount:5000,
     baseOrderAmount:5000,
+    quickDeliveryAmount:5000,
     briefAttachment:[],
     setBriefAttachment:(value)=>{
         console.log(value)

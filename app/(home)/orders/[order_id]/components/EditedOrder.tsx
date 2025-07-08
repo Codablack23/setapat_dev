@@ -71,7 +71,7 @@ export default function EditedOrderDetails({currentEdit}:Props) {
                     <div className="mt-4 rounded-md ">
                         <div className="sm:border bg-[#F0F0F0] px-4 py-6 rounded-md">
                             <p
-                                className="text-xs leading-[18px] sm:text-base"
+                                className="text-xs whitespace-pre-wrap leading-[18px] sm:text-base"
                                 style={{ wordBreak: "break-all" }}>
                                 {order.designBrief}
                             </p>

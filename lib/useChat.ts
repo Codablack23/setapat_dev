@@ -1,6 +1,6 @@
 "use client";
 import ChatService,{ ChatData } from "@/services/Chat";
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { Asset } from "./interfaces";
 import { useParams } from "next/navigation";
 import SocketProvider from "@/services/Socket";
@@ -18,11 +18,8 @@ export default function useChat(){
     const [chats,setChats] = useState<ChatData[]>([]);
     const [message,setMessage] = useState("");
 
-    const getChats = useMemo(()=>{
-        return async function(){
-            setLoadingChats(false);
+    const getChats = useCallback(async()=>{
             const res = await ChatService.getMessageByOrderId(order?.id.toString() as string);
-            setLoadingChats(false);
             if(res.status === "success"){
                 const data =  res.data;
                 const messages = (data?.messages as ChatData[]).map(message=>({
@@ -38,7 +35,7 @@ export default function useChat(){
                 setChats(sortedMessage);
             }
         }
-    },[order])
+    ,[order])
 
     useEffect(()=>{
         getChats();
@@ -46,8 +43,10 @@ export default function useChat(){
 
     useEffect(()=>{
         SocketProvider.listenToMessage((data)=>{
-            console.log(data)
             getChats();
+        })
+        SocketProvider.eventListener("submission",(data)=>{
+            getChats()
         })
     },[getChats])
 

@@ -81,10 +81,10 @@ function FullScreenDesktop({
                         <ArrowRightIcon iconColor={hasNext ? undefined : "#a8a8a8"} />
                     </button>
                     <div className="flex-1">
-                        <div className="flex h-[70vh] items-center justify-center w-full">
+                        <div className="flex h-[60vh] items-center justify-center w-full">
                             <Image
                                 src={fileInfo.url}
-                                className="object-contain max-h-[70vh]"
+                                className="object-contain max-h-[60vh]"
                                 preview={false}
                                 alt={fileInfo.url}
                             />
@@ -268,7 +268,7 @@ export function ImageHolder({ fileInfo, downloadType, className, isPdf, visible 
                     className="h-[60px] w-[60px] flex justify-center cursor-pointer relative"
                 >
                     <Image
-                        className="object-contain w-full h-[60px] rounded-md"
+                        className="object-contain w-[60px] h-[60px] rounded-md"
                         src={fileInfo.url}
                         height={"60px"}
                         alt={fileInfo.name}
@@ -315,7 +315,7 @@ export function ImageHolder({ fileInfo, downloadType, className, isPdf, visible 
     // download button:bg-[rgba(0,0,0,0.3)]
     if (!downloadedFiles.includes(fileInfo.downloadUrl ?? fileInfo.url)) {
         return (
-            <div className="h-[80px] flex items-center justify-center text-center w-[80px] mb-4 relative">
+            <div className="h-[60px] flex items-center justify-center text-center w-[60px] mb-4 relative">
                 <div className="absolute w-full h-[80px] bg-[rgba(0,0,0,0.3)] flex items-center justify-center z-[10] rounded-md  backdrop-blur-[2px]">
                     <DownloadButtton
                         fileName={fileInfo.name}
@@ -352,9 +352,10 @@ export function ImageHolder({ fileInfo, downloadType, className, isPdf, visible 
                 onClick={isPdf ? openPdf : openFullscreenImage}
                 className={`flex items-center  justify-center w-[60px] mb-3 h-[60px] cursor-pointer relative ${className}`}>
                 <Image
-                    className={`object-contain flex items-center w-full h-full rounded-md`}
+                    className={`object-contain flex items-center w-[60px] h-[60px] rounded-md`}
                     src={fileInfo.url}
                     alt={fileInfo.name}
+                    height={"60px"}
                     preview={false}
                 />
             </div>

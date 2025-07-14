@@ -8,6 +8,8 @@ import ArrowRightIcon from "@/app/icons/arrow-right";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import DownloadButtton from "@/app/setapat-components/DownloadBtn";
 import { v4 } from "uuid";
+import { DownloadModal } from "@/app/setapat-components/DownloadModal";
+import useModal from "@/hooks/useModal";
 
 type AssetsKeys = "images" | "preferences" | "designSamples";
 
@@ -82,6 +84,9 @@ const EmptyUpload = () => (
 );
 
 const UploadItem = (props: UploadProps) => {
+
+	const [downloadOpen,openDownload,closeDownload] = useModal()
+
 	return (
 		<div className="sm:w-[80%] lg:w-full mx-auto">
 			<div className="h-[340px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
@@ -109,12 +114,16 @@ const UploadItem = (props: UploadProps) => {
 					{props.index}/{props.total}
 				</div>
 			</div>
-			<DownloadButtton
-				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[427px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md"
-				url={props.src}
-				fileName={v4()}>
+			<button 
+			 onClick={openDownload}
+			className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[427px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md">
 				Download
-			</DownloadButtton>
+			</button>
+			<DownloadModal
+			open={downloadOpen}
+			url={props.src}
+			closeModal={closeDownload}
+			/>
 		</div>
 	);
 };

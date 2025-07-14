@@ -17,14 +17,15 @@ import { Data } from "../interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import { useCopyAlert } from "@/app/contexts/CopyAlert";
+import BriefAttachmentItem from "@/app/(home)/design-plan/one-off/order-details/components/BriefAttachmentItem";
 
-interface Props{
-    currentEdit:OrderEdit
+interface Props {
+    currentEdit: OrderEdit
 }
 
-export default function EditedOrderDetails({currentEdit}:Props) {
+export default function EditedOrderDetails({ currentEdit }: Props) {
 
-    const {openCopyAlert} = useCopyAlert()
+    const { openCopyAlert } = useCopyAlert()
 
     const [open, setOpen] = useState(false);
     const [promptShown, setPromptShown] = useState(false);
@@ -75,6 +76,9 @@ export default function EditedOrderDetails({currentEdit}:Props) {
                                 style={{ wordBreak: "break-all" }}>
                                 {order.designBrief}
                             </p>
+                            {order.briefAttachments.map((item, index) => {
+                                return <BriefAttachmentItem key={item.id} item={item} id={index} hideClose />
+                            })}
                         </div>
                         <PageSetupDetailCard {...pageSetup} />
                     </div>
@@ -113,9 +117,9 @@ export default function EditedOrderDetails({currentEdit}:Props) {
                         <OrderNumber order={order} copyId={copyOrderId} />
                     </div>
                     <div className="h-[1px] sm:hidden bg-[#A8A8A8] my-2"></div>
-                    <EditedOrderDateDetails 
-                     deliveryTime={parseInt(currentEdit.deliveryTime)}
-                     dateCreated={currentEdit.createdAt}
+                    <EditedOrderDateDetails
+                        deliveryTime={parseInt(currentEdit.deliveryTime)}
+                        dateCreated={currentEdit.createdAt}
                     />
                     <div className="hidden md:block">
                         {order.confidential && (

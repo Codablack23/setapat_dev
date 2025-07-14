@@ -1,3 +1,4 @@
+import ChatProvider from "@/app/contexts/ChatContext"
 import OrderDetailContextProvider from "@/app/contexts/OrderContext"
 
 export const metadata = {
@@ -14,7 +15,9 @@ export default function Layout({
 
   return (
        <OrderDetailContextProvider>
-            {children}
+          <ChatProvider>
+              {children}
+          </ChatProvider>
        </OrderDetailContextProvider>
   )
 }

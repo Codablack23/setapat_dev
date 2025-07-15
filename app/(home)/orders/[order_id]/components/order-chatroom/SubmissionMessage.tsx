@@ -42,7 +42,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 					<div className="chat-angle-left" />
 					<div className="bg-[#000] inline-block w-full  lg:max-w-[305px] rounded-lg lg:mr-2">
 						{/* Header */}
-						<div className="bg-primary h-6 md:h-11 rounded-t-lg flex items-center justify-between px-[14px] lg:px-4">
+						<div className="bg-primary h-6 md:h-11 rounded-t-lg flex items-center px-[14px] lg:px-4">
 							<p className="text-[8px] font-medium text-setapat-black lg:text-[12px]">
 								EXPORT FORMATS{" "}
 							</p>

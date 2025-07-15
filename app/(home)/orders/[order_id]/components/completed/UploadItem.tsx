@@ -68,7 +68,7 @@ export const UploadItem = (props: UploadProps) => {
 				{/* <ShareOrder open={open} closeModal={closeModal} /> */}
 			</div>
 			<div className="w-full">
-				<div className="w-full card relative">
+				<div className="relative w-full card">
 					<div className="h-[341px] lg:h-[408px] lg:max-w-[408px] lg:mx-auto rounded-md lg:rounded-none p-2 flex justify-center items-center ">
 						{props.format !== "pdf" ? (
 							<Image
@@ -94,12 +94,12 @@ export const UploadItem = (props: UploadProps) => {
 					</div>
 				</div>
 				<PageSetupDetailCard
-					width={props.pageSetup.width}
-					height={props.pageSetup.height}
-					orientation={props.pageSetup.orientation}
-					unit={props.pageSetup.unit}
-					pages={props.pageSetup.pageNumber}
-					paperType={props.pageSetup.designType}
+					width={props.pageSetup?.width}
+					height={props.pageSetup?.height}
+					orientation={props.pageSetup?.orientation}
+					unit={props.pageSetup?.unit}
+					pages={props.pageSetup?.pageNumber}
+					paperType={props.pageSetup?.designType}
 				/>
 				<div className="flex items-center gap-4">
 					<button

@@ -39,7 +39,7 @@ export default function useNotification() {
 				<div>
 					<p className="my-4">{data?.message}</p>
 					<div className="flex items-center gap-2">
-						<Link href={`/orders/${data?.order_id}/chat`}>
+						<Link href={`/orders/${data?.order_id}`}>
 							<button
 								style={{ background: "#000000", color: "#ffffff" }}
 								className="px-6 py-2 text-sm font-medium rounded-md">

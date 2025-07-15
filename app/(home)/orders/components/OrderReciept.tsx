@@ -32,7 +32,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		image: "",
 		pdf: "",
 	});
-	const { order } = useContext(OrderDetailContext);
+	const { order, quickDeliveryAmount } = useContext(OrderDetailContext);
 	const [shareOpen, openShare, closeShare] = useModal();
 	const [downloadModalOpen, openDownloadModal, closeDownloadModal] = useModal();
 
@@ -44,7 +44,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		new Date(order?.dateAssigned as string),
 	).toFormat("dd LLL yyyy | hh:mm");
 
-	async function generateReceiptAssets(callback: () => void,startLoading:()=>void,stopLoading:()=>void) {
+	async function generateReceiptAssets(callback: () => void, startLoading: () => void, stopLoading: () => void) {
 		if (!order?.order_receipts || order?.order_receipts.length === 0) {
 			openAlert({
 				alertType: "error",
@@ -127,8 +127,8 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		}
 	}
 
-	const handleAction = (callback: () => void,startLoading = startGeneration,stopLoading = stopGeneration) => {
-		return async () => await generateReceiptAssets(callback,startLoading,stopLoading);
+	const handleAction = (callback: () => void, startLoading = startGeneration, stopLoading = stopGeneration) => {
+		return async () => await generateReceiptAssets(callback, startLoading, stopLoading);
 	};
 
 	if (!order) return null;
@@ -229,9 +229,23 @@ export default function OrderReciept(props: OrderRecieptProps) {
 														</div>
 													);
 												})}
+
 										</>
 									);
+
 								})}
+							{order.quickDelivery && (
+								<div
+									key={v4()}
+									className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+									<p className="text-xs font-medium leading-6 sm:text-lg">
+										Quick Delivery Cost
+									</p>
+									<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+										₦{quickDeliveryAmount.toLocaleString()}
+									</p>
+								</div>
+							)}
 							{/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
 							<div className="border-y sm:border md:border-y-0 border-[#e3e3e3] h-6 sm:h-11"></div> */}
 							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[15px] lg:pl-[22px] lg:pr-[25px]">
@@ -277,9 +291,9 @@ export default function OrderReciept(props: OrderRecieptProps) {
 						</button>
 						<button
 							disabled={generatingReceipt || sharingReceipt}
-							onClick={handleAction(openShare,startSharing,stopSharing)}
+							onClick={handleAction(openShare, startSharing, stopSharing)}
 							className="bg-primary text-sm flex items-center justify-center sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-setapat-black flex-1">
-							{sharingReceipt?
+							{sharingReceipt ?
 								<>
 									<Spinner clasName="lg:hidden" width={18} height={19} />
 									<Spinner clasName="hidden lg:inline-block" />
@@ -294,12 +308,14 @@ export default function OrderReciept(props: OrderRecieptProps) {
 				actionType="download"
 				closeModal={closeDownloadModal}
 				pdfUrl={receiptFiles.pdf}
+				fileName={`${order.order_id}_RECEIPT`}
 				imageUrl={receiptFiles.image}
 			/>
 			<ReceiptActionModal
 				open={shareOpen}
 				actionType="share"
 				closeModal={closeShare}
+				fileName={`${order.order_id}_RECEIPT`}
 				pdfUrl={receiptFiles.pdf}
 				imageUrl={receiptFiles.image}
 			/>

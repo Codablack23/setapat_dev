@@ -9,6 +9,10 @@ import { EDIT_FEE } from "@/lib/constants";
 import { PaymentResizeSummaryItem } from '../../../../../setapat-components/SummaryComponents';
 import { generateFullUnit } from "@/utils/helpers";
 import SetapatLoader from "@/app/setapat-components/SetapatLoader";
+import { designPlans } from "@/app/constants";
+import { DesignPlanKeys } from "@/app/constants/design-plans";
+import { getDesignTypeDetailsByName } from "@/app/constants/designTypes";
+import { useCallback } from "react";
 
 interface PaymentProps {
     revisions: RevisionCountObject,
@@ -30,6 +34,18 @@ export default function Payment({
     submitting,
     selectedPage
 }: PaymentProps) {
+
+    
+        const getEditFee = useCallback((pageNumber:number)=>{
+          const pageSetup = order.pageSetup.find(page =>page.pageNumber == pageNumber)
+          const designType  = getDesignTypeDetailsByName(pageSetup?.designType ?? "Flyer")
+    
+          if(!designType) return EDIT_FEE;
+          const pricing = designPlans[order.designPackage as DesignPlanKeys ?? "basic"].price[designType._class] ?? designPlans.basic.price.A
+          return pricing * 0.25;
+        },[order])
+    
+
     return (
         <>
            {submitting && (<SetapatLoader/>)}
@@ -83,7 +99,7 @@ export default function Payment({
                                         designType={page.designType}
                                         showEdit
                                         amount={
-                                            EDIT_FEE * revisions[page.pageNumber.toString()]
+                                            getEditFee(page.pageNumber) * revisions[page.pageNumber.toString()]
                                         }
                                     />
                                     {editExtras

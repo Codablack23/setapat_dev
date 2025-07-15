@@ -2,6 +2,10 @@ import { PageSummaryItem, ResizeSummaryItem, TotalCard } from "@/app/setapat-com
 import { EDIT_FEE } from "@/lib/constants";
 import PageCard from "./PageCard";
 import { Data, OrderDetailData, PageSetUp, RevisionCountObject } from "@/lib/interfaces";
+import { getDesignTypeDetailsByName } from "@/app/constants/designTypes";
+import { designPlans } from "@/app/constants";
+import { DesignPlanKeys } from "@/app/constants/design-plans";
+import { useCallback } from "react";
 
 interface EditFormProps{
     allPages:PageSetUp[],
@@ -30,6 +34,17 @@ export default function EditForm({
     revisions,
     total
 }:EditFormProps){
+
+
+    const getEditFee = useCallback((pageNumber:number)=>{
+      const pageSetup = order.pageSetup.find(page =>page.pageNumber == pageNumber)
+      const designType  = getDesignTypeDetailsByName(pageSetup?.designType ?? "Flyer")
+
+      if(!designType) return EDIT_FEE;
+      const pricing = designPlans[order.designPackage as DesignPlanKeys ?? "basic"].price[designType._class] ?? designPlans.basic.price.A
+      return pricing * 0.25;
+    },[order])
+
     return (
         <div className="lg:mt-[118px] max-w-[616px] flex flex-col gap-y-10 mx-auto">
 
@@ -60,7 +75,7 @@ export default function EditForm({
                       designType={page.designType}
                       // revisions={revisions[page.pageNumber.toString()]}
                       amount={
-                        EDIT_FEE * revisions[page.pageNumber.toString()]
+                        getEditFee(page.pageNumber) * revisions[page.pageNumber.toString()]
                       }
                     />
                     {editExtras

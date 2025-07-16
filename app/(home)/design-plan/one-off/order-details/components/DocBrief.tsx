@@ -10,7 +10,7 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 	const size = convertByte(item.fileSize);
 	return (
 		<div className="p-2 my-[7px] rounded-md gap-4 flex bg-black">
-			<div className="h-[80px] cursor-pointer rounded-md bg-gray-400 w-[80px] flex items-center justify-center">
+			<div className="h-[65px] cursor-pointer rounded-md bg-gray-400 w-[65px] flex items-center justify-center">
 				<Image
 					preview={false}
 					height={24}
@@ -21,7 +21,7 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 			</div>
 			<div className="text-white">
 				<p
-					className="hidden text-lg lg:block"
+					className="hidden font-normal text-lg lg:block"
 					style={{ wordBreak: "break-word" }}>
 					{item.name.slice(0, 20)}...
 				</p>

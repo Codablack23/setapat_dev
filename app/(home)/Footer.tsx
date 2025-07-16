@@ -13,18 +13,21 @@ export default function Footer() {
 	const year = date.getFullYear();
 	return (
 		<div className="mt-[136px] sm:mt-40">
-			<div className="border-t border-[#A8A8A8] mb-4 md:mb-9"></div>
+			{/* <div className="border-t border-[#A8A8A8] mb-4 md:mb-9"></div> */}
+			<div className="lg:px-[117px] mb-4 md:mb-9 hidden sm:block">
+				<div className="border-b border-gray-300" />
+			</div>
 			<footer className="bg-[#333333] pt-12 sm:pt-8 pb-20 text-left text-[#E3E3E3] text-base md:text-lg w-full min-h-[520px] sm:min-h-[350px]">
 				<div className="max-w-[1126px] mx-auto px-4 lg:pt-[67px]">
 					<div className="mb-4">
 						<Link href={"/"}>
-						<Image
-							alt="Setapat Logo"
-							src="/logo-light.png"
-							width={"100%"}
-							preview={false}
-							className="max-w-[120px] sm:max-w-[150px] mx-auto md:mx-0"
-						/>
+							<Image
+								alt="Setapat Logo"
+								src="/logo-light.png"
+								width={"100%"}
+								preview={false}
+								className="max-w-[120px] sm:max-w-[150px] mx-auto md:mx-0"
+							/>
 						</Link>
 					</div>
 
@@ -125,8 +128,8 @@ export default function Footer() {
 										</p>
 									</Link>
 									<Link
-									target="_blank"
-									href={"https://www.linkedin.com/company/setapat/"}>
+										target="_blank"
+										href={"https://www.linkedin.com/company/setapat/"}>
 										<i className="text-white hover:text-primary">
 											<LinkedinIcon />
 										</i>
@@ -146,15 +149,15 @@ export default function Footer() {
 								</p>
 							</Link>
 							<Link
-							target="_blank"
-							href={"https://www.linkedin.com/company/setapat/"}>
+								target="_blank"
+								href={"https://www.linkedin.com/company/setapat/"}>
 								<p className="mr-4">
 									<LinkedinIcon />
 								</p>
 							</Link>
 							<Link
-							target="_blank"
-							href={"https://www.instagram.com/setapatofficial/"}>
+								target="_blank"
+								href={"https://www.instagram.com/setapatofficial/"}>
 								<p className="mr-4">
 									<InstagramIcon />
 								</p>

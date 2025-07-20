@@ -10,18 +10,17 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 	const size = convertByte(item.fileSize);
 	return (
 		<div className="p-2 my-[7px] rounded-md gap-4 flex bg-black">
-			<div className="h-[65px] cursor-pointer rounded-md bg-gray-400 w-[65px] flex items-center justify-center">
+			<div className="h-[70px] cursor-pointer rounded-md bg-[rgba(59,59,59,0.99)] backdrop-blur-[50px] w-[70px] flex items-center justify-center">
 				<Image
 					preview={false}
-					height={24}
-					width={24}
+					className="w-[24px] h-[24px]"
 					src="/icons/document.svg"
 					alt="gallery-image"
 				/>
 			</div>
 			<div className="text-white">
 				<p
-					className="hidden font-normal text-lg lg:block"
+					className="hidden font-normal text-base lg:block"
 					style={{ wordBreak: "break-word" }}>
 					{item.name.slice(0, 20)}...
 				</p>
@@ -34,8 +33,8 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 			</div>
 			{!props.hideClose && (
 				<div className="ml-auto">
-				<DeleteAttachmentButton id={props.id} />
-			</div>
+					<DeleteAttachmentButton id={props.id} />
+				</div>
 			)}
 		</div>
 	);

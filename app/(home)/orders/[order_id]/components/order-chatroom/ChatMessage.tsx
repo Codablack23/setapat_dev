@@ -15,7 +15,7 @@ export default function ChatMessage(props: ChatMessageProps) {
 				<div className="chat-angle-right"></div>
 				<div
 					className={`bg-black items-center inline-block p-2 py-2 max-w-[400px] mr-2 rounded-md `}>
-					<p className="pr-8 mb-1 text-sm text-white">{props.message}</p>
+					<p className="pr-8 mb-1 text-sm  text-white">{props.message}</p>
 					<div className="flex justify-between items-right">
 						{props.sent && (
 							<p className="text-[10px] lg:text-xs text-right text-white font-light">

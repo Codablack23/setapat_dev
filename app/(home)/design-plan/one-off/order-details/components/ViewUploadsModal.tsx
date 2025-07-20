@@ -57,7 +57,7 @@ function UploadsHeader(props: HeaderProps) {
                                 ? "border-[#FFCC00] text-black"
                                 : "border-gray-300 text-[#A8A8A8]"
                             }  w-full bg-grey-100 h-[48px] lg:h-[69px] leading-3 lg:leading-[18px] uppercase text-xs lg:text-lg`}>
-                        <p className="leading-[14px]">{tab.label}</p>
+                        <p className="">{tab.label}</p>
                         <p>UPLOAD</p>
                     </button>
                 </div>
@@ -115,7 +115,7 @@ const UploadItem = (props: UploadProps) => {
                 />
             )}
             <div className="sm:w-[90%] lg:w-full mx-auto">
-                <div className="h-[340px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
+                <div className="h-[340px] lg:h-[427px] lg:w-[535px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
                     <div className="lg:hidden">
                         <Image
                             height={"316px"}
@@ -229,29 +229,25 @@ export function ViewUploadModal(props: UploadModalProps) {
         return closeImageUpload();
     }
 
-
-    
-
-
     if (!props.open) return null;
     return (
         <>
-            <div className="fixed top-0 overflow-auto pt-[70px] md:pt-[100px] left-0 w-full z-[100] h-full bg-white px-4">
+            <div className="fixed top-0 overflow-auto pt-[70px] md:pt-[100px] md:pb-[70px] left-0 w-full z-[100] h-full bg-white px-4">
                 <div className="main-container">
                     <BackHeader2 action={props.onClose} title="VIEW IMAGE UPLOADS" />
-                    <div className="max-w-[600px] mx-auto">
+                    <div className="max-w-[680px] mx-auto">
                         <UploadsHeader changeTab={setActiveTab} activeTab={activeTab} />
                         <div className="relative mt-8">
                             <button
                                 onClick={prev}
-                                className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 left-0 lg:left-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
+                                className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 left-0 lg:-left--right-14 bg-[#ffffff6b] lg:bg-[#ffcc00]">
                                 <ArrowLeftIcon
                                     iconColor={currentItem > 0 ? "#000000" : "#A8A8A8"}
                                 />
                             </button>
                             <button
                                 onClick={next}
-                                className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 right-0 lg:right-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
+                                className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 right-0 lg:-right-0 bg-[#ffffff6b] lg:bg-[#ffcc00]">
                                 <ArrowRightIcon
                                     iconColor={
                                         currentItem < uploads.length - 1 ? "#000000" : "#A8A8A8"

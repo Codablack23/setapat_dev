@@ -76,14 +76,14 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 								/>
 							</div>
 							<div className="flex-[2]">
-								<div className="ml-auto text-sm text-white">
-									<p className="lg:hidden">
+								<div className="ml-auto  text-white">
+									<p className="lg:hidden text-xs">
 										{sliceString(attachment.name, 10)}
 									</p>
-									<p className="hidden lg:block">
+									<p className="hidden text-base font-normal lg:block">
 										{sliceString(attachment.name, 25)}
 									</p>
-									<p className="text-xs font-light">
+									<p className="text-xs lg:text-sm font-light">
 										{convertByte(attachment.size)}
 									</p>
 								</div>
@@ -158,12 +158,12 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 							</div>
 						</div>
 						<div className="flex-[2]">
-							<div className="text-sm text-white">
-								<p className="lg:hidden">{sliceString(attachment.name, 10)}</p>
-								<p className="hidden lg:block">
+							<div className=" text-white">
+								<p className="lg:hidden text-xs">{sliceString(attachment.name, 10)}</p>
+								<p className="hidden text-base font-normal lg:block">
 									{sliceString(attachment.name, 20)}
 								</p>
-								<p className="text-xs">{convertByte(attachment.size)}</p>
+								<p className="text-xs lg:text-sm font-light">{convertByte(attachment.size)}</p>
 							</div>
 							<div className="flex items-center justify-end mt-8">
 								{props.loading ? (

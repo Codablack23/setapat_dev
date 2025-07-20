@@ -84,7 +84,7 @@ const EmptyUpload = () => (
 const UploadItem = (props: UploadProps) => {
 	return (
 		<div className="sm:w-[80%] lg:w-full mx-auto">
-			<div className="h-[340px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
+			<div className="h-[340px] lg:h-[427px] lg:w-[527px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
 				<div className="lg:hidden">
 					<Image
 						height={"316px"}
@@ -110,7 +110,7 @@ const UploadItem = (props: UploadProps) => {
 				</div>
 			</div>
 			<DownloadButtton
-				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[427px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md"
+				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[527px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md"
 				url={props.src}
 				fileName={v4()}>
 				Download

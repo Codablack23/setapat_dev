@@ -151,14 +151,14 @@ export function UploadModal(props: UploadModalProps) {
 					<div className="relative mt-8">
 						<button
 							onClick={prev}
-							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 left-0 lg:left-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
+							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-52 left-0 lg:left-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
 							<ArrowLeftIcon
 								iconColor={currentItem > 0 ? "#000000" : "#A8A8A8"}
 							/>
 						</button>
 						<button
 							onClick={next}
-							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 right-0 lg:right-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
+							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-52 right-0 lg:right-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
 							<ArrowRightIcon
 								iconColor={
 									currentItem < uploads.length - 1 ? "#000000" : "#A8A8A8"

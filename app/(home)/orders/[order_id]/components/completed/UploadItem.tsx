@@ -16,7 +16,7 @@ import { PageSetUp } from "@/lib/interfaces";
 export interface UploadProps {
 	fileName: string;
 	src: string;
-	pageSetup:PageSetUp,
+	pageSetup: PageSetUp;
 	total: number;
 	format: string;
 	index: number;
@@ -69,12 +69,12 @@ export const UploadItem = (props: UploadProps) => {
 			</div>
 			<div className="w-full">
 				<div className="w-full card relative">
-					<div className="h-[341px] lg:h-[408px] lg:max-w-[408px] lg:mx-auto rounded-md lg:rounded-none p-2 flex justify-center items-center ">
+					<div className="h-[341px] lg:h-[438px] lg:max-w-[408px] lg:mx-auto rounded-md lg:rounded-none px-2 py-1 flex justify-center items-center ">
 						{props.format !== "pdf" ? (
 							<Image
 								height={"100%"}
 								width={"100%"}
-								className="object-contain rounded-md h-[341px] sm:h-[308px]"
+								className="object-contain rounded-md h-[341px] md:h-full"
 								src={props.total > 0 ? props.src : "/images/image-holder.png"}
 								alt="empty-upload"
 								preview={false}
@@ -103,19 +103,19 @@ export const UploadItem = (props: UploadProps) => {
 				/>
 				<div className="flex items-center gap-4">
 					<button
-						onClick={()=>setDownloadOpen(true)}
-						className="bg-setapat-black text-white lg:inline-flex hidden justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 lg:h-[51px] w-full rounded-md">
+						onClick={() => setDownloadOpen(true)}
+						className="bg-setapat-black text-white lg:inline-flex hidden justify-center items-center my-4 px-2 font-normal text-sm lg:text-[20px] h-6 lg:h-[48px] w-full rounded-md">
 						Download
 					</button>
 					<button
-						onClick={()=>setDownloadOpen(true)}
-						className="bg-setapat-black text-white inline-flex lg:hidden justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 lg:h-[51px] w-full rounded-md">
+						onClick={() => setDownloadOpen(true)}
+						className="bg-setapat-black text-white inline-flex lg:hidden justify-center items-center my-4 px-2 font-normal text-sm  h-6  w-full rounded-md">
 						Download
 					</button>
 					<button
 						// disabled={loadingShare}
 						onClick={openModal}
-						className="bg-primary text-setapat-black hidden lg:inline-flex justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 lg:h-[51px] w-full rounded-md">
+						className="bg-primary text-setapat-black hidden lg:inline-flex justify-center items-center my-4 px-2 py-1 font-normal text-sm lg:text-[20px] h-6 lg:h-[48px] w-full rounded-md">
 						{loadingShare ? (
 							<Spinner width={36} height={36} />
 						) : (
@@ -135,7 +135,12 @@ export const UploadItem = (props: UploadProps) => {
 				</div>
 			</div>
 			<ShareModal open={open} closeModal={closeModal} url={props.src} />
-			<DownloadModal fileName={props.fileName} open={downloadOpen} closeModal={()=>setDownloadOpen(false)} url={props.src} />
+			<DownloadModal
+				fileName={props.fileName}
+				open={downloadOpen}
+				closeModal={() => setDownloadOpen(false)}
+				url={props.src}
+			/>
 		</>
 	);
 };

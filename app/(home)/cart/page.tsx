@@ -28,7 +28,7 @@ export default function Page() {
 	return (
 		<section className="px-4 lg:px-1 md:mx-auto min-h-[80vh]">
 			<Header title="Cart" />
-			<section className="max-w-[600px] mx-0 md:mx-auto">
+			<section className="max-w-[620px] mx-0 md:mx-auto">
 				<LinedTitle title={"My Cart"} />
 				<div>
 					<ul className="">

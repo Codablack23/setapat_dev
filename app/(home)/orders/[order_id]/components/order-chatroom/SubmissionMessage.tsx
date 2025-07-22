@@ -82,7 +82,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 								const file = files[format];
 								const displayedFormats = formats.filter((f) => f !== "pdf");
 								return (
-									<div key={v4()} className="flex gap-5 my-1 mr-2">
+									<div key={v4()} className="flex gap-5 my-3 mr-2">
 										<div>
 											<ImageHolder
 												isPdf={format === "pdf" || format.endsWith(".pdf")}

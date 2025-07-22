@@ -12,11 +12,11 @@ export default function EmptyOrders() {
 				</header>
 				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
 					<div className="lg:placeholder flex items-center lg:flex-[2]">
-						<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
+						<div className="relative lg:mt-[10px] border p-2 rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
 							<Image
 								preview={false}
 								src="/images/empty-order-image.png"
-								className="sm:object-cover"
+								className="sm:object-cover lg:py-2"
 								height={"100%"}
 								width={"100%"}
 								alt="no-order"
@@ -34,7 +34,7 @@ export default function EmptyOrders() {
 										0000000000
 									</p>
 								</div>
-								<button className="ml-[23px] h-6 w-6">
+								<button className="ml-[23px] h-6 w-6 ">
 									<Image
 										preview={false}
 										height={"100%"}

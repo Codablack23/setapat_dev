@@ -9,6 +9,7 @@ interface OrderDetailContext{
     loading:boolean,
     completeOrder:()=>void,
     quickDeliveryAmount:number,
+    orderEditTotal:number,
     refetch:()=>void,
 }
 
@@ -17,6 +18,7 @@ export const OrderDetailContext = createContext<OrderDetailContext>({
     loading:true,
     completeOrder:()=>{},
     quickDeliveryAmount:1250,
+    orderEditTotal:0,
     refetch:()=>{}
 })
 

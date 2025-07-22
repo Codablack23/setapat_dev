@@ -142,6 +142,7 @@ export interface OrderDetailData {
   id: string,
   designBrief: string,
   activeEdit?: OrderEdit,
+  order_edits:OrderEdit[],
   [key: string]: any,
   amount: number,
   assigned: boolean,

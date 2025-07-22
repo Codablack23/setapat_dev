@@ -30,7 +30,7 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
     const [open, setOpen] = useState(false);
     const [promptShown, setPromptShown] = useState(false);
     const [confidentialpromptShown, setConfidentialPromptShown] = useState(false);
-    const { order: orderDetail } = useContext(OrderDetailContext);
+    const { order: orderDetail,orderEditTotal } = useContext(OrderDetailContext);
     const order = orderDetail as OrderDetailData;
     const pageSetup = order.pageSetup[0];
     const designAssets = order.designAssets
@@ -95,7 +95,7 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
                             total Cost
                         </p>
                         <p className="text-xs font-bold uppercase sm:text-lg">
-                            ₦{order.amount.toLocaleString()}
+                            ₦{(order.amount + orderEditTotal).toLocaleString()}
                         </p>
                     </div>
                 </div>

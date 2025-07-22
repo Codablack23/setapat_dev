@@ -195,7 +195,7 @@ function DesignExtraItem({ extra, isEdit }: ExtraItemProps) {
 }
 
 function Total() {
-	const { order } = useContext(OrderDetailContext);
+	const { order,orderEditTotal } = useContext(OrderDetailContext);
 	const { amount } = order as OrderDetailData;
 
 	return (
@@ -204,14 +204,14 @@ function Total() {
 				Total Cost
 			</p>
 			<p className="text-xs font-black sm:text-lg">
-				₦{amount.toLocaleString(undefined, { maximumFractionDigits: 4 })}
+				₦{(amount + orderEditTotal).toLocaleString(undefined, { maximumFractionDigits: 4 })}
 			</p>
 		</div>
 	);
 }
 
 function PageSetupViewModal(props: PageSetupViewModalProps) {
-	const { order } = useContext(OrderDetailContext);
+	const { order,orderEditTotal } = useContext(OrderDetailContext);
 	const { pageSetup, quickDelivery, designPackage, activeEdit } =
 		order as OrderDetailData;
 
@@ -255,8 +255,8 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 									pageNumber={pageNumber + 1}
 									pageSetup={page}
 								/>
-								{order?.activeEdit
-									? order.activeEdit.pages.map((p) => {
+								{order?.order_edits.map((edit=>{
+									return edit.pages.map((p) => {
 											if (p !== page.pageNumber) return null;
 											return (
 												<EditPageSetupViewItem
@@ -267,7 +267,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 												/>
 											);
 									  })
-									: null}
+								}))}
 							</>
 						))
 				) : (

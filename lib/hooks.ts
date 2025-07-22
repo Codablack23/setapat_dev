@@ -128,6 +128,14 @@ export function useOrderDetail() {
     }
   }, [order_id]);
 
+  const orderEditTotal = useMemo(()=>{
+    if(order && order.order_edits?.length > 0){
+      return order.order_edits.reduce((acc,item)=>(acc + item.amount),0)
+    }
+    return 0;
+  },[order])
+
+
   useEffect(() => {
     getOrders();
   }, [getOrders, router]);
@@ -136,10 +144,12 @@ export function useOrderDetail() {
     loading,
     quickDeliveryAmount,
     order,
+    orderEditTotal,
     completeOrder,
     refetch: getOrders
   };
 }
+
 
 
 

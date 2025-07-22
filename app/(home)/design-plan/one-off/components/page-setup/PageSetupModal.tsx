@@ -9,6 +9,7 @@ import PageSetupPreviewModal from "./PageSetupPreview";
 import PageSetupForm from "./PageSetupForm";
 import ConfirmationModal from "../PackageModal";
 import Footer from "@/app/(home)/Footer";
+import useModal from "@/hooks/useModal";
 
 interface Props {
 	closeModal: () => void;
@@ -46,7 +47,7 @@ export default function PageSetupModal(props: Props) {
 				<ConfirmationModal
 					title="No Multi Page"
 					description="Brochure, Programme & Jotter designs can’t be added to other pages, do select them differently as a single order one at a time."
-					onCancel={() => {}}
+					onCancel={() => { }}
 					showCancelButton={false}
 					onContinue={() => setShowPageErr(false)}
 				/>
@@ -94,7 +95,7 @@ export default function PageSetupModal(props: Props) {
 						</div>
 					</div>
 				</div>
-								<Footer />
+				<Footer />
 			</div>
 
 			<PageSetupPreviewModal

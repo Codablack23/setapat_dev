@@ -10,16 +10,16 @@ export const DESIGN_EXTRAS_OPTIONS = [
         value:"roll-up-banner",
         label:"Roll Up Banner",
         baseUnit:"ft",
-        width:6,
-        height:4,
+        width:3,
+        height:7,
         price:1000
     },
     {
         value:"flex-banner",
         label:"Flex Banner",
         baseUnit:"ft",
-        width:6,
-        height:4,
+        width:3,
+        height:7,
         price:1000
     },
     {
@@ -27,15 +27,15 @@ export const DESIGN_EXTRAS_OPTIONS = [
         label:"Tags",
         baseUnit:"ft",
         disabled:true,
-        width:6,
-        height:4,
+        width:3,
+        height:7,
         price:1000
     },
     {
         value:"custom",
         label:"Custom",
-        width:6,
-        height:4,
+        width:3,
+        height:7,
         baseUnit:"ft",
         price:1000
     },

@@ -11,12 +11,12 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#ffcc00',
     icons: [
       {
-        src: '/public/images/logo-symbol.svg',
+        src: '/images/Setapat_logo.png',
         sizes: '192x192',
         type: 'image/png',
       },
       {
-        src: '/public/images/logo-symbol.svg',
+        src: '/images/Setapat_logo.png',
         sizes: '512x512',
         type: 'image/png',
       },

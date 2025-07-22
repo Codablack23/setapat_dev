@@ -50,8 +50,9 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 function PageSetupSummary() {
 	const { newOrder, pageSetup } = useContext(OneOffOrderContext);
 
-	const orderTotal = getOrderTotal(newOrder, pageSetup.length);
-	const quickDeliveryCost = getQuickDeliveryCost(newOrder, pageSetup.length);
+	const orderTotal = getOrderTotal(newOrder, pageSetup);
+	const quickDeliveryCost = getQuickDeliveryCost(newOrder, pageSetup);
+
 	return (
 		<div className="mx-auto lg:lg:max-w-[620px] lg:pl-1">
 			{pageSetup.map((page, pageNumber) => {

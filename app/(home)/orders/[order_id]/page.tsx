@@ -1,7 +1,7 @@
 "use client";
 import OrderDetailLoader from "./components/Loader";
 import OrderDetails from "./components/OrderDetails";
-import ChatProvider from '@/app/contexts/ChatContext';
+import ChatProvider, { ChatContext } from '@/app/contexts/ChatContext';
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { useContext } from "react";
 import CompletedOrderDetails from '../components/CompletedOrderDetails';
@@ -45,8 +45,6 @@ function OrderDetailPage(){
 
 export default function Page(){
     return (
-        <ChatProvider>
           <OrderDetailPage/>
-        </ChatProvider>
     )
 }

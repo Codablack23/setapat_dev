@@ -10,6 +10,11 @@ import { useAlert } from "@/app/contexts/Alert";
 import { FlutterWaveResponse } from "flutterwave-react-v3/dist/types";
 import { closePaymentModal } from "flutterwave-react-v3";
 import { usePaystackPayment } from "react-paystack";
+import { designPlans } from "@/app/constants/design-plans";
+import { getDesignTypeDetailsByName } from "@/app/constants/designTypes";
+import { DesignPackage } from "@/app/contexts/one-off-order/interface";
+
+
 
 export default function useEditForm() {
 
@@ -24,6 +29,18 @@ export default function useEditForm() {
   const [revisions, setRevisions] = useState<RevisionCountObject>({});
   const [editExtras, setEditExtras] = useState<Data[]>([]);
   const [currentResize, setCurrentResize] = useState<Data | null>(null);
+
+   const getEditFee = useCallback((pageNumber:number)=>{
+
+      if(!order) return EDIT_FEE;
+
+      const pageSetup = order.pageSetup.find(page =>page.pageNumber == pageNumber)
+      const designType  = getDesignTypeDetailsByName(pageSetup?.designType ?? "Flyer")
+
+      if(!designType) return EDIT_FEE;
+      const pricing = designPlans[order.designPackage as DesignPackage ?? "basic"].price[designType._class] ?? designPlans.basic.price.A
+      return pricing * 0.25;
+    },[order])
 
   // Set default revision count to 1 for each page
   useEffect(() => {
@@ -101,9 +118,11 @@ export default function useEditForm() {
       .filter(([key]) => selectedPage.includes(parseInt(key)))
       .reduce((acc, [key, val]) => acc + val, 0);
 
+      const totalEditCost = selectedPage.reduce((acc,item)=>getEditFee(item),0)
+
     const resizeTotal = editExtras.reduce((acc, item) => acc + item.price, 0);
-    return selectedRevisionsTotal * EDIT_FEE + resizeTotal;
-  }, [revisions, selectedPage, editExtras]);
+    return (selectedRevisionsTotal * totalEditCost) + resizeTotal;
+  }, [revisions, selectedPage, editExtras,getEditFee]);
 
 
   const onFlutterWave = async (res: any) => {

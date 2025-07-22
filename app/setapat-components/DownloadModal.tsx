@@ -80,6 +80,7 @@ function LinkedOption(props: linkOptionsProps) {
 }
 
 export function DownloadModal(props: DownloadModalProps) {
+  
 
     const {openAlert} = useAlert()
 
@@ -96,6 +97,7 @@ export function DownloadModal(props: DownloadModalProps) {
             openAlert({alertType:"error",message})
         },
     })
+
     const handleMultipleDownload = async()=>{
         try {
             await Promise.all(downloads.map(downloadUrl=>handleDownloadFile({url:downloadUrl})))
@@ -189,6 +191,7 @@ export function ReceiptActionModal({ actionType = "download", ...props }: Receip
       modalProps: {
         url: props.imageUrl,
         open: imageActionOpen,
+        filename:props.fileName,
         closeModal: closeImageAction,
       },
       rounded: "top",
@@ -199,6 +202,7 @@ export function ReceiptActionModal({ actionType = "download", ...props }: Receip
       onClick: onClick(openPdfAction),
       modalProps: {
         url: props.pdfUrl,
+        filename:props.fileName,
         open: pdfActionOpen,
         closeModal: closePdfAction,
       },
@@ -206,6 +210,7 @@ export function ReceiptActionModal({ actionType = "download", ...props }: Receip
       disabled:false,
     },
   ];
+
 
   return (
     <>

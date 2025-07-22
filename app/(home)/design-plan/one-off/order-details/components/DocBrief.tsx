@@ -10,10 +10,11 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 	const size = convertByte(item.fileSize);
 	return (
 		<div className="p-2 my-[7px] rounded-md gap-4 flex bg-black">
-			<div className="h-[70px] cursor-pointer rounded-md bg-[rgba(59,59,59,0.99)] backdrop-blur-[50px] w-[70px] flex items-center justify-center">
+			<div className="h-[60px] cursor-pointer rounded-md bg-gray-400 w-[60px] flex items-center justify-center">
 				<Image
 					preview={false}
-					className="w-[24px] h-[24px]"
+					height={36}
+					width={36}
 					src="/icons/document.svg"
 					alt="gallery-image"
 				/>

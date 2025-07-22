@@ -16,6 +16,7 @@ export default function DesignOrderSummary() {
 		designBrief,
 		amount,
 		pageSetup,
+		quickDeliveryAmount,
 	} = useContext(OrderDetailsContext);
 
 	const designType = designTypes.find(
@@ -25,7 +26,6 @@ export default function DesignOrderSummary() {
 	const designPlan: DesignPlanKeys = orderDetails?.designPackage.toLowerCase();
 	const price = designPlans[designPlan].price[designClass];
 
-	const quickDeliveryAmount = price * 0.25 * pageSetup.length;
 	// const designExtrasTotal = designExtras.length * 1000;
 	const total = amount;
 	return (

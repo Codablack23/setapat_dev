@@ -32,7 +32,7 @@ const downloadImage = async (url:string,fileName:string) => {
 
     const imageUrl = addImageProtocol(url)
 
-    console.log(imageUrl)
+    console.log({imageUrl,fileName},"download-image")
 
     const res = await fetch(`/api/download?url=${encodeURIComponent(imageUrl)}`);
     if (!res.ok) throw new Error("Failed to fetch image");
@@ -50,7 +50,9 @@ export const getDownloadFile = async (url:string,fileName:string) => {
 
      const imageUrl = addImageProtocol(url)
 
-    console.log(imageUrl)
+    console.log({imageUrl,fileName},"getDownloadFile")
+
+
     const res = await fetch(`/api/download?url=${encodeURIComponent(imageUrl)}`);
     if (!res.ok) throw new Error("Failed to fetch image");
 
@@ -120,7 +122,7 @@ export function useDownload(props:UseDownloadProps){
         const fileId = v4()
         try {
             setLoading(true);
-            await downloadImage(options.url,options.fileName ?? fileId);
+            await downloadImage(options.url,props.fileName ?? options.fileName ?? fileId);
             addDownloadedFiles(options.url);
             props.onSuccess?.()
         } catch (error) {

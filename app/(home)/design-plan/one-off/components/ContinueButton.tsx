@@ -33,7 +33,7 @@ export default function ContinueButton() {
 		openNotification("Error", res.message);
 	};
 
-	const orderTotal = getOrderTotal(newOrder, pageSetup.length);
+	const orderTotal = getOrderTotal(newOrder, pageSetup);
 
 	if (loading) {
 		return (

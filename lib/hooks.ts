@@ -1,4 +1,4 @@
-import {AuthContext} from "@/app/contexts/AuthContext"
+import { AuthContext } from "@/app/contexts/AuthContext"
 import DesignService from '@/services/Designs';
 import OrdersService from "@/services/OrdersService";
 import { message } from "antd"
@@ -8,53 +8,56 @@ import { fileFormats } from "./constants";
 import { useParams } from "next/navigation";
 import { ChatContext } from "@/app/contexts/ChatContext";
 import { useRouter } from "next/navigation";
+import { designTypes, designPlans } from "@/app/constants";
+import { getDesignTypeDetails } from "@/app/constants/designTypes";
+import { DesignPackage } from "@/app/contexts/one-off-order/interface";
 
-interface ReactionParams{
-    likes:number,
-    likedUsers:string[],
-    sampleId:string,
+interface ReactionParams {
+  likes: number,
+  likedUsers: string[],
+  sampleId: string,
 }
 
-export default function useReaction(reactionData:ReactionParams){
+export default function useReaction(reactionData: ReactionParams) {
 
-    const {user} = useContext(AuthContext)
-    const [likes,setLikes] = useState<number>(reactionData.likes)
-    const [likedUsers,setLikedUsers] = useState<string[]>(reactionData.likedUsers)
+  const { user } = useContext(AuthContext)
+  const [likes, setLikes] = useState<number>(reactionData.likes)
+  const [likedUsers, setLikedUsers] = useState<string[]>(reactionData.likedUsers)
 
-    const handleStateReaction =(userId:string)=>{
-      if(likedUsers.includes(userId)){
-        setLikes(prev=>prev - 1)
-        setLikedUsers(prev=>{
-          return prev.filter(u=>u !== user?.userId)
+  const handleStateReaction = (userId: string) => {
+    if (likedUsers.includes(userId)) {
+      setLikes(prev => prev - 1)
+      setLikedUsers(prev => {
+        return prev.filter(u => u !== user?.userId)
+      })
+      return;
+    }
+    setLikes(prev => prev + 1)
+    setLikedUsers(prev => [...prev, userId])
+  }
+  const handleReaction = async () => {
+    if (!user) return;
+    handleStateReaction(user.userId)
+    try {
+      const res = await DesignService.react(reactionData.sampleId)
+      if (res.status !== "success") {
+        setLikes(prev => prev - 1)
+        setLikedUsers(prev => {
+          return prev.filter(u => u !== user.userId)
         })
         return;
       }
-      setLikes(prev=>prev + 1)
-      setLikedUsers(prev=>[...prev,userId])
+    } catch (error) {
+      setLikes(prev => prev - 1)
+      setLikedUsers(prev => prev.filter(u => u !== user.userId))
     }
-    const handleReaction = async()=>{
-      if(!user) return;
-      handleStateReaction(user.userId)
-      try {
-        const res = await DesignService.react(reactionData.sampleId)
-        if(res.status !== "success"){
-          setLikes(prev=>prev - 1)
-          setLikedUsers(prev=>{
-            return prev.filter(u=>u !== user.userId)
-          })
-          return;
-        }
-      } catch (error) {
-        setLikes(prev=>prev - 1)
-        setLikedUsers(prev=>prev.filter(u=>u !== user.userId))
-      }
-    }
+  }
 
-    return {
-        likes,
-        liked:user?likedUsers.includes(user.userId):false,
-        handleReaction,
-    }
+  return {
+    likes,
+    liked: user ? likedUsers.includes(user.userId) : false,
+    handleReaction,
+  }
 }
 
 export function useOrderDetail() {
@@ -64,6 +67,37 @@ export function useOrderDetail() {
 
   const [order, setOrder] = useState<OrderDetailData | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const baseOrderAmount = useMemo(() => {
+
+    const orderDetail = order
+    if (orderDetail) {
+      const order = orderDetail as OrderDetailData
+      return order.pageSetup.reduce((total, page) => {
+        const designType = designTypes.find((dType) => dType.name.toLowerCase() == page.designType.toLowerCase())
+
+        if (designType) {
+          const { _class } = getDesignTypeDetails(designType)
+          const designPrice = designPlans[order.designPackage as DesignPackage].price[_class]
+
+          return total + designPrice
+
+        }
+
+        const designPrice = designPlans[order.designPackage as DesignPackage].price.A
+
+        return total + designPrice
+
+      }, 0)
+    }
+
+    return 5000;
+  }, [order])
+
+
+  const quickDeliveryAmount = useMemo(() => {
+    return baseOrderAmount * 0.25;
+  }, [baseOrderAmount])
 
   const completeOrder = () => {
     if (order) {
@@ -94,13 +128,26 @@ export function useOrderDetail() {
     }
   }, [order_id]);
 
+  const orderEditTotal = useMemo(()=>{
+
+    console.log(order?.order_edits)
+
+    if(order && order.order_edits?.length > 0){
+      return order.order_edits.reduce((acc,item)=>(acc + item.amount),0)
+    }
+    return 0;
+  },[order])
+
+
   useEffect(() => {
     getOrders();
   }, [getOrders, router]);
 
   return {
     loading,
+    quickDeliveryAmount,
     order,
+    orderEditTotal,
     completeOrder,
     refetch: getOrders
   };
@@ -108,40 +155,41 @@ export function useOrderDetail() {
 
 
 
-export const useAttachment = ()=>{
-  const [open,setOpen] = useState(false)
-  const {setAsset:setAttachment} = useContext(ChatContext)
-  const handleSelect:ChangeEventHandler<HTMLInputElement> = (e)=>{
-      try {
-          const file = e.target.files?.item(0)
-          if(file == null || file == undefined) return;
-          const isFileAccepted = fileFormats.some(format => file.name.endsWith(format))
-          if(!isFileAccepted) {
-              const FileError = new Error(`Only ${fileFormats.join(",")} are accepted`)
-              FileError.name = "File Format Error"
-              throw FileError
-          }
-          const fileURL = URL.createObjectURL(file)
-          const asset:any = {
-              name: file.name,
-              size:file.size,
-              fileURL:fileURL,
-              file
-          }
-          setAttachment(asset)
-          setOpen(true)
-      } catch (error:any) {
-          message.error(error.message)
+
+export const useAttachment = () => {
+  const [open, setOpen] = useState(false)
+  const { setAsset: setAttachment } = useContext(ChatContext)
+  const handleSelect: ChangeEventHandler<HTMLInputElement> = (e) => {
+    try {
+      const file = e.target.files?.item(0)
+      if (file == null || file == undefined) return;
+      const isFileAccepted = fileFormats.some(format => file.name.endsWith(format))
+      if (!isFileAccepted) {
+        const FileError = new Error(`Only ${fileFormats.join(",")} are accepted`)
+        FileError.name = "File Format Error"
+        throw FileError
       }
+      const fileURL = URL.createObjectURL(file)
+      const asset: any = {
+        name: file.name,
+        size: file.size,
+        fileURL: fileURL,
+        file
+      }
+      setAttachment(asset)
+      setOpen(true)
+    } catch (error: any) {
+      message.error(error.message)
+    }
   }
 
-  const closeModal = ()=>{
-      setOpen(false)
+  const closeModal = () => {
+    setOpen(false)
   }
   return {
-      open,
-      handleSelect,
-      closeModal,
+    open,
+    handleSelect,
+    closeModal,
   }
 
 }

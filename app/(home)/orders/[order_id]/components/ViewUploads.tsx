@@ -8,6 +8,8 @@ import ArrowRightIcon from "@/app/icons/arrow-right";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import DownloadButtton from "@/app/setapat-components/DownloadBtn";
 import { v4 } from "uuid";
+import { DownloadModal } from "@/app/setapat-components/DownloadModal";
+import useModal from "@/hooks/useModal";
 
 type AssetsKeys = "images" | "preferences" | "designSamples";
 
@@ -82,6 +84,9 @@ const EmptyUpload = () => (
 );
 
 const UploadItem = (props: UploadProps) => {
+
+	const [downloadOpen,openDownload,closeDownload] = useModal()
+
 	return (
 		<div className="sm:w-[80%] lg:w-full mx-auto">
 			<div className="h-[340px] lg:h-[427px] lg:w-[527px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
@@ -114,7 +119,12 @@ const UploadItem = (props: UploadProps) => {
 				url={props.src}
 				fileName={v4()}>
 				Download
-			</DownloadButtton>
+			</button>
+			<DownloadModal
+			open={downloadOpen}
+			url={props.src}
+			closeModal={closeDownload}
+			/>
 		</div>
 	);
 };

@@ -46,7 +46,7 @@ export default function PageSetup() {
 					<header className="flex items-center px-2 mt-4 h-6 sm:h-[51px] text-base bg-[#E3E3E3]">
 						<p className="text-xs sm:text-base">
 							{" "}
-							{pageSetup.length - 1} Extra <b>Page</b> Added
+							{pageSetup.length - 1} Extra <b>Page{pageSetup.length > 2 && "s"}</b> Added
 						</p>
 						<button
 							onClick={openPageSetupView}

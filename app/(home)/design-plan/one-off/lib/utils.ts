@@ -3,6 +3,7 @@ import { getDesignTypeDetails } from "@/app/constants/designTypes"
 import { NewOrderData, NewOrderPageSetUp } from "@/lib/interfaces"
 import { QUICK_DELIVERY__TIME_PER_PAGE_IN_HRS, QUICK_DELIVERY__TIME_SINGLE_PAGE_IN_HRS } from "@/lib/constants"
 import { DesignPlanKeys } from "@/app/constants/design-plans"
+import { PageSetUp } from "../interfaces"
 
 export const parseJSON = (jsonData:string)=>{
     try {
@@ -47,31 +48,30 @@ export const convertDimensionsByBase = (size:string,unit:string,prevUnit:string)
     return res % 1 == 0? res.toString():res.toFixed(2)
 }
 
-export function getOrderTotal(newOrder:NewOrderData,pages:number,isNumber?:boolean){
-    const currentDesignPackage = designPlans[newOrder.designPackage]
-    const designType = designTypes.find(designType=>designType.name.toLowerCase() === newOrder.designType.toLowerCase())
+export function getOrderTotal(newOrder:NewOrderData,pageSetup:NewOrderPageSetUp[],isNumber?:boolean){
 
 
-    if(!designType) {
+    const totalPrice = pageSetup?.reduce((total,page)=>{
+        const currentDesignPackage = designPlans[newOrder.designPackage]
+        const designType = designTypes.find(designType=>designType.name.toLowerCase() === page.designType.toLowerCase())
+
+        if(designType){
+            const {_class} = getDesignTypeDetails(designType)
+            return currentDesignPackage.price[_class] + total
+        }
+
         const price = currentDesignPackage.price.A
-        const quickDeliveryAmount = newOrder.quickDelivery ? price * 0.25 : 0
-        const total = ((price + quickDeliveryAmount) * pages)
-        return (
-            isNumber
-            ?total
-            :total.toLocaleString(undefined,{maximumFractionDigits:2})
-        )
-    };
-    const {_class} = getDesignTypeDetails(designType)
-    const price = currentDesignPackage.price[_class]
-    const quickDeliveryAmount = newOrder.quickDelivery ? price * 0.25 : 0
-    const total = ((price + quickDeliveryAmount) * pages)
-    return (
-        isNumber
-        ?total
-        :total.toLocaleString(undefined,{maximumFractionDigits:2})
-    )
+        return total + price
+    },0)
+
+    if(newOrder.quickDelivery){
+        const orderTotal = totalPrice + (totalPrice * 0.25)
+        return isNumber ? orderTotal : orderTotal.toLocaleString()
+    }
+    return isNumber? totalPrice : totalPrice.toLocaleString();
 }
+
+
 export function getPagePrice(orderDesignType:string,orderdesignPackage:DesignPlanKeys){
     const currentDesignPackage = designPlans[orderdesignPackage]
     const designType = designTypes.find(designType=>designType.name.toLowerCase() === orderDesignType.toLowerCase())
@@ -83,6 +83,17 @@ export function getPagePrice(orderDesignType:string,orderdesignPackage:DesignPla
     const price = currentDesignPackage.price[_class]
     return price.toLocaleString(undefined,{maximumFractionDigits:2})
 }
+export function getPagePriceAsNumber(orderDesignType:string,orderdesignPackage:DesignPlanKeys){
+    const currentDesignPackage = designPlans[orderdesignPackage]
+    const designType = designTypes.find(designType=>designType.name.toLowerCase() === orderDesignType.toLowerCase())
+
+    if(!designType) {
+        return currentDesignPackage.price.A
+    };
+    const {_class} = getDesignTypeDetails(designType)
+    const price = currentDesignPackage.price[_class]
+    return price
+}
 
 export function getDeliveryTime(newOrder:NewOrderData,extraPages:number){
     const currentDesignPackage = designPlans[newOrder.designPackage]
@@ -92,26 +103,28 @@ export function getDeliveryTime(newOrder:NewOrderData,extraPages:number){
     return (QUICK_DELIVERY__TIME_PER_PAGE_IN_HRS * extraPages) + (QUICK_DELIVERY__TIME_SINGLE_PAGE_IN_HRS)
 }
 
-export function getQuickDeliveryCost(newOrder:NewOrderData,pages:number,isNumber?:boolean){
-    const currentDesignPackage = designPlans[newOrder.designPackage]
-    const designType = designTypes.find(designType=>designType.name===newOrder.designType)
+export function getQuickDeliveryCost(newOrder:NewOrderData,pages:NewOrderPageSetUp[],isNumber?:boolean){
+     const totalPrice = pages?.reduce((total,page)=>{
+        const currentDesignPackage = designPlans[newOrder.designPackage]
+        const designType = designTypes.find(designType=>designType.name.toLowerCase() === page.designType.toLowerCase())
 
-    if(!designType) {
+        if(designType){
+            const {_class} = getDesignTypeDetails(designType)
+            return currentDesignPackage.price[_class] + total
+        }
+
         const price = currentDesignPackage.price.A
-        const quickDeliveryAmount = newOrder.quickDelivery ? price * 0.25 : 0
-        const totalCost  = (quickDeliveryAmount * pages)
-        return  isNumber?totalCost:totalCost.toLocaleString(undefined,{maximumFractionDigits:2})
-    };
-    const {_class} = getDesignTypeDetails(designType)
-    const price = currentDesignPackage.price[_class]
-    const quickDeliveryAmount = newOrder.quickDelivery ? price * 0.25 : 0
-    const totalCost  = (quickDeliveryAmount * pages)
-    return  isNumber?totalCost:totalCost.toLocaleString(undefined,{maximumFractionDigits:2})
+        return total + price
+    },0)
+
+    const quickDeliveryPrice = totalPrice * 0.25;
+
+    return isNumber? quickDeliveryPrice : quickDeliveryPrice.toLocaleString();
 }
 
 export const transformOrderData = (newOrder:NewOrderData,pageSetup:NewOrderPageSetUp[])=>{
     const currentDesignPackage = designPlans[newOrder.designPackage]
-        const amount = getOrderTotal(newOrder,pageSetup.length,true)
+        const amount = getOrderTotal(newOrder,pageSetup,true)
         const deliveryTime = getDeliveryTime(newOrder,pageSetup.length - 1)
         const requestData = {
             ...newOrder,

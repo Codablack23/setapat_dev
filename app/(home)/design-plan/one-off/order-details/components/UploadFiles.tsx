@@ -194,7 +194,6 @@ export function UploadImage(props: UploadProps) {
 					/>
 					<UploadOption
 						title={"From Google Drive"}
-						
 						icon={
 							<div className="flex items-center">
 								<div className="flex items-center lg:hidden">

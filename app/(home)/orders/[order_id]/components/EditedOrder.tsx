@@ -17,19 +17,20 @@ import { Data } from "../interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import { useCopyAlert } from "@/app/contexts/CopyAlert";
+import BriefAttachmentItem from "@/app/(home)/design-plan/one-off/order-details/components/BriefAttachmentItem";
 
-interface Props{
-    currentEdit:OrderEdit
+interface Props {
+    currentEdit: OrderEdit
 }
 
-export default function EditedOrderDetails({currentEdit}:Props) {
+export default function EditedOrderDetails({ currentEdit }: Props) {
 
-    const {openCopyAlert} = useCopyAlert()
+    const { openCopyAlert } = useCopyAlert()
 
     const [open, setOpen] = useState(false);
     const [promptShown, setPromptShown] = useState(false);
     const [confidentialpromptShown, setConfidentialPromptShown] = useState(false);
-    const { order: orderDetail } = useContext(OrderDetailContext);
+    const { order: orderDetail,orderEditTotal } = useContext(OrderDetailContext);
     const order = orderDetail as OrderDetailData;
     const pageSetup = order.pageSetup[0];
     const designAssets = order.designAssets
@@ -71,10 +72,13 @@ export default function EditedOrderDetails({currentEdit}:Props) {
                     <div className="mt-4 rounded-md ">
                         <div className="sm:border bg-[#F0F0F0] px-4 py-6 rounded-md">
                             <p
-                                className="text-xs leading-[18px] sm:text-base"
+                                className="text-xs whitespace-pre-wrap leading-[18px] sm:text-base"
                                 style={{ wordBreak: "break-all" }}>
                                 {order.designBrief}
                             </p>
+                            {order.briefAttachments.map((item, index) => {
+                                return <BriefAttachmentItem key={item.id} item={item} id={index} hideClose />
+                            })}
                         </div>
                         <PageSetupDetailCard {...pageSetup} />
                     </div>
@@ -91,7 +95,7 @@ export default function EditedOrderDetails({currentEdit}:Props) {
                             total Cost
                         </p>
                         <p className="text-xs font-bold uppercase sm:text-lg">
-                            ₦{order.amount.toLocaleString()}
+                            ₦{(order.amount + orderEditTotal).toLocaleString()}
                         </p>
                     </div>
                 </div>
@@ -113,9 +117,9 @@ export default function EditedOrderDetails({currentEdit}:Props) {
                         <OrderNumber order={order} copyId={copyOrderId} />
                     </div>
                     <div className="h-[1px] sm:hidden bg-[#A8A8A8] my-2"></div>
-                    <EditedOrderDateDetails 
-                     deliveryTime={parseInt(currentEdit.deliveryTime)}
-                     dateCreated={currentEdit.createdAt}
+                    <EditedOrderDateDetails
+                        deliveryTime={parseInt(currentEdit.deliveryTime)}
+                        dateCreated={currentEdit.createdAt}
                     />
                     <div className="hidden md:block">
                         {order.confidential && (

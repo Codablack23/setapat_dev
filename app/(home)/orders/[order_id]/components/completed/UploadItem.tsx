@@ -94,12 +94,12 @@ export const UploadItem = (props: UploadProps) => {
 					</div>
 				</div>
 				<PageSetupDetailCard
-					width={props.pageSetup.width}
-					height={props.pageSetup.height}
-					orientation={props.pageSetup.orientation}
-					unit={props.pageSetup.unit}
-					pages={props.pageSetup.pageNumber}
-					paperType={props.pageSetup.designType}
+					width={props.pageSetup?.width}
+					height={props.pageSetup?.height}
+					orientation={props.pageSetup?.orientation}
+					unit={props.pageSetup?.unit}
+					pages={props.pageSetup?.pageNumber}
+					paperType={props.pageSetup?.designType}
 				/>
 				<div className="flex items-center gap-4">
 					<button

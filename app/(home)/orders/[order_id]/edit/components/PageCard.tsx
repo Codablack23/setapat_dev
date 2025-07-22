@@ -4,9 +4,13 @@ import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard
 import SetapatCheckBox from "@/app/(home)/components/SetapatCheckbox";
 import { ResizeOptionCard } from "@/app/(home)/design-plan/one-off/order-details/components/SelectDesignExtra";
 import { SetapatSelectDropdown } from "@/app/(home)/design-plan/one-off/order-details/components/SetapatSelectDropDown";
+import { designPlans } from "@/app/constants";
+import { DesignPlanKeys } from "@/app/constants/design-plans";
+import { getDesignTypeDetailsByName } from "@/app/constants/designTypes";
 import PlusIcon from "@/app/icons/plus";
 import { EDIT_FEE, DESIGN_EXTRAS_OPTIONS, } from "@/lib/constants";
 import { OrderDetailData, PageSetUp, RevisionCountObject, Data } from "@/lib/interfaces";
+import { useCallback } from "react";
 
 interface Props {
     page: PageSetUp,
@@ -32,6 +36,16 @@ export default function PageCard({
     const pageStr = page.pageNumber.toString();
     const isSelected = selectedPage.includes(page.pageNumber);
 
+      const getEditFee = useCallback((pageNumber:number)=>{
+          const pageSetup = order.pageSetup.find(page =>page.pageNumber == pageNumber)
+          const designType  = getDesignTypeDetailsByName(pageSetup?.designType ?? "Flyer")
+    
+          if(!designType) return EDIT_FEE;
+          const pricing = designPlans[order.designPackage as DesignPlanKeys ?? "basic"].price[designType._class] ?? designPlans.basic.price.A
+          return pricing * 0.25;
+        },[order])
+    
+
     return (
         <div key={page.id}>
             <header className="flex gap-x-[11px] items-center px-4 text-lg text-white bg-black rounded-t-lg h-6 md:h-11">
@@ -52,7 +66,7 @@ export default function PageCard({
                     </span>
                 </p>
                 <p className="ml-auto text-xs font-black md:text-lg">
-                    ₦{EDIT_FEE.toLocaleString()}
+                    ₦{getEditFee(page.pageNumber).toLocaleString()}
                 </p>
             </header>
             <PageSetupDetailCard

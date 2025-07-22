@@ -43,10 +43,11 @@ function UploadsHeader(props: HeaderProps) {
 				<div className="items-center justify-center flex-1" key={tab.value}>
 					<button
 						onClick={() => props.changeTab(tab.value)}
-						className={`flex flex-col lg:pt-2 items-center justify-center border-b-8 ${props.activeTab === tab.value
+						className={`flex flex-col lg:pt-2 items-center justify-center border-b-8 ${
+							props.activeTab === tab.value
 								? "border-[#FFCC00] text-black"
 								: "border-gray-300 text-[#A8A8A8]"
-							}  w-full bg-grey-100 h-[48px] lg:h-[69px] leading-3 lg:leading-[18px] uppercase text-xs lg:text-lg`}>
+						}  w-full bg-grey-100 h-[48px] lg:h-[69px] leading-3 lg:leading-[18px] uppercase text-xs lg:text-lg`}>
 						<p className="leading-[14px]">{tab.label}</p>
 						<p>UPLOAD</p>
 					</button>
@@ -84,8 +85,7 @@ const EmptyUpload = () => (
 );
 
 const UploadItem = (props: UploadProps) => {
-
-	const [downloadOpen,openDownload,closeDownload] = useModal()
+	const [downloadOpen, openDownload, closeDownload] = useModal();
 
 	return (
 		<div className="sm:w-[80%] lg:w-full mx-auto">
@@ -114,16 +114,15 @@ const UploadItem = (props: UploadProps) => {
 					{props.index}/{props.total}
 				</div>
 			</div>
-			<DownloadButtton
-				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[527px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md"
-				url={props.src}
-				fileName={v4()}>
+			<button
+				onClick={openDownload}
+				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[427px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md">
 				Download
 			</button>
 			<DownloadModal
-			open={downloadOpen}
-			url={props.src}
-			closeModal={closeDownload}
+				open={downloadOpen}
+				url={props.src}
+				closeModal={closeDownload}
 			/>
 		</div>
 	);
@@ -195,7 +194,10 @@ export function UploadModal(props: UploadModalProps) {
 export default function ViewUploads(props: Props) {
 	const { designAssets } = props;
 
-	const totalUploads = designAssets.designSamples.length + designAssets.images.length + designAssets.preferences.length
+	const totalUploads =
+		designAssets.designSamples.length +
+		designAssets.images.length +
+		designAssets.preferences.length;
 
 	return (
 		<div className="flex items-center gap-2 my-2">
@@ -207,8 +209,7 @@ export default function ViewUploads(props: Props) {
 			</button>
 			<div className="text-[10px] leading-3 sm:text-sm">
 				<p>Uploaded</p>
-				<p>({totalUploads} items)
-				</p>
+				<p>({totalUploads} items)</p>
 			</div>
 		</div>
 	);

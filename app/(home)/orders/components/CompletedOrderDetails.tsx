@@ -99,7 +99,7 @@ export default function CompletedOrderDetails() {
 	const {openCopyAlert} = useCopyAlert()
 	const {openAlert} = useAlert()
 
-	const { order } = useContext(OrderDetailContext);
+	const { order,orderEditTotal } = useContext(OrderDetailContext);
 	const [promptShown, setPromptShown] = useState(false);
 	const [uploadOpen, setUploadOpen] = useState(false);
 	const [receiptOpen, setRecieptOpen] = useState(false);
@@ -160,6 +160,8 @@ export default function CompletedOrderDetails() {
 			})
 		}
 	}
+
+	console.log({orderEditTotal})
 
 	return (
 		<>
@@ -228,7 +230,7 @@ export default function CompletedOrderDetails() {
 									total Cost
 								</p>
 								<p className="text-xs font-bold uppercase sm:text-lg">
-									₦{order.amount.toLocaleString()}
+									₦{(order.amount + orderEditTotal).toLocaleString()}
 								</p>
 							</div>
 							{order.confidential && (
@@ -256,7 +258,7 @@ export default function CompletedOrderDetails() {
 								</p>
 								<p className="text-xs font-black leading-3 sm:text-lg">
 									₦
-									{order?.amount.toLocaleString(undefined, {
+									{((order?.amount) + orderEditTotal).toLocaleString(undefined, {
 										maximumFractionDigits: 2,
 									})}
 								</p>

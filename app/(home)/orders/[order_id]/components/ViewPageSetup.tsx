@@ -1,7 +1,7 @@
 /** @format */
 
 import SetapatModal from "@/app/(home)/components/shared/Modal";
-import { OrderDetailData, PageSetUp } from "@/lib/interfaces";
+import { OrderDetailData, PageSetUp, ResizeExtra } from "@/lib/interfaces";
 import { useContext, useEffect, useState } from "react";
 import { Data } from "../interfaces";
 import { designTypes, designPlans, A1_DESIGNS } from "@/app/constants";
@@ -20,7 +20,9 @@ interface PageSetupViewItemProps {
 	pageSetup: PageSetUp;
 	isA1?: boolean;
 	isEdit?: boolean;
+	resizeExtras?:ResizeExtra[]
 	pageNumber: number;
+	editIndex?: number;
 }
 
 function PageSummaryItem(props: PageSetupViewItemProps) {
@@ -53,11 +55,11 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			className={`flex items-center justify-between  font-medium ${themeColor} h-[24px] lg:h-[44px] px-3 lg:px-4`}>
 			<div className="flex items-center text-sm sm:text-base">
 				<p className="text-xs font-medium lg:text-lg">
-					{props.pageNumber}. {props.pageSetup.designType}{" "}
-					{props.isEdit && " (Edit) "}
+					{props.isEdit?null:props.pageNumber + "."} {props.pageSetup.designType}{" "}
+					{props.isEdit && `(Edit ${props.editIndex})`}
 				</p>
 				<p className="font-light text-[10px] lg:text-base ml-1 capitalize">
-					- {designPackage}
+				{!props.isEdit ?" - " +designPackage:""}
 				</p>
 			</div>
 			<p className="text-xs font-black lg:text-lg">
@@ -120,19 +122,12 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 	);
 }
 function EditPageSetupViewItem(props: PageSetupViewItemProps) {
-	const { order } = useContext(OrderDetailContext);
-	const { designExtras } = order as OrderDetailData;
-	const extras = order?.designExtras ?? [];
-
-	const designExtraList = extras.filter(
-		(extra) => extra.page === props.pageNumber,
-	);
-
 	return (
 		<div className="mb-[14px]">
 			<div className="my-[1px]">
 				<PageSummaryItem
 					isA1={props.isA1}
+					editIndex={props.editIndex}
 					isEdit={props.isEdit}
 					pageNumber={props.pageNumber}
 					pageSetup={props.pageSetup}
@@ -143,12 +138,13 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 				{...props.pageSetup}
 				pages={props.pageNumber}
 			/>
-			{order?.activeEdit?.resizeExtras.map((extra) => {
+			{props.resizeExtras?.map((extra) => {
 				if (extra.page !== props.pageNumber) return null;
 				return (
 					<DesignExtraItem
 						isEdit
 						extra={extra}
+						editIndex={props.editIndex}
 						key={`${Math.random() * props.pageNumber}`}
 					/>
 				);
@@ -159,10 +155,11 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 
 interface ExtraItemProps {
 	extra: Data;
+	editIndex?:number,
 	isEdit?: boolean;
 }
 
-function DesignExtraItem({ extra, isEdit }: ExtraItemProps) {
+function DesignExtraItem({ extra, isEdit,editIndex }: ExtraItemProps) {
 	const bgColor = isEdit ? "bg-primary" : "bg-[#f0f0f0]";
 
 	return (
@@ -170,7 +167,7 @@ function DesignExtraItem({ extra, isEdit }: ExtraItemProps) {
 			<header
 				className={`mb-[1px] flex ${bgColor} justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-4 h-6 sm:h-11`}>
 				<p className="text-xs font-medium lg:text-lg">
-					{extra.label} {isEdit && "(Edit)"} -{" "}
+					{extra.label} {isEdit && `(Edit ${editIndex})`} -{" "}
 					<span className="font-light text-[10px] lg:text-base capitalize">
 						Resize
 					</span>
@@ -255,7 +252,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 									pageNumber={pageNumber + 1}
 									pageSetup={page}
 								/>
-								{order?.order_edits.map((edit=>{
+								{order?.order_edits.map(((edit,index)=>{
 									return edit.pages.map((p) => {
 											if (p !== page.pageNumber) return null;
 											return (
@@ -263,7 +260,9 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 													key={p}
 													pageNumber={pageNumber + 1}
 													isEdit
+													editIndex={index + 1}
 													pageSetup={page}
+													resizeExtras={edit.resizeExtras.filter(extra=>p === extra.page)}
 												/>
 											);
 									  })

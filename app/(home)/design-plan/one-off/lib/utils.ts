@@ -83,6 +83,17 @@ export function getPagePrice(orderDesignType:string,orderdesignPackage:DesignPla
     const price = currentDesignPackage.price[_class]
     return price.toLocaleString(undefined,{maximumFractionDigits:2})
 }
+export function getPagePriceAsNumber(orderDesignType:string,orderdesignPackage:DesignPlanKeys){
+    const currentDesignPackage = designPlans[orderdesignPackage]
+    const designType = designTypes.find(designType=>designType.name.toLowerCase() === orderDesignType.toLowerCase())
+
+    if(!designType) {
+        return currentDesignPackage.price.A
+    };
+    const {_class} = getDesignTypeDetails(designType)
+    const price = currentDesignPackage.price[_class]
+    return price
+}
 
 export function getDeliveryTime(newOrder:NewOrderData,extraPages:number){
     const currentDesignPackage = designPlans[newOrder.designPackage]

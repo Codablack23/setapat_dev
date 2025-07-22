@@ -41,11 +41,10 @@ function UploadsHeader(props: HeaderProps) {
 				<div className="items-center justify-center flex-1" key={tab.value}>
 					<button
 						onClick={() => props.changeTab(tab.value)}
-						className={`flex flex-col lg:pt-2 items-center justify-center border-b-8 ${
-							props.activeTab === tab.value
+						className={`flex flex-col lg:pt-2 items-center justify-center border-b-8 ${props.activeTab === tab.value
 								? "border-[#FFCC00] text-black"
 								: "border-gray-300 text-[#A8A8A8]"
-						}  w-full bg-grey-100 h-[48px] lg:h-[69px] leading-3 lg:leading-[18px] uppercase text-xs lg:text-lg`}>
+							}  w-full bg-grey-100 h-[48px] lg:h-[69px] leading-3 lg:leading-[18px] uppercase text-xs lg:text-lg`}>
 						<p className="leading-[14px]">{tab.label}</p>
 						<p>UPLOAD</p>
 					</button>
@@ -76,7 +75,7 @@ const EmptyUpload = () => (
 				preview={false}
 			/>
 		</div>
-		<div className="bg-setapat-black lg:bg-black text-white px-[6px] w-[48px] h-[24px] lg:w-[66px] lg:h-[42px] lg:px-4 absolute bottom-2 rounded-md left-2 text-lg flex items-center justify-center mx-auto">
+		<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-4 rounded-md left-3 text-[10px] sm:text-base">
 			0/0
 		</div>
 	</div>
@@ -85,7 +84,7 @@ const EmptyUpload = () => (
 const UploadItem = (props: UploadProps) => {
 	return (
 		<div className="sm:w-[80%] lg:w-full mx-auto">
-			<div className="h-[340px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
+			<div className="h-[340px] lg:h-[427px] lg:w-[527px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
 				<div className="lg:hidden">
 					<Image
 						height={"316px"}
@@ -111,7 +110,7 @@ const UploadItem = (props: UploadProps) => {
 				</div>
 			</div>
 			<DownloadButtton
-				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[427px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md"
+				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[527px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md"
 				url={props.src}
 				fileName={v4()}>
 				Download

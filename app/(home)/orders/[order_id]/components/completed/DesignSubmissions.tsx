@@ -2,7 +2,7 @@ import {OrderSubmissionNavigator} from "@/app/(home)/orders/components/OrderHist
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import {UploadItem} from "./UploadItem";
-import {DesignPage, FileVariant, OrderSubmissions} from "@/lib/interfaces";
+import {DesignPage, FileVariant, OrderSubmissions, PageSetUp} from "@/lib/interfaces";
 import {useContext, useMemo, useState} from "react";
 import {OrderDetailContext} from "@/app/contexts/OrderContext";
 import {ORDER_FORMATS} from "@/lib/constants";
@@ -116,6 +116,9 @@ export default  function DesignSubmissions({submission}:DesignSubmissionsProps){
             </div>
             <div className="mx-auto lg:w-full">
                 <UploadItem
+                    pageSetup={
+                        order?.pageSetup.find(currentPage=>currentPage.pageNumber == page) as PageSetUp
+                    }
                     src={orderFormat[currentIndex] !== "pdf"?currentFormat.url:"/icons/documents.svg"}
                     index={orderFormat.length > 0 ? currentIndex + 1 : 0}
                     fileName={currentFormat.name}

@@ -4,8 +4,7 @@
 
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
-import { message } from "antd";
-import Image from "next/image";
+import { message,Image } from "antd";
 import { DesignSampleData } from "@/services/Designs";
 import DownloadButtton from "@/app/setapat-components/DownloadBtn";
 import DownloadIcon from "@/app/icons/download";
@@ -141,9 +140,10 @@ export function SampleContainer({
 			<div className="w-[350px] p-1 lg:p-[9px] rounded-md mx-auto card min-h-[415px]">
 				<div className="w-full relative h-[350px]">
 					<Image
+						preview={false}
 						src={sample.assetURL}
 						alt={sample.designPackage}
-						fill={true}
+						height={"100%"}
 						className="w-full h-[350px] object-contain"
 					/>
 				</div>

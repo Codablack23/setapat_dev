@@ -30,18 +30,18 @@ export function PageSetupDetailCard({
 
 	return (
 		<section
-			className={`px-2 lg:px-[14px] h-6 sm:h-11 text-gray-400 ${bgColor} flex items-center gap-[1px] ${
+			className={`px-2 h-6 sm:h-11 w-full text-gray-400 ${bgColor} flex items-center gap-[1px] ${
 				rounded ? "rounded-b-xl" : ""
 			} `}>
-			<div className="h-4 flex items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] sm:text-base">
+			<div className="h-4 flex flex-1 grow min-w-fit items-center sm:h-8 px-[7px] sm:px-[14px] max-content bg-white capitalize text-[9px] sm:text-base">
 				<p>{paperType}</p>
 			</div>
-			<div className="h-4 flex items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white text-[9px] sm:text-base">
+			<div className="h-4 flex grow min-w-fit break-words items-center sm:h-8 px-[7px] sm:px-[14px] bg-white text-[9px] sm:text-base">
 				<p>
 					{width} x {height}
 				</p>
 			</div>
-			<div className="h-4 lg:w-[100px] flex items-center flex-1 lg:flex-none sm:h-8 pl-[7px] sm:pl-[14px] bg-white capitalize text-[9px] sm:text-base">
+			<div className="h-4 flex items-center flex-1 min-w-0 break-words lg:flex-none sm:h-8 px-[7px] sm:px-[14px] bg-white capitalize text-[9px] sm:text-base">
 				<p>{generateFullUnit(unit)}</p>
 			</div>
 			<div className="px-[5px] h-4 sm:h-8 flex items-center">
@@ -52,7 +52,7 @@ export function PageSetupDetailCard({
 					<div className="bg-[#A8A8A8] h-4 w-4 lg:h-[28px]  lg:w-[22px]"></div>
 				</div>
 			</div>
-			<div className="flex flex-1 lg:flex-none items-center h-4 sm:h-8 pl-[7px] sm:pl-[14px] lg:w-[95px] bg-white capitalize text-[9px] sm:text-base">
+			<div className="flex flex-1 min-w-0 break-words lg:flex-none items-center h-4 sm:h-8 px-[7px] sm:px-[14px] bg-white capitalize text-[9px] sm:text-base">
 				<p>page {pages} </p>
 			</div>
 		</section>

@@ -16,14 +16,14 @@ export default async function Home() {
 	const res = await Designs.getDesignSamples();
 
 	if (res?.status === "success" && res.data && res.data.designSamples) {
-		const designCollection = res.data.designSamples.filter(
-			(design: any) => design.category === "design-collection",
-		).sort((a:any,b:any)=>a.order - b.order);
-		const topDesign = res.data.designSamples.filter(
-			(design: any) => design.category === "top-designs",
-		).sort((a:any,b:any)=>a.order - b.order);
+		const designCollection = res.data.designSamples
+			.filter((design: any) => design.category === "design-collection")
+			.sort((a: any, b: any) => a.order - b.order);
+		const topDesign = res.data.designSamples
+			.filter((design: any) => design.category === "top-designs")
+			.sort((a: any, b: any) => a.order - b.order);
 
-		console.log({designCollection,topDesign})
+		console.log({ designCollection, topDesign });
 
 		return (
 			<>
@@ -40,7 +40,7 @@ export default async function Home() {
 						</Suspense>
 					</div>
 
-					<div className="my-2 px-[17px] hidden sm:block">
+					<div className="my-2 lg:px-[117px] hidden sm:block">
 						<div className="border-b border-gray-300" />
 					</div>
 					<Suspense fallback={<DesignCollectionLoader title="Top Designs" />}>
@@ -48,9 +48,13 @@ export default async function Home() {
 					</Suspense>
 
 					<div className="px-[17px] lg:px-0">
-						<div className="border-b border-gray-300" />
+						<div className="my-2 lg:px-[117px] hidden sm:block">
+							<div className="border-b border-gray-300" />
+						</div>
 						<Testimonial />
-						<div className="border-b border-gray-300" />
+						<div className="my-2 lg:px-[117px] hidden sm:block">
+							<div className="border-b border-gray-300" />
+						</div>
 						<div className="lg:mt-[56px] mt-37px">
 							<Sponsors />
 						</div>

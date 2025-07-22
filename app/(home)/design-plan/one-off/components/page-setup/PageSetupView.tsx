@@ -104,11 +104,11 @@ export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 	const { pageSetup } = useContext(OneOffOrderContext);
 	return (
 		<div className="fixed pt-[60px] lg:pt-[80px] overflow-auto top-0 z-[900] h-full w-full bg-white left-0 right-0">
-			<div className="main-container px-[14px] lg:px-0">
-				<div className="pt-[13px] lg:pt-[5px] lg:mt-3  pr-[14px] lg:pr-0">
+			<div className="lg:max-w-[1126px] mx-auto px-4 lg:px-0">
+				<div className="pt-[13px] lg:pt-[5px] lg:mt-3  lg:pr-0">
 					<BackHeader2 title="Page Setup View" action={props.closeModal} />
 				</div>
-				<section className="max-w-[650px] mx-auto px-[14px] lg:px-0 lg:pl-2">
+				<section className="max-w-[650px] mx-auto lg:px-0 lg:pl-2">
 					{pageSetup.map((page, pageIndex) => (
 						<PageSetupPreviewItem
 							key={""}

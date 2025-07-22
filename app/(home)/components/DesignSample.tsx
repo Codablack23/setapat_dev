@@ -1,7 +1,6 @@
 /** @format */
 
 import ShareIcon from "@/app/icons/share";
-import Image from "next/image";
 import {useContext, useEffect, useState} from "react";
 import { LikeButton } from "../profile/favorite/components/LikeButton";
 import { Favourite } from "@/lib/interfaces";
@@ -10,6 +9,7 @@ import {AuthContext} from "@/app/contexts/AuthContext";
 import {AlertContext} from "@/app/contexts/Alert";
 import useSampleReaction from "@/hooks/useReaction";
 import Link from "next/link";
+import { Image } from "antd";
 
 export default function DesignSample(props: Favourite) {
 	const [loadingReaction,setLoadingReaction] = useState(false);
@@ -80,7 +80,8 @@ export default function DesignSample(props: Favourite) {
 					className="h-[150px] relative block cursor-pointer mx-auto sm:w-[250px] sm:h-[250px] rounded-md">
 					<Image
 						src={props.assetURL}
-						fill={true}
+						height={"100%"}
+						preview={false}
 						className="z-10 object-contain"
 						alt={`${props.designType} - ${props.designPackage}`}
 					/>

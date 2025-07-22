@@ -260,12 +260,12 @@ export function ImageHolder({ fileInfo, downloadType, className,isPdf, visible =
                             openFullscreenImage();
                         }
                     }}
-                    className="h-[60px] w-[60px] flex justify-center cursor-pointer relative"
+                    className="h-[70px] w-[70px] flex justify-center cursor-pointer relative lg:mx-auto"
                 >
                     <Image
-                        className="object-contain w-full h-[80px] rounded-md"
+                        className="object-contain w-full h-[60px] rounded-md "
                         src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
-                        height={"80px"}
+                        height={"60px"}
                         alt={fileInfo.name}
                         preview={false}
                     />
@@ -283,9 +283,9 @@ export function ImageHolder({ fileInfo, downloadType, className,isPdf, visible =
                     </DownloadButtton>
                 </div>
                 <Image
-                    className="object-contain w-full h-[80px] rounded-md"
+                    className="object-contain w-full h-[60px] rounded-md"
                     src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
-                    height={"80px"}
+                    height={"60px"}
                     alt={fileInfo.name}
                 />
             </div>
@@ -347,12 +347,13 @@ export function ImageHolder({ fileInfo, downloadType, className,isPdf, visible =
                         openFullscreenImage();
                     }
                 }}
-                className={`flex items-center  justify-center w-[80px] mb-3 h-[80px] cursor-pointer relative ${className}`}>
+                className={`flex items-center  justify-center w-[70px] mb-3 h-[70px] cursor-pointer relative ${className}`}>
                 <Image
                     className={`object-contain flex items-center w-full h-full rounded-md`}
                     src={fileInfo.url}
                     alt={fileInfo.name}
                     preview={false}
+
                 />
             </div>
         </>

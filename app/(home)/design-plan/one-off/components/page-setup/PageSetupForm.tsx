@@ -127,6 +127,8 @@ export default function PageSetupForm(props: Props) {
 
 	const data = getDesignOptions();
 
+	const hasCustom = data._paperSizesOptions.map(item=>item.value).includes("custom")
+
 	return (
 		<div className="max-w-[630px] lg:pt-14 mx-auto">
 			<div className="">
@@ -144,10 +146,12 @@ export default function PageSetupForm(props: Props) {
 					value={paperType}
 					containerClass="text-sm lg:text-xl"
 					onSelect={updatePaperType}
-					options={[
-						...data?._paperSizesOptions,
-						{ label: "Custom", value: "custom" },
-					]}
+					options={
+						[
+							...data?._paperSizesOptions,
+							...(!hasCustom?[{ label: "Custom", value: "custom" }]:[]),
+						]
+				   }
 				/>
 			</div>
 

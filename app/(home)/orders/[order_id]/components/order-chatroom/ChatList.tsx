@@ -20,10 +20,89 @@ export default function ChatList() {
 	const { user } = useContext(AuthContext);
 	const { chats } = useContext(ChatContext);
 
+	const sortedChats = useMemo(() => {
+		const MAX_TIME_DIFF_MS = 1 * 60 * 1000; // ✅ 1-minute time window
+		const seenIds = new Set<string>();
+
+		// Step 1: sort by createdAt
+		const sortedByDate = [...chats].sort(
+			(a, b) => new Date(a.createdAt as string).getTime() - new Date(b.createdAt as string).getTime()
+		);
+
+		const result: ChatData[] = [];
+		let tempAttachmentGroup: ChatData[] = [];
+		let lastAttachmentTime: Date | null = null;
+
+		const flushAttachmentGroup = () => {
+			if (tempAttachmentGroup.length === 0) return;
+
+			// Group by pageNumber
+			const pageGroups = new Map<number, ChatData[]>();
+
+			for (const chat of tempAttachmentGroup) {
+				const page = chat.submissionAttachments?.[0]?.pageNumber;
+				if (page === undefined) continue;
+
+				if (!pageGroups.has(page)) pageGroups.set(page, []);
+				pageGroups.get(page)!.push(chat);
+			}
+
+			const sortedPages = [...pageGroups.keys() as any].sort((a, b) => a - b);
+
+			for (const page of sortedPages) {
+				const group = pageGroups.get(page)!;
+
+				// Sort: original before resize, then by createdAt
+				group.sort((a, b) => {
+					const aIsResize = a.submissionAttachments?.[0]?.isResize ? 1 : 0;
+					const bIsResize = b.submissionAttachments?.[0]?.isResize ? 1 : 0;
+
+					if (aIsResize !== bIsResize) return aIsResize - bIsResize;
+					return new Date(a.createdAt as string).getTime() - new Date(b.createdAt as string).getTime();
+				});
+
+				result.push(...group);
+			}
+
+			tempAttachmentGroup = [];
+			lastAttachmentTime = null;
+		};
+
+		for (const chat of sortedByDate) {
+			if (seenIds.has(chat.id)) continue;
+			seenIds.add(chat.id);
+
+			const attachment = chat.submissionAttachments?.[0];
+			const hasAttachment = !!attachment;
+
+			if (hasAttachment) {
+				const createdAt = new Date(chat.createdAt as string);
+
+				// If too much time has passed between submission messages, flush current group
+				if (
+					lastAttachmentTime &&
+					createdAt.getTime() - lastAttachmentTime.getTime() > MAX_TIME_DIFF_MS
+				) {
+					flushAttachmentGroup();
+				}
+
+				tempAttachmentGroup.push(chat);
+				lastAttachmentTime = createdAt;
+			} else {
+				flushAttachmentGroup(); // flush any ongoing group before pushing normal message
+				result.push(chat);
+			}
+		}
+
+		flushAttachmentGroup(); // flush at the end
+
+		return result;
+	}, [chats]);
+
 	const groupedChats = useMemo(() => {
 		const dateMapRes: Record<string, { chats: ChatData[]; date: DateTime }> = {};
 
-		chats.forEach(chat => {
+		sortedChats.forEach(chat => {
 			const createdAtDate = new Date(chat.createdAt ?? "");
 			const createdAt = DateTime.fromJSDate(createdAtDate);
 
@@ -53,7 +132,7 @@ export default function ChatList() {
 			}));
 
 		return sortedGroupedChats;
-	}, [chats]);
+	}, [sortedChats]);
 
 	return (
 		<ul

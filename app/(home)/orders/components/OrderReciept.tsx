@@ -141,7 +141,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 					<BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
 					<div
 						ref={receiptRef}
-						className="lg:max-w-[645px] px-[14px] lg:px-4 py-2 mx-auto lg:pt-[32px]">
+						className="lg:max-w-[645px] px-[12px] lg:px-4 py-2 mx-auto lg:pt-[32px]">
 						<header className="flex justify-between pr-3 mb-4">
 							<p className="text-xs font-black leading-6 sm:text-base">
 								Design Order Reciept

@@ -42,16 +42,16 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 					<div className="chat-angle-left" />
 					<div className="bg-[#000] inline-block w-full  lg:max-w-[305px] rounded-lg lg:mr-2">
 						{/* Header */}
-						<div className="bg-primary h-6 md:h-11 rounded-t-lg flex items-center px-[14px] lg:px-4">
-							<p className="text-[8px] font-medium text-setapat-black lg:text-[12px]">
+						<div className="bg-primary h-6 md:h-11 rounded-t-lg flex justify-between items-center px-[14px] lg:px-4">
+							<p className="text-[8px] font-normal lg:font-medium text-setapat-black lg:text-[12px]">
 								EXPORT FORMATS{" "}
 							</p>
 							<p className="px-1 font-normal text-[8px] lg:text-xs">
 								Page {pageNumber}
-								{isResize && <span>(Resize - {resizeIndex})</span>}
+								{isResize && <span>(Resize {resizeIndex})</span>}
 							</p>
 							{revisionCount !== undefined && revisionCount > 0 && (
-								<p className="ml-auto text-[8px] lg:text-[10px] text-setapat-black">
+								<p className="ml-auto text-[8px] lg:text-[10px] font-normal text-setapat-black">
 									Revisions {revisionCount}/{totalRevisions}
 								</p>
 							)}
@@ -80,7 +80,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 								const file = files[format];
 								const displayedFormats = formats.filter((f) => f !== "pdf");
 								return (
-									<div key={v4()} className="flex gap-5 my-1 mr-2">
+									<div key={v4()} className="flex gap-5 my-3 mr-2">
 										<div>
 											<ImageHolder
 												isPdf={format === "pdf" || format.endsWith(".pdf")}

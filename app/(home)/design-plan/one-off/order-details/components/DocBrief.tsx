@@ -13,15 +13,15 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 			<div className="h-[60px] cursor-pointer rounded-md bg-gray-400 w-[60px] flex items-center justify-center">
 				<Image
 					preview={false}
-					height={36}
-					width={36}
+					height={24}
+					width={24}
 					src="/icons/document.svg"
 					alt="gallery-image"
 				/>
 			</div>
 			<div className="text-white">
 				<p
-					className="hidden text-lg lg:block"
+					className="hidden font-normal text-base lg:block"
 					style={{ wordBreak: "break-word" }}>
 					{item.name.slice(0, 20)}...
 				</p>
@@ -34,8 +34,8 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 			</div>
 			{!props.hideClose && (
 				<div className="ml-auto">
-				<DeleteAttachmentButton id={props.id} />
-			</div>
+					<DeleteAttachmentButton id={props.id} />
+				</div>
 			)}
 		</div>
 	);

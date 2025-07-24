@@ -142,7 +142,7 @@ export default function ProfileDetails() {
 				<Header title="Profile" />
 			</header>
 			<section className="text-[#333333] mt-7">
-				<div className="max-w-[600px] mx-auto">
+				<div className="max-w-[620px] mx-auto">
 					<div className="flex text-sm items-center h-[56px] sm:h-[79px] px-[14px]  bg-[#E3E3E3] font-semibold justify-between">
 						<div className="flex items-center gap-[6px]">
 							<ProfilePicture />

@@ -80,12 +80,12 @@ export default function DraftOrder(props: Props) {
 									? order.designBrief.slice(0, 100) + "..."
 									: ""}
 							</p>
-							<div className="flex items-center gap-3 my-3 sm:my-6">
-								<button className="w-6 h-6 sm:h-8 sm:w-8">
+							<div className="flex items-center gap-2 my-3 sm:my-6">
+								<button className="w-6 h-6 sm:h-8 sm:w-8 flex items-center justify-center mt-[3px] lg:mt-0">
 									<DownloadIcon
 										className="sm:hidden"
-										height={16}
-										width={16}
+										height={17}
+										width={17}
 										fillColor="#A8A8A8"
 									/>
 									<DownloadIcon
@@ -123,7 +123,10 @@ export default function DraftOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<DeleteOrderButton order={order} fetchOrders={props.refetchOrders} />
+								<DeleteOrderButton
+									order={order}
+									fetchOrders={props.refetchOrders}
+								/>
 							</div>
 						</div>
 					</div>

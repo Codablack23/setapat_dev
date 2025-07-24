@@ -43,10 +43,11 @@ function UploadsHeader(props: HeaderProps) {
 				<div className="items-center justify-center flex-1" key={tab.value}>
 					<button
 						onClick={() => props.changeTab(tab.value)}
-						className={`flex flex-col lg:pt-2 items-center justify-center border-b-8 ${props.activeTab === tab.value
+						className={`flex flex-col lg:pt-2 items-center justify-center border-b-8 ${
+							props.activeTab === tab.value
 								? "border-[#FFCC00] text-black"
 								: "border-gray-300 text-[#A8A8A8]"
-							}  w-full bg-grey-100 h-[48px] lg:h-[69px] leading-3 lg:leading-[18px] uppercase text-xs lg:text-lg`}>
+						}  w-full bg-grey-100 h-[48px] lg:h-[69px] leading-3 lg:leading-[18px] uppercase text-xs lg:text-lg`}>
 						<p className="leading-[14px]">{tab.label}</p>
 						<p>UPLOAD</p>
 					</button>
@@ -71,25 +72,24 @@ const EmptyUpload = () => (
 			<Image
 				height={"385px"}
 				width={"383px"}
-				className="object-cover object-top "
+				className="object-cover object-top"
 				src="/empty-order.svg"
 				alt="empty-upload"
 				preview={false}
 			/>
 		</div>
-		<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-4 rounded-md left-3 text-[10px] sm:text-base">
+		<div className="bg-setapat-black card text-white h-[15px] sm:h-9 sm:w-14 w-[28px] items-center justify-center flex absolute bottom-4 rounded-[3px] lg:rounded-md left-3 text-[10px] sm:text-base">
 			0/0
 		</div>
 	</div>
 );
 
 const UploadItem = (props: UploadProps) => {
-
-	const [downloadOpen,openDownload,closeDownload] = useModal()
+	const [downloadOpen, openDownload, closeDownload] = useModal();
 
 	return (
 		<div className="sm:w-[80%] lg:w-full mx-auto">
-			<div className="h-[340px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
+			<div className="h-[340px] lg:h-[427px] lg:w-[527px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
 				<div className="lg:hidden">
 					<Image
 						height={"316px"}
@@ -110,19 +110,19 @@ const UploadItem = (props: UploadProps) => {
 						preview={false}
 					/>
 				</div>
-				<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-4 rounded-md left-3 text-[10px] sm:text-base">
+				<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-[28px] items-center justify-center flex absolute bottom-4 rounded-[3px] lg:rounded-md left-3 text-[10px] sm:text-base">
 					{props.index}/{props.total}
 				</div>
 			</div>
-			<button 
-			 onClick={openDownload}
-			className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[427px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md">
+			<button
+				onClick={openDownload}
+				className="bg-setapat-black max-w-[156px] mx-auto h-6 flex items-center justify-center sm:h-12 lg:max-w-[427px] text-white mt-6 font-medium text-sm sm:text-lg w-full rounded-md">
 				Download
 			</button>
 			<DownloadModal
-			open={downloadOpen}
-			url={props.src}
-			closeModal={closeDownload}
+				open={downloadOpen}
+				url={props.src}
+				closeModal={closeDownload}
 			/>
 		</div>
 	);
@@ -160,14 +160,14 @@ export function UploadModal(props: UploadModalProps) {
 					<div className="relative mt-8">
 						<button
 							onClick={prev}
-							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 left-0 lg:left-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
+							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-52 left-0 lg:left-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
 							<ArrowLeftIcon
 								iconColor={currentItem > 0 ? "#000000" : "#A8A8A8"}
 							/>
 						</button>
 						<button
 							onClick={next}
-							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 right-0 lg:right-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
+							className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-52 right-0 lg:right-16 bg-[#ffffff6b] lg:bg-[#ffcc00]">
 							<ArrowRightIcon
 								iconColor={
 									currentItem < uploads.length - 1 ? "#000000" : "#A8A8A8"
@@ -194,7 +194,10 @@ export function UploadModal(props: UploadModalProps) {
 export default function ViewUploads(props: Props) {
 	const { designAssets } = props;
 
-	const totalUploads = designAssets.designSamples.length + designAssets.images.length + designAssets.preferences.length
+	const totalUploads =
+		designAssets.designSamples.length +
+		designAssets.images.length +
+		designAssets.preferences.length;
 
 	return (
 		<div className="flex items-center gap-2 my-2">
@@ -206,8 +209,7 @@ export default function ViewUploads(props: Props) {
 			</button>
 			<div className="text-[10px] leading-3 sm:text-sm">
 				<p>Uploaded</p>
-				<p>({totalUploads} items)
-				</p>
+				<p>({totalUploads} items)</p>
 			</div>
 		</div>
 	);

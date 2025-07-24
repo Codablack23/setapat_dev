@@ -121,7 +121,7 @@ export default function CompletedOrder(props: Props) {
 								{order.designBrief.slice(0, 100)}...
 							</p>
 							<div className="flex items-center gap-3 lg:my-6">
-								<button className="w-6 h-6 sm:h-8 sm:w-8">
+								<button className="w-6 h-6 sm:h-8 sm:w-8 mt-[3px] lg:mt-0">
 									<DownloadIcon className="sm:hidden" height={16} width={16} />
 									<DownloadIcon
 										className="hidden sm:inline-block"
@@ -137,7 +137,7 @@ export default function CompletedOrder(props: Props) {
 										width={24}
 									/>
 								</button>
-								<Link href={`/orders/${order.order_id}/edit`}>
+								<Link href={`/orders/${order.order_id}/edit`} className="mt-2 lg:mt-0">
 									<button className="w-6 h-6 sm:h-8 sm:w-8">
 										<EditIcon className="sm:hidden" height={17} width={17} />
 										<EditIcon

@@ -5,17 +5,18 @@ import MessageErrorIcon from "@/app/icons/error";
 import { ChatMessageProps } from "@/lib/interfaces";
 import { getFormattedTimeStamp } from "@/utils/helpers";
 
-
 export default function ChatMessage(props: ChatMessageProps) {
-	const messageTime = getFormattedTimeStamp(props.createdAt ?? "")
+	const messageTime = getFormattedTimeStamp(props.createdAt ?? "");
 
 	if (props.senderRole === "user") {
 		return (
-			<li key={props.chatId} className="relative flex justify-end my-2">
+			<li
+				key={props.chatId}
+				className="relative flex justify-end my-2 px-[16px]">
 				<div className="chat-angle-right"></div>
 				<div
-					className={`bg-black items-center inline-block p-2 py-2 max-w-[400px] mr-2 rounded-md `}>
-					<p className="pr-8 mb-1 text-sm text-white">{props.message}</p>
+					className={`bg-black items-center inline-block p-2 py-2 max-w-[250px] lg:max-w-[400px] mr-2 rounded-md `}>
+					<p className="pr-8 mb-1 text-sm  text-white">{props.message}</p>
 					<div className="flex justify-between items-right">
 						{props.sent && (
 							<p className="text-[10px] lg:text-xs text-right text-white font-light">

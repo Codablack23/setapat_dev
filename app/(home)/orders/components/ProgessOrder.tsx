@@ -29,7 +29,7 @@ export default function ProgressOrder(props: Props) {
 				<div className="flex p-3 gap-[14px] lg:gap-4">
 					<div className="lg:flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
-							<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[324px] lg:h-[300px]">
+							<div className="relative lg:mt-[10px] p-2 border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[324px] lg:h-[300px]">
 								<Image
 									className="object-scale-down max-w-full"
 									height={"100%"}
@@ -73,12 +73,12 @@ export default function ProgressOrder(props: Props) {
 								style={{ wordBreak: "break-word" }}>
 								{order.designBrief.slice(0, 100)}...
 							</p>
-							<div className="flex items-center gap-3 my-3 sm:my-6">
-								<button className="w-6 h-6 sm:h-8 sm:w-8">
+							<div className=" flex items-center gap-3 my-3 sm:my-6">
+								<button className="flex items-center w-6 h-6 sm:h-8 sm:w-8">
 									<DownloadIcon
 										className="sm:hidden"
-										height={16}
-										width={16}
+										height={17}
+										width={17}
 										fillColor="#A8A8A8"
 									/>
 									<DownloadIcon
@@ -88,7 +88,7 @@ export default function ProgressOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<button className="w-6 h-6 sm:h-8 sm:w-8">
+								<button className="flex items-center w-6 h-6 sm:h-8 sm:w-8">
 									<ShareIcon
 										className="sm:hidden"
 										height={17}
@@ -102,7 +102,7 @@ export default function ProgressOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<button className="w-6 h-6 sm:h-8 sm:w-8">
+								<button className="flex items-center w-6 h-6 sm:h-8 sm:w-8">
 									<EditIcon
 										className="sm:hidden"
 										height={17}

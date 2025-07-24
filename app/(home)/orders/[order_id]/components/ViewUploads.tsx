@@ -72,13 +72,13 @@ const EmptyUpload = () => (
 			<Image
 				height={"385px"}
 				width={"383px"}
-				className="object-cover object-top "
+				className="object-cover object-top"
 				src="/empty-order.svg"
 				alt="empty-upload"
 				preview={false}
 			/>
 		</div>
-		<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-4 rounded-md left-3 text-[10px] sm:text-base">
+		<div className="bg-setapat-black card text-white h-[15px] sm:h-9 sm:w-14 w-[28px] items-center justify-center flex absolute bottom-4 rounded-[3px] lg:rounded-md left-3 text-[10px] sm:text-base">
 			0/0
 		</div>
 	</div>
@@ -110,7 +110,7 @@ const UploadItem = (props: UploadProps) => {
 						preview={false}
 					/>
 				</div>
-				<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-4 rounded-md left-3 text-[10px] sm:text-base">
+				<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-[28px] items-center justify-center flex absolute bottom-4 rounded-[3px] lg:rounded-md left-3 text-[10px] sm:text-base">
 					{props.index}/{props.total}
 				</div>
 			</div>

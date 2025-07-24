@@ -13,8 +13,8 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 			<div className="h-[60px] cursor-pointer rounded-md bg-gray-400 w-[60px] flex items-center justify-center">
 				<Image
 					preview={false}
-					height={36}
-					width={36}
+					height={24}
+					width={24}
 					src="/icons/document.svg"
 					alt="gallery-image"
 				/>

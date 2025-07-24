@@ -30,7 +30,7 @@ export function OrderSubmissionNavigator(props: OrderSubmissionNavigatorProps) {
 					<ArrowLeftIcon className="hidden lg:block" width={20} height={20} />
 					<ArrowLeftIcon className="lg:hidden" />
 				</div>
-				<div className="w-[68px] lg:w-[140px] text-center">
+				<div className="w-[128px] lg:w-[200px] text-center">
 					<p className="text-[10px] lg:text-[16px] text-black">
 						Page {props.page}
 					</p>

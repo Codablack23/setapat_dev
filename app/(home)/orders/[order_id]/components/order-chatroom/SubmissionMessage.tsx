@@ -48,7 +48,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 							</p>
 							<p className="px-1 font-normal text-[8px] lg:text-xs">
 								Page {pageNumber}
-								{isResize && <span>(Resize - {resizeIndex})</span>}
+								{isResize && <span>(Resize {resizeIndex})</span>}
 							</p>
 							{revisionCount !== undefined && revisionCount > 0 && (
 								<p className="ml-auto text-[8px] lg:text-[10px] font-normal text-setapat-black">

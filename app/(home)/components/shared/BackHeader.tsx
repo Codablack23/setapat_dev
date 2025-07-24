@@ -45,7 +45,7 @@ export function BackHeader2({ title, action,backButtonHidden }: HeaderProps) {
 					Back
 				</span>
 			</div>}
-			<p className="uppercase ml-auto  lg:ml-[115px]  lg:text-[18px] text-[14px] sm:text-base text-end font-[300] lg:font-medium text-[#000] pr-0">
+			<p className="uppercase ml-auto  lg:ml-[115px]  lg:text-[18px] text-[12px] sm:text-base text-end font-[300] lg:font-medium text-[#000] pr-0">
 				{title}
 			</p>
 		</div>

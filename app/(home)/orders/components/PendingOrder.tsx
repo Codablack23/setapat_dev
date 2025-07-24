@@ -74,12 +74,12 @@ export default function PendingOrder(props: Props) {
 								style={{ wordBreak: "break-word" }}>
 								{order.designBrief.slice(0, 100)}...
 							</p>
-							<div className="flex gap-3 my-3 sm:my-6 items-center">
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+							<div className="flex gap-2 my-3 sm:my-6 items-center">
+								<button className="h-6 w-6 sm:h-8 sm:w-8 flex items-center justify-center mt-[3px] lg:mt-0">
 									<DownloadIcon
 										className="sm:hidden"
-										height={16}
-										width={16}
+										height={17}
+										width={17}
 										fillColor="#A8A8A8"
 									/>
 									<DownloadIcon
@@ -89,7 +89,7 @@ export default function PendingOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+								<button className="h-6 w-6 sm:h-8 sm:w-8 flex items-center justify-center">
 									<ShareIcon
 										className="sm:hidden"
 										height={17}
@@ -103,7 +103,7 @@ export default function PendingOrder(props: Props) {
 										fillColor="#A8A8A8"
 									/>
 								</button>
-								<button className="h-6 w-6 sm:h-8 sm:w-8">
+								<button className="h-6 w-6 sm:h-8 sm:w-8 flex items-center justify-center">
 									<EditIcon
 										className="sm:hidden"
 										height={17}

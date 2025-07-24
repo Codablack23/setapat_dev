@@ -88,7 +88,7 @@ export const UploadItem = (props: UploadProps) => {
 								preview={false}
 							/>
 						)}
-						<div className="bg-black card flex items-center justify-center w-6 h-[14px] sm:w-[53px] sm:h-9  text-white absolute bottom-3 rounded-[4px] sm:rounded-md left-2 text-[10px] leading-3 sm:text-lg">
+						<div className="bg-setapat-black card flex items-center justify-center w-[28px] h-[15px] lg:w-[53px] lg:h-9  text-white absolute bottom-3 rounded-[4px] sm:rounded-md left-2 text-[10px] leading-3 sm:text-lg">
 							{props.index}/{props.total}
 						</div>
 					</div>

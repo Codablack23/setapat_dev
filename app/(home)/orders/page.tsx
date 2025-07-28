@@ -38,7 +38,6 @@ export default function Page() {
 		return totalOrders.filter(order => order.order_id.toLowerCase().includes(searchQuery))
 	}, [totalOrders,searchQuery])
 
-
 	return (
 		<div >
 			<div className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">

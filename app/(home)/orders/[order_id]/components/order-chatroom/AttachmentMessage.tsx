@@ -48,10 +48,10 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 					url={attachment.fileURL}
 					closeModal={closeMore}
 				/>
-				<li key={props.chatId} className="relative flex justify-end my-2">
+				<li key={props.chatId} className="relative flex justify-end my-2 pr-[24px] lg:pr-[16px]">
 					<div className="submission-chat-angle-right"></div>
 					<div
-						className={`bg-black items-center inline-block p-2 max-h-[100px] py-2 mr-2 w-full lg:min-w-[300px] rounded-md `}>
+						className={`bg-black items-center inline-block p-2 max-h-[100px] py-2  mr-2 w-full lg:min-w-[300px] rounded-md `}>
 						<div className="relative flex gap-3 mr-1">
 							<div className="">
 								<ImageHolder

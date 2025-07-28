@@ -266,9 +266,9 @@ export function ImageHolder({
 							openFullscreenImage();
 						}
 					}}
-					className="h-[70px] w-[70px] flex justify-center cursor-pointer relative lg:mx-auto">
+					className="h-[60px] w-[60px] flex justify-center cursor-pointer relative lg:mx-auto">
 					<Image
-						className="object-contain flex items-center justify-center w-full h-full rounded-md "
+						className="object-contain flex items-center w-full h-full"
 						src={
 							fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"
 						}
@@ -356,7 +356,7 @@ export function ImageHolder({
 				}}
 				className={`w-[80px] h-[80px] flex items-center justify-center cursor-pointer relative ${className}`}>
 				<Image
-					className={`object-contain flex items-center w-full h-full rounded-md`}
+					className={`object-contain flex items-center justify-center w-full h-full rounded-md`}
 					src={fileInfo.url}
 					alt={fileInfo.name}
 					preview={false}

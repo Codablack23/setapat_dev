@@ -12,7 +12,7 @@ export default function ChatMessage(props: ChatMessageProps) {
 		return (
 			<li
 				key={props.chatId}
-				className="relative flex justify-end my-2 px-[16px]">
+				className="relative flex justify-end my-2 pr-[24px] lg:pr-[16px]">
 				<div className="chat-angle-right"></div>
 				<div
 					className={`bg-black items-center inline-block p-2 py-2 max-w-[250px] lg:max-w-[400px] mr-2 rounded-md `}>

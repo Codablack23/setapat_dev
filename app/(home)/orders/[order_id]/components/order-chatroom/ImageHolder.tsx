@@ -266,9 +266,9 @@ export function ImageHolder({
 							openFullscreenImage();
 						}
 					}}
-					className="h-[60px] w-[60px] flex justify-center cursor-pointer relative lg:mx-auto">
+					className="h-[60px] w-[60px] rounded-md overflow-clip flex justify-center cursor-pointer relative lg:mx-auto">
 					<Image
-						className="object-contain flex items-center w-full h-full"
+						className="object-contain  z-50 flex items-center w-full h-full"
 						src={
 							fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"
 						}
@@ -282,31 +282,56 @@ export function ImageHolder({
 	}
 
 	if (!downloadedFiles.includes(fileInfo.url)) {
+
+		if(isPdf){
+			return (
+				<div className="h-[60px] rounded-md  flex bg-[rgba(59,59,59,0.99)] items-center justify-center overflow-clip text-center w-[60px] relative">
+					<div className="absolute w-full h-full overflow-clip flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
+						<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
+							<DownloadIcon height={24} width={24} fillColor="#ffffff" />
+						</DownloadButtton>
+					</div>
+					<div className="overflow-clip">
+						<Image
+							className="object-contain  w-[24px] h-[24px]"
+							src={"/icons/document.svg"}
+							width={24}
+							height={24}
+							alt={fileInfo.name}
+						/>
+					</div>
+				</div>
+			);
+		}
+
 		return (
-			<div className="h-[80px] text-center w-[80px] relative">
-				<div className="absolute w-full h-full flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
+			<div className="h-[60px] rounded-md overflow-clip text-center w-[60px] relative">
+				<div className="absolute w-full h-full overflow-clip flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
 					<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
 						<DownloadIcon height={24} width={24} fillColor="#ffffff" />
 					</DownloadButtton>
 				</div>
-				<Image
-					className="object-contain w-full h-[80px] rounded-md"
-					src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
-					height={"80px"}
-					alt={fileInfo.name}
-				/>
+				<div className="overflow-clip">
+					<Image
+						className="object-contain  w-full h-[60px]"
+						src={fileInfo.url}
+						height={"60px"}
+						alt={fileInfo.name}
+					/>
+				</div>
 			</div>
-		);
+		)
 	}
 	if (isPdf) {
 		return (
 			<>
 				<div
-					className={`flex bg-[rgba(59,59,59,0.99)] backdrop-blur-[50px] rounded-md w-[80px] h-[80px] items-center justify-center cursor-pointer relative`}>
+					className={`flex bg-[rgba(59,59,59,0.99)] backdrop-blur-[50px] rounded-md w-[60px] h-[60px] items-center justify-center cursor-pointer relative`}>
 					<Image
-						className={`object-contain backdrop-blur-[10px]`}
+						className={`object-contain   backdrop-blur-[10px]`}
 						src={"/icons/document.svg"}
 						alt={fileInfo.name}
+						height={24}
 					/>
 				</div>
 			</>
@@ -315,7 +340,7 @@ export function ImageHolder({
 	// download button:bg-[rgba(0,0,0,0.3)]
 	if (!downloadedFiles.includes(fileInfo.downloadUrl ?? fileInfo.url)) {
 		return (
-			<div className="h-[80px] flex items-center justify-center text-center w-[80px] mb-4 relative">
+			<div className="h-[80px] flex overflow-clip items-center justify-center text-center w-[80px] mb-4 relative">
 				<div className="absolute w-full h-[80px] bg-[rgba(0,0,0,0.3)] flex items-center justify-center z-[10] rounded-md  backdrop-blur-[2px]">
 					<DownloadButtton
 						fileName={fileInfo.name}
@@ -324,7 +349,7 @@ export function ImageHolder({
 					</DownloadButtton>
 				</div>
 				<Image
-					className="object-contain flex items-center justify-center h-full w-full rounded-md"
+					className="object-contain  flex items-center justify-center h-full w-full"
 					src={fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"}
 					alt={fileInfo.name}
 				/>
@@ -354,13 +379,13 @@ export function ImageHolder({
 						openFullscreenImage();
 					}
 				}}
-				className={`w-[80px] h-[80px] flex items-center justify-center cursor-pointer relative ${className}`}>
+				className={`w-[60px] h-[60px] overflow-clip rounded-md flex items-center justify-center cursor-pointer relative ${className}`}>
 				<Image
-					className={`object-contain flex items-center justify-center w-full h-full rounded-md`}
+					className={`object-contain  flex items-center justify-center w-full h-full`}
 					src={fileInfo.url}
 					alt={fileInfo.name}
 					preview={false}
-                    height={"80px"}
+					height={"60px"}
 				/>
 			</div>
 		</>

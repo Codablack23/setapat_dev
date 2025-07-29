@@ -52,11 +52,11 @@ export default async function Home() {
 							<div className="border-b border-gray-300" />
 						</div>
 						<Testimonial />
-						<div className="my-2 lg:px-[100px] hidden sm:block">
+						<div className="my-2 lg:px-[97px] hidden sm:block">
 							<div className="border-b border-gray-300" />
 						</div>
 						<div className="lg:mt-[56px] mt-37px">
-							<Sponsors />
+							<Sponsors />                                                                                      
 						</div>
 						<br />
 						<br />

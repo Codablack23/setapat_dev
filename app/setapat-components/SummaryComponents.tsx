@@ -58,7 +58,7 @@ export function PaymentResizeSummaryItem({title,amount}: {title:ReactNode,amount
             className={`flex items-center justify-between border border-[#f0f0f0] font-medium h-[24px] lg:h-[44px] px-3 lg:px-4`}>
             <div className="flex items-center text-sm sm:text-base">
                 <p className="text-xs font-normal md:font-medium lg:text-lg">
-                   Resize Cost
+                   Resize
                 </p>
                 <p className="font-light text-[10px] lg:text-base ml-1 capitalize">
                     - {title} 

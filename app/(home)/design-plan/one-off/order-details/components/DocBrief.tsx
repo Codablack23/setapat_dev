@@ -21,14 +21,16 @@ export default function DocBrief(props: BriefAttachmentItemProps) {
 			</div>
 			<div className="text-white">
 				<p
-					className="hidden font-normal text-base lg:block"
+					className="hidden leading-[24px] font-normal text-base lg:block"
 					style={{ wordBreak: "break-word" }}>
 					{item.name.slice(0, 20)}...
 				</p>
-				<p className="text-sm lg:hidden" style={{ wordBreak: "break-word" }}>
+				<p
+					className="text-sm leading-[24px] lg:hidden"
+					style={{ wordBreak: "break-word" }}>
 					{item.name.slice(0, 10)}...
 				</p>
-				<p className="text-xs font-light lg:text-sm">
+				<p className="text-xs gap-2 flex leading-[24px] font-light lg:text-sm">
 					{size} <span className="uppercase">{item.extension}</span>
 				</p>
 			</div>

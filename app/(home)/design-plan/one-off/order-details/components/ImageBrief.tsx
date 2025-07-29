@@ -11,7 +11,7 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 	const size = convertByte(item.fileSize);
 	return (
 		<div className="p-2 my-[7px] rounded-md gap-2 lg:gap-4 flex bg-black">
-			<div className="min-h-[60px] cursor-pointer w-[60px] rounded-md">
+			<div className="min-h-[60px]  cursor-pointer w-[60px] rounded-md">
 				<ImageHolder
 					visible
 					fileInfo={{
@@ -26,11 +26,11 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 			</div>
 			<div className="text-white">
 				<p
-					className="text-sm md:text-base font-normal"
+					className="text-sm leading-[24px] md:text-base font-normal"
 					style={{ wordBreak: "break-word" }}>
 					{item.name.slice(0, 10)}...
 				</p>
-				<p className="text-xs font-light md:text-sm">
+				<p className="text-xs flex items-center gap-2 leading-[24px] font-light md:text-sm">
 					{size} <span className="uppercase">{item.extension}</span>
 				</p>
 			</div>

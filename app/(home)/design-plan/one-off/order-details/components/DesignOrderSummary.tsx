@@ -38,7 +38,7 @@ export default function DesignOrderSummary() {
 				{orderDetails?.quickDelivery && (
 					<div className="flex text-xs lg:text-lg justify-between border-b sm:border border-gray-200  py-3 px-3 lg:px-[28px]">
 						<p className="font-normal lg:font-medium">
-							Quick Delivery Cost {pageSetup.length > 1 && <span>({pageSetup.length})</span>}
+							Quick Delivery {pageSetup.length > 1 && <span>({pageSetup.length})</span>}
 						</p>
 						<p className="font-bold">
 							₦

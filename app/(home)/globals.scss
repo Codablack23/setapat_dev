@@ -164,10 +164,11 @@ body {
 .chat-angle-left {
 	position: absolute;
 	bottom: -1px;
+	left: -8px;
 	border-left: 8px solid transparent;
 	border-right: 8px solid transparent;
-	border-top: 8px solid black;
-	transform: rotate(-45deg);
+	border-bottom: 8px solid black;
+	transform: rotate(-5deg);
 }
 .submission-chat-angle-right {
 	position: absolute;

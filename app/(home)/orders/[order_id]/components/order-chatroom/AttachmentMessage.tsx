@@ -48,7 +48,9 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 					url={attachment.fileURL}
 					closeModal={closeMore}
 				/>
-				<li key={props.chatId} className="relative flex justify-end my-2 pr-[24px] lg:pr-[16px]">
+				<li
+					key={props.chatId}
+					className="relative flex justify-end my-2 pr-[0px] lg:pr-[12px]">
 					<div className="submission-chat-angle-right"></div>
 					<div
 						className={`bg-black items-center inline-block p-2 max-h-[100px] py-2  mr-2 w-full lg:min-w-[300px] rounded-md `}>
@@ -83,7 +85,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									<p className="hidden text-base font-normal lg:block">
 										{sliceString(attachment.name, 25)}
 									</p>
-									<p className="text-xs lg:text-sm font-light">
+									<p className="text-xs leading-6 lg:text-sm font-light">
 										{convertByte(attachment.size)}
 									</p>
 								</div>
@@ -92,9 +94,13 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 										<Spinner height={12} width={12} />
 									) : (
 										props.sent && (
-											<p className="text-[10px] lg:text-xs text-white ml-auto font-light">
-												{messageTime}
-											</p>
+											<div className="absolute w-full bottom-0 h-6">
+												<div className="flex w-full px-0 lg:px-4 items-end lg:items-center justify-end">
+													<p className="text-[10px] lg:text-xs text-white font-light lg:font-medium">
+														{messageTime}
+													</p>
+												</div>
+											</div>
 										)
 									)}
 								</div>

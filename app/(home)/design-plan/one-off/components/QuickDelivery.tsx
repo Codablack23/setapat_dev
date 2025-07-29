@@ -12,7 +12,7 @@ export function QuickDeliveryCost(props: QuickDeliveryCostProps) {
 	return (
 		<li className="flex text-sm md:text-base justify-between font-medium h-6 lg:h-[44px] items-center pl-[14px] pr-3 md:px-6 border-y md:border border-gray-200">
 			<p className="font-medium text-[10px] sm:text-base">
-				Quick Delivery Cost ({pages > 1 && <span>{pages}</span>})
+				Quick Delivery ({pages > 1 && <span>{pages}</span>})
 			</p>
 			<p className="text-xs font-black sm:text-base">
 				₦{props.quickDeliveryAmount}

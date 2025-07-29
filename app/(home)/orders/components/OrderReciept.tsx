@@ -241,7 +241,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 																				key={v4()}
 																				className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 																				<p className="text-xs font-medium leading-6 sm:text-lg">
-																					Resize Cost (Edit {editIndex + 1}) -
+																					Resize (Edit {editIndex + 1}) -
 																					<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
 																						{extra.label}
 																					</span>
@@ -264,7 +264,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 															key={v4()}
 															className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 															<p className="text-xs font-medium leading-6 sm:text-lg">
-																Resize Cost -
+																Resize -
 																<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
 																	{extra.label}
 																</span>
@@ -285,7 +285,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									key={v4()}
 									className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 									<p className="text-xs font-medium leading-6 sm:text-lg">
-										Quick Delivery Cost
+										Quick Delivery
 									</p>
 									<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
 										₦{quickDeliveryAmount.toLocaleString()}

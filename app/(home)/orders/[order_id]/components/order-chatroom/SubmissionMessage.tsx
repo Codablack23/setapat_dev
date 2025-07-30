@@ -38,25 +38,37 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 
 		return (
 			<>
-				<li key={v4()} className="relative my-2 lg:ml-2">
+				<li key={v4()} className="relative my-2 ml-2">
 					<div className="chat-angle-left" />
-					<div className="bg-[#000] inline-block w-full  lg:max-w-[305px] rounded-lg lg:mr-2">
-						{/* Header */}
-						<div className="bg-primary h-6 md:h-11 rounded-t-lg flex justify-between items-center px-[14px] lg:px-4">
-							<p className="text-[8px] font-normal lg:font-medium text-setapat-black lg:text-[12px]">
-								EXPORT FORMATS{" "}
-							</p>
-							<p className="px-1 font-normal text-[8px] lg:text-xs">
-								Page {pageNumber}
-								{isResize && <span>(Resize {resizeIndex})</span>}
-							</p>
+					{/* Header */}
+					<div className="bg-primary h-6 md:h-11 lg:max-w-[305px] rounded-t-lg flex justify-between items-center px-[14px] lg:px-2">
+						<div className="">
+							<div className="flex items-center leading-3">
+								<p className="text-[8px] font-normal lg:font-medium text-setapat-black lg:text-[12px]">
+									EXPORT FORMATS |
+								</p>
+								<p className="px-1 font-normal uppercase text-[8px] lg:text-xs">
+									Page {pageNumber}
+								</p>
+								<p className="font-normal uppercase text-[8px] lg:text-xs leading-3 lg:hidden">
+									{isResize && <span> (Resize {resizeIndex})</span>}
+								</p>
+							</div>
+							<div>
+								<p className="font-normal uppercase text-[8px] lg:text-xs leading-3 hidden lg:block">
+									{isResize && <span> (Resize {resizeIndex})</span>}
+								</p>
+							</div>
+						</div>
+						<div className="flex items-end justify-end">
 							{revisionCount !== undefined && revisionCount > 0 && (
-								<p className="ml-auto text-[8px] lg:text-[10px] font-normal text-setapat-black">
+								<p className="ml-auto text-[8px] lg:text-[10px] font-normal text-right text-setapat-black">
 									Revisions {revisionCount}/{totalRevisions}
 								</p>
 							)}
 						</div>
-
+					</div>
+					<div className="bg-[#000] relative inline-block w-full lg:max-w-[305px] rounded-b-lg lg:mr-2">
 						{/* File previews */}
 						<div className="relative p-2">
 							<button
@@ -64,14 +76,13 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 								className="absolute rotate-90 right-5 top-4">
 								<ThreeDotsHorizontalIcon
 									className="hidden lg:inline-block"
-									width={18}
-									height={18}
+									width={24}
 									fillColor="white"
 								/>
 								<ThreeDotsHorizontalIcon
 									className="lg:hidden"
-									width={12}
-									height={14}
+									width={13}
+									height={13}
 									fillColor="white"
 								/>
 							</button>
@@ -80,7 +91,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 								const file = files[format];
 								const displayedFormats = formats.filter((f) => f !== "pdf");
 								return (
-									<div key={v4()} className="flex gap-5 my-3 mr-2">
+									<div key={v4()} className="flex mb-2 gap-5 mr-2">
 										<div>
 											<ImageHolder
 												isPdf={format === "pdf" || format.endsWith(".pdf")}
@@ -95,20 +106,24 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 											<p className="text-xs lg:text-sm">
 												{file.name.slice(0, 10)}...
 											</p>
-											<p className="text-xs font-light">
-												{convertByte(file.size)} {format.toUpperCase()}
+											<p className="text-xs flex items-center gap-1 leading-6 font-light">
+												{convertByte(file.size)}{" "}
+												<span>{format.toUpperCase()}</span>
 											</p>
 										</div>
 									</div>
 								);
 							})}
 
-							{/* Timestamp */}
-							<div className="flex items-center justify-end">
-								<p className="text-[10px] lg:text-xs text-white font-light lg:font-medium">
-									{messageTime}
-								</p>
+							<div className="absolute w-full bottom-0 h-6">
+								<div className="flex w-full px-4 items-center justify-end">
+									<p className="text-[10px] lg:text-xs text-white font-light lg:font-medium">
+										{messageTime}
+									</p>
+								</div>
 							</div>
+
+							{/* Timestamp */}
 						</div>
 					</div>
 				</li>

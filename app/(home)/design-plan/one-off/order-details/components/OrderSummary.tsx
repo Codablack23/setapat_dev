@@ -36,7 +36,7 @@ export default function OrderSummary() {
 				{orderDetails?.quickDelivery && (
 					<div className="flex items-center text-xs lg:text-base justify-between border-t sm:border border-gray-200 h-[24px] lg:h-[44px] lg:px-[28px] px-[10px]">
 						<p className="font-normal lg:font-medium text-xs lg:text-[18px]">
-							Quick Delivery Cost {pageSetup.length > 1 && <span>({pageSetup.length})</span>}
+							Quick Delivery {pageSetup.length > 1 && <span>({pageSetup.length})</span>}
 						</p>
 						<p className="text-xs font-black lg:text-lg">
 							₦

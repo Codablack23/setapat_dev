@@ -62,7 +62,7 @@ export default function CompletedOrder(props: Props) {
 	}, [order]);
 
 	return (
-		<div className="w-full">
+		<div className="w-full lg:px-4">
 			{contextProvider}
 			<section className="bg-[#F0F0F0]  rounded-t-lg mx-auto">
 				<header className="bg-[#333333] text-white flex items-center justify-center h-6 md:h-11 rounded-t-lg text-center uppercase text-xs sm:text-base">

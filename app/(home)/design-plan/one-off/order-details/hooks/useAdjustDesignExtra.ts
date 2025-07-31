@@ -21,6 +21,9 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
     const [unit,setUnit] = useState("ft")
 
     const handleSelect=(value:string)=>{
+
+        console.log(value)
+
         setWidth((prev:any)=>convertDimensionsByBase(prev,value,unit))
         setHeight((prev:any)=>convertDimensionsByBase(prev,value,unit))
         setUnit(value)

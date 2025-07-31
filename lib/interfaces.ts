@@ -292,12 +292,14 @@ export interface PageSummaryItemProps {
   pageSetup: PageSetUp,
   pageNumber: number,
   pages?: number,
+  isA1?:boolean,
 }
 
 export interface PageSetupSummaryItemProps {
   bg?: boolean,
   designType: string,
   border?: true,
+  isA1?:boolean,
   designPackage: string,
   pages?: number,
   pageNumber: number,

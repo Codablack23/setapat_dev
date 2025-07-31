@@ -20,8 +20,8 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 				/>
 			</div>
 			<div className="text-white">
-				<p className="text-sm md:text-base font-normal" style={{ wordBreak: "break-word" }}>
-					{item.name.slice(0, 10)}...
+				<p className="text-sm font-normal md:text-base" style={{ wordBreak: "break-word" }}>
+					{item.name.length > 10?item.name.slice(0, 10) + "...":item.name}
 				</p>
 				<p className="text-xs font-light md:text-sm">
 					{size} <span className="uppercase">{item.extension}</span>

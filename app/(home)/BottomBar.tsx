@@ -11,7 +11,8 @@ import MobileMoreIcon from "../icons/mobile-more";
 import { IconProps } from "@/lib/interfaces";
 import { useRouter } from "next/navigation";
 import { SidebarContext } from "../contexts/SidebarContext";
-import {useNotificationContext} from "@/app/contexts/notifications";
+import { useNotificationContext } from "@/app/contexts/notifications";
+import { Image } from "antd";
 
 type CallBack = () => any;
 interface BottomBarLink {
@@ -85,9 +86,13 @@ interface BottomBarProps {
 
 interface BottomBarButtonProps extends BottomBarProps {
 	link: BottomBarLink;
+	isAvatar?: boolean;
 }
 
 function BottomBarButton(props: BottomBarButtonProps) {
+
+	const { user } = useContext(AuthContext)
+
 	const { openSidebar } = useContext(SidebarContext);
 	const { currentTab, link } = props;
 	const router = useRouter();
@@ -101,9 +106,9 @@ function BottomBarButton(props: BottomBarButtonProps) {
 		}
 	};
 
-	const {notifications} = useNotificationContext()
+	const { notifications } = useNotificationContext()
 	const hasNotifications = notifications.all.length > 0;
-    const count = notifications.all.length
+	const count = notifications.all.length
 
 	return (
 		<div
@@ -116,11 +121,16 @@ function BottomBarButton(props: BottomBarButtonProps) {
 			key={link.id}>
 			<div className="text-center ">
 				<div className="relative flex items-center justify-center w-6 h-6 mx-auto text-center">
-					<link.Icon />
+					{props.isAvatar
+						? user?.photoURL ?
+							<Image width={24} height={24} alt={user.firstName} className="rounded-full" src={user.photoURL} />
+							: <link.Icon />
+						: <link.Icon />
+					}
 					{hasNotifications && link.badge && (
 						<div className="absolute -top-0 -right-0 lg:-top-1 lg:-right-2 w-3 h-3 lg:h-6 lg:w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
 							<p className="text-[8px] lg:text-[16px] font-black text-white">
-								{count}
+								{count > 99 ? `${99}+` :count}
 							</p>
 						</div>
 					)}
@@ -143,6 +153,7 @@ export default function BottomBar(props: BottomBarProps) {
 					<BottomBarButton
 						key={link.name}
 						link={link}
+						isAvatar={link.name =="profile"}
 						currentTab={currentTab}
 					/>
 				))}

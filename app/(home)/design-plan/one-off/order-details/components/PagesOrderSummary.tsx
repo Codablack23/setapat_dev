@@ -13,16 +13,17 @@ import { generateFullUnit } from "@/utils/helpers";
 
 interface ResizeSummaryItemProps {
 	extra: Data;
+	resizeIndex:number
 }
 
-function ResizeSummaryItem({ extra }: ResizeSummaryItemProps) {
+function ResizeSummaryItem({ extra,resizeIndex }: ResizeSummaryItemProps) {
 	return (
 		<li
 			className="flex items-center justify-between h-[24px] lg:h-[44px] sm:text-base lg:py-2 px-[10px] lg:px-[28px] sm:border border-gray-200"
 			key={extra.value}>
 			<div className="flex-1">
 				<p className="text-xs lg:text-lg font-normal lg:font-medium lg:leading-[16px]">
-					Resize Cost - <span className="font-light text-[10px] lg:text-base lg:leading-[16px]">
+					Resize {resizeIndex} - <span className="font-light text-[10px] lg:text-base lg:leading-[16px]">
 					{extra.label} ({extra.height}x{extra.width}
 					<span className="lowercase">{generateFullUnit(extra.unit)}</span>)
 				</span>
@@ -36,14 +37,15 @@ function ResizeSummaryItem({ extra }: ResizeSummaryItemProps) {
 }
 
 function PageSummaryItem(props: PageSetupSummaryItemProps) {
+
+
 	const getPrice = () => {
 		const designObjectType = designTypes.find(
 			(designType) => designType.name === props.designType,
 		);
-		const packagePrices =
-			designPlans[props.designPackage as DesignPlanKeys].price;
-		if (designObjectType) return packagePrices[designObjectType.class];
-		return packagePrices.A;
+		const packagePrices = designPlans[props.designPackage as DesignPlanKeys].price;
+		if (designObjectType) return props.isA1?packagePrices[designObjectType.class] * (props.pages ?? 1) :packagePrices[designObjectType.class];
+		return packagePrices.A * (props.isA1 ? (props.pages ?? 1) : 1);
 	};
 
 	return (
@@ -54,7 +56,7 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 			<div className="flex items-center">
 				<p className=" font-normal lg:font-medium text-xs lg:text-[18px]">
 					{props.pageNumber}. {props.designType}
-					{props.pages && <span>({props.pages})</span>}
+					{props.pages && <span> ({props.pages}) </span>}
 				</p>
 				<p className=" font-light text-[10px] lg:text-base ml-1 capitalize">
 					- {props.designPackage}
@@ -75,7 +77,7 @@ function SummaryItem(props: PageSummaryItemProps) {
 		return designExtras
 			.filter((extra) => extra.page === pageNumber)
 			.map((extra, index) => {
-				return <ResizeSummaryItem extra={extra} key={Math.random() * index} />;
+				return <ResizeSummaryItem resizeIndex={index + 1} extra={extra} key={Math.random() * index} />;
 			});
 	}
 
@@ -85,6 +87,7 @@ function SummaryItem(props: PageSummaryItemProps) {
 				border
 				pages={props.pages}
 				pageNumber={pageNumber}
+				isA1={props.isA1}
 				designType={pageSetup.designType}
 				designPackage={orderDetail?.designPackage}
 			/>
@@ -104,6 +107,7 @@ export default function PagesOrderSummary() {
 				pages={pageSetup.length}
 				pageSetup={pageSetup[0]}
 				pageNumber={1}
+				isA1={true}
 			/>
 		);
 	}

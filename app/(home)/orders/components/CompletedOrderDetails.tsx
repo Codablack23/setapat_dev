@@ -161,8 +161,6 @@ export default function CompletedOrderDetails() {
 		}
 	}
 
-	console.log({orderEditTotal})
-
 	return (
 		<>
 			<BackHeader2 title="Design Summary" />
@@ -213,7 +211,7 @@ export default function CompletedOrderDetails() {
 							</header>
 						</header>
 						<div className="mt-[7px] bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">
-							<p className="text-xs leading-[18px] lg:text-lg sm:font-light">
+							<p className="text-xs leading-[18px] whitespace-pre-wrap lg:text-lg sm:font-light">
 								{order?.designBrief}
 							</p>
 						</div>

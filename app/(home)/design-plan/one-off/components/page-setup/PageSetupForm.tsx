@@ -10,6 +10,9 @@ import ConfirmationModal from "../PackageModal";
 import PageSetupDesignType from "./PageSetupDesignType";
 import useModal from "@/hooks/useModal";
 import Link from "next/link";
+import Portal from "@/app/setapat-components/Portal";
+import RateCard from "@/app/(home)/plans-pricing/components/RateCard";
+import PlansAndPricingPage from "@/app/(home)/plans-pricing/components/PlansAndPricingPage";
 
 interface Props {
 	pageNumber: number;
@@ -109,7 +112,8 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 }
 
 export default function PageSetupForm(props: Props) {
-	const {newOrder} = useContext(OneOffOrderContext)
+	const { newOrder } = useContext(OneOffOrderContext)
+	const [pricingShown,openPricing,closePricing] = useModal(false)
 	const { pageNumber, pageIndex } = props;
 	const {
 		width,
@@ -140,13 +144,18 @@ export default function PageSetupForm(props: Props) {
 
 	return (
 		<>
+			{pricingShown && (
+				<div className="fixed pt-[80px] lg:pt-[100px] top-0 left-0 w-full h-full overflow-auto bg-white z-[10000000]">
+					<PlansAndPricingPage onClose={closePricing}/>
+				</div>
+			)}
 			{designClassConfirmation && (
 				<ConfirmationModal
 					title="Different Design Class"
 					description={
 						<>
-						<p className="text-sm lg:text-lg">This design type falls under a different class, pricing & all extra charges apply.</p>
-						<Link href={"/plans-pricing"}><button className="text-sm lg:text-lg">See our <span className="text-primary">Plans & Pricing</span> For Details</button></Link>
+							<p className="text-sm lg:text-lg">This design type falls under a different class, pricing & all extra charges apply.</p>
+							<button onClick={openPricing} className="text-sm lg:text-lg">See our <span className="text-primary">Plans & Pricing</span> For Details</button>
 						</>
 					}
 					onCancel={closeConfirmation}

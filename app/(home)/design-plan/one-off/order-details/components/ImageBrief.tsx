@@ -11,7 +11,7 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 	const size = convertByte(item.fileSize);
 	return (
 		<div className="p-2 my-[7px] rounded-md gap-2 lg:gap-4 flex bg-black">
-			<div className="min-h-[60px]  cursor-pointer w-[60px] rounded-md">
+			<div className="min-h-[60px]  cursor-pointer w-[60px] lg:w-[90px] rounded-md">
 				<ImageHolder
 					visible
 					fileInfo={{

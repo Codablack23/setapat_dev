@@ -19,7 +19,7 @@ interface Props {
 interface PageSetupFormHeaderProps {
 	pageNumber: number;
 	pageIndex: number;
-	removePage: (pageIndex: number) => void
+	removePage: (pageIndex: number) => void;
 }
 
 interface PageSetupFormDesignTypeProps {
@@ -31,8 +31,7 @@ interface PageSetupFormDesignTypeProps {
 function PageSetupFormHeader(props: PageSetupFormHeaderProps) {
 	const [isOpen, setIsOpen] = useState(false);
 	const { pageNumber, pageIndex, removePage } = props;
-	const { pageSetup: allPagesSetup } =
-		useContext(OneOffOrderContext);
+	const { pageSetup: allPagesSetup } = useContext(OneOffOrderContext);
 	const pages = allPagesSetup.length;
 	if (pageNumber > 1) {
 		return (
@@ -100,16 +99,18 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 	}
 	return (
 		<header className="flex items-center mb-[10px] lg:mb-[13px] justify-between pt-[7px] lg:pt-0">
-			<p className="text-lg pl-2 sm:pl-0 lg:text-[48px] lg:font-light font-normal text-black lg:text-setapat-black">
+			<p className="text-lg pl-2 lg:pl-[20px] lg:text-[48px] lg:font-light font-normal text-black lg:text-setapat-black">
 				{props.designType}
 			</p>
-			<p className="text-sm sm:text-base"><i>Default</i></p>
+			<p className="text-sm sm:text-base">
+				<i>Default</i>
+			</p>
 		</header>
 	);
 }
 
 export default function PageSetupForm(props: Props) {
-	const {newOrder} = useContext(OneOffOrderContext)
+	const { newOrder } = useContext(OneOffOrderContext);
 	const { pageNumber, pageIndex } = props;
 	const {
 		width,
@@ -136,7 +137,9 @@ export default function PageSetupForm(props: Props) {
 
 	const data = getDesignOptions();
 
-	const hasCustom = data._paperSizesOptions.map(item => item.value).includes("custom")
+	const hasCustom = data._paperSizesOptions
+		.map((item) => item.value)
+		.includes("custom");
 
 	return (
 		<>
@@ -145,8 +148,16 @@ export default function PageSetupForm(props: Props) {
 					title="Different Design Class"
 					description={
 						<>
-						<p className="text-sm lg:text-lg">This design type falls under a different class, pricing & all extra charges apply.</p>
-						<Link href={"/plans-pricing"}><button className="text-sm lg:text-lg">See our <span className="text-primary">Plans & Pricing</span> For Details</button></Link>
+							<p className="text-sm lg:text-lg">
+								This design type falls under a different class, pricing & all
+								extra charges apply.
+							</p>
+							<Link href={"/plans-pricing"}>
+								<button className="text-sm lg:text-lg">
+									See our <span className="text-primary">Plans & Pricing</span>{" "}
+									For Details
+								</button>
+							</Link>
 						</>
 					}
 					onCancel={closeConfirmation}
@@ -154,28 +165,32 @@ export default function PageSetupForm(props: Props) {
 					onContinue={selectDesignType}
 				/>
 			)}
-			<div className="max-w-[630px] lg:pt-14 mx-auto">
-				<div className="">
-					<PageSetupFormHeader removePage={removePage} pageIndex={pageIndex} pageNumber={pageNumber} />
+			<div className="max-w-[630px]  lg:pt-14 mx-auto">
+				<div className="lg:pl-2">
+					<PageSetupFormHeader
+						removePage={removePage}
+						pageIndex={pageIndex}
+						pageNumber={pageNumber}
+					/>
 				</div>
 
-				<PageSetupFormDesignType
-					updateDesignType={updateDesignType}
-					pageNumber={pageNumber}
-					designType={designType}
-				/>
+				<div className="lg:pl-2">
+					<PageSetupFormDesignType
+						updateDesignType={updateDesignType}
+						pageNumber={pageNumber}
+						designType={designType}
+					/>
+				</div>
 
 				<div className="pb-4 lg:py-[30px] lg:ml-2">
 					<SetapatDropDown
 						value={paperType}
 						containerClass="text-sm lg:text-xl"
 						onSelect={updatePaperType}
-						options={
-							[
-								...data?._paperSizesOptions,
-								...(!hasCustom ? [{ label: "Custom", value: "custom" }] : []),
-							]
-						}
+						options={[
+							...data?._paperSizesOptions,
+							...(!hasCustom ? [{ label: "Custom", value: "custom" }] : []),
+						]}
 					/>
 				</div>
 
@@ -205,7 +220,8 @@ export default function PageSetupForm(props: Props) {
 								}}
 								options={[
 									...data._unitsOptions.map((option) => {
-										if (option?.disabled && paperType !== "custom") return option;
+										if (option?.disabled && paperType !== "custom")
+											return option;
 										return {
 											...option,
 											disabled: false,

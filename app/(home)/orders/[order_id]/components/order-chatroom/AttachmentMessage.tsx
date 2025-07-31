@@ -51,11 +51,11 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 				<li
 					key={props.chatId}
 					className="relative flex justify-end my-2 pr-[0px] lg:pr-[12px]">
-					<div className="submission-chat-angle-right"></div>
+					<div className="chat-angle-right"></div>
 					<div
-						className={`bg-black items-center inline-block p-2 max-h-[100px] py-2  mr-2 w-full lg:min-w-[300px] rounded-md `}>
+						className={`bg-black items-center inline-block p-2 max-h-[100px] lg:min-h-[115px]  mr-2 w-full lg:max-w-[300px] rounded-md `}>
 						<div className="relative flex gap-3 mr-1">
-							<div className="">
+							<div className="lg:mt-1">
 								<ImageHolder
 									next={() => {}}
 									prev={() => {}}
@@ -78,25 +78,25 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 								/>
 							</div>
 							<div className="flex-[2]">
-								<div className="ml-auto  text-white">
+								<div className="ml-auto pt-[2px] text-white">
 									<p className="lg:hidden text-xs">
 										{sliceString(attachment.name, 10)}
 									</p>
 									<p className="hidden text-base font-normal lg:block">
-										{sliceString(attachment.name, 25)}
+										{sliceString(attachment.name, 10)}
 									</p>
 									<p className="text-xs leading-6 lg:text-sm font-light">
 										{convertByte(attachment.size)}
 									</p>
 								</div>
-								<div className="flex items-center justify-end pt-6 lg:pt-2">
+								<div className="flex items-center justify-end pt-6 lg:mt-2">
 									{props.loading ? (
 										<Spinner height={12} width={12} />
 									) : (
 										props.sent && (
-											<div className="absolute w-full bottom-0 h-6">
-												<div className="flex w-full px-0 lg:px-4 items-end lg:items-center justify-end">
-													<p className="text-[10px] lg:text-xs text-white font-light lg:font-medium">
+											<div className="absolute w-full bottom-0 h-6 lg:h-3">
+												<div className="flex w-full px-0 items-end justify-end">
+													<p className="text-[10px] lg:text-xs text-white font-light lg:font-light">
 														{messageTime}
 													</p>
 												</div>
@@ -105,7 +105,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									)}
 								</div>
 							</div>
-							<div className="absolute right-0 top-1">
+							<div className="absolute right-[8px] top-[10px]">
 								<button onClick={openMore}>
 									<ThreeDotsHorizontalIcon
 										className="rotate-90 md:hidden"
@@ -115,7 +115,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									/>
 									<ThreeDotsHorizontalIcon
 										className="hidden rotate-90 md:inline-block"
-										width={24}
+										width={20}
 										fillColor="white"
 									/>
 								</button>
@@ -141,10 +141,10 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 			<li key={props.chatId} className="relative my-4">
 				<div className="chat-angle-left"></div>
 				<div
-					className={`bg-black relative items-center lg:inline-block p-2 py-2 lg:min-w-[300px] ml-2 rounded-md `}>
+					className={`bg-black relative items-center lg:inline-block p-2 py-2 max-h-[100px] lg:min-w-[300px] lg:min-h-[115px] ml-2 rounded-t-md rounded-br-md`}>
 					<div className="flex gap-5">
-						<div className="">
-							<div className="flex items-center justify-center w-[80px] h-[80px]">
+						<div className="lg:mt-1">
+							<div className="flex items-center justify-center w-[90px] h-[90px]">
 								<ImageHolder
 									next={() => {}}
 									prev={() => {}}
@@ -165,26 +165,34 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 						</div>
 						<div className="flex-[2]">
 							<div className=" text-white">
-								<p className="lg:hidden text-xs">{sliceString(attachment.name, 10)}</p>
-								<p className="hidden text-base font-normal lg:block">
-									{sliceString(attachment.name, 20)}
+								<p className="lg:hidden text-xs">
+									{sliceString(attachment.name, 10)}
 								</p>
-								<p className="text-xs lg:text-sm font-light">{convertByte(attachment.size)}</p>
+								<p className="hidden text-base font-normal lg:block">
+									{sliceString(attachment.name, 10)}
+								</p>
+								<p className="text-xs lg:text-sm font-light">
+									{convertByte(attachment.size)}
+								</p>
 							</div>
-							<div className="flex items-center justify-end mt-8">
+							<div className="flex items-center justify-end pt-6 lg:pt-2 lg:mt-0">
 								{props.loading ? (
 									<Spinner height={12} width={12} />
 								) : (
 									props.sent && (
-										<p className="ml-auto text-xs font-light text-white">
-											{messageTime}
-										</p>
+										<div className="absolute w-full bottom-0 h-6">
+											<div className="flex w-full px-0 items-end justify-end">
+												<p className="text-[10px] lg:text-xs text-white font-light lg:font-light">
+													{messageTime}
+												</p>
+											</div>
+										</div>
 									)
 								)}
 							</div>
 						</div>
 					</div>
-					<div className="absolute right-3 top-2">
+					<div className="absolute right-4 top-2">
 						<button onClick={openMore}>
 							<ThreeDotsHorizontalIcon
 								className="rotate-90 md:hidden"

@@ -47,7 +47,7 @@ export default function PageSetupModal(props: Props) {
 				<ConfirmationModal
 					title="No Multi Page"
 					description="Brochure, Programme & Jotter designs can’t be added to other pages, do select them differently as a single order one at a time."
-					onCancel={() => { }}
+					onCancel={() => {}}
 					showCancelButton={false}
 					onContinue={() => setShowPageErr(false)}
 				/>
@@ -60,7 +60,9 @@ export default function PageSetupModal(props: Props) {
 
 					{newOrder.class !== "A1" &&
 						pages.map((page, pageIndex) => (
-							<div key={pageIndex} className="max-w-[650px] mx-auto lg:pl-4 lg:pr-3">
+							<div
+								key={pageIndex}
+								className="max-w-[650px] mx-auto lg:pl-4 lg:pr-3">
 								<PageSetupForm
 									pageNumber={pageIndex + 1}
 									pageIndex={pageIndex}
@@ -73,7 +75,7 @@ export default function PageSetupModal(props: Props) {
 					)}
 
 					<div className="lg:max-w-[625px] mx-auto border-t border-[#A8A8A8] my-[7px] lg:my-[14px]">
-						<div className="flex items-center gap-4 pl-2 text-sm font-bold lg:justify-between lg:gap-2 sm:text-base lg:pl-3">
+						<div className="flex items-center gap-4 pl-2 text-sm font-bold lg:justify-between lg:gap-2 sm:text-base lg:pl-4">
 							<div className="flex-[4] w-full lg:flex-[2]">
 								<PagesField pages={pageSetup.length} addPage={addExtraPage} />
 							</div>

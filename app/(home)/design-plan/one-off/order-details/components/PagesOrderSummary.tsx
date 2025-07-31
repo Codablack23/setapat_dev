@@ -22,9 +22,12 @@ function ResizeSummaryItem({ extra }: ResizeSummaryItemProps) {
 			key={extra.value}>
 			<div className="flex-1">
 				<p className="text-xs lg:text-lg font-normal lg:font-medium lg:leading-[16px]">
-					Resize <span className="font-light text-[10px] lg:text-base lg:leading-[16px]"> - {extra.label} ({extra.height}x{extra.width}
-					<span className="lowercase">{generateFullUnit(extra.unit)}</span>)
-				</span>
+					Resize{" "}
+					<span className="font-light text-[10px] lg:text-base lg:leading-[16px]">
+						{" "}
+						- {extra.label} ({extra.height}x{extra.width}
+						<span className="lowercase">{generateFullUnit(extra.unit)}</span>)
+					</span>
 				</p>
 			</div>
 			<p className="text-xs font-black lg:text-lg">
@@ -53,7 +56,7 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 			<div className="flex items-center">
 				<p className=" font-normal lg:font-medium text-xs lg:text-[18px]">
 					{props.pageNumber}. {props.designType}
-					{props.pages && <span>({props.pages})</span>}
+					{props.pages && <span> ({props.pages})</span>}
 				</p>
 				<p className=" font-light text-[10px] lg:text-base ml-1 capitalize">
 					- {props.designPackage}

@@ -39,7 +39,7 @@ function AssetOption({
 				</span>
 			</button>
 			{designUploads > 0 ? (
-				<div className="flex-1 lg:pt-[5px]">
+				<div className="flex-1 lg:pt-[4px]">
 					<p className="text-[10px] leading-[1.25] lg:leading-[16px] lg:text-base font-normal">
 						Uploaded
 					</p>
@@ -48,7 +48,7 @@ function AssetOption({
 					</p>
 				</div>
 			) : (
-				<div className="flex-1 lg:pt-[5px]">
+				<div className="flex-1 lg:pt-[4px]">
 					<p className="text-[10px] lg:w-[70%] w-[80%] leading-[1.25] lg:leading-[16px] sm:text-base font-normal my-[1px]">
 						Upload images/pictures to be used in the design
 					</p>

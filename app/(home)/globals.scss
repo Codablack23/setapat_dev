@@ -28,8 +28,9 @@ body {
 	text-wrap: wrap;
 	// scroll-behavior: smooth;
 }
-.smooth-scroll, .smooth-scroll > * {
-  scroll-behavior: smooth;
+.smooth-scroll,
+.smooth-scroll > * {
+	scroll-behavior: smooth;
 }
 *::placeholder {
 	font-family: "Roboto", sans-serif;
@@ -164,15 +165,26 @@ body {
 .chat-angle-left {
 	position: absolute;
 	bottom: -1px;
-	left: -8px;
 	border-left: 8px solid transparent;
 	border-right: 8px solid transparent;
-	border-bottom: 8px solid black;
-	transform: rotate(-5deg);
+	border-top: 8px solid black;
+	transform: rotate(-45deg);
 }
+
+.submission-chat-angle-left {
+	position: absolute;
+	bottom: -1px;
+	left: -9px;
+	border-left: 8px solid transparent;
+	border-right: 8px solid transparent;
+	border-top: 8px solid black;
+	transform: rotate(-45deg);
+}
+
 .submission-chat-angle-right {
 	position: absolute;
 	bottom: -1px;
+	right: 13px;
 	border-left: 8px solid transparent;
 	border-right: 8px solid transparent;
 	border-top: 8px solid black;
@@ -180,12 +192,12 @@ body {
 }
 .chat-angle-right {
 	position: absolute;
-	bottom: 1px;
-	// right: 1px;
+	bottom: -1px;
+	right: 14+px;
 	border-left: 8px solid transparent;
 	border-right: 8px solid transparent;
 	border-bottom: 8px solid black;
-	transform: rotate(-5deg);
+	transform: rotate(-135deg);
 }
 
 @media screen and (max-width: 600px) {

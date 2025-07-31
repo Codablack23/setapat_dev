@@ -34,7 +34,7 @@ function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 			} ${props.bg && "bg-[#E3E3E3]"}`}>
 			<div className="flex items-center text-[10px] lg:text-base">
 				<p className="font-medium">
-					{props.pageNumber}. {props.designType} Design
+					{props.pageNumber}. {props.designType}
 				</p>
 				<p className="font-light text-[10px] lg:text-[16px] ml-1  capitalize">
 					- {props.designPackage}

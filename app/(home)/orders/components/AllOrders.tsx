@@ -19,7 +19,7 @@ export default function AllOrders(props: Props) {
 
     return (
         <section>
-            <div className="lg:px-4">
+            <div className="">
                 {props
                 .orders
                 .sort((a,b)=>{

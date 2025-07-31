@@ -119,9 +119,10 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 				{...props.pageSetup}
 				pages={props.pageNumber}
 			/>
-			{designExtraList.map((extra) => (
+			{designExtraList.map((extra, index) => (
 				<DesignExtraItem
 					extra={extra}
+					editIndex={index + 1}
 					key={`${Math.random() * props.pageNumber}`}
 				/>
 			))}
@@ -174,9 +175,9 @@ function DesignExtraItem({ extra, isEdit, editIndex }: ExtraItemProps) {
 			<header
 				className={`mb-[1px] flex ${bgColor} justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-4 h-6 sm:h-11`}>
 				<p className="text-xs font-medium lg:text-lg">
-					{extra.label} {isEdit && `(Edit ${editIndex})`} -{" "}
+					Resize {editIndex} - {""}
 					<span className="font-light text-[10px] lg:text-base capitalize">
-						Resize
+						{extra.label}
 					</span>
 				</p>
 				<p className="ml-auto text-xs font-black lg:text-lg">
@@ -208,7 +209,10 @@ function Total() {
 				Total Cost
 			</p>
 			<p className="text-xs font-black sm:text-lg">
-				₦{(amount + orderEditTotal).toLocaleString(undefined, { maximumFractionDigits: 4 })}
+				₦
+				{(amount + orderEditTotal).toLocaleString(undefined, {
+					maximumFractionDigits: 4,
+				})}
 			</p>
 		</div>
 	);
@@ -302,17 +306,21 @@ function ExtraPageTerms() {
 				EXTRA PAGE TERMS
 			</header>
 			<div className="lg:my-0 pt-[7px] text-black text-xs sm:text-xl">
-				<p>Design is one page (one-sided). Use the <b>Plus Icon</b> button to add more pages <b>(Charges Apply)</b> and specify in the corresponding contents in the <b>“Design Brief”</b> text
-					field.
+				<p>
+					Design is one page (one-sided). Use the <b>Plus Icon</b> button to add
+					more pages <b>(Charges Apply)</b> and specify in the corresponding
+					contents in the <b>“Design Brief”</b> text field.
 				</p>
 				<p className="lg:mt-6 my-[14px]">
-					<b>NB:</b>  Every extra page will incur additional <b>six hours (6hrs)</b> to the default delivery time across packages.
-					<br />That is <b>six hours 6 hours per extra page.</b>
+					<b>NB:</b> Every extra page will incur additional{" "}
+					<b>six hours (6hrs)</b> to the default delivery time across packages.
+					<br />
+					That is <b>six hours 6 hours per extra page.</b>
 				</p>
 
 				<p className="text-[12px] lg:text-[20px] font-normal pb-[14px] lg:pb-[25px]">
-					<b>Quick Delivery</b> charges apply per page at <b>four hours (4hrs) per extra page</b>.
-
+					<b>Quick Delivery</b> charges apply per page at{" "}
+					<b>four hours (4hrs) per extra page</b>.
 				</p>
 			</div>
 		</section>

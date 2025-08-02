@@ -13,6 +13,7 @@ interface PageSetupViewItemProps {
 }
 interface ResizeSummaryItem {
     designType: string,
+    resizeIndex:number,
     amount: number,
 }
 
@@ -40,10 +41,10 @@ export function ResizeSummaryItem(props: ResizeSummaryItem) {
             className={`flex items-center justify-between border border-[#f0f0f0] font-medium h-[24px] lg:h-[44px] px-3 lg:px-4`}>
             <div className="flex items-center text-sm sm:text-base">
                 <p className="text-xs font-normal md:font-medium lg:text-lg">
-                   {props.designType} 
+                   Resize {props.resizeIndex}
                 </p>
                 <p className="font-light text-[10px] md:text-base ml-1 capitalize">
-                    - {"Resize"}
+                    - {props.designType} 
                 </p> 
             </div>
             <p className="text-xs font-black lg:text-lg">

@@ -19,6 +19,11 @@ import OrdersService from "@/services/OrdersService";
 import { defaultValue } from "../../../contexts/one-off-order/context-default";
 import { PageSetUp } from "@/lib/interfaces";
 
+const A4_WIDTH = 595.28; // in pt (≈ 210mm)
+const A4_HEIGHT = 841.89; // in pt (≈ 297mm)
+const SCALE = 2; // for high DPI canvas
+
+
 interface OrderRecieptProps {
 	closeModal: () => void;
 }
@@ -32,7 +37,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		image: "",
 		pdf: "",
 	});
-	const { order, quickDeliveryAmount,orderEditTotal } = useContext(OrderDetailContext);
+	const { order, quickDeliveryAmount, orderEditTotal } = useContext(OrderDetailContext);
 	const [shareOpen, openShare, closeShare] = useModal();
 	const [downloadModalOpen, openDownloadModal, closeDownloadModal] = useModal();
 
@@ -43,8 +48,11 @@ export default function OrderReciept(props: OrderRecieptProps) {
 	const orderTime = DateTime.fromJSDate(
 		new Date(order?.dateAssigned as string),
 	).toFormat("dd LLL yyyy | hh:mm");
-
-	async function generateReceiptAssets(callback: () => void, startLoading: () => void, stopLoading: () => void) {
+	async function generateReceiptAssets(
+		callback: () => void,
+		startLoading: () => void,
+		stopLoading: () => void
+	) {
 		if (!order?.order_receipts || order?.order_receipts.length === 0) {
 			openAlert({
 				alertType: "error",
@@ -54,63 +62,94 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		}
 
 		const defaultReceipt = order.order_receipts[0];
-
 		if (!receiptRef.current) return;
-		// if(defaultReceipt.imageUrl && defaultReceipt.pdfUrl) {
-		// 	setReceiptFiles({
-		// 		image:defaultReceipt.imageUrl,
-		// 		pdf:defaultReceipt.pdfUrl,
-		// 	})
-		// 	callback()
-		// 	return;
-		// };
 
 		startLoading();
 		try {
 			let imageUrl: string | null = null;
 			let pdfUrl: string | null = null;
 
-			const canvas = await html2canvas(receiptRef.current, {
-				scale: 2,
+			const SCALE = 2;
+			const A4_WIDTH_PT = 595.28;
+			const A4_HEIGHT_PT = 841.89;
+
+			// Render receipt into canvas
+			const receiptCanvas = await html2canvas(receiptRef.current, {
+				scale: SCALE,
 				useCORS: true,
+				backgroundColor: null,
 			});
 
-			const imgData = canvas.toDataURL("image/png");
-			const imageBlob = await new Promise<Blob | null>((resolve) => {
-				canvas.toBlob((blob) => resolve(blob), "image/png");
-			});
+			const receiptWidth = receiptCanvas.width;
+			const receiptHeight = receiptCanvas.height;
 
-			if (!imageBlob) throw new Error("Could not create image blob");
+			// Create A4-sized white canvas
+			const A4_WIDTH_PX = A4_WIDTH_PT * SCALE;
+			const A4_HEIGHT_PX = A4_HEIGHT_PT * SCALE;
 
-			const pdf = new jsPDF({
-				orientation: "portrait",
-				unit: "px",
-				format: [canvas.width, canvas.height],
-			});
+			const a4Canvas = document.createElement("canvas");
+			a4Canvas.width = A4_WIDTH_PX;
+			a4Canvas.height = A4_HEIGHT_PX;
 
-			pdf.addImage(imgData, "PNG", 0, 0, canvas.width, canvas.height);
-			const pdfBlob = pdf.output("blob");
+			const ctx = a4Canvas.getContext("2d");
+			if (!ctx) throw new Error("Could not create canvas context");
 
-			// Wait for PDF to upload
-			pdfUrl = await FirebaseService.uploadFiles(pdfBlob);
+			// Fill with white
+			ctx.fillStyle = "#ffffff";
+			ctx.fillRect(0, 0, A4_WIDTH_PX, A4_HEIGHT_PX);
 
-			// Wait for image to upload from Blob
+			// Compute scaled size to fit inside A4
+			const scaleRatio = Math.min(
+				A4_WIDTH_PX / receiptWidth,
+				A4_HEIGHT_PX / receiptHeight
+			);
+			const targetWidth = receiptWidth * scaleRatio;
+			const targetHeight = receiptHeight * scaleRatio;
+			const xOffset = (A4_WIDTH_PX - targetWidth) / 2;
+			const yOffset = (A4_HEIGHT_PX - targetHeight) / 2;
 
-			imageUrl = await FirebaseService.uploadFiles(imageBlob);
-
-			if (!imageUrl) throw new Error("Could not generate receipt image");
-			if (!pdfUrl) throw new Error("Could not generate receipt PDF");
-
-			// Now call the OrdersService
-			const res = await OrdersService.generateReceiptFiles(
-				order?.order_receipts[0].id ?? "",
-				{ pdfUrl, imageUrl },
+			ctx.drawImage(
+				receiptCanvas,
+				0, 0, receiptWidth, receiptHeight,
+				xOffset, yOffset, targetWidth, targetHeight
 			);
 
+			// ⬇️ 1. Create PNG blob for upload
+			const imageBlob = await new Promise<Blob | null>((resolve) => {
+				a4Canvas.toBlob((blob) => resolve(blob), "image/png");
+			});
+			if (!imageBlob) throw new Error("Could not create image blob");
+
+			// ⬇️ 2. Upload full PNG
+			imageUrl = await FirebaseService.uploadFiles(imageBlob);
+			if (!imageUrl) throw new Error("Could not upload receipt image");
+
+			// ⬇️ 3. Generate single-page A4 PDF
+			const pdf = new jsPDF({
+				orientation: "portrait",
+				unit: "pt",
+				format: [A4_WIDTH_PT, A4_HEIGHT_PT],
+			});
+
+			const pageDataUrl = a4Canvas.toDataURL("image/png");
+			pdf.addImage(pageDataUrl, "PNG", 0, 0, A4_WIDTH_PT, A4_HEIGHT_PT);
+
+			const pdfBlob = pdf.output("blob");
+
+			// ⬇️ 4. Upload PDF
+			pdfUrl = await FirebaseService.uploadFiles(pdfBlob);
+			if (!pdfUrl) throw new Error("Could not upload receipt PDF");
+
+			// ⬇️ 5. Save URLs in DB
+			const res = await OrdersService.generateReceiptFiles(defaultReceipt.id ?? "", {
+				pdfUrl,
+				imageUrl,
+			});
 			if (res.status === "failed") {
 				throw new Error(res.message ?? "Could not generate receipt files");
 			}
 
+			// ⬇️ 6. Save to local state
 			setReceiptFiles({
 				image: imageUrl,
 				pdf: pdfUrl,
@@ -119,13 +158,16 @@ export default function OrderReciept(props: OrderRecieptProps) {
 			callback();
 		} catch (error) {
 			const message =
-				(error as Error).message ??
-				"Could not generate receipt, please try again later";
+				(error as Error).message ?? "Could not generate receipt, please try again later";
 			openAlert({ alertType: "error", message });
 		} finally {
 			stopLoading();
 		}
 	}
+
+
+
+
 
 	const handleAction = (callback: () => void, startLoading = startGeneration, stopLoading = stopGeneration) => {
 		return async () => await generateReceiptAssets(callback, startLoading, stopLoading);
@@ -141,8 +183,8 @@ export default function OrderReciept(props: OrderRecieptProps) {
 					<BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
 					<div
 						ref={receiptRef}
-						className="lg:max-w-[645px] w-full px-[12px] lg:px-4 py-2 mx-auto lg:pt-[32px]">
-						<header className="flex justify-between pr-3 mb-4">
+						className="lg:max-w-[645px] py-2 mx-auto lg:pt-[32px]">
+						<header className="flex justify-between mb-4">
 							<p className="text-xs font-black leading-6 sm:text-base">
 								Design Order Reciept
 							</p>
@@ -183,7 +225,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							<div className="flex items-center mt-[6px] justify-between">
 								<p className="text-xs sm:text-lg">Delivery Time</p>
 								<p className="leading-3 text-[10px] sm:text-lg sm:tracking-normal tracking-tighter">
-									{order?.deliveryTime}hrs or less
+									{order?.deliveryTime}hrs or Less
 								</p>
 							</div>
 						</div>
@@ -202,7 +244,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 												key={v4()}
 												className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 												<p className="text-xs font-medium leading-6 sm:text-lg">
-													{setup.pageNumber}. {setup.designType} Design -{" "}
+													{setup.pageNumber}. {setup.designType} -{" "}
 													<span className="text-[10px] sm:text-sm font-light capitalize">
 														{order.designPackage}
 													</span>
@@ -211,7 +253,26 @@ export default function OrderReciept(props: OrderRecieptProps) {
 													₦{price}
 												</p>
 											</div>
-											{order.order_edits.map((edit,editIndex) => {
+											{order.designExtras
+												.filter((extra) => extra.page == setup.pageNumber)
+												.map((extra, index) => {
+													return (
+														<div
+															key={v4()}
+															className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+															<p className="text-xs font-medium leading-6 sm:text-lg">
+																Resize {index + 1}  -
+																<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
+																	{extra.label}
+																</span>
+															</p>
+															<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+																₦{extra.price.toLocaleString()}
+															</p>
+														</div>
+													);
+												})}
+											{order.order_edits.map((edit, editIndex) => {
 												return edit.pages
 													.filter(editPage => editPage == setup.pageNumber)
 													.map(() => {
@@ -241,7 +302,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 																				key={v4()}
 																				className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 																				<p className="text-xs font-medium leading-6 sm:text-lg">
-																					Resize (Edit {editIndex + 1}) -
+																					Resize {order.designExtras.length + editIndex + 1} -
 																					<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
 																						{extra.label}
 																					</span>
@@ -256,26 +317,6 @@ export default function OrderReciept(props: OrderRecieptProps) {
 														)
 													})
 											})}
-											{order.designExtras
-												.filter((extra) => extra.page == setup.pageNumber)
-												.map((extra) => {
-													return (
-														<div
-															key={v4()}
-															className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
-															<p className="text-xs font-medium leading-6 sm:text-lg">
-																Resize -
-																<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
-																	{extra.label}
-																</span>
-															</p>
-															<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
-																₦{extra.price.toLocaleString()}
-															</p>
-														</div>
-													);
-												})}
-
 										</>
 									);
 

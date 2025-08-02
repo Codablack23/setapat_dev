@@ -54,6 +54,10 @@ export default function useChat() {
         SocketProvider.eventListener("submission", (data) => {
             getChats()
         })
+        SocketProvider.eventListener("commencement", (data) => {
+            getChats()
+        })
+        
     }, [getChats])
 
     const sendMessage = async (data: ChatData) => {

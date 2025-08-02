@@ -5,6 +5,7 @@ import { DateTime } from "luxon";
 export const generateFullUnit = (unit: UnitsType | string) => {
   if (unit === "cm") return "Centimeter";
   if (unit === "in") return "Inch";
+  if (unit === "inch") return "Inches";
   if (unit === "ft") return "Feet";
   if (unit === "px") return "Pixels";
   return "Millimeter"

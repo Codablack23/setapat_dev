@@ -29,7 +29,7 @@ export function NotificationBadge({ hasNotification, count }: NotificationBadgeP
 	return (
 		<div className="absolute -top-1 -right-2 h-6 w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
 			<p className="text-[14px] font-black text-white">
-				{count < 11 ? count : "10+"}
+				{count < 100 ? count : "99+"}
 			</p>
 		</div>
 	);

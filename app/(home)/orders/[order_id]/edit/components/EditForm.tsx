@@ -80,9 +80,10 @@ export default function EditForm({
                     />
                     {editExtras
                       .filter((extra) => extra.page === page.pageNumber)
-                      .map((extra) => (
+                      .map((extra,index) => (
                         <ResizeSummaryItem
                           key={extra.id}
+                          resizeIndex={index + 1}
                           designType={extra.label}
                           amount={extra.price}
                         />

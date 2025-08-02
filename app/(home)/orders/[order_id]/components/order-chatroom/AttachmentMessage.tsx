@@ -105,7 +105,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									)}
 								</div>
 							</div>
-							<div className="absolute right-[8px] top-[10px]">
+							<div className="absolute right-[8px] top-[6px] lg:top-[10px]">
 								<button onClick={openMore}>
 									<ThreeDotsHorizontalIcon
 										className="rotate-90 md:hidden"

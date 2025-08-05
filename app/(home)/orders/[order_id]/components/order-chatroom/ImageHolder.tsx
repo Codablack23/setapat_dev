@@ -266,13 +266,22 @@ export function ImageHolder({
 							openFullscreenImage();
 						}
 					}}
-					className="h-[60px] w-[60px] rounded-md overflow-clip flex justify-center cursor-pointer relative lg:mx-auto">
+					className="h-[60px] w-[60px] lg:h-[90px] lg:w-[90px] rounded-md overflow-clip flex justify-center cursor-pointer relative lg:mx-auto">
 					<Image
-						className="object-contain  z-50 flex items-center w-full h-full"
+						className="object-contain lg:hidden z-50 flex items-center w-full h-full"
 						src={
 							fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"
 						}
 						height={"60px"}
+						alt={fileInfo.name}
+						preview={false}
+					/>
+					<Image
+						className="object-contain lg:flex z-50 hidden items-center w-full h-full"
+						src={
+							fileInfo.format !== "pdf" ? fileInfo.url : "/icons/document.svg"
+						}
+						height={"90px"}
 						alt={fileInfo.name}
 						preview={false}
 					/>
@@ -282,10 +291,9 @@ export function ImageHolder({
 	}
 
 	if (!downloadedFiles.includes(fileInfo.url)) {
-
-		if(isPdf){
+		if (isPdf) {
 			return (
-				<div className="h-[60px] rounded-md  flex bg-[rgba(59,59,59,0.99)] items-center justify-center overflow-clip text-center w-[60px] relative">
+				<div className="h-[60px] lg:h-[90px] rounded-md  flex bg-[rgba(59,59,59,0.99)] items-center justify-center overflow-clip text-center w-[60px] lg:w-[90px] relative">
 					<div className="absolute w-full h-full overflow-clip flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
 						<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
 							<DownloadIcon height={24} width={24} fillColor="#ffffff" />
@@ -305,13 +313,13 @@ export function ImageHolder({
 		}
 
 		return (
-			<div className="h-[60px] rounded-md overflow-clip text-center w-[60px] relative">
+			<div className="h-[60px] lg:h-[90px] lg:w-[90px] rounded-md overflow-clip text-center w-[60px] relative">
 				<div className="absolute w-full h-full overflow-clip flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
 					<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
 						<DownloadIcon height={24} width={24} fillColor="#ffffff" />
 					</DownloadButtton>
 				</div>
-				<div className="overflow-clip">
+				<div className="overflow-clip lg:hidden">
 					<Image
 						className="object-contain  w-full h-[60px]"
 						src={fileInfo.url}
@@ -319,16 +327,24 @@ export function ImageHolder({
 						alt={fileInfo.name}
 					/>
 				</div>
+				<div className="overflow-clip hidden lg:block">
+					<Image
+						className="object-contain w-full h-[80px]"
+						src={fileInfo.url}
+						height={"90px"}
+						alt={fileInfo.name}
+					/>
+				</div>
 			</div>
-		)
+		);
 	}
 	if (isPdf) {
 		return (
 			<>
 				<div
-					className={`flex bg-[rgba(59,59,59,0.99)] backdrop-blur-[50px] rounded-md w-[60px] h-[60px] items-center justify-center cursor-pointer relative`}>
+					className={`flex bg-[rgba(59,59,59,0.99)] backdrop-blur-[50px] rounded-md w-[60px] h-[60px] lg:w-[90px] lg:h-[90px] items-center justify-center cursor-pointer relative`}>
 					<Image
-						className={`object-contain   backdrop-blur-[10px]`}
+						className={`object-contain backdrop-blur-[10px]`}
 						src={"/icons/document.svg"}
 						alt={fileInfo.name}
 						height={24}
@@ -379,13 +395,20 @@ export function ImageHolder({
 						openFullscreenImage();
 					}
 				}}
-				className={`w-[60px] h-[60px] overflow-clip rounded-md flex items-center justify-center cursor-pointer relative ${className}`}>
+				className={`w-[60px] h-[60px] lg:w-[90px] lg:h-[90px] overflow-clip rounded-md flex items-center justify-center cursor-pointer relative ${className}`}>
 				<Image
-					className={`object-contain  flex items-center justify-center w-full h-full`}
+					className={`object-contain lg:hidden  flex items-center justify-center w-full h-full`}
 					src={fileInfo.url}
 					alt={fileInfo.name}
 					preview={false}
 					height={"60px"}
+				/>
+				<Image
+					className={`object-contain hidden  lg:flex items-center justify-center w-full h-full`}
+					src={fileInfo.url}
+					alt={fileInfo.name}
+					preview={false}
+					height={"90px"}
 				/>
 			</div>
 		</>

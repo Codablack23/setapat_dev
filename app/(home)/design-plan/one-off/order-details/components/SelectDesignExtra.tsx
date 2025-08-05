@@ -8,6 +8,7 @@ import { BackHeader2 } from '@/app/(home)/components/shared/BackHeader';
 import CircleCloseIcon from '@/app/icons/close-circle';
 import { PageSetupDetailCard } from '@/app/(home)/components/PageSetupDetailCard';
 import ConfirmationModal from '../../components/PackageModal';
+import { generateFullUnit } from '@/utils/helpers';
 
 interface SelectDesignExtraProps {
     closeSelection: () => void;
@@ -39,8 +40,16 @@ export function ResizeOptionCard({ extra, handleDeleteExtra }: ResizeOptionCardP
 				<div>
 					<li
 						className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
-						<div className="flex items-center ">
-							<p className="text-xs font-medium lg:text-lg">{extra.label}</p>
+						<div className="flex items-center gap-1 ">
+							<p className="font-medium">Resize 1 - </p>
+							<p className="text-xs font-light lg:text-base">
+								{" "}
+								{extra.label}{" "}
+								<span>
+									({extra.width}x{extra.height}
+									{generateFullUnit(extra.unit)})
+								</span>
+							</p>
 						</div>
 						<div className="flex items-center gap-[14px]">
 							<p className="text-xs font-black lg:text-lg">₦{extra.price}</p>

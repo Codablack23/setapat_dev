@@ -30,7 +30,17 @@ function DesignExtraItem({
 	return (
 		<div className="my-2 " key={`designExtra-${index}`}>
 			<header className="bg-[#E3E3E3] flex justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-[20px] h-6 sm:h-12">
-				<p className="text-xs sm:font-medium sm:text-base">{extra.label}</p>
+				<div className="flex items-center gap-1 ">
+					<p className="font-medium">Resize 1 - </p>
+					<p className="text-xs font-light lg:text-base">
+						{" "}
+						{extra.label}{" "}
+						<span>
+							({extra.width}x{extra.height}
+							{generateFullUnit(extra.unit)})
+						</span>
+					</p>
+				</div>
 
 				<div className="flex items-center gap-[14px]">
 					<p className="ml-auto text-xs font-black sm:text-base">

@@ -26,7 +26,7 @@ export default function PageSetup() {
 			)}
 			<div className="my-[14px] mt-[14px] lg:mt-[16px] text-xs">
 				<header className="flex items-center px-2 lg:px-[14px] h-6 sm:h-[51px] text-base bg-[#E3E3E3]">
-					<p className="text-xs sm:text-base lg:text-[#707070]">
+					<p className="text-xs lg:font-normal lg:text-lg lg:text-[#333333]">
 						{newOrder.designType}
 					</p>
 					<p className="italic ml-auto mr-3 text-[10px] sm:font-light sm:text-base">

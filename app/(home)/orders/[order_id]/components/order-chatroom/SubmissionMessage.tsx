@@ -39,7 +39,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 		return (
 			<>
 				<li key={v4()} className="relative my-2 ml-2">
-					<div className="chat-angle-left" />
+					<div className="submission-chat-angle-left"></div>
 					{/* Header */}
 					<div className="bg-primary h-6 md:h-11 lg:max-w-[305px] rounded-t-lg flex justify-between items-center px-[14px] lg:px-2">
 						<div className="">
@@ -68,7 +68,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 							)}
 						</div>
 					</div>
-					<div className="bg-[#000] relative inline-block w-full lg:max-w-[305px] rounded-b-lg lg:mr-2">
+					<div className="bg-[#000] relative inline-block w-full lg:max-w-[305px] rounded-br-lg lg:mr-2">
 						{/* File previews */}
 						<div className="relative p-2">
 							<button
@@ -76,7 +76,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 								className="absolute rotate-90 right-5 top-4">
 								<ThreeDotsHorizontalIcon
 									className="hidden lg:inline-block"
-									width={24}
+									width={20}
 									fillColor="white"
 								/>
 								<ThreeDotsHorizontalIcon
@@ -117,7 +117,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 
 							<div className="absolute w-full bottom-0 h-6">
 								<div className="flex w-full px-4 items-center justify-end">
-									<p className="text-[10px] lg:text-xs text-white font-light lg:font-medium">
+									<p className="text-[10px] lg:text-xs text-white font-light">
 										{messageTime}
 									</p>
 								</div>

@@ -48,7 +48,7 @@ const tabs = [
 ];
 function UploadsHeader(props: HeaderProps) {
     return (
-        <header className="flex w-full items-stretch gap-[1px] sm:gap-2">
+        <header className="flex w-full lg:pr-[16px] lg:pl-[30px] mx-auto items-stretch gap-[1px] sm:gap-2">
             {tabs.map((tab) => (
                 <div className="items-center justify-center flex-1" key={tab.value}>
                     <button
@@ -105,58 +105,62 @@ const UploadItem = (props: UploadProps) => {
     }
 
     return (
-        <>
-            {confirmationOpen && (
-                <ConfirmationModal
-                    onCancel={closeConfirmation}
-                    onContinue={handleRemoveUpload}
-                    title={"Remove Upload"}
-                    description={"Are you sure you want to remove this upload file?"}
-                />
-            )}
-            <div className="sm:w-[90%] lg:w-full mx-auto">
-                <div className="h-[340px] lg:h-[427px] lg:w-[535px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
-                    <div className="lg:hidden">
-                        <Image
-                            height={"316px"}
-                            width={"100%"}
-                            className="object-contain rounded-md"
-                            src={props.src}
-                            alt="empty-upload"
-                            preview={false}
-                        />
-                    </div>
-                    <div className="hidden lg:block">
-                        <Image
-                            height={"411px"}
-                            width={"100%"}
-                            className="object-contain rounded-md"
-                            src={props.src}
-                            alt="empty-upload"
-                            preview={false}
-                        />
-                    </div>
-                    <div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-4 rounded-md left-3 text-[10px] sm:text-base">
-                        {props.index}/{props.total}
-                    </div>
-                </div>
-               {!props.readonly && (
-                 <div className="flex mt-6 lg:mt-3 items-center gap-x-[14px] lg:gap-x-[100px] justify-between">
-                    <div className="flex-1 max-w-[250px]">
-                        <button onClick={openConfirmation} className="flex items-center justify-center w-full h-6 text-sm font-normal text-white rounded-lg lg:h-12 md:text-lg bg-setapat-black">
-                            Remove
-                        </button>
-                    </div>
-                    <div className="flex-1 max-w-[250px]">
-                        <button onClick={props.addUpload} className="flex items-center justify-center w-full h-6 text-sm rounded-lg lg:h-12 md:text-lg bg-primary">
-                            Add
-                        </button>
-                    </div>
-                </div>
-               )}
-            </div>
-        </>
-    );
+			<>
+				{confirmationOpen && (
+					<ConfirmationModal
+						onCancel={closeConfirmation}
+						onContinue={handleRemoveUpload}
+						title={"Remove Upload"}
+						description={"Are you sure you want to remove this upload file?"}
+					/>
+				)}
+				<div className="sm:w-[90%] lg:w-full mx-auto">
+					<div className="h-[340px] lg:h-[427px] lg:w-[425px] card px-[6px] pb-[17px] pt-[11px] lg:pt-6 flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
+						<div className="lg:hidden overflow-clip">
+							<Image
+								height={"316px"}
+								width={"100%"}
+								className="object-contain"
+								src={props.src}
+								alt="empty-upload"
+								preview={false}
+							/>
+						</div>
+						<div className="hidden w-full lg:block overflow-clip">
+							<Image
+								height={"411px"}
+								width={"100%"}
+								className="object-contain w-full overflow-clip"
+								src={props.src}
+								alt="empty-upload"
+								preview={false}
+							/>
+						</div>
+						<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-7 items-center justify-center flex absolute bottom-4 rounded-md left-3 text-[10px] sm:text-base">
+							{props.index}/{props.total}
+						</div>
+					</div>
+					{!props.readonly && (
+						<div className="flex mt-6 lg:mt-3 items-center gap-x-[14px] lg:gap-x-[50px] mx-auto justify-center">
+							<div className="flex-1 max-w-[185px]">
+								<button
+									onClick={openConfirmation}
+									className="flex items-center justify-center w-full h-6 text-sm font-normal text-white rounded-lg lg:h-12 md:text-lg bg-setapat-black">
+									Remove
+								</button>
+							</div>
+							<div className="flex-1 max-w-[185px]">
+								<button
+									onClick={props.addUpload}
+									className="flex items-center justify-center w-full h-6 text-sm rounded-lg lg:h-12 md:text-lg bg-primary">
+									Add
+								</button>
+							</div>
+						</div>
+					)}
+				</div>
+			</>
+		);
 };
 
 export function ViewUploadModal(props: UploadModalProps) {
@@ -240,14 +244,14 @@ export function ViewUploadModal(props: UploadModalProps) {
                         <div className="relative mt-8">
                             <button
                                 onClick={prev}
-                                className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 left-0 lg:-left--right-14 bg-[#ffffff6b] lg:bg-[#ffcc00]">
+                                className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 left-0 lg:left-[15px] bg-[#ffffff6b] lg:bg-[#ffcc00]">
                                 <ArrowLeftIcon
                                     iconColor={currentItem > 0 ? "#000000" : "#A8A8A8"}
                                 />
                             </button>
                             <button
                                 onClick={next}
-                                className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 right-0 lg:-right-0 bg-[#ffffff6b] lg:bg-[#ffcc00]">
+                                className="absolute z-50 flex items-center justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-32 lg:top-40 right-0 lg:right-[5px] bg-[#ffffff6b] lg:bg-[#ffcc00]">
                                 <ArrowRightIcon
                                     iconColor={
                                         currentItem < uploads.length - 1 ? "#000000" : "#A8A8A8"

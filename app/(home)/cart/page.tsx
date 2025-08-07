@@ -8,6 +8,7 @@ import CardIcon from "@/app/icons/card";
 import RightIcon from "@/app/icons/right-icon";
 import BottomBar from "../BottomBar";
 import LinedTitle from "../profile/components/LinedTitle";
+import { BackHeader2, BackHeaderWithoutArrow } from "../components/shared/BackHeader";
 
 const helpLinks = [
 	{
@@ -26,8 +27,8 @@ const helpLinks = [
 
 export default function Page() {
 	return (
-		<section className="px-4 lg:px-1 md:mx-auto min-h-[80vh]">
-			<Header title="Cart" />
+		<section className="max-w-[1126px] px-4 md:mx-auto min-h-[80vh]">
+			<BackHeaderWithoutArrow title="Cart" />
 			<section className="max-w-[620px] mx-0 md:mx-auto">
 				<LinedTitle title={"My Cart"} />
 				<div>

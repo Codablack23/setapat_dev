@@ -13,6 +13,7 @@ import CautionIcon from "@/app/icons/caution";
 import RightIcon from "@/app/icons/right-icon";
 import LinedTitle from "../profile/components/LinedTitle";
 import ReportIcon from "@/app/icons/report";
+import { BackHeaderWithoutArrow } from "../components/shared/BackHeader";
 
 const helpLinks = [
 	{ id: 1, href: "/help/faqs", title: "FAQs", Icon: FaqIcon },
@@ -51,8 +52,8 @@ const helpLinks = [
 
 export default function Page() {
 	return (
-		<section className="px-4 lg:px-0 lg:mx-auto min-h-[80vh]">
-			<Header title="help" />
+		<section className="md:max-w-[1126px] px-4 lg:mx-auto min-h-[80vh]">
+			<BackHeaderWithoutArrow title="help" />
 			<section className="max-w-[600px] mx-auto">
 				<div className="pt-[3px] lg:pt-0">
 					<LinedTitle title="Get Help" />

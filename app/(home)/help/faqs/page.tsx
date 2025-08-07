@@ -21,8 +21,8 @@ const helpLinks = [
 
 export default function Page() {
 	return (
-		<section className="min-h-screen">
-			<header className="mx-4">
+		<section className="min-h-screen max-w-[1126px] mx-auto">
+			<header className="px-4">
 				<BackHeader2
 					title={
 						<p className="uppercase">

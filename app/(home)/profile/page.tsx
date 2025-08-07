@@ -14,7 +14,7 @@ export default function Page(){
         }
     },[loading,user])
     return(
-        <section className="px-4 mb-24 lg:p-0 lg:px-0 md:mx-auto">
+        <section className="px-4 mb-24 mx-auto">
           {loading
           ?<Loader/>
           :<ProfileDetails/>

@@ -25,9 +25,9 @@ export default function Page() {
 	};
 
 	return (
-		<section className="text-xs  sm:text-base">
+		<section className="text-xs  sm:text-base max-w-[1126px] mx-auto px-4">
 			<BackHeader2 title="Report an Issue" />
-			<div className="mx-3 lg:mx-auto">
+			<div className="">
 				<div className="lg:my-8 max-w-[560px] mx-auto">
 					<div>
 						<header className="h-14 px-[14px] sm:h-[51px] lg:my-2 flex items-center gap-2 bg-[#E3E3E3]">

@@ -8,7 +8,7 @@ import AllOrders from "./components/AllOrders";
 import OrderSearch from "./components/OrderSearch";
 import Header from "../cart/components/header";
 import { OrderDetailData } from "@/lib/interfaces";
-import { BackHeader2 } from "../components/shared/BackHeader";
+import { BackHeader2, BackHeaderWithoutArrow } from "../components/shared/BackHeader";
 import useGetOrders from "@/hooks/useGetOrders";
 
 
@@ -41,7 +41,7 @@ export default function Page() {
 	return (
 		<div >
 			<div className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">
-				<BackHeader2 backButtonHidden title="Order Summary" />
+				<BackHeaderWithoutArrow backButtonHidden title="Order Summary" />
 			</div>
 			<section className="mx-auto lg:max-w-[800px]">
 				<div className="px-4">

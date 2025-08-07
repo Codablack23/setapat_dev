@@ -8,10 +8,10 @@ import Header from "../faqs/header";
 
 export default function Page() {
 	return (
-		<section className="">
+		<section className="max-w-[1126px] mx-auto px-4">
 			<BackHeader2 title="Privacy Policy" />
-			<div className="mx-[12px] lg:mx-4">
-				<div className="lg:mt-[5px] mt-0 lg:mx-auto mb-32 ">
+			<div className="">
+				<div className="lg:mt-[5px] mt-0 mb-32 ">
 					<LinedTitle title="Our Privacy Policy" />
 					<div className="my-3">
 						<h3 className="font-bold text-base md:text-lg">Introduction //</h3>

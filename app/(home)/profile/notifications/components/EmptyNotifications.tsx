@@ -8,7 +8,7 @@ import { AuthContext } from "@/app/contexts/AuthContext";
 export default function EmptyNotication() {
 	const {user} = useContext(AuthContext)
 	return (
-		<div className="max-w-[600px] mx-auto">
+		<div className="max-w-[610px] mx-auto">
 			<NotificationHeader/>
 			<div className="min-h-[500px] w-full pt-[74px] mt-[14px] lg:bg-[#F0F0F0] rounded-md flex lg:pt-[33px] justify-center">
 				<div className="text-center">

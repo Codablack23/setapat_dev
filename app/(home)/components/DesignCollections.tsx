@@ -106,7 +106,7 @@ export default function DesignCollections(props:Props) {
 				<button
 					onClick={scroll(2559 - 1096)}
 					disabled={isAtEnd}
-					className={`hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-[21px]`}>
+					className={`hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 right-[10px]`}>
 					<ArrowRightIcon iconColor={isAtEnd ? "#A8A8A8" : "#000000"} />
 				</button>
 				{props.collections.map((design) => (

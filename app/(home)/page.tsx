@@ -40,7 +40,7 @@ export default async function Home() {
 						</Suspense>
 					</div>
 
-					<div className="my-2 lg:px-[100px] hidden sm:block">
+					<div className="my-2 lg:pl-[100px] lg:pr-[120px] hidden sm:block">
 						<div className="border-b border-gray-300" />
 					</div>
 					<Suspense fallback={<DesignCollectionLoader title="Top Designs" />}>
@@ -56,7 +56,7 @@ export default async function Home() {
 							<div className="border-b border-gray-300" />
 						</div>
 						<div className="lg:mt-[56px] mt-37px">
-							<Sponsors />                                                                                      
+							<Sponsors />
 						</div>
 						<br />
 						<br />

@@ -41,7 +41,7 @@ const helpLinks = [
 		title: "Font and Image License",
 		Icon: FontsIcon,
 	},
-	{ id: 6, href: "/help/report", title: "Report an Issue", Icon: ReportIcon },
+	{ id: 6, href: "/help/report", title: "Report An Issue", Icon: ReportIcon },
 	{
 		id: 7,
 		href: "/help/customer-support",

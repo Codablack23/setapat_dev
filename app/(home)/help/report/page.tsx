@@ -35,7 +35,7 @@ export default function Page() {
 								<i className="bi bi-exclamation-triangle-fill text-xl inline-block"></i>
 							</div>
 							<p className="font-semibold text-sm md:text-lg">
-								Report an Issue
+								Report An Issue
 							</p>
 						</header>
 

@@ -89,7 +89,7 @@ const UploadItem = (props: UploadProps) => {
 
 	return (
 		<div className="sm:w-[80%] lg:w-full mx-auto">
-			<div className="h-[340px] lg:h-[427px] lg:w-[527px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
+			<div className="h-[340px] lg:h-[427px] lg:w-[427px] card px-[6px] pb-[17px] pt-[11px] flex lg:mx-auto lg:items-center lg:justify-center flex-col bg-white relative rounded-md">
 				<div className="lg:hidden">
 					<Image
 						height={"316px"}
@@ -100,7 +100,7 @@ const UploadItem = (props: UploadProps) => {
 						preview={false}
 					/>
 				</div>
-				<div className="hidden lg:block">
+				<div className="hidden pt-3 lg:block">
 					<Image
 						height={"411px"}
 						width={"100%"}

@@ -68,6 +68,12 @@ export default function DesignSubmissions({
 		);
 	}, [order, pageSubmissionFiles]);
 
+	const uploads = useMemo(()=>{
+		return orderFormat.map(format=>{
+			return pageSubmissionFiles[format].url
+		})
+	},[pageSubmissionFiles,orderFormat])
+
 	const currentFormat = useMemo(() => {
 		const submissionIndex = orderFormat[currentIndex];
 		return pageSubmissionFiles[submissionIndex];
@@ -139,6 +145,7 @@ export default function DesignSubmissions({
 								? currentFormat.url
 								: "/icons/documents.svg"
 						}
+						uploads={uploads}
 						index={orderFormat.length > 0 ? currentIndex + 1 : 0}
 						fileName={currentFormat.name}
 						total={orderFormat.length}

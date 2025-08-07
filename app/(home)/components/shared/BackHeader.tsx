@@ -51,3 +51,20 @@ export function BackHeader2({ title, action,backButtonHidden }: HeaderProps) {
 		</div>
 	);
 }
+
+export function BackHeaderWithoutArrow({ title }: HeaderProps) {
+	const router = useRouter();
+	return (
+		<div className="flex items-center w-full h-14 lg:h-[51px] ">
+			{<div className="flex items-center gap-[15px]">
+				<button
+					className="flex items-center w-12 h-12 gap-4">
+
+				</button>
+			</div>}
+			<p className="uppercase ml-auto  lg:ml-[115px]  lg:text-[18px] text-[12px] sm:text-base text-end font-[300] lg:font-medium text-[#000] pr-0">
+				{title}
+			</p>
+		</div>
+	);
+}

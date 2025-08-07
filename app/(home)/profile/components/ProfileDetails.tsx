@@ -21,6 +21,7 @@ import ItemLink from "../../components/shared/ItemLink";
 import AvatarIcon from "@/app/icons/avatar";
 import useModal from "@/hooks/useModal";
 import SetapatConfirmationModal from "@/app/setapat-components/SetapatConfirmation";
+import { BackHeaderWithoutArrow } from "../../components/shared/BackHeader";
 
 const AccountLinks = [
 	{
@@ -138,8 +139,8 @@ export default function ProfileDetails() {
 		  onContinue={logout}
 		/>
 		<section className="min-h-[75vh] sm:min-h-[100vh]">
-			<header className="max-w-[1126px] mx-auto">
-				<Header title="Profile" />
+			<header className="max-w-[1126px] mx-auto lg:px-4">
+				<BackHeaderWithoutArrow title="Profile" />
 			</header>
 			<section className="text-[#333333] mt-7">
 				<div className="max-w-[620px] mx-auto">

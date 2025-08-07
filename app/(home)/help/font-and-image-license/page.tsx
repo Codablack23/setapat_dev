@@ -7,7 +7,7 @@ import Header from "../faqs/header";
 
 export default function Page() {
 	return (
-		<section className="text-sm leading-6 sm:leading-normal  sm:text-lg font-light">
+		<section className="text-sm max-w-[1126px] mx-auto px-4 leading-6 sm:leading-normal  sm:text-lg font-light">
 			<BackHeader2 title="Font and Image License" />
 
 			<div className="mx-4 lg:mx-auto">

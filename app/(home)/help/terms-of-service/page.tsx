@@ -12,9 +12,9 @@ import Header from "../faqs/header";
 
 export default function Page() {
 	return (
-		<section className="text-sm leading-6  sm:text-lg font-light">
+		<section className="text-sm leading-6 max-w-[1126px] px-4 mx-auto  sm:text-lg font-light">
 			<BackHeader2 title="TERMS OF SERVICE" />
-			<div className="lg:mx-4 mx-[12px]">
+			<div className="">
 				<div className="lg:mt-[5px] mt-0 md:mx-auto mb-32">
 					<LinedTitle title={<p className="font-medium">Our Terms Of Use</p>} />
 

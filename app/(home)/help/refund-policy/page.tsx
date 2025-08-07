@@ -7,7 +7,7 @@ import Header from "../faqs/header";
 // import Header from "../components/header";
 export default function Page() {
 	return (
-		<section className="text-sm  sm:text-lg font-light">
+		<section className="text-sm max-w-[1126px] mx-auto px-4 sm:text-lg font-light">
 			<BackHeader2 title="refund policy" />
 			<div className="lg:px-4 px-[12px]">
 				<div className="lg:mt-[5px] pt-[0px] lg:pt-0 mb-32 lg:mx-auto">

@@ -32,7 +32,7 @@ export default function ItemLink(link: Props) {
 					</div>
 				)}
 			</span>
-			<p className="flex items-center font-medium lg:font-[400] text-[12px] lg:text-lg">
+			<p className="flex items-center font-medium lg:font-bold text-[12px] lg:text-lg">
 				{link.title}
 			</p>
 			<button className="flex items-center justify-center w-6 h-6 ml-auto sm:h-9 sm:w-9 ">

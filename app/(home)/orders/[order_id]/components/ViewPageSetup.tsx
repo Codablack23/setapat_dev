@@ -20,7 +20,7 @@ interface PageSetupViewItemProps {
 	pageSetup: PageSetUp;
 	isA1?: boolean;
 	isEdit?: boolean;
-	resizeExtras?: ResizeExtra[]
+	resizeExtras?: ResizeExtra[];
 	pageNumber: number;
 	editIndex?: number;
 }
@@ -33,13 +33,22 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 
 	const getPrice = () => {
 		if (props.isEdit) {
-
-			const designObjectType = designTypes.find((designType) => designType.name == props.pageSetup.designType);
+			const designObjectType = designTypes.find(
+				(designType) => designType.name == props.pageSetup.designType,
+			);
 			const packagePrices = designPlans[designPackage as DesignPlanKeys].price;
-			if (designObjectType) return (packagePrices[designObjectType.class] * (props.isA1 ? (order?.pageSetup.length as number) : 1)) * 0.25;
-			return (packagePrices.A * (props.isA1 ? (order?.pageSetup.length as number) : 1) * 0.25);
-
-		};
+			if (designObjectType)
+				return (
+					packagePrices[designObjectType.class] *
+					(props.isA1 ? (order?.pageSetup.length as number) : 1) *
+					0.25
+				);
+			return (
+				packagePrices.A *
+				(props.isA1 ? (order?.pageSetup.length as number) : 1) *
+				0.25
+			);
+		}
 
 		const designObjectType = designTypes.find(
 			(designType) => designType.name == props.pageSetup.designType,
@@ -62,7 +71,9 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			className={`flex items-center justify-between  font-medium ${themeColor} h-[24px] lg:h-[44px] px-3 lg:px-4`}>
 			<div className="flex items-center text-sm sm:text-base">
 				<p className="text-xs font-medium lg:text-lg">
-					{props.isEdit ? null : props.pageNumber + "."} {props.pageSetup.designType}{" "}
+					<span>Page {props.pageNumber}.</span> {""}
+					{/* {props.isEdit ? null : props.pageNumber + "."}{" "} */}
+					{props.pageSetup.designType}{" "}
 					{props.isEdit && `(Edit ${props.editIndex})`}
 				</p>
 				<p className="font-light text-[10px] lg:text-base ml-1 capitalize">
@@ -163,7 +174,7 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 
 interface ExtraItemProps {
 	extra: Data;
-	editIndex?: number,
+	editIndex?: number;
 	isEdit?: boolean;
 }
 
@@ -175,7 +186,7 @@ function DesignExtraItem({ extra, isEdit, editIndex }: ExtraItemProps) {
 			<header
 				className={`mb-[1px] flex ${bgColor} justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-4 h-6 sm:h-11`}>
 				<p className="text-xs font-medium lg:text-lg">
-					Resize {editIndex} - {""}
+					<span>Page {extra.page}.</span> Resize {editIndex} - {""}
 					<span className="font-light text-[10px] lg:text-base capitalize">
 						{extra.label}
 					</span>
@@ -263,7 +274,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 									pageNumber={pageNumber + 1}
 									pageSetup={page}
 								/>
-								{order?.order_edits.map(((edit, index) => {
+								{order?.order_edits.map((edit, index) => {
 									return edit.pages.map((p) => {
 										if (p !== page.pageNumber) return null;
 										return (
@@ -273,11 +284,13 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 												isEdit
 												editIndex={index + 1}
 												pageSetup={page}
-												resizeExtras={edit.resizeExtras.filter(extra => p === extra.page)}
+												resizeExtras={edit.resizeExtras.filter(
+													(extra) => p === extra.page,
+												)}
 											/>
 										);
-									})
-								}))}
+									});
+								})}
 							</>
 						))
 				) : (

@@ -26,16 +26,19 @@ export default function Page() {
 
 	return (
 		<section className="text-xs  sm:text-base">
-			<BackHeader2 title="Report an Issue" />
+			<div className="px-4">
+				<BackHeader2 title="Report an Issue"/>
+			</div>
+
 			<div className="mx-3 lg:mx-auto">
-				<div className="lg:my-8 max-w-[560px] mx-auto">
+				<div className="lg:my-8 max-w-[615px] mx-auto">
 					<div>
 						<header className="h-14 px-[14px] sm:h-[51px] lg:my-2 flex items-center gap-2 bg-[#E3E3E3]">
 							<div className="h-6 w-6 flex items-center justify-center">
 								<i className="bi bi-exclamation-triangle-fill text-xl inline-block"></i>
 							</div>
 							<p className="font-semibold text-sm md:text-lg">
-								Report an Issue
+								Report An Issue
 							</p>
 						</header>
 

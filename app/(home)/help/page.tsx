@@ -40,7 +40,7 @@ const helpLinks = [
 		title: "Font and Image License",
 		Icon: FontsIcon,
 	},
-	{ id: 6, href: "/help/report", title: "Report an Issue", Icon: ReportIcon },
+	{ id: 6, href: "/help/report", title: "Report An Issue", Icon: ReportIcon },
 	{
 		id: 7,
 		href: "/help/customer-support",
@@ -51,9 +51,9 @@ const helpLinks = [
 
 export default function Page() {
 	return (
-		<section className="px-4 lg:px-0 lg:mx-auto min-h-[80vh]">
+		<section className="px-4  lg:mx-auto min-h-[80vh]">
 			<Header title="help" />
-			<section className="max-w-[600px] mx-auto">
+			<section className="max-w-[620px] mx-auto">
 				<div className="pt-[3px] lg:pt-0">
 					<LinedTitle title="Get Help" />
 				</div>

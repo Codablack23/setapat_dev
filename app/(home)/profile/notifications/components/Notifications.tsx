@@ -103,9 +103,9 @@ export default function Notifications(props: Props) {
 	if (loading) return <Loader />;
 	if (notifications.length == 0) return <EmptyNotication />;
 	return (
-		<div className="max-w-[724px] mx-auto">
+		<div className="max-w-[615px] mx-auto">
 			<NotificationHeader/>
-			<ul className="sm:px-4">
+			<ul className="px-4 lg:px-0">
 				{notifications
 				.sort((a,b)=>{
 					const dateA = new Date(a.createdAt).getTime()

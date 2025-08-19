@@ -176,8 +176,8 @@ export default function CompletedOrderDetails() {
 					<div className="sm:col-span-3 mt-[38px] lg:mt-0 lg:w-full">
 						<header className="flex justify-between lg:block">
 							<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
-								<p className="text-[10px] lg:text-2xl leading-3">
-									{order?.designType} Design -{" "}
+								<p className="text-[10px] lg:text-[22px] leading-3">
+									{order?.designType} -{" "}
 									<span className="capitalize">{order?.designPackage}</span>
 								</p>
 								<Link href={`${pathname}/edit`}>

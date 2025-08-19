@@ -19,9 +19,9 @@ import { ResizeOptionCard } from "./SelectDesignExtra";
 
 interface Props {
 	handleSelect: (extra: Data) => void;
-	resizeExtras:Data[],
+	resizeExtras: Data[];
 	closeModal: () => void;
-	handleDeleteExtra: (id:string) => void;
+	handleDeleteExtra: (id: string) => void;
 }
 
 interface PageResizePreviewModalProps extends Props {
@@ -107,9 +107,12 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 export default function PageResizeModal(props: Props) {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
 
-	const getDesignExtraForPage = useCallback((pageNumber:number)=>{
-		return props.resizeExtras.filter(({page})=>page === pageNumber)
-	},[props.resizeExtras])
+	const getDesignExtraForPage = useCallback(
+		(pageNumber: number) => {
+			return props.resizeExtras.filter(({ page }) => page === pageNumber);
+		},
+		[props.resizeExtras],
+	);
 
 	return (
 		<section className="max-w-[615px] mx-auto">
@@ -122,21 +125,26 @@ export default function PageResizeModal(props: Props) {
 				/>
 			) : (
 				pageSetup.map((page, pageNumber) => (
-					<div key={`${page.designType}-${pageNumber}`} className="lg:py-14 space-y-[14px] pb-[30px]">
-					<PageResizePreviewItem
-						handleSelect={props.handleSelect}
-						key={pageNumber}
-						pageSetup={page}
-						pageNumber={pageNumber + 1}
-						border={""}
-					/>
-					  {getDesignExtraForPage(page.pageNumber).map((extra: Data,index) => (
-                        <ResizeOptionCard
-                            key={page.designType + "-resize-" + index}
-                            extra={extra}
-                            handleDeleteExtra={() => props.handleDeleteExtra(extra.id)}
-                        />
-                    ))}
+					<div
+						key={`${page.designType}-${pageNumber}`}
+						className="lg:py-14 space-y-[14px] pb-[30px]">
+						<PageResizePreviewItem
+							handleSelect={props.handleSelect}
+							key={pageNumber}
+							pageSetup={page}
+							pageNumber={pageNumber + 1}
+							border={""}
+						/>
+						{getDesignExtraForPage(page.pageNumber).map(
+							(extra: Data, index) => (
+								<ResizeOptionCard
+									key={page.designType + "-resize-" + index}
+									resizeIndex={index + 1}
+									extra={extra}
+									handleDeleteExtra={() => props.handleDeleteExtra(extra.id)}
+								/>
+							),
+						)}
 					</div>
 				))
 			)}

@@ -17,7 +17,7 @@ export default function ConfidentialButton(props: Props) {
 					<CheckIconFilled className="hidden lg:block" />
 					<CheckIconFilled className="lg:hidden" width={24} height={24} />
 				</button>
-				<p className="text-xs leading-6 sm:text-base">Marked as Confidential</p>
+				<p className="text-xs leading-6 sm:text-base font-medium">Marked as Confidential</p>
 				<button className="ml-auto cursor-pointer" onClick={props.togglePrompt}>
 					<ThreeDotsHorizontalIcon
 						width={"20"}

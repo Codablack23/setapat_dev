@@ -8,9 +8,9 @@ interface Props {
 	order: OrderDetailData;
 }
 
-interface EditDateDetailsProps{
-	dateCreated:string,
-	deliveryTime:number,
+interface EditDateDetailsProps {
+	dateCreated: string;
+	deliveryTime: number;
 }
 
 export default function OrderDateDetails(props: Props) {
@@ -41,13 +41,13 @@ export default function OrderDateDetails(props: Props) {
 							Design Delivery Time
 						</p>
 						<p className="text-[10px] leading-3 sm:text-base">
-							{order.deliveryTime}hrs or less
+							{order.deliveryTime}hrs or Less
 						</p>
 					</div>
 					<div className="flex items-center justify-between mb-1">
 						<p className="text-xs lg:font-medium sm:text-base">Order Time</p>
 						<p className="text-[10px] leading-3 sm:text-base">
-							{orderTime} {getMeridian(order.dateAssigned)}
+							{orderTime}{getMeridian(order.dateAssigned)}
 						</p>
 					</div>
 				</div>
@@ -59,7 +59,7 @@ export default function OrderDateDetails(props: Props) {
 						<div className="flex items-center px-4 lg:px-0  lg:mt-[13px] justify-between">
 							<p className="text-xs sm:text-base sm:font-medium">Ready Time</p>
 							<p className="text-[10px] sm:text-base">
-								{getReadyDate(order.deliveryDate)}{" "}
+								{getReadyDate(order.deliveryDate)}
 								{getMeridian(order.deliveryDate)}
 							</p>
 						</div>
@@ -87,9 +87,11 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 		return time.hour < 12 ? "am" : "pm";
 	};
 
-	const deliveryDate = DateTime.fromJSDate(new Date(props.dateCreated)).plus({hours:props.deliveryTime})
+	const deliveryDate = DateTime.fromJSDate(new Date(props.dateCreated)).plus({
+		hours: props.deliveryTime,
+	});
 
-	console.log({deliveryDate:deliveryDate.toString()})
+	console.log({ deliveryDate: deliveryDate.toString() });
 
 	const orderTime = DateTime.fromJSDate(new Date(props.dateCreated)).toFormat(
 		"dd LLL yyyy | hh:mm",
@@ -111,7 +113,7 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 							Design Delivery Time
 						</p>
 						<p className="text-[10px] leading-3 sm:text-base">
-							{props.deliveryTime}hrs or less
+							{props.deliveryTime}hrs or Less
 						</p>
 					</div>
 					<div className="flex items-center justify-between mb-1">
@@ -129,7 +131,7 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 						<div className="flex items-center px-4 lg:px-0  lg:mt-[13px] justify-between">
 							<p className="text-xs sm:text-base sm:font-medium">Ready Time</p>
 							<p className="text-[10px] sm:text-base">
-								{getReadyDate(deliveryDate.toString())}{" "}
+								{getReadyDate(deliveryDate.toString())}
 								{getMeridian(deliveryDate.toString())}
 							</p>
 						</div>

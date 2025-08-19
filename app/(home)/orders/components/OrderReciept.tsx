@@ -6,7 +6,10 @@ import SetatpatLogoFull from "@/app/icons/full-logo";
 import { DateTime } from "luxon";
 import { useContext, useRef, useState } from "react";
 import { v4 } from "uuid";
-import { getPagePrice, getPagePriceAsNumber } from "../../design-plan/one-off/lib/utils";
+import {
+	getPagePrice,
+	getPagePriceAsNumber,
+} from "../../design-plan/one-off/lib/utils";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import useModal from "@/hooks/useModal";
 import { ReceiptActionModal } from "@/app/setapat-components/DownloadModal";
@@ -23,7 +26,6 @@ const A4_WIDTH = 595.28; // in pt (≈ 210mm)
 const A4_HEIGHT = 841.89; // in pt (≈ 297mm)
 const SCALE = 2; // for high DPI canvas
 
-
 interface OrderRecieptProps {
 	closeModal: () => void;
 }
@@ -37,7 +39,8 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		image: "",
 		pdf: "",
 	});
-	const { order, quickDeliveryAmount, orderEditTotal } = useContext(OrderDetailContext);
+	const { order, quickDeliveryAmount, orderEditTotal } =
+		useContext(OrderDetailContext);
 	const [shareOpen, openShare, closeShare] = useModal();
 	const [downloadModalOpen, openDownloadModal, closeDownloadModal] = useModal();
 
@@ -51,7 +54,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 	async function generateReceiptAssets(
 		callback: () => void,
 		startLoading: () => void,
-		stopLoading: () => void
+		stopLoading: () => void,
 	) {
 		if (!order?.order_receipts || order?.order_receipts.length === 0) {
 			openAlert({
@@ -101,7 +104,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 			// Compute scaled size to fit inside A4
 			const scaleRatio = Math.min(
 				A4_WIDTH_PX / receiptWidth,
-				A4_HEIGHT_PX / receiptHeight
+				A4_HEIGHT_PX / receiptHeight,
 			);
 			const targetWidth = receiptWidth * scaleRatio;
 			const targetHeight = receiptHeight * scaleRatio;
@@ -110,8 +113,14 @@ export default function OrderReciept(props: OrderRecieptProps) {
 
 			ctx.drawImage(
 				receiptCanvas,
-				0, 0, receiptWidth, receiptHeight,
-				xOffset, yOffset, targetWidth, targetHeight
+				0,
+				0,
+				receiptWidth,
+				receiptHeight,
+				xOffset,
+				yOffset,
+				targetWidth,
+				targetHeight,
 			);
 
 			// ⬇️ 1. Create PNG blob for upload
@@ -141,10 +150,13 @@ export default function OrderReciept(props: OrderRecieptProps) {
 			if (!pdfUrl) throw new Error("Could not upload receipt PDF");
 
 			// ⬇️ 5. Save URLs in DB
-			const res = await OrdersService.generateReceiptFiles(defaultReceipt.id ?? "", {
-				pdfUrl,
-				imageUrl,
-			});
+			const res = await OrdersService.generateReceiptFiles(
+				defaultReceipt.id ?? "",
+				{
+					pdfUrl,
+					imageUrl,
+				},
+			);
 			if (res.status === "failed") {
 				throw new Error(res.message ?? "Could not generate receipt files");
 			}
@@ -158,19 +170,21 @@ export default function OrderReciept(props: OrderRecieptProps) {
 			callback();
 		} catch (error) {
 			const message =
-				(error as Error).message ?? "Could not generate receipt, please try again later";
+				(error as Error).message ??
+				"Could not generate receipt, please try again later";
 			openAlert({ alertType: "error", message });
 		} finally {
 			stopLoading();
 		}
 	}
 
-
-
-
-
-	const handleAction = (callback: () => void, startLoading = startGeneration, stopLoading = stopGeneration) => {
-		return async () => await generateReceiptAssets(callback, startLoading, stopLoading);
+	const handleAction = (
+		callback: () => void,
+		startLoading = startGeneration,
+		stopLoading = stopGeneration,
+	) => {
+		return async () =>
+			await generateReceiptAssets(callback, startLoading, stopLoading);
 	};
 
 	if (!order) return null;
@@ -237,17 +251,16 @@ export default function OrderReciept(props: OrderRecieptProps) {
 										setup.designType,
 										order.designPackage as DesignPlanKeys,
 									);
-									const price = priceAsNumber.toLocaleString(undefined, { maximumFractionDigits: 2 })
+									const price = priceAsNumber.toLocaleString(undefined, {
+										maximumFractionDigits: 2,
+									});
 									return (
 										<>
 											<div
 												key={v4()}
 												className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 												<p className="text-xs font-medium leading-6 sm:text-lg">
-													{setup.pageNumber}. {setup.designType} -{" "}
-													<span className="text-[10px] sm:text-sm font-light capitalize">
-														{order.designPackage}
-													</span>
+													{setup.pageNumber}. {setup.designType}
 												</p>
 												<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
 													₦{price}
@@ -261,9 +274,9 @@ export default function OrderReciept(props: OrderRecieptProps) {
 															key={v4()}
 															className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 															<p className="text-xs font-medium leading-6 sm:text-lg">
-																Resize {index + 1}  -
+																Resize {index + 1} {""}
 																<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
-																	{extra.label}
+																	- {extra.label}
 																</span>
 															</p>
 															<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
@@ -274,10 +287,10 @@ export default function OrderReciept(props: OrderRecieptProps) {
 												})}
 											{order.order_edits.map((edit, editIndex) => {
 												return edit.pages
-													.filter(editPage => editPage == setup.pageNumber)
+													.filter((editPage) => editPage == setup.pageNumber)
 													.map(() => {
-
-														const revisionCount = edit.revisions[setup.pageNumber.toString()] ?? 1
+														const revisionCount =
+															edit.revisions[setup.pageNumber.toString()] ?? 1;
 
 														return (
 															<>
@@ -285,24 +298,41 @@ export default function OrderReciept(props: OrderRecieptProps) {
 																	key={v4()}
 																	className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 																	<p className="text-xs font-medium leading-6 sm:text-lg">
-																		{setup.designType} Design (Edit {editIndex + 1})
+																		{setup.designType} Design (Edit{" "}
+																		{editIndex + 1})
 																		<span className="text-[10px] px-1 sm:text-sm font-light">
-																			- {revisionCount} Revision{revisionCount > 1 && "s"}
+																			- {revisionCount} Revision
+																			{revisionCount > 1 && "s"}
 																		</span>
 																	</p>
 																	<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
-																		₦{(priceAsNumber * 0.25 * edit.revisions[setup.pageNumber.toString()]).toLocaleString(undefined, { maximumFractionDigits: 2 })}
+																		₦
+																		{(
+																			priceAsNumber *
+																			0.25 *
+																			edit.revisions[
+																				setup.pageNumber.toString()
+																			]
+																		).toLocaleString(undefined, {
+																			maximumFractionDigits: 2,
+																		})}
 																	</p>
 																</div>
 																{edit.resizeExtras
-																	.filter((extra) => extra.page == setup.pageNumber)
+																	.filter(
+																		(extra) => extra.page == setup.pageNumber,
+																	)
 																	.map((extra) => {
 																		return (
 																			<div
 																				key={v4()}
 																				className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 																				<p className="text-xs font-medium leading-6 sm:text-lg">
-																					Resize {order.designExtras.length + editIndex + 1} -
+																					Resize{" "}
+																					{order.designExtras.length +
+																						editIndex +
+																						1}{" "}
+																					-
 																					<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
 																						{extra.label}
 																					</span>
@@ -314,12 +344,11 @@ export default function OrderReciept(props: OrderRecieptProps) {
 																		);
 																	})}
 															</>
-														)
-													})
+														);
+													});
 											})}
 										</>
 									);
-
 								})}
 							{order.quickDelivery && (
 								<div
@@ -374,18 +403,22 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									<Spinner clasName="lg:hidden" width={18} height={18} />
 									<Spinner clasName="hidden lg:inline-block" />
 								</>
-							) : <span>Download</span>}
+							) : (
+								<span>Download</span>
+							)}
 						</button>
 						<button
 							disabled={generatingReceipt || sharingReceipt}
 							onClick={handleAction(openShare, startSharing, stopSharing)}
 							className="bg-primary text-sm flex items-center justify-center sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-setapat-black flex-1">
-							{sharingReceipt ?
+							{sharingReceipt ? (
 								<>
 									<Spinner clasName="lg:hidden" width={18} height={19} />
 									<Spinner clasName="hidden lg:inline-block" />
 								</>
-								: <span>Share</span>}
+							) : (
+								<span>Share</span>
+							)}
 						</button>
 					</div>
 				</div>

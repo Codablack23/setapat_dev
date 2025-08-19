@@ -41,7 +41,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 				<li key={v4()} className="relative my-2 ml-2">
 					<div className="submission-chat-angle-left"></div>
 					{/* Header */}
-					<div className="bg-primary h-6 md:h-11 lg:max-w-[305px] rounded-t-lg flex justify-between items-center px-[14px] lg:px-2">
+					<div className="bg-primary h-6 md:h-11 lg:max-w-[305px] rounded-t-lg flex justify-between items-center px-[14px] lg:pl-3 lg:pr-[18px]">
 						<div className="">
 							<div className="flex items-center leading-3">
 								<p className="text-[8px] font-normal lg:font-medium text-setapat-black lg:text-[12px]">
@@ -116,7 +116,7 @@ export default function SubmissionMessage(props: ChatMessageProps) {
 							})}
 
 							<div className="absolute w-full bottom-0 h-6">
-								<div className="flex w-full px-4 items-center justify-end">
+								<div className="flex w-full pb-1 px-5 items-center justify-end">
 									<p className="text-[10px] lg:text-xs text-white font-light">
 										{messageTime}
 									</p>

@@ -107,6 +107,7 @@ export default function Payment({
                                         .map((extra) => (
                                             <PaymentResizeSummaryItem
                                                 key={extra.id}
+                                                resizeIndex={extra.page + 1}
                                                 title={`${extra.label} (${extra.height}x${extra.width}${generateFullUnit(extra.unit)})`}
                                                 amount={extra.price}
                                             />

@@ -12,10 +12,12 @@ import Header from "../faqs/header";
 
 export default function Page() {
 	return (
-		<section className="text-sm leading-6 max-w-[1126px] px-4 mx-auto  sm:text-lg font-light">
-			<BackHeader2 title="TERMS OF SERVICE" />
+		<section className="text-sm leading-6 max-w-[1126px]  mx-auto  sm:text-lg font-light">
+			<div className="lg:px-0">
+				<BackHeader2 title="TERMS OF SERVICE" />
+			</div>
 			<div className="">
-				<div className="lg:mt-[5px] mt-0 md:mx-auto mb-32">
+				<div className="lg:mt-[5px] px-4 lg:px-1 mt-0 md:mx-auto mb-32">
 					<LinedTitle title={<p className="font-medium">Our Terms Of Use</p>} />
 
 					<div className="my-3">

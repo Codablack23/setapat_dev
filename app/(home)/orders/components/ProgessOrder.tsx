@@ -26,8 +26,9 @@ export default function ProgressOrder(props: Props) {
 				<header className="flex items-center justify-center h-6 text-xs text-center text-white uppercase rounded-t bg-setapat-black md:h-11 sm:rounded-t-lg sm:text-base">
 					<p>In Progress</p>
 				</header>
-				<div className="flex p-2 gap-[14px] lg:gap-4">
-					<div className="lg:flex-[2]">
+
+				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
+					<div className="lg:placeholder flex items-center lg:flex-[2]">
 						<Link href={`/orders/${order.order_id}`}>
 							<div className="relative lg:mt-[10px] p-2 border rounded-md bg-white border-[#A8A8A8] h-[156px] w-[156px] lg:w-[324px] lg:h-[300px]">
 								<Image

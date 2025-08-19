@@ -77,7 +77,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 					{props.isEdit && `(Edit ${props.editIndex})`}
 				</p>
 				<p className="font-light text-[10px] lg:text-base ml-1 capitalize">
-					{!props.isEdit ? " - " + designPackage : ""}
+					{!props.isEdit ? "  " + "" : ""}
 				</p>
 			</div>
 			<p className="text-xs font-black lg:text-lg">
@@ -186,8 +186,9 @@ function DesignExtraItem({ extra, isEdit, editIndex }: ExtraItemProps) {
 			<header
 				className={`mb-[1px] flex ${bgColor} justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-4 h-6 sm:h-11`}>
 				<p className="text-xs font-medium lg:text-lg">
-					<span>Page {extra.page}.</span> Resize {editIndex} - {""}
+					<span>Page {extra.page}.</span> Resize {editIndex} {""}
 					<span className="font-light text-[10px] lg:text-base capitalize">
+						- {""}
 						{extra.label}
 					</span>
 				</p>

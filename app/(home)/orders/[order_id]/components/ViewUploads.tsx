@@ -205,7 +205,7 @@ export default function ViewUploads(props: Props) {
 				onClick={props.openModal}
 				className="card-inner lg:min-w-[298px] min-w-[175px] inline-flex items-center rounded-lg px-4 h-8 md:h-12">
 				<i className="mr-2 text-xl bi bi-eye-fill"></i>
-				<span className="text-xs sm:text-base">View Image Uploads</span>
+				<span className="text-xs sm:text-base">View Uploads</span>
 			</button>
 			<div className="text-[10px] leading-3 sm:text-sm">
 				<p>Uploaded</p>

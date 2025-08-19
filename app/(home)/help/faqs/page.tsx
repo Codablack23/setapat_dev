@@ -31,7 +31,7 @@ export default function Page() {
 					}
 				/>
 			</header>
-			<div className="sm:my-8 max-w-[560px] md:mx-auto">
+			<div className="sm:my-8 max-w-[615px] md:mx-auto">
 				<div>
 					<header className="px-[14px] h-14 sm:h-[51px] mx-4 md:mx-auto my-2 flex gap-[7px] lg:gap-[14px] items-center bg-gray-200">
 						<p className="">
@@ -46,24 +46,22 @@ export default function Page() {
 						<li className="">
 							<div className="flex items-center justify-between">
 								<div className="flex-1">
-									<p className="font-normal sm:font-medium text-sm md:text-lg">
-										Question 1
-									</p>
+									<p className="font-normal text-sm md:text-lg">Question 1</p>
 								</div>
 								<div
 									className="border-b max-w-[170px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
-							<h3 className="font-medium pb-4 leading-5 pt-[11px] sm:font-bold text-sm md:text-24px lg:text-3xl">
-								Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vitae
-								non dictum enim massa venenat is sit aenean amet, fringilla.
-								Dolor lacus.{" "}
+							<h3 className="font-bold pb-1 leading-5 pt-[11px] sm:font-bold text-sm lg:text-lg">
+								How do I order a design?{" "}
 							</h3>
-							<p className="text-[13px] leading-5 md:text-[24px] font-normal">
-								Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-								Dignissimos fugiat fugit necessitatibus. Earum quae temporibus
-								rem perspiciatis, maxime minus nesciunt!
+							<p className="text-[13px] leading-5 md:text-[18px] font-normal">
+								Firstly, from the homepage, click on the search bar, and select
+								a design type from the drop down, setup page, input design
+								brief, make payment, and view order to track order progress in
+								the order summary page. Secondly, click on the one-off plan and
+								follow through to the order page.
 							</p>
 						</li>
 					</ul>

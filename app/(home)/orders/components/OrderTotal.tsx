@@ -7,7 +7,7 @@ interface Props {
 
 export default function OrderTotal(props: Props) {
 	return (
-		<div className="bg-[#F0F0F0] px-8 flex my-1 sm:my-4 justify-between mx-auto p-2 lg:max-w-[870px]">
+		<div className="bg-[#F0F0F0] px-8 flex my-1 sm:my-4 justify-between mx-auto p-2 lg:max-w-[770px]">
 			<div className="text-center">
 				<p className="text-sm leading-6  sm:text-2xl font-black">
 					{props.totalOrders}

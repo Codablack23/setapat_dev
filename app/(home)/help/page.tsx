@@ -54,7 +54,7 @@ export default function Page() {
 	return (
 		<section className="md:max-w-[1126px] px-4 lg:mx-auto min-h-[80vh]">
 			<BackHeaderWithoutArrow title="help" />
-			<section className="max-w-[600px] mx-auto">
+			<section className="max-w-[615px] mx-auto">
 				<div className="pt-[3px] lg:pt-0">
 					<LinedTitle title="Get Help" />
 				</div>

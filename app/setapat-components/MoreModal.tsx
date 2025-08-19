@@ -12,7 +12,7 @@ interface MoreModalProps {
     shareShown?: boolean,
     closeModal: () => void,
     url: string,
-    downloadType?: "single" | "all",
+    downloadType?: "single" | "all" | "both",
     downloads?: string[],
 }
 
@@ -68,7 +68,23 @@ export function MoreModal({ isOpen, shareShown = true, closeModal, url, ...other
                             <p className="text-xs lg:text-lg">Share</p>
                         </button>
                     )}
-                    {downloadType == "all"
+                    {downloadType === "both"
+                    ?(
+                        <>
+                         <button onClick={onClick(openDownloadModal)} className="h-[34px] lg:h-[51px] mt-[1px] bg-[#e3e3e3] rounded-t-lg w-full text-setapat-black px-4 flex items-center gap-x-2">
+                            <DownloadIcon className="lg:hidden" height={18} width={16} />
+                            <DownloadIcon className="hidden lg:inline-block" height={28} width={28} />
+                            <p className="text-xs lg:text-lg">Download</p>
+                        </button>
+                          <button onClick={onClick(openDownloadModal)} className="h-[34px] lg:h-[51px] mt-[1px] bg-[#e3e3e3] rounded-b-lg w-full text-setapat-black px-4 flex items-center gap-x-2">
+                            <DownloadIcon className="lg:hidden" height={18} width={16} />
+                            <DownloadIcon className="hidden lg:inline-block" height={28} width={28} />
+                            <p className="text-xs lg:text-lg">Download All ({downloads.length})</p>
+                        </button>
+                       
+                        </>
+                    )
+                    :downloadType == "all"
                         ? (<button onClick={onClick(openDownloadModal)} className="h-[34px] lg:h-[51px] mt-[1px] bg-[#e3e3e3] rounded-b-lg w-full text-setapat-black px-4 flex items-center gap-x-2">
                             <DownloadIcon className="lg:hidden" height={18} width={16} />
                             <DownloadIcon className="hidden lg:inline-block" height={28} width={28} />

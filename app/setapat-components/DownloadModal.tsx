@@ -20,7 +20,7 @@ import ImageHolder from "../icons/image-holder";
 
 interface DownloadModalProps {
     open: boolean;
-    downloadType?: "single"| "all";
+    downloadType?: "single"| "all" | "both";
     format?:string
     url: string;
     urlList?:string[],

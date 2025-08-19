@@ -12,6 +12,7 @@ import Spinner from "@/app/(home)/components/Spinner";
 import { shareDataNative, validateDeviceType } from "@/utils/helpers";
 import { DownloadModal } from "@/app/setapat-components/DownloadModal";
 import { PageSetUp } from "@/lib/interfaces";
+import { MoreModal } from "@/app/setapat-components/MoreModal";
 
 export interface UploadProps {
 	fileName: string;
@@ -20,6 +21,7 @@ export interface UploadProps {
 	total: number;
 	format: string;
 	index: number;
+	uploads:string[]
 }
 
 export const UploadItem = (props: UploadProps) => {
@@ -64,11 +66,19 @@ export const UploadItem = (props: UploadProps) => {
 
 	return (
 		<>
+			<MoreModal
+				shareShown={false}
+				isOpen={downloadOpen}
+				downloadType="both"
+				closeModal={() => setDownloadOpen(false)}
+				url={props.src}
+				downloads={props.uploads}
+			/>
 			<div className="hidden lg:block">
 				{/* <ShareOrder open={open} closeModal={closeModal} /> */}
 			</div>
 			<div className="w-full">
-				<div className="w-full card relative">
+				<div className="relative w-full card">
 					<div className="h-[341px] lg:h-[438px] lg:max-w-[408px] lg:mx-auto rounded-md lg:rounded-none px-2 py-1 flex justify-center items-center ">
 						{props.format !== "pdf" ? (
 							<Image
@@ -109,7 +119,7 @@ export const UploadItem = (props: UploadProps) => {
 					</button>
 					<button
 						onClick={() => setDownloadOpen(true)}
-						className="bg-setapat-black text-white inline-flex lg:hidden justify-center items-center my-4 px-2 font-normal text-sm  h-6  w-full rounded-md">
+						className="inline-flex items-center justify-center w-full h-6 px-2 my-4 text-sm font-normal text-white rounded-md bg-setapat-black lg:hidden">
 						Download
 					</button>
 					<button
@@ -135,12 +145,12 @@ export const UploadItem = (props: UploadProps) => {
 				</div>
 			</div>
 			<ShareModal open={open} closeModal={closeModal} url={props.src} />
-			<DownloadModal
+			{/* <DownloadModal
 				fileName={props.fileName}
 				open={downloadOpen}
 				closeModal={() => setDownloadOpen(false)}
 				url={props.src}
-			/>
+			/> */}
 		</>
 	);
 };

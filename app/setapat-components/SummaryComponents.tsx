@@ -10,6 +10,7 @@ interface PageSetupViewItemProps {
 	amount: number;
 	revisions?: number;
 	pageNumber: number;
+	editIndex: number
 }
 interface ResizeSummaryItem {
 	designType: string;
@@ -23,7 +24,7 @@ export function PageSummaryItem(props: PageSetupViewItemProps) {
 			className={`flex items-center justify-between border border-[#f0f0f0] font-medium h-[24px] lg:h-[44px] px-3 lg:px-4`}>
 			<div className="flex items-center text-sm sm:text-base">
 				<p className="text-xs font-normal md:font-medium lg:text-lg">
-					{props.pageNumber}. {props.designType} {props.showEdit && ` (Edit)`}{" "}
+					{props.pageNumber}. {props.designType} {props.showEdit && ` (Edit ${props.editIndex})`}{" "}
 				</p>
 				<p className="font-light text-[10px]  md:mt-0 lg:text-base ml-1 capitalize">
 					- {props.designPackage} {props.revisions && `(${props.revisions})`}

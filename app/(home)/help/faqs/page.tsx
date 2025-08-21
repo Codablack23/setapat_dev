@@ -5,6 +5,7 @@ import Link from "next/link";
 // import Header from "../components/header";
 import FaqIcon from "@/app/icons/faq";
 import { BackHeader2 } from "../../components/shared/BackHeader";
+import Image from "next/image";
 
 const helpLinks = [
 	{
@@ -56,13 +57,27 @@ export default function Page() {
 							<h3 className="font-bold pb-1 leading-5 pt-[11px] sm:font-bold text-sm lg:text-lg">
 								How do I order a design?{" "}
 							</h3>
-							<p className="text-[13px] leading-5 md:text-[18px] font-normal">
+							<p className="text-[13px] leading-5 md:text-[18px] font-light">
 								Firstly, from the homepage, click on the search bar, and select
 								a design type from the drop down, setup page, input design
 								brief, make payment, and view order to track order progress in
 								the order summary page. Secondly, click on the one-off plan and
 								follow through to the order page.
 							</p>
+							<div className="pt-[14px]">
+								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
+									Watch Now{" "}
+									<span>
+										{" "}
+										<Image
+											src={"/youtube.svg"}
+											alt="youtube icon"
+											width={24}
+											height={24}
+										/>{" "}
+									</span>
+								</button>
+							</div>
 						</li>
 					</ul>
 				</div>

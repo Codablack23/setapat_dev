@@ -73,6 +73,7 @@ export default function EditForm({
                       designPackage={order.designPackage}
                       pageNumber={page.pageNumber}
                       designType={page.designType}
+                      
                       // revisions={revisions[page.pageNumber.toString()]}
                       amount={
                         getEditFee(page.pageNumber) * revisions[page.pageNumber.toString()]

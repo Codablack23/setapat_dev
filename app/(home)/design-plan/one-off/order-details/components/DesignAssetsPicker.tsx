@@ -167,7 +167,7 @@ export default function DesignAssetPicker(props: Props) {
 				{allUploads > 0 && (
 					<div className="py-2 my-2 border-y border-[#A8A8A8]">
 						<AssetOption
-							title="View Image Upload"
+							title="View Upload"
 							handleClick={openUploadModal}
 							icon={
 								<>

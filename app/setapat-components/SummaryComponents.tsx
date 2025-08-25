@@ -16,6 +16,7 @@ interface ResizeSummaryItem {
 	designType: string;
 	resizeIndex: number;
 	amount: number;
+	extra: Data;
 }
 
 export function PageSummaryItem(props: PageSetupViewItemProps) {
@@ -27,8 +28,10 @@ export function PageSummaryItem(props: PageSetupViewItemProps) {
 					{props.pageNumber}. {props.designType}{" "}
 					{props.showEdit && ` (Edit ${props.editIndex})`}{" "}
 				</p>
-				<p className="font-light text-[10px]  md:mt-0 lg:text-base ml-1 capitalize">
-					- {props.designPackage} {props.revisions && `(${props.revisions})`}
+				<p className="font-light text-[10px] md:mt-0 lg:text-base ml-1 capitalize">
+					- {props.designPackage}{" "}
+					{props.revisions &&
+						`(${props.revisions} Revision${props.revisions > 1 ? "s" : ""})`}
 				</p>
 			</div>
 			<p className="text-xs font-black lg:text-lg">
@@ -46,7 +49,11 @@ export function ResizeSummaryItem(props: ResizeSummaryItem) {
 					Resize {props.resizeIndex}
 				</p>
 				<p className="font-light text-[10px] md:text-base ml-1 capitalize">
-					- {props.designType}
+					- {props.designType}{" "}
+					<span>
+						({props.extra.width}x{props.extra.height}
+						{generateFullUnit(props.extra.unit)})
+					</span>
 				</p>
 			</div>
 			<p className="text-xs font-black lg:text-lg">

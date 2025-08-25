@@ -65,7 +65,7 @@ export default function Payment({
 	return (
 		<>
 			{submitting && <SetapatLoader />}
-			<section className="max-w-[1126px] min-h-[100vh] mx-auto px-4">
+			<section className="lg:max-w-[1126px] min-h-[100vh] mx-auto px-4">
 				<BackHeader2 action={closePaymentPage} title="ONE - TIME PLAN" />
 				<div className="mt-[86px] lg:pl-8 grid lg:grid-cols-8">
 					<div className="lg:col-span-4">
@@ -117,6 +117,7 @@ export default function Payment({
 										<PageSummaryItem
 											key={page.pageNumber}
 											editIndex={index + 1}
+											revisions={revisions[page.pageNumber.toString()]}
 											designPackage={order.designPackage}
 											pageNumber={page.pageNumber}
 											designType={page.designType}
@@ -161,3 +162,4 @@ export default function Payment({
 		</>
 	);
 }
+//

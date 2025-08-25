@@ -121,16 +121,25 @@ function BottomBarButton(props: BottomBarButtonProps) {
 			key={link.id}>
 			<div className="text-center ">
 				<div className="relative flex items-center justify-center w-6 h-6 mx-auto text-center">
-					{props.isAvatar
-						? user?.photoURL ?
-							<Image width={24} height={24} alt={user.firstName} className="rounded-full" src={user.photoURL} />
-							: <link.Icon />
-						: <link.Icon />
-					}
+					{props.isAvatar ? (
+						user?.photoURL ? (
+							<Image
+								width={24}
+								height={24}
+								alt={user.firstName}
+								className="rounded-full"
+								src={user.photoURL}
+							/>
+						) : (
+							<link.Icon />
+						)
+					) : (
+						<link.Icon />
+					)}
 					{hasNotifications && link.badge && (
 						<div className="absolute -top-0 -right-0 lg:-top-1 lg:-right-2 w-3 h-3 lg:h-6 lg:w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
-							<p className="text-[8px] lg:text-[16px] font-black text-white">
-								{count > 99 ? `${99}+` :count}
+							<p className="text-[6px] lg:text-[12px] font-bold text-white">
+								{count > 99 ? `${99}+` : count}
 							</p>
 						</div>
 					)}

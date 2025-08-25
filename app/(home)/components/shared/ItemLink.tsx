@@ -26,9 +26,13 @@ export default function ItemLink(link: Props) {
 					height={"36px"}
 					width={"36px"}
 				/>
-				{(notifications.all.length > 0 && link.badge) && (
+				{notifications.all.length > 0 && link.badge && (
 					<div className="absolute -top-1 -right-0.5 lg:-top-1 lg:-right-2 w-3 h-3 lg:h-6 lg:w-6 bg-[#FC0101] rounded-full flex items-center justify-center">
-						<p className="text-[8px] lg:text-[16px] font-black text-white">{notifications.all.length > 100 ? "99+" : notifications.all.length}</p>
+						<p className="text-[6px] lg:text-[12px] font-bold text-white">
+							{notifications.all.length > 100
+								? "99+"
+								: notifications.all.length}
+						</p>
 					</div>
 				)}
 			</span>

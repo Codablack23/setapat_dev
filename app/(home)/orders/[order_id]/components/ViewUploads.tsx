@@ -154,7 +154,7 @@ export function UploadModal(props: UploadModalProps) {
 	return (
 		<div className="left-0 w-full h-full">
 			<div className="main-container">
-				<BackHeader2 action={props.onClose} title="VIEW IMAGE UPLOADS" />
+				<BackHeader2 action={props.onClose} title="VIEW UPLOADS" />
 				<div className="max-w-[756px] mx-auto">
 					<UploadsHeader changeTab={setActiveTab} activeTab={activeTab} />
 					<div className="relative mt-8">

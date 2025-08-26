@@ -23,6 +23,7 @@ interface PageSetupViewItemProps {
 	resizeExtras?: ResizeExtra[];
 	pageNumber: number;
 	editIndex?: number;
+	revisions?: number;
 }
 
 function PageSummaryItem(props: PageSetupViewItemProps) {
@@ -72,12 +73,18 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			<div className="flex items-center text-sm sm:text-base">
 				<p className="text-xs font-medium lg:text-lg">
 					<span>Page {props.pageNumber}.</span> {""}
-					{/* {props.isEdit ? null : props.pageNumber + "."}{" "} */}
+					{/* {props.isEdit ? null : props.pageNumber + "."}{" "} */}+
 					{props.pageSetup.designType}{" "}
 					{props.isEdit && `(Edit ${props.editIndex})`}
 				</p>
 				<p className="font-light text-[10px] lg:text-base ml-1 capitalize">
 					{!props.isEdit ? "  " + "" : ""}
+				</p>
+
+				<p className="font-light text-[10px] md:mt-0 lg:text-base ml-1 capitalize">
+					- {order?.designPackage}{" "}
+					{props.revisions &&
+						`(${props.revisions} Revision${props.revisions > 1 ? "s" : ""})`}
 				</p>
 			</div>
 			<p className="text-xs font-black lg:text-lg">

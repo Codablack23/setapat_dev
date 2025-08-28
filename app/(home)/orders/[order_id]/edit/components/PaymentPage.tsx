@@ -67,9 +67,9 @@ export default function Payment({
 			{submitting && <SetapatLoader />}
 			<section className="lg:max-w-[1126px] min-h-[100vh] mx-auto px-4">
 				<BackHeader2 action={closePaymentPage} title="ONE - TIME PLAN" />
-				<div className="mt-[86px] lg:pl-8 grid lg:grid-cols-8">
+				<div className="mt-[86px] lg:pl-8 grid gap-32 lg:grid-cols-8">
 					<div className="lg:col-span-4">
-						<div className="w-[80%] sm:max-w-[400px] md:max-w-[600px] lg:max-w-auto mx-auto">
+						<div className="sm:max-w-[400px] md:max-w-[600px] lg:max-w-full mx-auto">
 							<p className="text-xs md:text-xl">Use A Voucher</p>
 							<form className="flex h-[34px] md:h-[51px] mt-3">
 								<input
@@ -84,6 +84,7 @@ export default function Payment({
 								</button>
 							</form>
 						</div>
+						
 						<div className="hidden mx-auto mt-6 lg:mt-12 lg:block">
 							<div className="flex items-center w-full gap-4 mx-auto my-4">
 								<div className="h-16 rounded-md flex items-center justify-center gap-[15px] mx-auto">
@@ -104,8 +105,8 @@ export default function Payment({
 							</div>
 						</div>
 					</div>
-					<div className="hidden col-span-1 lg:block" />
-					<div className="lg:col-span-3">
+					{/* <div className="hidden col-span-1 lg:block" /> */}
+					<div className="lg:w-[469px]">
 						<header className="bg-[#F0F0F0] border-b-[10px] border-setapat-black h-[69px] hidden lg:flex items-center justify-center">
 							<p className="text-2xl font-bold">Order Items</p>
 						</header>

@@ -1,7 +1,12 @@
 /** @format */
 
 import SetapatModal from "@/app/(home)/components/shared/Modal";
-import { OrderDetailData, PageSetUp, ResizeExtra } from "@/lib/interfaces";
+import {
+	OrderDetailData,
+	PageSetUp,
+	ResizeExtra,
+	RevisionCountObject,
+} from "@/lib/interfaces";
 import { useContext, useEffect, useState } from "react";
 import { Data } from "../interfaces";
 import { designTypes, designPlans, A1_DESIGNS } from "@/app/constants";
@@ -25,6 +30,7 @@ interface PageSetupViewItemProps {
 	editIndex?: number;
 	revisions?: number;
 }
+
 
 function PageSummaryItem(props: PageSetupViewItemProps) {
 	const { order } = useContext(OrderDetailContext);
@@ -72,8 +78,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			className={`flex items-center justify-between  font-medium ${themeColor} h-[24px] lg:h-[44px] px-3 lg:px-4`}>
 			<div className="flex items-center text-sm sm:text-base">
 				<p className="text-xs font-medium lg:text-lg">
-					<span>Page {props.pageNumber}.</span> {""}
-					{/* {props.isEdit ? null : props.pageNumber + "."}{" "} */}+
+					<span>{props.pageNumber}.</span> {""}
 					{props.pageSetup.designType}{" "}
 					{props.isEdit && `(Edit ${props.editIndex})`}
 				</p>
@@ -129,6 +134,7 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 					isA1={props.isA1}
 					isEdit={props.isEdit}
 					pageNumber={props.pageSetup.pageNumber}
+					// revisions={props.revisions[page.pageNumber.toString()]}
 					pageSetup={props.pageSetup}
 				/>
 			</div>
@@ -157,6 +163,8 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 					isEdit={props.isEdit}
 					pageNumber={props.pageNumber}
 					pageSetup={props.pageSetup}
+					revisions={props.revisions}
+		
 				/>
 			</div>
 			<PageSetupDetailCard
@@ -193,10 +201,14 @@ function DesignExtraItem({ extra, isEdit, editIndex }: ExtraItemProps) {
 			<header
 				className={`mb-[1px] flex ${bgColor} justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-4 h-6 sm:h-11`}>
 				<p className="text-xs font-medium lg:text-lg">
-					<span>Page {extra.page}.</span> Resize {editIndex} {""}
+					Resize {editIndex} {""}
 					<span className="font-light text-[10px] lg:text-base capitalize">
 						- {""}
-						{extra.label}
+						{extra.label}{" "}
+						<span>
+							({extra.width}x{extra.height}
+							{generateFullUnit(extra.unit)})
+						</span>
 					</span>
 				</p>
 				<p className="ml-auto text-xs font-black lg:text-lg">
@@ -290,6 +302,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 												key={p}
 												pageNumber={pageNumber + 1}
 												isEdit
+												revisions={edit.revisions[page.pageNumber.toString()]}
 												editIndex={index + 1}
 												pageSetup={page}
 												resizeExtras={edit.resizeExtras.filter(

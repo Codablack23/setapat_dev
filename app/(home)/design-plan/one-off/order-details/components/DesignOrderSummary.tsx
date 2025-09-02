@@ -8,8 +8,14 @@ import { designPlans, designTypes } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import ContinueButton from "./ContinueButton";
 import PagesOrderSummary from "./PagesOrderSummary";
+import { QuickDelivery } from "../../components/QuickDelivery";
+import { pages } from "next/dist/build/templates/app-page";
 
-export default function DesignOrderSummary() {
+interface QuickDeliveryCostProps {
+	pages?: number;
+}
+
+export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 	const {
 		orderDetail: orderDetails,
 		designExtras,
@@ -36,7 +42,8 @@ export default function DesignOrderSummary() {
 			<ul className="lg:mt-8 min-h-[100px]">
 				<PagesOrderSummary />
 				{orderDetails?.quickDelivery && (
-					<div className="flex text-xs lg:text-lg justify-between border-b sm:border border-gray-200  py-3 px-3 lg:px-[28px]">
+					<>
+						{/* <div className="flex text-xs lg:text-lg justify-between border-b sm:border border-gray-200  py-3 px-3 lg:px-[28px]">
 						<p className="font-normal lg:font-medium">
 							Quick Delivery {pageSetup.length > 1 && <span>({pageSetup.length})</span>}
 						</p>
@@ -46,7 +53,15 @@ export default function DesignOrderSummary() {
 								maximumFractionDigits: 4,
 							})}
 						</p>
-					</div>
+					</div> */}
+
+						<QuickDelivery
+							type="outline"
+							quickDelivery
+							quickDeliveryAmount={quickDeliveryAmount}
+							pages={pageSetup.length}
+						/>
+					</>
 				)}
 			</ul>
 
@@ -56,9 +71,7 @@ export default function DesignOrderSummary() {
 					₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>
 			</div>
-			<ContinueButton
-				isValid={designBrief.trim().length > 1}
-			/>
+			<ContinueButton isValid={designBrief.trim().length > 1} />
 		</div>
 	);
 }

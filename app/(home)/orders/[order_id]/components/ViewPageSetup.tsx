@@ -31,7 +31,6 @@ interface PageSetupViewItemProps {
 	revisions?: number;
 }
 
-
 function PageSummaryItem(props: PageSetupViewItemProps) {
 	const { order } = useContext(OrderDetailContext);
 
@@ -79,7 +78,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			<div className="flex items-center text-sm sm:text-base">
 				<p className="text-xs font-medium lg:text-lg">
 					<span>{props.pageNumber}.</span> {""}
-					{props.pageSetup.designType}{" "}
+					{props.pageSetup.designType} {""}{" "}
 					{props.isEdit && `(Edit ${props.editIndex})`}
 				</p>
 				<p className="font-light text-[10px] lg:text-base ml-1 capitalize">
@@ -146,7 +145,7 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 			{designExtraList.map((extra, index) => (
 				<DesignExtraItem
 					extra={extra}
-					editIndex={index + 1}
+					resizeIndex={index + 1}
 					key={`${Math.random() * props.pageNumber}`}
 				/>
 			))}
@@ -164,7 +163,6 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 					pageNumber={props.pageNumber}
 					pageSetup={props.pageSetup}
 					revisions={props.revisions}
-		
 				/>
 			</div>
 			<PageSetupDetailCard
@@ -172,13 +170,13 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 				{...props.pageSetup}
 				pages={props.pageNumber}
 			/>
-			{props.resizeExtras?.map((extra) => {
+			{props.resizeExtras?.map((extra, index) => {
 				if (extra.page !== props.pageNumber) return null;
 				return (
 					<DesignExtraItem
 						isEdit
 						extra={extra}
-						editIndex={props.editIndex}
+						resizeIndex={index + 1}
 						key={`${Math.random() * props.pageNumber}`}
 					/>
 				);
@@ -189,11 +187,11 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 
 interface ExtraItemProps {
 	extra: Data;
-	editIndex?: number;
+	resizeIndex?: number;
 	isEdit?: boolean;
 }
 
-function DesignExtraItem({ extra, isEdit, editIndex }: ExtraItemProps) {
+function DesignExtraItem({ extra, isEdit, resizeIndex }: ExtraItemProps) {
 	const bgColor = isEdit ? "bg-primary" : "bg-[#f0f0f0]";
 
 	return (
@@ -201,7 +199,7 @@ function DesignExtraItem({ extra, isEdit, editIndex }: ExtraItemProps) {
 			<header
 				className={`mb-[1px] flex ${bgColor} justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-4 h-6 sm:h-11`}>
 				<p className="text-xs font-medium lg:text-lg">
-					Resize {editIndex} {""}
+					Resize {resizeIndex} {""}
 					<span className="font-light text-[10px] lg:text-base capitalize">
 						- {""}
 						{extra.label}{" "}
@@ -322,6 +320,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 					/>
 				)}
 				<QuickDelivery
+					type="fill"
 					quickDelivery={quickDelivery}
 					quickDeliveryAmount={quickDeliveryAmount}
 					pages={pageSetup.length}

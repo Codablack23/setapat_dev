@@ -8,6 +8,7 @@ import Spinner from "@/app/(home)/components/Spinner";
 import StarIcon from "@/app/icons/star";
 import { BriefAttachment, BriefAttachmentType } from "../../interfaces";
 import { useAlert } from "@/app/contexts/Alert";
+import useModal from "@/hooks/useModal";
 
 interface UploadedFiles extends File {
 	uploadURL: string | null;
@@ -144,7 +145,11 @@ export function UploadImage(props: UploadProps) {
 		props.closeModal();
 	});
 
+	const [] = useModal()
+
 	return (
+		<>
+		
 		<div
 			className={`${
 				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
@@ -256,6 +261,7 @@ export function UploadImage(props: UploadProps) {
 				onClick={props.closeModal}
 				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
 		</div>
+		</>
 	);
 }
 

@@ -11,6 +11,7 @@ import {
 	Data,
 	EditCountObject,
 	OrderDetailData,
+	OrderEdit,
 	PageSetUp,
 	RevisionCountObject,
 } from "@/lib/interfaces";
@@ -24,7 +25,6 @@ interface EditFormProps {
 	order: OrderDetailData;
 	selectedPage: number[];
 	revisions: RevisionCountObject;
-	// editcount: EditCountObject;
 	selectPage: (pageNumber: number) => void;
 	increaseRevision: (pageNumber: string) => void;
 	handleDeleteExtra: (id: number) => void;
@@ -45,7 +45,6 @@ export default function EditForm({
 	openPayment,
 	editExtras,
 	revisions,
-	// editcount,
 	total,
 }: EditFormProps) {
 	const getEditFee = useCallback(
@@ -97,7 +96,7 @@ export default function EditForm({
 										pageNumber={page.pageNumber}
 										designType={page.designType}
 										showEdit
-										editIndex={index + 1}
+										editIndex={order.order_edits.length + 1}
 										revisions={revisions[page.pageNumber.toString()]}
 										amount={
 											getEditFee(page.pageNumber) *

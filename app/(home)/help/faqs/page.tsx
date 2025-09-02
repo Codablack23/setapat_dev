@@ -66,7 +66,7 @@ export default function Page() {
 									one-off plan and follow through to the order page.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -102,7 +102,7 @@ export default function Page() {
 									size, dimension and unit to fit your requirement.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -139,7 +139,7 @@ export default function Page() {
 									more design types/pages.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -176,7 +176,7 @@ export default function Page() {
 									help page.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -210,7 +210,7 @@ export default function Page() {
 									make quick single or multi page orders.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -244,7 +244,7 @@ export default function Page() {
 									to make bulk orders, and negotiate rates.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -280,7 +280,7 @@ export default function Page() {
 									Delivery Time and Samples.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -315,7 +315,7 @@ export default function Page() {
 									packages.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -351,7 +351,7 @@ export default function Page() {
 									Premium has JPEG, PNG, AI, SVG
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -387,7 +387,7 @@ export default function Page() {
 									download for use.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -422,7 +422,7 @@ export default function Page() {
 									attract additional 4hrs/page delivery time.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -457,7 +457,7 @@ export default function Page() {
 									text field, alongside any relevant attachment.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -491,7 +491,7 @@ export default function Page() {
 									the same by clicking on the cancel icon on the attached file.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -543,7 +543,7 @@ export default function Page() {
 									</p>
 								</div>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -580,7 +580,7 @@ export default function Page() {
 									You can also add and remove uploads here.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -618,7 +618,7 @@ export default function Page() {
 									resize to remove.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -653,7 +653,7 @@ export default function Page() {
 									their confidential status.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -687,7 +687,7 @@ export default function Page() {
 									of service
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -724,7 +724,7 @@ export default function Page() {
 									or view order in the profile tab too.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -739,7 +739,7 @@ export default function Page() {
 								</button>
 							</div>
 						</li>
-						
+
 						<li className="my-8">
 							<div className="flex px-4 h-[51px] lg:h-[56px] bg-[#F0F0F0] items-center justify-between">
 								<div className="flex-1">
@@ -760,7 +760,7 @@ export default function Page() {
 									options are visibly clear. You can download
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -796,7 +796,7 @@ export default function Page() {
 									options are visibly clear. You can download
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -831,7 +831,7 @@ export default function Page() {
 									when you have received the final upload of the export formats.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -867,7 +867,7 @@ export default function Page() {
 									countdown time elapses.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -903,7 +903,7 @@ export default function Page() {
 									then there’s an option to download (Jpeg, PDF) and share.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -938,7 +938,7 @@ export default function Page() {
 									closes when the countdown time elapses.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -974,7 +974,7 @@ export default function Page() {
 									edit. Edit is only available on completed orders.
 								</p>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>
@@ -1017,7 +1017,7 @@ export default function Page() {
 									<p>30cm = 1foot</p>
 								</div>
 							</div>
-							<div className="pt-[14px] lg:mx-auto lg:w-[80%]">
+							<div className="pt-[14px] px-4 lg:px-0 lg:mx-auto lg:w-[80%]">
 								<button className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3">
 									Watch Now{" "}
 									<span>

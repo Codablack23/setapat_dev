@@ -65,7 +65,7 @@ export default function EditPage() {
     return (
         <section className="max-w-[1126px] mx-auto px-4">
             <BackHeader2 title={"EDIT PAGE SETUP"} />
-            <EditForm order={order} {...otherData} />
+            <EditForm  order={order} {...otherData} />
         </section>
     );
 }

@@ -6,6 +6,7 @@ import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { designPlans, designTypes } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import PagesOrderSummary from "./PagesOrderSummary";
+import { QuickDelivery } from "../../components/QuickDelivery";
 
 export default function OrderSummary() {
 	const {
@@ -24,7 +25,7 @@ export default function OrderSummary() {
 	const price = designPlans[designPlan].price[designClass];
 
 	const designExtrasTotal = designExtras.length * 1000;
-	const total = amount
+	const total = amount;
 
 	return (
 		<div>
@@ -34,7 +35,8 @@ export default function OrderSummary() {
 			<ul className="sm:mt-8 lg:min-h-[100px]">
 				<PagesOrderSummary />
 				{orderDetails?.quickDelivery && (
-					<div className="flex items-center text-xs lg:text-base justify-between border-t sm:border border-gray-200 h-[24px] lg:h-[44px] lg:px-[28px] px-[10px]">
+					<>
+						{/* <div className="flex items-center text-xs lg:text-base justify-between border-t sm:border border-gray-200 h-[24px] lg:h-[44px] lg:px-[28px] px-[10px]">
 						<p className="font-normal lg:font-medium text-xs lg:text-[18px]">
 							Quick Delivery {pageSetup.length > 1 && <span>({pageSetup.length})</span>}
 						</p>
@@ -44,7 +46,15 @@ export default function OrderSummary() {
 								maximumFractionDigits: 4,
 							})}
 						</p>
-					</div>
+					</div> */}
+
+						<QuickDelivery
+							type="outline"
+							quickDelivery
+							quickDeliveryAmount={quickDeliveryAmount}
+							pages={pageSetup.length}
+						/>
+					</>
 				)}
 			</ul>
 

@@ -29,6 +29,7 @@ interface PageSetupViewItemProps {
 	pageNumber: number;
 	editIndex?: number;
 	revisions?: number;
+	order?: OrderDetailData;
 }
 
 function PageSummaryItem(props: PageSetupViewItemProps) {
@@ -156,6 +157,9 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 	return (
 		<div className="mb-[14px]">
 			<div className="my-[1px]">
+				{
+					// props.order?.order_edits.length > 1 ? () : ""
+				}
 				<PageSummaryItem
 					isA1={props.isA1}
 					editIndex={props.editIndex}
@@ -295,19 +299,26 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 								{order?.order_edits.map((edit, index) => {
 									return edit.pages.map((p) => {
 										if (p !== page.pageNumber) return null;
-										return (
-											<EditPageSetupViewItem
-												key={p}
-												pageNumber={pageNumber + 1}
-												isEdit
-												revisions={edit.revisions[page.pageNumber.toString()]}
-												editIndex={index + 1}
-												pageSetup={page}
-												resizeExtras={edit.resizeExtras.filter(
-													(extra) => p === extra.page,
-												)}
-											/>
-										);
+
+										if (order.order_edits.length > 1)
+											return (
+												<>
+													<EditPageSetupViewItem
+														key={p}
+														pageNumber={pageNumber + 1}
+														isEdit
+														revisions={
+															edit.revisions[page.pageNumber.toString()]
+														}
+														editIndex={index + 1}
+														pageSetup={page}
+														resizeExtras={edit.resizeExtras.filter(
+															(extra) => p === extra.page,
+														)}
+													/>
+												</>
+											);
+										return null;
 									});
 								})}
 							</>

@@ -19,6 +19,7 @@ import {ShareModal} from "@/app/setapat-components/ShareModal";
 import useModal from "@/hooks/useModal";
 import { shareDataNative, validateDeviceType } from "@/utils/helpers";
 import { getDownloadFile } from "@/app/setapat-components/DownloadBtn";
+import { usePathname } from "next/navigation";
 
 interface Props {
 	dataList: DesignSampleData[];
@@ -65,10 +66,11 @@ export function Design(props: TDprops) {
 	const [isFavourite,setIsFavourite] = useState(props.design.isFavourite)
 
 
+
 	const handleNativeShare = async ()=>{
 		try {
 			await shareDataNative({
-				url: `${location.origin}/samples/${props.design.id}?category=top-designs`,
+				url: `/samples/${props.design.id}?category=top-designs`,
 				title:"Share Setapat Top Design",
 				text:"Share your favourite design type to your family and loved ones"
 			})

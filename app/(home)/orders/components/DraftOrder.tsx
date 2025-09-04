@@ -10,7 +10,7 @@ import DeleteOrderButton from "./DeleteOrderButton";
 
 interface Props {
 	order: OrderDetailData;
-	refetchOrders:()=>void
+	refetchOrders: () => void;
 }
 
 export default function DraftOrder(props: Props) {
@@ -25,13 +25,13 @@ export default function DraftOrder(props: Props) {
 		<div className="w-full lg:px-4">
 			{contextProvider}
 			<section className="bg-[#F0F0F0] rounded-t-lg">
-				<header className="bg-[#A8A8A8] text-white h-6 md:h-11 flex items-center justify-center rounded-t-lg text-center uppercase text-xs sm:text-base">
+				<header className="flex items-center justify-center h-6 text-xs text-center text-white uppercase rounded-t bg-[#A8A8A8] md:h-11 sm:rounded-t-lg sm:text-base">
 					<p>Draft</p>
 				</header>
-				<div className="flex p-2 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
-					<div className="lg:placeholder flex items-center lg:flex-[2]">
+				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
+					<div className="lg:placeholder flex lg:flex-[2]">
 						<Link href={`/design-plan/one-off/order-details/${order.order_id}`}>
-							<div className="relative lg:mt-[10px] p-2 border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
+							<div className="relative lg:mt-[10px] p-2 border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px">
 								<Image
 									className="object-contain max-w-full"
 									height={"100%"}
@@ -47,7 +47,7 @@ export default function DraftOrder(props: Props) {
 						</Link>
 					</div>
 					<div className="flex-1 sm:flex-[3]">
-						<div className="w-full lg:pt-[25px] mb-16 lg:mb-0">
+						<div className="w-full lg:pt-[25px]">
 							<p className="text-[#A8A8A8] font-bold text-[10px] sm:text-sm">
 								Order Number
 							</p>

@@ -73,7 +73,7 @@ export default function AddDesignBrief() {
 
 				{/* ===>===>ORDER SUMMARY ON DESIGN BRIEF ===>===> */}
 				<div className="hidden my-20 lg:col-span-3 sm:block md:my-1">
-					<DesignOrderSummary />
+					<DesignOrderSummary  />
 				</div>
 			</div>
 		</section>

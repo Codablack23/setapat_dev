@@ -117,7 +117,7 @@ export default function Payment({
 									<>
 										<PageSummaryItem
 											key={page.pageNumber}
-											editIndex={index + 1}
+											editIndex={order.order_edits.length + 1}
 											revisions={revisions[page.pageNumber.toString()]}
 											designPackage={order.designPackage}
 											pageNumber={page.pageNumber}

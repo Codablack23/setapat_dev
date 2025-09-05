@@ -21,6 +21,8 @@ import FirebaseService from "@/services/Firebase";
 import OrdersService from "@/services/OrdersService";
 import { defaultValue } from "../../../contexts/one-off-order/context-default";
 import { PageSetUp } from "@/lib/interfaces";
+import { QuickDelivery } from "../../design-plan/one-off/components/QuickDelivery";
+import { generateFullUnit } from "@/utils/helpers";
 
 const A4_WIDTH = 595.28; // in pt (≈ 210mm)
 const A4_HEIGHT = 841.89; // in pt (≈ 297mm)
@@ -193,11 +195,11 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		<>
 			<section className=""></section>
 			<div className="">
-				<div className="">
+				<div className="px-[7px] lg:px-0">
 					<BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
 					<div
 						ref={receiptRef}
-						className="lg:max-w-[645px] py-2 mx-auto lg:pt-[32px]">
+						className="lg:max-w-[615px] py-[18px] mx-auto lg:pt-[32px]">
 						<header className="flex justify-between mb-4">
 							<p className="text-xs font-black leading-6 sm:text-base">
 								Design Order Reciept
@@ -260,7 +262,10 @@ export default function OrderReciept(props: OrderRecieptProps) {
 												key={v4()}
 												className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 												<p className="text-xs font-medium leading-6 sm:text-lg">
-													{setup.pageNumber}. {setup.designType}
+													{setup.pageNumber}. {setup.designType}{" "}
+													<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
+														- {order.designPackage}
+													</span>
 												</p>
 												<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
 													₦{price}
@@ -275,8 +280,9 @@ export default function OrderReciept(props: OrderRecieptProps) {
 															className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 															<p className="text-xs font-medium leading-6 sm:text-lg">
 																Resize {index + 1} {""}
-																<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
-																	- {extra.label}
+																<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
+																	- {extra.label} ({extra.width}x{extra.height}
+																	{generateFullUnit(extra.unit)})
 																</span>
 															</p>
 															<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
@@ -300,9 +306,9 @@ export default function OrderReciept(props: OrderRecieptProps) {
 																	<p className="text-xs font-medium leading-6 sm:text-lg">
 																		{setup.designType} Design (Edit{" "}
 																		{editIndex + 1})
-																		<span className="text-[10px] px-1 sm:text-sm font-light">
-																			- {revisionCount} Revision
-																			{revisionCount > 1 && "s"}
+																		<span className="text-[10px] px-1 sm:text-lg font-light">
+																			- {revisionCount} (Revision
+																			{revisionCount > 1 && "s"})
 																		</span>
 																	</p>
 																	<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
@@ -324,23 +330,25 @@ export default function OrderReciept(props: OrderRecieptProps) {
 																	)
 																	.map((extra) => {
 																		return (
-																			<div
-																				key={v4()}
-																				className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
-																				<p className="text-xs font-medium leading-6 sm:text-lg">
-																					Resize{" "}
-																					{order.designExtras.length +
-																						editIndex +
-																						1}{" "}
-																					-
-																					<span className="text-[10px] px-1 sm:text-sm font-light capitalize">
-																						{extra.label}
-																					</span>
-																				</p>
-																				<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
-																					₦{extra.price.toLocaleString()}
-																				</p>
-																			</div>
+																			<>
+																				<div
+																					key={v4()}
+																					className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+																					<p className="text-xs font-medium leading-6 sm:text-lg">
+																						Resize{" "}
+																						{order.designExtras.length +
+																							editIndex +
+																							1}{" "}
+																						-
+																						<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
+																							{extra.label}
+																						</span>
+																					</p>
+																					<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+																						₦{extra.price.toLocaleString()}
+																					</p>
+																				</div>
+																			</>
 																		);
 																	})}
 															</>
@@ -351,7 +359,8 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									);
 								})}
 							{order.quickDelivery && (
-								<div
+								<>
+									{/* <div
 									key={v4()}
 									className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 									<p className="text-xs font-medium leading-6 sm:text-lg">
@@ -360,7 +369,15 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
 										₦{quickDeliveryAmount.toLocaleString()}
 									</p>
-								</div>
+								</div> */}
+
+									<QuickDelivery
+										type="outline"
+										quickDelivery
+										quickDeliveryAmount={quickDeliveryAmount}
+										pages={order.pageSetup.length}
+									/>
+								</>
 							)}
 							{/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
 							<div className="border-y sm:border md:border-y-0 border-[#e3e3e3] h-6 sm:h-11"></div> */}

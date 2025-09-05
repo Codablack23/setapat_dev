@@ -79,14 +79,14 @@ function ReceiptButton(props: ReceiptButtonProps) {
 					onClick={generateReceipt}
 					disabled={generating}
 					className="bg-setapat-black flex items-center justify-center min-w-[156px] disabled:opacity-60 h-6 sm:h-[51px] sm:w-full text-sm sm:text-xl px-6 rounded-[7px] text-white">
-					{generating 
-					? (
+					{generating ? (
 						<>
-						<Spinner clasName="lg:hidden" height={18} width={18}/>
-						<Spinner clasName="hidden lg:inline-block"/>
+							<Spinner clasName="lg:hidden" height={18} width={18} />
+							<Spinner clasName="hidden lg:inline-block" />
 						</>
-					) 
-					: <span>Generate Receipt</span>}
+					) : (
+						<span>Generate Receipt</span>
+					)}
 				</button>
 			</div>
 		</>
@@ -94,18 +94,17 @@ function ReceiptButton(props: ReceiptButtonProps) {
 }
 
 export default function CompletedOrderDetails() {
+	const pathname = usePathname();
+	const { openCopyAlert } = useCopyAlert();
+	const { openAlert } = useAlert();
 
-	const pathname = usePathname()
-	const {openCopyAlert} = useCopyAlert()
-	const {openAlert} = useAlert()
-
-	const { order,orderEditTotal } = useContext(OrderDetailContext);
+	const { order, orderEditTotal } = useContext(OrderDetailContext);
 	const [promptShown, setPromptShown] = useState(false);
 	const [uploadOpen, setUploadOpen] = useState(false);
 	const [receiptOpen, setRecieptOpen] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const uploadorder = orderDetail as OrderDetailData;
-	const designAssets = uploadorder.designAssets
+	const designAssets = uploadorder.designAssets;
 
 	if (!order) {
 		return null;
@@ -149,17 +148,19 @@ export default function CompletedOrderDetails() {
 		);
 	}
 
-	const copyOrderNumber = async(orderNumber:string)=>{
+	const copyOrderNumber = async (orderNumber: string) => {
 		try {
-			await navigator.clipboard.writeText(orderNumber)
-			openCopyAlert()
+			await navigator.clipboard.writeText(orderNumber);
+			openCopyAlert();
 		} catch (error) {
 			openAlert({
-				alertType:"error",
-				message:(error as Error).message ?? "An Error occured could not copy order number"
-			})
+				alertType: "error",
+				message:
+					(error as Error).message ??
+					"An Error occured could not copy order number",
+			});
 		}
-	}
+	};
 
 	return (
 		<>
@@ -168,13 +169,61 @@ export default function CompletedOrderDetails() {
 				<header className="max-w-[800px] mx-auto">
 					<OrdersTabHeader setActiveTab={() => {}} activeTab="order history" />
 				</header>
-				<div className="grid grid-cols-1 lg:grid-cols-8  mt-[36px] lg:mt-7">
-					<div className="sm:col-span-4">
+
+				{/* ===>> ====>> MOBILE VIEW ONLY ===>> ===>> */}
+				<div className="block lg:hidden">
+					<header className="flex justify-between lg:hidden mt-[36px] ">
+						<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
+							<p className="text-[10px] lg:text-[22px] leading-3">
+								{order?.designType} -{" "}
+								<span className="capitalize">{order?.designPackage}</span>
+							</p>
+							<Link href={`${pathname}/edit`}>
+								<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
+									<p className="text-right lg:font-normal">Edit Order</p>
+									<EditIcon
+										className="ml-4 sm:hidden"
+										height={"18px"}
+										width={"18px"}
+									/>
+									<EditIcon
+										className="hidden ml-4 sm:inline"
+										height={"24px"}
+										width={"24px"}
+									/>
+								</button>
+							</Link>
+						</header>
+						<header className="items-center justify-between sm:flex">
+							<p className="text-[10px] lg:text-base sm:font-bold leading-3 text-end sm:text-left">
+								Order Number
+							</p>
+							<div className="h-[34px] sm:h-12 flex bg-[#E3E3E3] rounded-md items-center px-[7px] sm:px-4">
+								<p className="text-[10px] text-black sm:text-xl leading-3">
+									{order?.order_id}
+								</p>
+								<button onClick={() => copyOrderNumber(order.order_id)}>
+									<CopyIcon className="ml-8" height={"24px"} width={"24px"} />
+								</button>
+							</div>
+						</header>
+					</header>
+
+					<div className="mt-[7px] mb-[14px] block lg:hidden bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">
+						<p className="text-xs leading-[18px] whitespace-pre-wrap lg:text-lg sm:font-light">
+							{order?.designBrief}
+						</p>
+					</div>
+				</div>
+
+				{/* ====>>  */}
+				<div className="lg:grid  lg:grid-cols-8 lg:mt-7">
+					<div className="lg:col-span-4">
 						<UploadContainer openUploads={openUploadModal} />
 					</div>
 					<div></div>
-					<div className="sm:col-span-3 mt-[38px] lg:mt-0 lg:w-full">
-						<header className="flex justify-between lg:block">
+					<div className="lg:col-span-3 lg:mt-0 lg:w-full">
+						<header className="hidden justify-between lg:block">
 							<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
 								<p className="text-[10px] lg:text-[22px] leading-3">
 									{order?.designType} -{" "}
@@ -204,20 +253,21 @@ export default function CompletedOrderDetails() {
 									<p className="text-[10px] text-black sm:text-xl leading-3">
 										{order?.order_id}
 									</p>
-									<button onClick={()=>copyOrderNumber(order.order_id)}>
+									<button onClick={() => copyOrderNumber(order.order_id)}>
 										<CopyIcon className="ml-8" height={"24px"} width={"24px"} />
 									</button>
 								</div>
 							</header>
 						</header>
-						<div className="mt-[7px] bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">
+
+						{/* ===>> ===>> DESKTOP VIEW ONLY ===>> ===>> */}
+						<div className="mt-[7px] hidden lg:block bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">
 							<p className="text-xs leading-[18px] whitespace-pre-wrap lg:text-lg sm:font-light">
 								{order?.designBrief}
 							</p>
 						</div>
 
-						{/* ===>====> MOBILE VIEW  */}
-						<div className=" mt-[7px] lg:hidden">
+						<div className="lg:hidden">
 							<ViewPageSetup />
 							<ViewUploads
 								openModal={openUploadModal}
@@ -256,7 +306,7 @@ export default function CompletedOrderDetails() {
 								</p>
 								<p className="text-xs font-black leading-3 sm:text-lg">
 									₦
-									{((order?.amount) + orderEditTotal).toLocaleString(undefined, {
+									{(order?.amount + orderEditTotal).toLocaleString(undefined, {
 										maximumFractionDigits: 2,
 									})}
 								</p>

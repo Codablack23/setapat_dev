@@ -85,7 +85,7 @@ export default function Page() {
 				{loading ? (
 					<Loader />
 				) : userDetail ? (
-					<div className="max-w-xl mx-auto my-10 text-left">
+					<div className="max-w-xl lg:max-w-[615px] mx-auto my-10 text-left">
 						<EditProfileHeader />
 						<EditProfileForm
 							isEditing={isEditing}

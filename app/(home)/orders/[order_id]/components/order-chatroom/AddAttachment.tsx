@@ -13,7 +13,7 @@ import { useParams } from "next/navigation";
 import { useContext, useState } from "react";
 import { Data } from "../../interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
-import { UploadAttachmentBrief } from "@/app/(home)/design-plan/one-off/order-details/components/UploadFiles";
+import { UploadChatAttachmentBrief } from "@/app/(home)/design-plan/one-off/order-details/components/UploadChatAttachmentBrief";
 
 export function AttachmentButton(props: AttachmentButtonProps) {
 	const [open, setOpen] = useState(false);
@@ -22,7 +22,7 @@ export function AttachmentButton(props: AttachmentButtonProps) {
 	const closeModal = () => setOpen(false);
 	return (
 		<>
-			<UploadAttachmentBrief open={open} closeModal={closeModal} />
+			<UploadChatAttachmentBrief open={open} closeModal={closeModal} />
 			<label htmlFor="attachment" className="curson-pointer">
 				<AttachmentPin
 					className="hidden md:inline-block"
@@ -33,7 +33,6 @@ export function AttachmentButton(props: AttachmentButtonProps) {
 			</label>
 			<input
 				onClick={openModal}
-				type="file"
 				accept={fileFormats.join(",")}
 				onInput={props.handleSelect}
 				name=""

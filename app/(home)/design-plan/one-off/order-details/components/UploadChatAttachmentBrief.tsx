@@ -9,6 +9,7 @@ import StarIcon from "@/app/icons/star";
 import { BriefAttachment, BriefAttachmentType } from "../../interfaces";
 import { useAlert } from "@/app/contexts/Alert";
 import useModal from "@/hooks/useModal";
+import { AttachmentModal } from "@/app/(home)/orders/[order_id]/components/order-chatroom/AddAttachment";
 
 interface UploadedFiles extends File {
 	uploadURL: string | null;
@@ -86,6 +87,15 @@ interface UploadProps {
 	open: boolean;
 	closeModal: () => void;
 	uploads: FileData[];
+
+	/** Called after a successful upload for the first uploaded file */
+	onSelect?: (asset: {
+		name: string;
+		size: number;
+		type: string;
+		fileURL: string;
+		file?: File;
+	}) => void;
 }
 
 interface UploadAttachmentProps {
@@ -107,22 +117,23 @@ const convertFileList = (allFiles: FileList) => {
 
 interface UploadOptionProps {
 	loading?: boolean;
-	title: String;
+	title: string;
 	disabled?: boolean;
 	rounded?: "top" | "bottom" | "none";
 	icon: ReactNode;
 	htmlFor?: string;
+	onClick?: () => void;
 }
 
 export function UploadOption(props: UploadOptionProps) {
-	const { loading, title, icon, htmlFor, rounded, disabled } = props;
+	const { loading, title, icon, htmlFor, rounded, disabled, onClick } = props;
 	const getRoundedCorners = () => {
 		if (rounded === "bottom") return "rounded-b-lg";
 		if (rounded === "top") return "rounded-t-lg";
 		return "";
 	};
 	return (
-		<label htmlFor={htmlFor}>
+		<label htmlFor={htmlFor} onClick={disabled ? undefined : onClick}>
 			<div
 				className={`bg-[#E3E3E3] items-center ${getRoundedCorners()} ${
 					disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
@@ -142,27 +153,46 @@ export function UploadOption(props: UploadOptionProps) {
 export function UploadImage(props: UploadProps) {
 	const { updateDesignUploads, designUploads } =
 		useContext(OrderDetailsContext);
-	const [loading, handleChange] = useUpload((files) => {
+	const [loading, handleChange] = useUpload((files, uploadedFiles) => {
+		// update your design uploads as before
 		updateDesignUploads([...files, ...designUploads]);
+
+		// call onSelect with the first uploaded file (if provided)
+		if (uploadedFiles && uploadedFiles.length > 0) {
+			const u = uploadedFiles[0];
+			props.onSelect?.({
+				name: u.name,
+				size: u.size,
+				type: u.type,
+				fileURL: u.uploadURL || "",
+				file: u,
+			});
+		}
+
+		// 3. close the UploadImage modal
 		props.closeModal();
 	});
 
-	const [] = useModal();
+	if (!props.open) return null;
+
+	// remove unused useModal
+	// const [] = useModal();
 
 	return (
 		<>
 			<div
 				className={`${
 					props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
-				} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
+				} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2500]`}>
 				<div className="bg-[#F0F0F0] flex-1 relative z-[1000] max-w-full sm:max-w-lg mx-auto p-4 py-6 mt-0 lg:mt-0">
 					<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
 						Upload Image
 					</p>
 					<input
 						multiple
-						// onChange={(e) => handleChange(e.target.files)}
-						// type="file"
+						onChange={(e) => handleChange(e.target.files)}
+						type="file"
+						accept="image/*,video/*"
 						className="hidden"
 						name="image-upload"
 						id="image-upload"
@@ -269,27 +299,29 @@ export function UploadImage(props: UploadProps) {
 export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 	const { briefAttachment, setBriefAttachment } =
 		useContext(OrderDetailsContext);
-	// const [processingImage, handleImageUpload] = useUpload((_, uploadedFiles) => {
-	// 	if (!uploadedFiles) return;
 
-	// 	// const uploadedBriefAttachments: BriefAttachment[] = uploadedFiles.map(
-	// 	// 	(uploaded) => {
-	// 	// 		const attachment: BriefAttachment = {
-	// 	// 			fileSize: uploaded.size,
-	// 	// 			type: getAttachmentType(uploaded.type),
-	// 	// 			name: uploaded.name,
-	// 	// 			extension: uploaded.extension,
-	// 	// 			fileURL: uploaded.uploadURL || "",
-	// 	// 		};
-	// 	// 		return attachment;
-	// 	// 	},
-	// 	// );
+	// Image upload - will create brief attachments with the correct types for images/videos
+	const [processingImage, handleImageUpload] = useUpload((_, uploadedFiles) => {
+		if (!uploadedFiles) return;
 
-	// 	// setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
-	// 	// props.closeModal();
-	// 	// props.closeModal();
-	// });
+		const uploadedBriefAttachments: BriefAttachment[] = uploadedFiles.map(
+			(uploaded) => {
+				const attachment: BriefAttachment = {
+					fileSize: uploaded.size,
+					type: getAttachmentType(uploaded.type),
+					fileURL: uploaded.uploadURL || "",
+					name: uploaded.name,
+					extension: uploaded.extension,
+				};
+				return attachment;
+			},
+		);
 
+		setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
+		props.closeModal();
+	});
+
+	// Document upload - keep as document type
 	const [processingDocument, handleDocumentUpload] = useUpload(
 		(_, uploadedFiles) => {
 			if (!uploadedFiles) return;
@@ -312,102 +344,137 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 		},
 	);
 
-	return (
-		<div
-			className={`${
-				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
-			} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
-			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full lg:max-w-lg lg:mx-auto sm:ml-14 p-4 py-6 mt-5">
-				<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
-					Attachment
-				</p>
-				<input
-					multiple
-					// onChange={(e) => handleImageUpload(e.target.files)}
-					// type="file"
-					className="hidden"
-					name="image-upload"
-					id="image-brief-upload"
-				/>
-				<input
-					multiple
-					// onChange={(e) => handleDocumentUpload(e.target.files)}
-					// type="file"
-					className="hidden"
-					name="image-upload"
-					id="document-brief-upload"
-				/>
-				<div className="my-2">
-					<div>
-						<UploadOption
-							rounded="top"
-							title={"As Photo or Video"}
-							icon={
-								<>
-									<div className="flex items-center lg:hidden">
-										<Image
-											preview={false}
-											height={20}
-											width={20}
-											className="lg:hidden"
-											src="/icons/image-icon-2.png"
-											alt="gallery-image"
-										/>
-									</div>
-									<div className="items-center hidden lg:flex">
-										<Image
-											preview={false}
-											width={28}
-											height={28}
-											className="hidden lg:block"
-											src="/icons/image-icon-2.png"
-											alt="gallery-image"
-										/>
-									</div>
-								</>
-							}
-							// loading={processingImage}
-							// htmlFor="image-brief-upload"
-						/>
-					</div>
+	// Local state to open the image modal (used for both options per your request)
+	const [showImageModal, setShowImageModal] = useState(false);
+	const [showAttachmentModal, setShowAttachmentModal] = useState(false);
+	const [selectedAsset, setSelectedAsset] = useState<any>(null);
 
-					<div>
-						<UploadOption
-							title={"As Document"}
-							icon={
-								<>
-									<div className="flex items-center lg:hidden">
-										<Image
-											preview={false}
-											height={20}
-											width={20}
-											className="lg:hidden"
-											src="/icons/documents.svg"
-											alt="documents image"
-										/>
-									</div>
-									<div className="items-center hidden lg:flex">
-										<Image
-											preview={false}
-											width={28}
-											height={28}
-											className="hidden lg:block"
-											src="/icons/documents.svg"
-											alt="documents image"
-										/>
-									</div>
-								</>
-							}
-							// loading={processingDocument}
-							// htmlFor="document-brief-upload"
-						/>
+	return (
+		<>
+			{/* Render the image modal; both buttons will open it */}
+			<UploadImage
+				open={showImageModal}
+				closeModal={() => setShowImageModal(false)}
+				uploads={[]} // pass whatever is appropriate for your app
+				onSelect={(asset) => {
+					// store picked file and open the send-attachment modal
+					setSelectedAsset(asset);
+					setShowAttachmentModal(true);
+				}}
+			/>
+
+			{showAttachmentModal && (
+				<AttachmentModal
+					closeModal={() => setShowAttachmentModal(false)}
+					asset={selectedAsset} // pass selected asset directly
+				/>
+			)}
+
+			<div
+				className={`${
+					props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
+				} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
+				<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full lg:max-w-lg lg:mx-auto sm:ml-14 p-4 py-6 mt-5">
+					<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
+						Attachment
+					</p>
+
+					{/* Hidden inputs if you ever want to use direct label -> file input */}
+					<input
+						multiple
+						onChange={(e) => handleImageUpload(e.target.files)}
+						type="file"
+						accept="image/*,video/*"
+						className="hidden"
+						name="image-upload"
+						id="image-brief-upload"
+					/>
+					<input
+						multiple
+						onChange={(e) => handleDocumentUpload(e.target.files)}
+						type="file"
+						accept=".pdf,.doc,.docx,.txt,application/*"
+						className="hidden"
+						name="image-upload"
+						id="document-brief-upload"
+					/>
+
+					<div className="my-2">
+						<div>
+							<UploadOption
+								rounded="top"
+								title={"As Photo or Video"}
+								icon={
+									<>
+										<div className="flex items-center lg:hidden">
+											<Image
+												preview={false}
+												height={20}
+												width={20}
+												className="lg:hidden"
+												src="/icons/image-icon-2.png"
+												alt="gallery-image"
+											/>
+										</div>
+										<div className="items-center hidden lg:flex">
+											<Image
+												preview={false}
+												width={28}
+												height={28}
+												className="hidden lg:block"
+												src="/icons/image-icon-2.png"
+												alt="gallery-image"
+											/>
+										</div>
+									</>
+								}
+								// Instead of wiring to a direct hidden input click, open the UploadImage modal:
+								onClick={() => setShowImageModal(true)}
+								// If you wanted the label to directly open the hidden input instead, use htmlFor="image-brief-upload"
+								// htmlFor="image-brief-upload"
+							/>
+						</div>
+
+						<div>
+							<UploadOption
+								title={"As Document"}
+								icon={
+									<>
+										<div className="flex items-center lg:hidden">
+											<Image
+												preview={false}
+												height={20}
+												width={20}
+												className="lg:hidden"
+												src="/icons/documents.svg"
+												alt="documents image"
+											/>
+										</div>
+										<div className="items-center hidden lg:flex">
+											<Image
+												preview={false}
+												width={28}
+												height={28}
+												className="hidden lg:block"
+												src="/icons/documents.svg"
+												alt="documents image"
+											/>
+										</div>
+									</>
+								}
+								// open the same image modal per your request:
+								onClick={() => setShowImageModal(true)}
+								// To directly open document input instead: htmlFor="document-brief-upload"
+								// htmlFor="document-brief-upload"
+							/>
+						</div>
 					</div>
 				</div>
+				<div
+					onClick={props.closeModal}
+					className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
 			</div>
-			<div
-				onClick={props.closeModal}
-				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
-		</div>
+		</>
 	);
 }
 

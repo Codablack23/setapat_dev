@@ -80,8 +80,6 @@ export default function useOneOffOrder(){
                 setPageSetup([
                     designFromParamsPageSetup,
                     designFromParamsPageSetup,
-                    designFromParamsPageSetup,
-                    designFromParamsPageSetup,
                 ])
                 return;
             }
@@ -138,7 +136,7 @@ export default function useOneOffOrder(){
                     amount:designPlans.basic.price[_class],
                     confidential:true,
                 })
-                const fourPageSetup:NewOrderPageSetUp[] = new Array(4).fill({
+                const fourPageSetup:NewOrderPageSetUp[] = new Array(2).fill({
                     unit: _unit,
                     paperType: _paperType,
                     height: _height,

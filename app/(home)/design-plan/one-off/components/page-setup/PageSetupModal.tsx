@@ -32,7 +32,7 @@ export default function PageSetupModal(props: Props) {
 
 	const addExtraPage = () => {
 		if (newOrder.class.toLowerCase() === "a1") {
-			const fourPageSetup = new Array(4).fill(pageSetup[0]);
+			const fourPageSetup = new Array(2).fill(pageSetup[0]);
 			addPages(fourPageSetup);
 			return;
 		}
@@ -83,7 +83,7 @@ export default function PageSetupModal(props: Props) {
 								<div className="flex-[1] pt-5 font-normal md:flex-[2]">
 									<p className="text-[12px] lg:text-[18px] leading-[12px] lg:leading-[22px] text-right lg:text-left">
 										Multiples <br />
-										of 4 Pages
+										of 2 Pages
 									</p>
 								</div>
 							)}

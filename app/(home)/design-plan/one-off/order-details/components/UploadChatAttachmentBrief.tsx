@@ -1,7 +1,7 @@
 /** @format */
 
 import { Image } from "antd";
-import { ReactNode, useContext, useState } from "react";
+import { ReactNode, useContext, useEffect, useState } from "react";
 import Firebase from "@/services/Firebase";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import Spinner from "@/app/(home)/components/Spinner";
@@ -300,6 +300,19 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 	const { briefAttachment, setBriefAttachment } =
 		useContext(OrderDetailsContext);
 
+	// Local visibility state for the chooser (so we can hide it locally without
+	// immediately unmounting the whole component).
+	const [isChooserVisible, setIsChooserVisible] = useState<boolean>(props.open);
+	useEffect(() => {
+		// Sync local visibility with parent open flag
+		setIsChooserVisible(props.open);
+	}, [props.open]);
+
+	// Local state to open the image modal (used for both options per your request)
+	const [showImageModal, setShowImageModal] = useState(false);
+	const [showAttachmentModal, setShowAttachmentModal] = useState(false);
+	const [selectedAsset, setSelectedAsset] = useState<any>(null);
+
 	// Image upload - will create brief attachments with the correct types for images/videos
 	const [processingImage, handleImageUpload] = useUpload((_, uploadedFiles) => {
 		if (!uploadedFiles) return;
@@ -318,7 +331,12 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 		);
 
 		setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
-		props.closeModal();
+
+		// hide the chooser UI (keep component mounted so AttachmentModal can show)
+		setIsChooserVisible(false);
+
+		// if this flow should also close the parent immediately, you can call:
+		// props.closeModal();
 	});
 
 	// Document upload - keep as document type
@@ -340,14 +358,14 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 			);
 
 			setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
-			props.closeModal();
+
+			// hide chooser
+			setIsChooserVisible(false);
+
+			// keep previous behavior if you want the parent closed immediately:
+			// props.closeModal();
 		},
 	);
-
-	// Local state to open the image modal (used for both options per your request)
-	const [showImageModal, setShowImageModal] = useState(false);
-	const [showAttachmentModal, setShowAttachmentModal] = useState(false);
-	const [selectedAsset, setSelectedAsset] = useState<any>(null);
 
 	return (
 		<>
@@ -360,120 +378,138 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 					// store picked file and open the send-attachment modal
 					setSelectedAsset(asset);
 					setShowAttachmentModal(true);
+
+					// close the image modal UI
+					setShowImageModal(false);
+
+					// hide the chooser UI immediately so it's not visible behind AttachmentModal
+					setIsChooserVisible(false);
+
+					// do NOT call props.closeModal() here — we want this component mounted so
+					// AttachmentModal can render. We'll call props.closeModal() when the
+					// AttachmentModal is closed by the user (see the AttachmentModal close below).
 				}}
 			/>
 
 			{showAttachmentModal && (
 				<AttachmentModal
-					closeModal={() => setShowAttachmentModal(false)}
+					// when AttachmentModal closes we:
+					// 1) hide the attachment modal,
+					// 2) ensure chooser is hidden,
+					// 3) tell the parent to close (so component unmounts cleanly).
+					closeModal={() => {
+						setShowAttachmentModal(false);
+						setIsChooserVisible(false);
+						props.closeModal();
+					}}
 					asset={selectedAsset} // pass selected asset directly
 				/>
 			)}
 
-			<div
-				className={`${
-					props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
-				} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
-				<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full lg:max-w-lg lg:mx-auto sm:ml-14 p-4 py-6 mt-5">
-					<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
-						Attachment
-					</p>
+			{/* chooser container: only render when visible (keeps it from being behind other modals) */}
+			{isChooserVisible && (
+				<div className="text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]">
+					<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full lg:max-w-lg lg:mx-auto sm:ml-14 p-4 py-6 mt-5">
+						<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
+							Attachment
+						</p>
 
-					{/* Hidden inputs if you ever want to use direct label -> file input */}
-					<input
-						multiple
-						onChange={(e) => handleImageUpload(e.target.files)}
-						type="file"
-						accept="image/*,video/*"
-						className="hidden"
-						name="image-upload"
-						id="image-brief-upload"
-					/>
-					<input
-						multiple
-						onChange={(e) => handleDocumentUpload(e.target.files)}
-						type="file"
-						accept=".pdf,.doc,.docx,.txt,application/*"
-						className="hidden"
-						name="image-upload"
-						id="document-brief-upload"
-					/>
+						{/* Hidden inputs if you ever want to use direct label -> file input */}
+						<input
+							multiple
+							onChange={(e) => handleImageUpload(e.target.files)}
+							type="file"
+							accept="image/*,video/*"
+							className="hidden"
+							name="image-upload"
+							id="image-brief-upload"
+						/>
+						<input
+							multiple
+							onChange={(e) => handleDocumentUpload(e.target.files)}
+							type="file"
+							accept=".pdf,.doc,.docx,.txt,application/*"
+							className="hidden"
+							name="image-upload"
+							id="document-brief-upload"
+						/>
 
-					<div className="my-2">
-						<div>
-							<UploadOption
-								rounded="top"
-								title={"As Photo or Video"}
-								icon={
-									<>
-										<div className="flex items-center lg:hidden">
-											<Image
-												preview={false}
-												height={20}
-												width={20}
-												className="lg:hidden"
-												src="/icons/image-icon-2.png"
-												alt="gallery-image"
-											/>
-										</div>
-										<div className="items-center hidden lg:flex">
-											<Image
-												preview={false}
-												width={28}
-												height={28}
-												className="hidden lg:block"
-												src="/icons/image-icon-2.png"
-												alt="gallery-image"
-											/>
-										</div>
-									</>
-								}
-								// Instead of wiring to a direct hidden input click, open the UploadImage modal:
-								onClick={() => setShowImageModal(true)}
-								// If you wanted the label to directly open the hidden input instead, use htmlFor="image-brief-upload"
-								// htmlFor="image-brief-upload"
-							/>
-						</div>
+						<div className="my-2">
+							<div>
+								<UploadOption
+									rounded="top"
+									title={"As Photo or Video"}
+									icon={
+										<>
+											<div className="flex items-center lg:hidden">
+												<Image
+													preview={false}
+													height={20}
+													width={20}
+													className="lg:hidden"
+													src="/icons/image-icon-2.png"
+													alt="gallery-image"
+												/>
+											</div>
+											<div className="items-center hidden lg:flex">
+												<Image
+													preview={false}
+													width={28}
+													height={28}
+													className="hidden lg:block"
+													src="/icons/image-icon-2.png"
+													alt="gallery-image"
+												/>
+											</div>
+										</>
+									}
+									// Instead of wiring to a direct hidden input click, open the UploadImage modal:
+									onClick={() => setShowImageModal(true)}
+								/>
+							</div>
 
-						<div>
-							<UploadOption
-								title={"As Document"}
-								icon={
-									<>
-										<div className="flex items-center lg:hidden">
-											<Image
-												preview={false}
-												height={20}
-												width={20}
-												className="lg:hidden"
-												src="/icons/documents.svg"
-												alt="documents image"
-											/>
-										</div>
-										<div className="items-center hidden lg:flex">
-											<Image
-												preview={false}
-												width={28}
-												height={28}
-												className="hidden lg:block"
-												src="/icons/documents.svg"
-												alt="documents image"
-											/>
-										</div>
-									</>
-								}
-								// open the same image modal per your request:
-								onClick={() => setShowImageModal(true)}
-								// To directly open document input instead: htmlFor="document-brief-upload"
-								// htmlFor="document-brief-upload"
-							/>
+							<div>
+								<UploadOption
+									title={"As Document"}
+									icon={
+										<>
+											<div className="flex items-center lg:hidden">
+												<Image
+													preview={false}
+													height={20}
+													width={20}
+													className="lg:hidden"
+													src="/icons/documents.svg"
+													alt="documents image"
+												/>
+											</div>
+											<div className="items-center hidden lg:flex">
+												<Image
+													preview={false}
+													width={28}
+													height={28}
+													className="hidden lg:block"
+													src="/icons/documents.svg"
+													alt="documents image"
+												/>
+											</div>
+										</>
+									}
+									// open the same image modal per your request:
+									onClick={() => setShowImageModal(true)}
+								/>
+							</div>
 						</div>
 					</div>
+					<div
+						onClick={() => {
+							// clicking backdrop should close chooser (parent)
+							setIsChooserVisible(false);
+							props.closeModal();
+						}}
+						className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
 				</div>
-				<div
-					onClick={props.closeModal}
-					className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
-			</div>
+			)}
 		</>
 	);
 }

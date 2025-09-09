@@ -27,6 +27,7 @@ import { useCopyAlert } from "@/app/contexts/CopyAlert";
 import { useAlert } from "@/app/contexts/Alert";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import CustomButton from "../../components/CustomButton";
 
 interface ReceiptButtonProps {
 	isReceiptGenerated: boolean;
@@ -259,14 +260,7 @@ export default function CompletedOrderDetails() {
 								</div>
 							</header>
 						</header>
-
-						{/* ===>> ===>> DESKTOP VIEW ONLY ===>> ===>> */}
-						<div className="mt-[7px] hidden lg:block bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">
-							<p className="text-xs leading-[18px] whitespace-pre-wrap lg:text-lg sm:font-light">
-								{order?.designBrief}
-							</p>
-						</div>
-
+						{/* ===>>===>> MOBILE VIEW ===>>===>>  */}
 						<div className="lg:hidden">
 							<ViewPageSetup />
 							<ViewUploads
@@ -281,9 +275,32 @@ export default function CompletedOrderDetails() {
 									₦{(order.amount + orderEditTotal).toLocaleString()}
 								</p>
 							</div>
+
+							<div>
+								<CustomButton
+									href="https://wa.me/message/L42RAH5BAFGJA1"
+									newTab={true}>
+									Print Here
+								</CustomButton>
+							</div>
+
 							{order.confidential && (
 								<ConfidentialButton confidential={order.confidential} />
 							)}
+						</div>
+						{/* ===>> ===>> DESKTOP VIEW ONLY ===>> ===>> */}
+						<div className="mt-[7px] hidden lg:block bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">
+							<p className="text-xs leading-[18px] whitespace-pre-wrap lg:text-lg sm:font-light">
+								{order?.designBrief}
+							</p>
+						</div>
+
+						<div className="hidden lg:block">
+							<CustomButton
+								href="https://wa.me/message/L42RAH5BAFGJA1"
+								newTab={true}>
+								Print Here
+							</CustomButton>
 						</div>
 
 						<div className="hidden lg:block">
@@ -296,7 +313,7 @@ export default function CompletedOrderDetails() {
 							)}
 						</div>
 						{/* ===>>===>> */}
-						<div className="mt-[7px] lg:mt-[0px]">
+						<div className="mt-[7px] lg:mt-[14px]">
 							<header className="h-6 lg:h-[44px] px-[15px] bg-setapat-black text-white flex items-center rounded-t-[7px]">
 								<p className="text-xs sm:text-lg">DESIGN DETAILS</p>
 							</header>

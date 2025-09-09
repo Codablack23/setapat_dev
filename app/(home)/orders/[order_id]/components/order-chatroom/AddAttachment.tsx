@@ -43,15 +43,19 @@ export function AttachmentButton(props: AttachmentButtonProps) {
 	);
 }
 
-export function AttachmentModal(props: AttachmentModalProps) {
+export function AttachmentModal(
+	props: AttachmentModalProps & { asset?: Data },
+) {
 	const { order } = useContext(OrderDetailContext);
 	const {
 		setMessage,
 		message: caption,
 		sendMessage,
-		asset,
+		asset: contextAsset,
 	} = useContext(ChatContext);
 
+
+	const asset = props.asset ?? contextAsset;
 	const handleSubmit = (assets: Data[]) => {
 		sendMessage({
 			message: caption,
@@ -65,8 +69,10 @@ export function AttachmentModal(props: AttachmentModalProps) {
 	const [uploading, setUploading] = useState(false);
 	const handleAddAttachment = async () => {
 		setUploading(true);
+		
 		const assetURL = await Firebase.uploadFiles(asset?.file as File);
 		setUploading(false);
+
 		if (!assetURL) {
 			message.error("Sorry could not upload attachment");
 			return;

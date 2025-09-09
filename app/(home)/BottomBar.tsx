@@ -90,8 +90,7 @@ interface BottomBarButtonProps extends BottomBarProps {
 }
 
 function BottomBarButton(props: BottomBarButtonProps) {
-
-	const { user } = useContext(AuthContext)
+	const { user } = useContext(AuthContext);
 
 	const { openSidebar } = useContext(SidebarContext);
 	const { currentTab, link } = props;
@@ -106,9 +105,9 @@ function BottomBarButton(props: BottomBarButtonProps) {
 		}
 	};
 
-	const { notifications } = useNotificationContext()
+	const { notifications } = useNotificationContext();
 	const hasNotifications = notifications.all.length > 0;
-	const count = notifications.all.length
+	const count = notifications.all.length;
 
 	return (
 		<div
@@ -156,13 +155,13 @@ export default function BottomBar(props: BottomBarProps) {
 
 	if (user == null && !loading) return null;
 	return (
-		<div className="fixed z-[1000] sm:hidden bg-white bottom-0 left-0 w-full">
+		<div className="fixed z-[1000] md:hidden bg-white bottom-0 left-0 w-full">
 			<div className="flex ">
 				{links.map((link) => (
 					<BottomBarButton
 						key={link.name}
 						link={link}
-						isAvatar={link.name =="profile"}
+						isAvatar={link.name == "profile"}
 						currentTab={currentTab}
 					/>
 				))}

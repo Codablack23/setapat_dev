@@ -1,21 +1,28 @@
 /** @format */
 
 "use client";
-import Image  from "next/image";
-import React, { ButtonHTMLAttributes, useContext, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import React, {
+	ButtonHTMLAttributes,
+	useContext,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import LikeIcon from "../../icons/like";
 import ShareIcon from "@/app/icons/share";
 import { FavouriteButton } from "./FavouriteButton";
-import {TDprops } from "@/lib/interfaces";
+import { TDprops } from "@/lib/interfaces";
 import Link from "next/link";
-import  { useDesignSamplesMetadata } from "../samples/useDesignSample";
+import { useDesignSamplesMetadata } from "../samples/useDesignSample";
 import useSampleReaction from "@/hooks/useReaction";
 import { DesignSampleData } from "@/services/Designs";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { AlertContext } from "@/app/contexts/Alert/AlertContext";
-import {ShareModal} from "@/app/setapat-components/ShareModal";
+import { ShareModal } from "@/app/setapat-components/ShareModal";
 import useModal from "@/hooks/useModal";
 import { shareDataNative, validateDeviceType } from "@/utils/helpers";
 import { getDownloadFile } from "@/app/setapat-components/DownloadBtn";
@@ -32,7 +39,7 @@ interface LikeButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 // ===>>===>>=== LIKE BUTTON FUNCTION ===>>===>>===>>
-function LikeButton({handleClick,liked,...rest}: LikeButtonProps) {
+function LikeButton({ handleClick, liked, ...rest }: LikeButtonProps) {
 	return (
 		<button {...rest} onClick={handleClick}>
 			<span className="sm:hidden">
@@ -54,97 +61,103 @@ function LikeButton({handleClick,liked,...rest}: LikeButtonProps) {
 }
 
 export function Design(props: TDprops) {
+	const [shareOpen, openShare, closeShare] = useModal();
+	const [loadingReaction, setLoadingReaction] = useState(false);
+	const [loadingFav, setLoadingFav] = useState(false);
+	const { user } = useContext(AuthContext);
+	const { openAlert } = useContext(AlertContext);
+	const { design, isLoadingMetadata } = props;
+	const [liked, setLiked] = useState(props.design.isLiked);
+	const [likes, setLikes] = useState(props.design.likes);
+	const [isFavourite, setIsFavourite] = useState(props.design.isFavourite);
 
-	const [shareOpen,openShare,closeShare] = useModal()
-	const [loadingReaction,setLoadingReaction] = useState(false);
-	const [loadingFav,setLoadingFav] = useState(false);
-	const {user} = useContext(AuthContext)
-	const {openAlert} = useContext(AlertContext)
-	const { design,isLoadingMetadata } = props;
-	const [liked,setLiked] = useState(props.design.isLiked)
-	const [likes,setLikes] = useState(props.design.likes)
-	const [isFavourite,setIsFavourite] = useState(props.design.isFavourite)
-
-
-
-	const handleNativeShare = async ()=>{
+	const handleNativeShare = async () => {
 		try {
 			await shareDataNative({
 				url: `/samples/${props.design.id}?category=top-designs`,
-				title:"Share Setapat Top Design",
-				text:"Share your favourite design type to your family and loved ones"
-			})
+				title: "Share Setapat Top Design",
+				text: "Share your favourite design type to your family and loved ones",
+			});
 		} catch (error) {
 			openAlert({
-				alertType:"error",
-				message:(error as Error).message ?? "An error occured while sharing please try again"
-			})
+				alertType: "error",
+				message:
+					(error as Error).message ??
+					"An error occured while sharing please try again",
+			});
 		}
-	}
+	};
 
-	const handleShare = ()=>{
-		const isMobile = validateDeviceType()
-		if(!isMobile){
-			openShare()
+	const handleShare = () => {
+		const isMobile = validateDeviceType();
+		if (!isMobile) {
+			openShare();
 			return;
 		}
-		handleNativeShare()
-	}
+		handleNativeShare();
+	};
 
-	const { toggleFavourite,reactToDesign } = useSampleReaction(design.id);
+	const { toggleFavourite, reactToDesign } = useSampleReaction(design.id);
 
-	const toggleLike = ()=>{
-		if(liked){
-			setLiked(false)
-			setLikes(prev=>prev - 1)
+	const toggleLike = () => {
+		if (liked) {
+			setLiked(false);
+			setLikes((prev) => prev - 1);
 			return;
 		}
-		setLiked(true)
-		setLikes(prev=>prev + 1)
-	}
+		setLiked(true);
+		setLikes((prev) => prev + 1);
+	};
 
-	const handleReaction = async()=>{
-
-		if(!user){
-            openAlert({message:"Please login to like or unlike to design",alertType:"error"})
-            return;
-        }
-		toggleLike()
+	const handleReaction = async () => {
+		if (!user) {
+			openAlert({
+				message: "Please login to like or unlike to design",
+				alertType: "error",
+			});
+			return;
+		}
+		toggleLike();
 		setLoadingReaction(true);
 		await reactToDesign({
 			onError() {
-				toggleLike()
+				toggleLike();
 			},
-		})
+		});
 		setLoadingReaction(false);
-	}
+	};
 	const handleToggleFavourite = async () => {
+		if (!user) {
+			openAlert({
+				message: "Please login to add or remove design from favourites",
+				alertType: "error",
+			});
+			return;
+		}
 
-		if(!user){
-            openAlert({message:"Please login to add or remove design from favourites",alertType:"error"})
-            return;
-        }
-
-		setIsFavourite(prev=>!prev)
-		setLoadingFav(true)
+		setIsFavourite((prev) => !prev);
+		setLoadingFav(true);
 		await toggleFavourite({
 			isFavourite,
-			onError(){
-				setIsFavourite(prev=>!prev)
-			}
-		})
-		setLoadingFav(false)
+			onError() {
+				setIsFavourite((prev) => !prev);
+			},
+		});
+		setLoadingFav(false);
 	};
 
-	useEffect(()=>{
-		setLiked(props.design.isLiked)
-		setIsFavourite(props.design.isFavourite)
-
-	},[props.design])
+	useEffect(() => {
+		setLiked(props.design.isLiked);
+		setIsFavourite(props.design.isFavourite);
+	}, [props.design]);
 
 	return (
 		<>
-			<ShareModal url={`${location.origin}/samples/${props.design.id}?category=top-designs`} open={shareOpen} closeModal={closeShare}/>
+			<ShareModal
+				url={`/samples/${props.design.id}?category=top-designs`}
+				open={shareOpen}
+				closeModal={closeShare}
+			/>
 			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[260px] rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
 					<Link href={`/samples/${design.id}?category=top-designs`}>
@@ -188,14 +201,15 @@ export function Design(props: TDprops) {
 						</div>
 
 						<div className="flex items-center gap-4 ml-auto sm:ml-0">
-							
-								<FavouriteButton
-									disabled={loadingFav || isLoadingMetadata}
-									className={"disabled:cursor-not-allowed"}
-									handleClick={handleToggleFavourite}
-									isFavourite={isFavourite}
-								/>
-							<button onClick={handleShare} className="flex items-center justify-center">
+							<FavouriteButton
+								disabled={loadingFav || isLoadingMetadata}
+								className={"disabled:cursor-not-allowed"}
+								handleClick={handleToggleFavourite}
+								isFavourite={isFavourite}
+							/>
+							<button
+								onClick={handleShare}
+								className="flex items-center justify-center">
 								<span className="block lg:hidden">
 									<ShareIcon width={18} height={18} />
 								</span>
@@ -212,8 +226,7 @@ export function Design(props: TDprops) {
 }
 
 export default function TopDesigns(props: Props) {
-
-	const {designMetaData,loading} = useDesignSamplesMetadata("top-designs")
+	const { designMetaData, loading } = useDesignSamplesMetadata("top-designs");
 
 	const [scrollLeft, setScrollLeft] = useState(0);
 	const [maxScroll, setMaxScroll] = useState(0);
@@ -261,7 +274,7 @@ export default function TopDesigns(props: Props) {
 	}
 
 	const topDesigns = useMemo(() => {
-		return props.dataList.map(sample => {
+		return props.dataList.map((sample) => {
 			const metadata = designMetaData?.[sample.id];
 			return {
 				...sample,

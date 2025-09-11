@@ -6,7 +6,7 @@ import LinedTitle from "../profile/components/LinedTitle";
 
 export default function Page() {
 	return (
-		<section>
+		<section className="mx-auto max-w-[1126px]">
 			<header className="px-4">
 				<Header title="ABOUT SETAPAT" />
 			</header>

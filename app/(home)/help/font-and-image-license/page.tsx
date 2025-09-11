@@ -10,7 +10,7 @@ export default function Page() {
 		<section className="text-sm max-w-[1126px] mx-auto px-4 leading-6 sm:leading-normal  sm:text-lg font-light">
 			<BackHeader2 title="Font and Image License" />
 
-			<div className="mx-4 lg:mx-auto">
+			<div className="lg:mx-auto">
 				<div className="lg:my-[5px] pt-0 mb-32">
 					<LinedTitle
 						title={<p className="font-medium">Font and Image Licenses</p>}

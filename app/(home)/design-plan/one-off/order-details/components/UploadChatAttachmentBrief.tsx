@@ -160,23 +160,21 @@ export function UploadImage(props: UploadProps) {
 		// call onSelect with the first uploaded file (if provided)
 		if (uploadedFiles && uploadedFiles.length > 0) {
 			const u = uploadedFiles[0];
-			props.onSelect?.({
+			const asset = {
 				name: u.name,
 				size: u.size,
 				type: u.type,
-				fileURL: u.uploadURL || "",
+				fileURL: u.uploadURL ?? "",
 				file: u,
-			});
-		}
+			};
 
-		// 3. close the UploadImage modal
+			console.log("[UploadImage] onSelect asset:", asset);
+			props.onSelect?.(asset);
+		}
 		props.closeModal();
 	});
 
 	if (!props.open) return null;
-
-	// remove unused useModal
-	// const [] = useModal();
 
 	return (
 		<>
@@ -311,23 +309,20 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 	const [selectedAsset, setSelectedAsset] = useState<any>(null);
 
 	const [processingImage, handleImageUpload] = useUpload((_, uploadedFiles) => {
-		if (!uploadedFiles) return;
-
-		const uploadedBriefAttachments: BriefAttachment[] = uploadedFiles.map(
-			(uploaded) => {
-				const attachment: BriefAttachment = {
+		if (uploadedFiles) {
+			const uploadedBriefAttachments: BriefAttachment[] = uploadedFiles.map(
+				(uploaded) => ({
 					fileSize: uploaded.size,
 					type: getAttachmentType(uploaded.type),
-					fileURL: uploaded.uploadURL || "",
+					fileURL: uploaded.uploadURL || "", // current line
 					name: uploaded.name,
 					extension: uploaded.extension,
-				};
-				return attachment;
-			},
-		);
+				}),
+			);
 
-		setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
-		setIsChooserVisible(false);
+			setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
+			setIsChooserVisible(false);
+		}
 	});
 
 	// Document upload - keep as document type
@@ -349,8 +344,6 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 			);
 
 			setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
-
-			// hide chooser
 			setIsChooserVisible(false);
 		},
 	);

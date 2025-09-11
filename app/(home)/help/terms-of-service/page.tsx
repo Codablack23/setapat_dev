@@ -13,7 +13,7 @@ import Header from "../faqs/header";
 export default function Page() {
 	return (
 		<section className="text-sm leading-6 max-w-[1126px]  mx-auto  sm:text-lg font-light">
-			<div className="lg:px-0">
+			<div className="lg:px-0 pr-4">
 				<BackHeader2 title="TERMS OF SERVICE" />
 			</div>
 			<div className="">

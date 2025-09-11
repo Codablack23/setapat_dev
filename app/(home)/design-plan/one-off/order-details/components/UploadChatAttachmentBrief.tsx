@@ -300,20 +300,16 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 	const { briefAttachment, setBriefAttachment } =
 		useContext(OrderDetailsContext);
 
-	// Local visibility state for the chooser (so we can hide it locally without
-	// immediately unmounting the whole component).
 	const [isChooserVisible, setIsChooserVisible] = useState<boolean>(props.open);
 	useEffect(() => {
 		// Sync local visibility with parent open flag
 		setIsChooserVisible(props.open);
 	}, [props.open]);
 
-	// Local state to open the image modal (used for both options per your request)
 	const [showImageModal, setShowImageModal] = useState(false);
 	const [showAttachmentModal, setShowAttachmentModal] = useState(false);
 	const [selectedAsset, setSelectedAsset] = useState<any>(null);
 
-	// Image upload - will create brief attachments with the correct types for images/videos
 	const [processingImage, handleImageUpload] = useUpload((_, uploadedFiles) => {
 		if (!uploadedFiles) return;
 
@@ -331,12 +327,7 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 		);
 
 		setBriefAttachment([...briefAttachment, ...uploadedBriefAttachments]);
-
-		// hide the chooser UI (keep component mounted so AttachmentModal can show)
 		setIsChooserVisible(false);
-
-		// if this flow should also close the parent immediately, you can call:
-		// props.closeModal();
 	});
 
 	// Document upload - keep as document type
@@ -361,9 +352,6 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 
 			// hide chooser
 			setIsChooserVisible(false);
-
-			// keep previous behavior if you want the parent closed immediately:
-			// props.closeModal();
 		},
 	);
 
@@ -384,19 +372,11 @@ export function UploadChatAttachmentBrief(props: UploadAttachmentProps) {
 
 					// hide the chooser UI immediately so it's not visible behind AttachmentModal
 					setIsChooserVisible(false);
-
-					// do NOT call props.closeModal() here — we want this component mounted so
-					// AttachmentModal can render. We'll call props.closeModal() when the
-					// AttachmentModal is closed by the user (see the AttachmentModal close below).
 				}}
 			/>
 
 			{showAttachmentModal && (
 				<AttachmentModal
-					// when AttachmentModal closes we:
-					// 1) hide the attachment modal,
-					// 2) ensure chooser is hidden,
-					// 3) tell the parent to close (so component unmounts cleanly).
 					closeModal={() => {
 						setShowAttachmentModal(false);
 						setIsChooserVisible(false);

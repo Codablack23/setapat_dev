@@ -60,11 +60,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									next={() => {}}
 									prev={() => {}}
 									fileInfo={{
-										url:
-											attachment.format === "pdf" ||
-											attachment.name.endsWith(".pdf")
-												? "/icons/document.svg"
-												: attachment.fileURL,
+										url: attachment.fileURL, // 🔥 always pass the real fileURL (like before)
 										name: attachment.name,
 										downloadUrl: attachment.fileURL,
 										size: attachment.size,
@@ -73,7 +69,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									isPdf={
 										attachment.format === "pdf" ||
 										attachment.name.endsWith(".pdf")
-									}
+									} // ✅ let ImageHolder decide
 									attachments={allAttachments}
 								/>
 							</div>

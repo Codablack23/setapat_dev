@@ -122,10 +122,6 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 							</div>
 						</div>
 					</div>
-					{/*
-                </div>
-                <p className="mt-2 text-sm text-white">{props.message}</p>
-            */}
 				</li>
 			</>
 		);

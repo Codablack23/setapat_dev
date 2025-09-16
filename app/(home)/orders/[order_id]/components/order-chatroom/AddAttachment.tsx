@@ -35,6 +35,7 @@ export function AttachmentButton(props: AttachmentButtonProps) {
 				onClick={openModal}
 				accept={fileFormats.join(",")}
 				onInput={props.handleSelect}
+				// type="file"
 				name=""
 				id="attachment"
 				className="hidden"
@@ -54,7 +55,6 @@ export function AttachmentModal(
 		asset: contextAsset,
 	} = useContext(ChatContext);
 
-
 	const asset = props.asset ?? contextAsset;
 	const handleSubmit = (assets: Data[]) => {
 		sendMessage({
@@ -69,7 +69,7 @@ export function AttachmentModal(
 	const [uploading, setUploading] = useState(false);
 	const handleAddAttachment = async () => {
 		setUploading(true);
-		
+
 		const assetURL = await Firebase.uploadFiles(asset?.file as File);
 		setUploading(false);
 

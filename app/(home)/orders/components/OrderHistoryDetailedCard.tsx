@@ -23,7 +23,7 @@ export function OrderSubmissionNavigator(props: OrderSubmissionNavigatorProps) {
 				</div>
 			</div>
 
-			<div className="flex items-center lg:pr-[10px]">
+			<div className="flex items-center lg:pl-[6px] pr-2 lg:pr-[10px]">
 				<div
 					onClick={props.prevPage}
 					className="flex items-end text-right cursor-pointer capitalize text-[9px] sm:text-base">

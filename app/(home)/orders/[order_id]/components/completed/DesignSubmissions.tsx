@@ -68,11 +68,11 @@ export default function DesignSubmissions({
 		);
 	}, [order, pageSubmissionFiles]);
 
-	const uploads = useMemo(()=>{
-		return orderFormat.map(format=>{
-			return pageSubmissionFiles[format].url
-		})
-	},[pageSubmissionFiles,orderFormat])
+	const uploads = useMemo(() => {
+		return orderFormat.map((format) => {
+			return pageSubmissionFiles[format].url;
+		});
+	}, [pageSubmissionFiles, orderFormat]);
 
 	const currentFormat = useMemo(() => {
 		const submissionIndex = orderFormat[currentIndex];
@@ -120,13 +120,32 @@ export default function DesignSubmissions({
 						onClick={prev}
 						className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-44 lg:top-56 left-0 lg:-left-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
 						<ArrowLeftIcon
+							width={20}
+							height={20}
 							iconColor={currentIndex > 0 ? "#000000" : "#A8A8A8"}
+							className="hidden lg:block"
+						/>
+						<ArrowLeftIcon
+							iconColor={currentIndex > 0 ? "#000000" : "#A8A8A8"}
+							className="lg:hidden"
 						/>
 					</button>
 					<button
 						onClick={next}
 						className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-44 z-[500] lg:top-56 right-0 lg:-right-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
 						<ArrowRightIcon
+							width={20}
+							height={20}
+							className="hidden lg:block"
+							iconColor={
+								currentIndex < orderFormat.length - 1 ? "#000000" : "#A8A8A8"
+							}
+						/>
+
+						<ArrowRightIcon
+							width={20}
+							height={20}
+							className="lg:hidden"
 							iconColor={
 								currentIndex < orderFormat.length - 1 ? "#000000" : "#A8A8A8"
 							}

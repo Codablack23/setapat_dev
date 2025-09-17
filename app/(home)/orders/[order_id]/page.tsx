@@ -21,7 +21,7 @@ function OrderDetailPage(){
       <NotFoundErrorPage/>
     );
   }
-  if(order?.activeEdit){
+  if(order?.activeEdit && (order?.activeEdit?.status !== "COMPLETED")){
     return (
       <div className="px-4 mx-auto sm:max-w-[600px] md:max-w-[1126px] pb-20">
         <EditedOrderDetails currentEdit={order.activeEdit}/>

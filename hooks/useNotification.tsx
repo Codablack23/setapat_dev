@@ -19,7 +19,7 @@ export default function useNotification() {
 					<p className="my-4">{data?.message}</p>
 					<Link href={`/orders/${data?.order_id}`}>
 						<button
-							style={{ background: "#000000", color: "#ffffff" }}
+							style={{ background: "#FFCC00", color: "#ffffff" }}
 							className="px-6 py-2 text-sm font-medium rounded-md">
 							View Order
 						</button>
@@ -41,14 +41,14 @@ export default function useNotification() {
 					<div className="flex items-center gap-2">
 						<Link href={`/orders/${data?.order_id}`}>
 							<button
-								style={{ background: "#000000", color: "#ffffff" }}
+								style={{ background: "#333333", color: "#ffffff" }}
 								className="px-6 py-2 text-sm font-medium rounded-md">
 								Reply
 							</button>
 						</Link>
 						<Link href={`/orders/${data?.order_id}`}>
 							<button
-								style={{ border: "0.5px solid #000000", color: "#000000" }}
+								style={{ background: "#FFCC00", color: "#000000" }}
 								className="px-6 py-2 text-sm font-medium rounded-md">
 								View Order
 							</button>

@@ -91,8 +91,8 @@ export const UploadItem = (props: UploadProps) => {
 							/>
 						) : (
 							<Image
-								width={"30%"}
-								className="w-full object-contain rounded-md h-[150px]"
+								width={"15%"}
+								className="object-contain rounded-md h-[150px]"
 								src={props.total > 0 ? props.src : "/images/image-holder.png"}
 								alt="empty-upload"
 								preview={false}

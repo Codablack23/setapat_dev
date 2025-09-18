@@ -317,7 +317,7 @@ export default function CompletedOrderDetails() {
 							<header className="h-6 lg:h-[44px] px-[15px] bg-setapat-black text-white flex items-center rounded-t-[7px]">
 								<p className="text-xs sm:text-lg">DESIGN DELIVERY TIME</p>
 							</header>
-							<header className="h-6 lg:h-11 px-[15px] bg-[#E3E3E3] text-setapat-black hidden lg:flex items-center justify-between">
+							<header className="h-6 lg:h-11 px-[15px] bg-[#E3E3E3] lg:hidden text-setapat-black hidden items-center justify-between">
 								<p className="text-[10px] leading-3 lg:text-lg font-normal">
 									TOTAL COST
 								</p>

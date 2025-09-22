@@ -69,7 +69,7 @@ export default function Payment({
 				<BackHeader2 action={closePaymentPage} title="ONE - TIME PLAN" />
 				<div className="mt-[86px] lg:pl-8 grid gap-32 lg:grid-cols-8">
 					<div className="lg:col-span-4">
-						<div className="sm:max-w-[400px] md:max-w-[600px] lg:max-w-full mx-auto">
+						<div className="max-w-[242px] md:max-w-[600px] lg:max-w-full mx-auto">
 							<p className="text-xs md:text-xl">Use A Voucher</p>
 							<form className="flex h-[34px] md:h-[51px] mt-3">
 								<input
@@ -84,7 +84,7 @@ export default function Payment({
 								</button>
 							</form>
 						</div>
-						
+
 						<div className="hidden mx-auto mt-6 lg:mt-12 lg:block">
 							<div className="flex items-center w-full gap-4 mx-auto my-4">
 								<div className="h-16 rounded-md flex items-center justify-center gap-[15px] mx-auto">
@@ -157,6 +157,26 @@ export default function Payment({
 								₦{total.toLocaleString()}
 							</span>
 						</button>
+
+						<div className="block mx-auto mt-2  lg:hidden">
+							<div className="flex items-center w-full gap-4 mx-auto my-4">
+								<div className="h-16 rounded-md flex items-center justify-center gap-[15px] mx-auto">
+									<p className="text-[#A8A8A8] italic ml-auto text-[10px]">
+										Payment secured by
+									</p>
+									<div className="flex items-center justify-center mx-auto">
+										<Image
+											alt="paystack"
+											height={"34px"}
+											width={"81px"}
+											preview={false}
+											className="rounded-md"
+											src="/icons/paystack.svg"
+										/>
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
 			</section>

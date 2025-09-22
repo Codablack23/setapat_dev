@@ -132,7 +132,7 @@ function FullScreenMobile({
 				<div className="flex items-center justify-center flex-1">
 					<Image
 						src={fileInfo.url}
-						className="w-full max-h-[70vh] object-contain rounded-lg"
+						className="w-full max-h-[70vh] object-contain"
 						preview={false}
 						alt={fileInfo.url}
 					/>

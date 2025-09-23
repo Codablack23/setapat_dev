@@ -47,15 +47,15 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			if (designObjectType)
 				return (
 					packagePrices[designObjectType.class] *
-						(props.isA1 ? (order?.pageSetup.length as number) : 1) *
-						0.25 *
-						(props.revisions ?? 1)
-				);
-			return (
-				packagePrices.A *
 					(props.isA1 ? (order?.pageSetup.length as number) : 1) *
 					0.25 *
 					(props.revisions ?? 1)
+				);
+			return (
+				packagePrices.A *
+				(props.isA1 ? (order?.pageSetup.length as number) : 1) *
+				0.25 *
+				(props.revisions ?? 1)
 			);
 		}
 
@@ -156,6 +156,11 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 	);
 }
 function EditPageSetupViewItem(props: PageSetupViewItemProps) {
+
+	const {order} = useContext(OrderDetailContext)
+
+	const resize = order?.designExtras.filter(extra=>extra.page === props.pageNumber)
+
 	return (
 		<div className="mb-[14px]">
 			<div className="my-[1px]">
@@ -180,9 +185,9 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 				if (extra.page !== props.pageNumber) return null;
 				return (
 					<DesignExtraItem
-						isEdit
+						isEdit 
 						extra={extra}
-						resizeIndex={index + 1}
+						resizeIndex={index + 1 + (resize?.length ?? 0) }
 						key={`${Math.random() * props.pageNumber}`}
 					/>
 				);
@@ -298,31 +303,29 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 									pageNumber={pageNumber + 1}
 									pageSetup={page}
 								/>
-								{order?.order_edits.map((edit, index) => {
-									return edit.pages.map((p) => {
-										if (p !== page.pageNumber) return null;
-
-										if (order.order_edits.length > 1)
-											return (
-												<>
-													<EditPageSetupViewItem
-														key={p}
-														pageNumber={pageNumber + 1}
-														isEdit
-														revisions={
-															edit.revisions[page.pageNumber.toString()]
-														}
-														editIndex={index + 1}
-														pageSetup={page}
-														resizeExtras={edit.resizeExtras.filter(
-															(extra) => p === extra.page,
-														)}
-													/>
-												</>
-											);
-										return null;
-									});
-								})}
+								{order?.order_edits
+									.filter((edit) => {
+										return edit.pages.some((p) => {
+											if (p !== page.pageNumber) return false;
+											return true;
+										});
+									})
+									.map((edit, index) => {
+										return (
+											<>
+												<EditPageSetupViewItem
+													pageNumber={pageNumber + 1}
+													isEdit
+													revisions={edit.revisions[page.pageNumber.toString()]}
+													editIndex={index + 1}
+													pageSetup={page}
+													resizeExtras={edit.resizeExtras.filter(
+														(extra) => page.pageNumber === extra.page,
+													)}
+												/>
+											</>
+										);
+									})}
 							</>
 						))
 				) : (

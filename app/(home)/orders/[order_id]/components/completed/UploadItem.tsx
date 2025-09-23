@@ -21,7 +21,7 @@ export interface UploadProps {
 	total: number;
 	format: string;
 	index: number;
-	uploads:string[]
+	uploads: string[];
 }
 
 export const UploadItem = (props: UploadProps) => {
@@ -90,13 +90,32 @@ export const UploadItem = (props: UploadProps) => {
 								preview={false}
 							/>
 						) : (
-							<Image
-								width={"15%"}
-								className="object-contain rounded-md h-[150px]"
-								src={props.total > 0 ? props.src : "/images/image-holder.png"}
-								alt="empty-upload"
-								preview={false}
-							/>
+							<>
+								<div className="hidden lg:block">
+									<Image
+										width={"15%"}
+										className="object-contain  rounded-md h-[150px]"
+										src={
+											props.total > 0 ? props.src : "/images/image-holder.png"
+										}
+										alt="empty-upload"
+										preview={false}
+									/>
+								</div>
+
+								<div className="block lg:hidden">
+									<Image
+										width={"20px"}
+										height={"20px"}
+										className="object-contain  rounded-md h-[150px]"
+										src={
+											props.total > 0 ? props.src : "/images/image-holder.png"
+										}
+										alt="empty-upload"
+										preview={false}
+									/>
+								</div>
+							</>
 						)}
 						<div className="bg-setapat-black card flex items-center justify-center w-[28px] h-[15px] lg:w-[53px] lg:h-9  text-white absolute bottom-3 rounded-[4px] sm:rounded-md left-2 text-[10px] leading-3 sm:text-lg">
 							{props.index}/{props.total}

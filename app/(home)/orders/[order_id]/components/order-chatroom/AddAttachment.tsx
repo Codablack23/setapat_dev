@@ -92,11 +92,23 @@ export function AttachmentModal(
 	};
 	return (
 		<div className="bg-[rgba(0,0,0,0.3)] z-50 flex items-center px-4 justify-center fixed top-0 left-0 w-full h-full">
-			<div className="flex-1 max-w-[400px] py-4 bg-white card rounded-md">
-				<header className="flex items-center justify-between px-6">
-					<p className="text-lg font-semibold">Send Attachment</p>
+			<div className="flex-1 lg:max-w-[450px] lg:max-h-[450px] py-3 lg:py-4 bg-white card rounded-md">
+				<header className="flex items-center justify-between px-3">
+					<p className="text-sm lg:text-lg font-normal">Send Attachment</p>
+					<button
+						disabled={uploading}
+						onClick={props.closeModal}
+						className="disabled:cursor-not-allowed">
+						<Image
+							src="/icons/cancel_fill.svg"
+							alt="close icon"
+							width={24}
+							height={24}
+							preview={false}
+						/>
+					</button>
 				</header>
-				<div className="bg-gray-200 h-[180px] flex items-center justify-center relative my-4">
+				<div className="mx-auto lg:w-full px-3 h-[198px] lg:h-[250px] flex items-center justify-center relative my-3 lg:my-4">
 					{uploading && (
 						<div className="absolute h-full w-full bg-[rgba(250,250,250,0.4)] backdrop-blur-[2px] top-0 z-[10] flex items-center justify-center">
 							<Spinner />
@@ -106,33 +118,27 @@ export function AttachmentModal(
 						src={asset?.fileURL}
 						preview={false}
 						height={"100%"}
-						className="h-[180px] w-full object-contain"
+						className="w-full object-contain"
 						alt={asset?.name}
 					/>
 				</div>
-				<div className="flex px-3 my-2">
+				<div className="flex lg:gap-4 items-center justify-between px-3 my-2">
 					<input
 						onChange={(e) => setMessage(e.target.value)}
 						value={caption}
 						style={{ outline: "none" }}
 						type="text"
 						placeholder="Add Caption"
-						className="w-full px-2 py-1 text-base border-b border-gray-300"
+						className="w-full px-2 py-1 lg:w-[260px] text-base border-b border-gray-300"
 					/>
-				</div>
-				<div className="flex items-center justify-between px-6 font-bold">
-					<button
-						disabled={uploading}
-						onClick={props.closeModal}
-						className="disabled:cursor-not-allowed">
-						Cancel
-					</button>
-					<button
-						disabled={uploading}
-						onClick={handleAddAttachment}
-						className="disabled:cursor-not-allowed">
-						Send
-					</button>
+					<div className="flex items-center justify-between px-6 font-bold bg-setapat-black rounded-lg text-white w-[71px] h-[24px] lg:w-[181px] lg:h-[51px]">
+						<button
+							disabled={uploading}
+							onClick={handleAddAttachment}
+							className="disabled:cursor-not-allowed w-full flex items-center justify-center  mx-auto font-normal text-sm lg:text-lg">
+							Send
+						</button>
+					</div>
 				</div>
 			</div>
 		</div>

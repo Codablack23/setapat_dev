@@ -47,13 +47,15 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			if (designObjectType)
 				return (
 					packagePrices[designObjectType.class] *
-					(props.isA1 ? (order?.pageSetup.length as number) : 1) *
-					0.25
+						(props.isA1 ? (order?.pageSetup.length as number) : 1) *
+						0.25 *
+						(props.revisions ?? 1)
 				);
 			return (
 				packagePrices.A *
-				(props.isA1 ? (order?.pageSetup.length as number) : 1) *
-				0.25
+					(props.isA1 ? (order?.pageSetup.length as number) : 1) *
+					0.25 *
+					(props.revisions ?? 1)
 			);
 		}
 

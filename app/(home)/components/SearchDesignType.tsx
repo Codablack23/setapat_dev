@@ -114,6 +114,7 @@ export function SearchDesignTypeModal(props: DesignTypeModalProps) {
 							<DesignTypeOption
 								togglePopUp={props.togglePopUp}
 								key={designType.id}
+								origin="page"
 								designType={designType}
 							/>
 						))}
@@ -133,7 +134,7 @@ export function DesignTypeList() {
 							<DesignTypeOption
 								togglePopUp={() => {}}
 								key={designType.id}
-								origin="page"
+								origin="dropdown"
 								designType={designType}
 							/>
 						))}

@@ -342,7 +342,7 @@ export default function CompletedOrderDetails() {
 									<p className="text-xs sm:text-lg sm:font-medium">
 										Order Time
 									</p>
-									<p className="text-[10px] leading-3 sm:text-lg">
+									<p className="text-[10px] leading-3 sm:text-lg"> 
 										{orderTime} {getMeridian(order?.dateAssigned as string)}
 									</p>
 								</div>

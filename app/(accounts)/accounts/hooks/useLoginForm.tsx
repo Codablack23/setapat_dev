@@ -2,7 +2,7 @@
 
 import { useAlert } from "@/app/contexts/Alert";
 import { AuthContext } from "@/app/contexts/AuthContext";
-import Accounts from "@/services/Accounts";
+import Accounts from "@/services/Auth";
 import { CredentialResponse } from "@react-oauth/google";
 import { notification, message } from 'antd';
 import { useRouter } from "next/navigation";

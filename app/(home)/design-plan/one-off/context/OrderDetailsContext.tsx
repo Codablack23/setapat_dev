@@ -9,6 +9,8 @@ const defaultContext:OrderDetailsObject  = {
     submitting:false,
     pageSetup:[],
     completedStep:[],
+    voucher: null,
+    setVoucher:(value)=>{},
     goToStep:(value)=>{},
     updateDesignExtras:(value)=>{},
     addDesignBrief:async(value)=>{},

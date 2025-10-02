@@ -150,7 +150,6 @@ export interface OrderDetailData {
 	assigned: boolean;
 	assignedTo: string;
 	completed: boolean;
-	completedDesignURL: string[] | null;
 	confidential: boolean;
 	createdAt: string;
 	createdBy: string;
@@ -211,6 +210,7 @@ export interface NewOrderPageSetUp {
 	designType: string;
 	orientation: Orientation;
 	paperType: string;
+	price?:number,
 	unit: UnitsType;
 	width: string | number;
 }
@@ -375,7 +375,6 @@ export interface ResizeAttachment
 }
 
 export interface ChatMessageProps extends ChatData {
-	user: Data | null;
 	senderRole?: "user" | "designer";
 	submissionAttachments?: {
 		resize: ResizeAttachment[];

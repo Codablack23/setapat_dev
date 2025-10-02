@@ -109,7 +109,7 @@ export default function PageResizeModal(props: Props) {
 
 	const getDesignExtraForPage = useCallback(
 		(pageNumber: number) => {
-			return props.resizeExtras.filter(({ page }) => page === pageNumber);
+			return props.resizeExtras.filter(({ page }) => page.toString() === pageNumber);
 		},
 		[props.resizeExtras],
 	);
@@ -124,7 +124,9 @@ export default function PageResizeModal(props: Props) {
 					border={""}
 				/>
 			) : (
-				pageSetup.map((page, pageNumber) => (
+				[...pageSetup]
+				.sort((pageA,pageB)=>pageA.pageNumber - pageB.pageNumber)
+				.map((page, pageNumber) => (
 					<div
 						key={`${page.designType}-${pageNumber}`}
 						className="lg:py-14 space-y-[14px] pb-[30px]">

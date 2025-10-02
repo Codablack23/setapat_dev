@@ -27,7 +27,7 @@ export default function OrderCompleted() {
 						<p className="my-4 mt-4 text-sm sm:text-base">
 							Thank you for choosing us!
 						</p>
-						<Link href={`/orders/${orderDetail?.order_id}`}>
+						<Link href={`/orders/${orderDetail?.id}`}>
 							<button className="w-full text-black bg-white rounded-md lg:my-4 h-[48px] text-base sm:text-lg">
 								View Order
 							</button>

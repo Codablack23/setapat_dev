@@ -24,9 +24,12 @@ export default function ContinueButton() {
 	const handleSubmit = async () => {
 		setLoading(true);
 		const res = await submit();
+
+		console.log({res})
+
 		if (res.status === "success") {
 			return router.push(
-				`/design-plan/one-off/order-details/${res.data.order_id}`,
+				`/design-plan/one-off/order-details/${res.data.order.id}`,
 			);
 		}
 		setLoading(false);

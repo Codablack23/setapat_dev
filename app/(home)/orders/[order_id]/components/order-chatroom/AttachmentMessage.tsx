@@ -15,9 +15,12 @@ import useModal from "@/hooks/useModal";
 import { MoreModal } from "@/app/setapat-components/MoreModal";
 import { useContext, useMemo } from "react";
 import { ChatContext } from "@/app/contexts/ChatContext";
+import { AttachmentTypes } from "@/services/Chat";
+import { AuthContext } from "@/app/contexts/AuthContext";
 
 export default function AttachmentMessage(props: ChatMessageProps) {
 	const { chats } = useContext(ChatContext);
+	const { user } = useContext(AuthContext);
 	const [moreOpen, openMore, closeMore] = useModal();
 
 	const allAttachments = useMemo(() => {
@@ -25,31 +28,33 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 			if (chat.attachments) return true;
 		});
 		return messagesWithAttachment.map((chat) => {
-			const attachment = (chat.attachments as Data[])[0];
+			const attachment = (chat.attachments)[0] ?? {};
 			return {
-				url: attachment.fileURL,
+				url: attachment.file_url,
 				name: attachment.name,
-				size: attachment.size,
-				format: attachment.format ?? "",
+				size: attachment.file_size,
+				format: attachment.extension,
 			} as FileInfo;
 		});
 	}, [chats]);
 
 	if (!props.attachments) return null;
 
-	const messageTime = getFormattedTimeStamp(props.createdAt ?? "");
+	const messageTime = getFormattedTimeStamp(props.created_at ?? "");
 	const attachment = props.attachments[0];
 
-	if (props.senderRole === "user") {
+	if (props.sender.id === user?.id) {
 		return (
 			<>
-				<MoreModal
-					isOpen={moreOpen}
-					url={attachment.fileURL}
-					closeModal={closeMore}
-				/>
+				{attachment && (
+					<MoreModal
+						isOpen={moreOpen}
+						url={attachment.file_url}
+						closeModal={closeMore}
+					/>
+				)}
 				<li
-					key={props.chatId}
+					key={props.id}
 					className="relative flex justify-end my-2 pr-[0px] lg:pr-[12px]">
 					<div className="chat-angle-right"></div>
 					<div
@@ -57,23 +62,16 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 						<div className="relative flex gap-3 mr-1">
 							<div className="lg:mt-1">
 								<ImageHolder
-									next={() => {}}
-									prev={() => {}}
+									next={() => { }}
+									prev={() => { }}
 									fileInfo={{
-										url:
-											attachment.format === "pdf" ||
-											attachment.name.endsWith(".pdf")
-												? "/icons/document.svg"
-												: attachment.fileURL,
+										url: attachment.file_url,
 										name: attachment.name,
-										downloadUrl: attachment.fileURL,
-										size: attachment.size,
-										format: attachment.format,
+										downloadUrl: attachment.file_url,
+										size: attachment.file_size,
+										format: attachment.extension,
 									}}
-									isPdf={
-										attachment.format === "pdf" ||
-										attachment.name.endsWith(".pdf")
-									}
+									isPdf={attachment.type == AttachmentTypes.DOCUMENT || attachment.extension === "pdf"}
 									attachments={allAttachments}
 								/>
 							</div>
@@ -85,9 +83,9 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 									<p className="hidden text-base font-normal lg:block">
 										{sliceString(attachment.name, 10)}
 									</p>
-									<p className="text-xs leading-6 lg:text-sm font-light">
+									{/* <p className="text-xs leading-6 lg:text-sm font-light">
 										{convertByte(attachment.size)}
-									</p>
+									</p> */}
 								</div>
 								<div className="flex items-center justify-end pt-6 lg:mt-2">
 									{props.loading ? (
@@ -129,12 +127,14 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 
 	return (
 		<>
-			<MoreModal
-				isOpen={moreOpen}
-				url={attachment.fileURL}
-				closeModal={closeMore}
-			/>
-			<li key={props.chatId} className="relative my-4">
+			{attachment && (
+				<MoreModal
+					isOpen={moreOpen}
+					url={attachment.file_url}
+					closeModal={closeMore}
+				/>
+			)}
+			<li key={props.id} className="relative my-4">
 				<div className="chat-angle-left"></div>
 				<div
 					className={`bg-black relative items-center lg:inline-block p-2 py-2 max-h-[100px] lg:min-w-[300px] lg:min-h-[115px] ml-2 rounded-t-md rounded-br-md`}>
@@ -142,19 +142,16 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 						<div className="lg:mt-1">
 							<div className="flex items-center justify-center w-[90px] h-[90px]">
 								<ImageHolder
-									next={() => {}}
-									prev={() => {}}
+									next={() => { }}
+									prev={() => { }}
 									fileInfo={{
-										url: attachment.fileURL,
+										url: attachment.file_url,
 										name: attachment.name,
-										downloadUrl: attachment.fileURL,
-										size: attachment.size,
-										format: attachment.format,
+										downloadUrl: attachment.file_url,
+										size: attachment.file_size,
+										format: attachment.extension,
 									}}
-									isPdf={
-										attachment.format === "pdf" ||
-										attachment.name.endsWith(".pdf")
-									}
+									isPdf={attachment.type == AttachmentTypes.DOCUMENT || attachment.extension === "pdf"}
 									attachments={allAttachments}
 								/>
 							</div>
@@ -162,14 +159,14 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 						<div className="flex-[2]">
 							<div className=" text-white">
 								<p className="lg:hidden text-xs">
-									{sliceString(attachment.name, 10)}
+									{sliceString(attachment?.name, 10)}
 								</p>
 								<p className="hidden text-base font-normal lg:block">
-									{sliceString(attachment.name, 10)}
+									{sliceString(attachment?.name, 10)}
 								</p>
-								<p className="text-xs lg:text-sm font-light">
-									{convertByte(attachment.size)}
-								</p>
+								{/* <p className="text-xs lg:text-sm font-light">
+									{convertByte(attachment?.size)}
+								</p> */}
 							</div>
 							<div className="flex items-center justify-end pt-6 lg:pt-2 lg:mt-0">
 								{props.loading ? (

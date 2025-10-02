@@ -94,8 +94,8 @@ export interface BriefAttachment{
 export interface ContextProvider{
     children:ReactNode
 }
-export type AddDesignBriefFunction = (onError: ErrorHandle)=> Promise<void>
-export type VoidSubmitFormFunction = (onError: ErrorHandle)=> Promise<void>
+export type AddDesignBriefFunction = (onError: ErrorHandle)=> Promise<any>
+export type VoidSubmitFormFunction = (onError: ErrorHandle)=> Promise<any>
 export interface OrderDetailsObject{
   nextStep:VoidFunction,
   addDesignBrief:AddDesignBriefFunction,
@@ -116,6 +116,8 @@ export interface OrderDetailsObject{
   baseOrderAmount:number,
   amount:number,
   loading:boolean,
+  voucher:Data| null,
+  setVoucher:(voucher:Data)=>void
   orderDetail:OrderDetail | null,
   designExtras:Data[],
   designPreference:string[],

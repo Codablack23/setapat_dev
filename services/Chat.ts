@@ -1,141 +1,87 @@
-import axios from "axios"
+import axios, { AxiosError } from "axios"
 import { api, getHeaderConfig } from "./repo"
-import { Data } from "@/app/(home)/design-plan/one-off/interfaces"
+import { ApiResponse } from "./type"
 
-
-export interface Error{
-    error?:unknown,
-    error_message?:string
-}
-
-interface APIResponse{
-    status:string,
-    error?:unknown,
-    error_code?:unknown,
-    error_message?:string,
-    data?:{
-        [key:string]:any,
-        messages?: ChatData[]
-        message?:ChatData
-    },
-    message?:string
-}
 
 export interface ChatData{
-    message:string,
-    read?:boolean,
+    content?:string,
+    is_read?:boolean,
+    type:MessageType,
     sent?:boolean,
-    chatId?:string,
-    orderId:string,
-    isSubmission?:boolean,
-    senderRole?:"user"|"designer"
-    attachments?:{
-        [key:string]:any,
-    }[],
-    createdAt?:string,
-    [key:string]:any
+    loading?:boolean,
+    is_delivered?:boolean,
+    id?:string,
+    attachments:Attachment[],
+    created_at:string,
+    sender:{
+        id:string,
+        [key:string]:any
+
+    }
 }
 
-interface ChatPayload{
-    message:string,
-    orderId:string,
-    attachment?:Data[]
+export enum AttachmentTypes {
+  IMAGE = 'IMAGE',
+  AUDIO = 'AUDIO',
+  VIDEO = 'VIDEO',
+  DOCUMENT = 'DOCUMENT',
 }
+
+export interface Attachment{
+    file_url:string,
+    type:AttachmentTypes,
+    name:string,
+    file_size:number,
+    extension:string
+}
+
+export enum MessageType {
+  TEXT = 'TEXT',
+  ATTACHMENT = 'ATTACHMENT',
+  VOICE_NOTE = 'VOICE_NOTE',
+  SUBMISSION = 'SUBMISSION',
+}
+
+export interface ChatPayload{
+    content?:string,
+    attachments?:Attachment[]
+}
+
 
 class ChatService{
-    private api:string = `${api as string}/users`
+    private api:string = `${api as string}/conversations`
     private config = getHeaderConfig
 
-    async getMessages(){
-        let response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
-        }
+    async getMessages(conversationId:string){
         try {
-            const res = await axios
-            .get(`${this.api}/messages`,this.config())
-            .then((res)=>res.data)
-            .catch((err)=>err.response.data)
-            response.status = res.status ? res.status : "failed"
-            response.data = res.data
-            response.error_code = res.error_code ? res.error_code : ""
-            response.error_message = res.error_message ? res.error_message : "An error code could not get favourites"
-            response.message = res.error_message ? res.error_message : null
+            const res = await axios.get(`${this.api}/${conversationId}/messages`,this.config())
+            return res.data as ApiResponse<{messages:ChatData[]}>;
         }
-        catch(err:any){
-            response.error = err
-            response.status = "failed"
+        catch(err){
+           return {
+            status:"failed",
+            message:"An error occured could not get messages",
+            ...(err as AxiosError).response
+           } as ApiResponse as ApiResponse<{messages:ChatData[]}>
         }
-        return response
-
     }
-    async getMessage(reciever:string){
-        let response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
-        }
-        try {
-            const res = await axios
-            .get(`${this.api}/messages/${reciever}`,this.config())
-            .then((res)=>res.data)
-            .catch((err)=>err.response.data)
-            response.status = res.status ? res.status : "failed"
-            response.data = res.data
-            response.error_code = res.error_code ? res.error_code : ""
-            response.error_message = res.error_message ? res.error_message : "An error code could not get favourites"
-            response.message = res.error_message ? res.error_message : null
-        }
-        catch(err:any){
-            response.error = err
-            response.status = "failed"
-        }
-        return response
 
-    }
-    async getMessageByOrderId(id:string){
-        let response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
-        }
-        try {
-            const res = await axios
-            .get(`${this.api}/message/${id}`,this.config())
-            .then((res)=>res.data)
-            .catch((err)=>err.response.data)
-            response.status = res.status ? res.status : "failed"
-            response.data = res.data
-            response.error_code = res.error_code ? res.error_code : ""
-            response.error_message = res.error_message ? res.error_message : "An error code could not get favourites"
-            response.message = res.error_message ? res.error_message : null
-        }
-        catch(err:any){
-            response.error = err
-            response.status = "failed"
-        }
-        return response
+    async sendMessage(id:string,data:ChatPayload){
+    
+        const axioConfig = this.config();
+        const url = `${this.api}/${id}/messages/`;
 
-    }
-    async sendMessage(data:ChatPayload){
-        let response:APIResponse = {
-            status:"failed",
-            error_message:"could connect to server please check your internet and try again"
-        }
         try {
-            const res = await axios
-            .post(`${this.api}/messages/`,data,this.config())
-            .then((res)=>res.data)
-            .catch((err)=>err.response.data)
-            response.status = res.status ? res.status : "failed"
-            response.data = res.data
-            response.error_code = res.error_code ? res.error_code : ""
-            response.error_message = res.error_message ? res.error_message : "An error code could not get favourites"
-            response.message = res.error_message ? res.error_message : null
+            const res = await axios.post(url,data,axioConfig)
+            return res.data as ApiResponse
         }
         catch(err:any){
-            response.error = err
-            response.status = "failed"
+            return {
+                status:"failed",
+                message:"An error occured could not send message",
+                ...(err as AxiosError)?.response
+            }
         }
-        return response
     }
 
 }

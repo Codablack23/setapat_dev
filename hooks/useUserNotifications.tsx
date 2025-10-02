@@ -2,7 +2,7 @@
 
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { NotificationData, NotificationType } from "@/lib/interfaces";
-import Accounts from "@/services/Accounts";
+import Notifications from "@/services/Notifications";
 import SocketProvider from "@/services/Socket";
 import { useState, useEffect, useContext, useCallback } from "react";
 
@@ -16,7 +16,7 @@ export default function useUserNotifications() {
 
     const getNotificationsData = useCallback(async () => {
         try {
-            const res = await Accounts.getNotifications();
+            const res = await Notifications.getNotifications();
             if (res.status === "success" && res.data.notifications) {
                 setNotifications(res.data.notifications);
             }
@@ -41,7 +41,7 @@ export default function useUserNotifications() {
         if (user) {
             const connectUser = async () => {
                 try {
-                    await SocketProvider.connectUser(user.email, user.userId);
+                    await SocketProvider.connectUser(user.email, user.id);
                     SocketProvider.eventListener("connected user", (data) => {
                         // Handle connection response if needed
                     });

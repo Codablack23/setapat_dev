@@ -64,10 +64,10 @@ function AuthUserNav(props: AuthUserNavProps) {
 				</div>
 				<div className="relative">
 					<Link href={"/profile/"}>
-						{user?.photoURL
+						{user?.avatar
 						?<div className="rounded-full bg-[#f0f0f0] h-9 w-9">
 							<Image
-								src={user.photoURL}
+								src={user.avatar}
 								preview={false}
 								className="object-cover rounded-full h-9 w-9"
 								height={"100%"}

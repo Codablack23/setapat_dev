@@ -1,15 +1,16 @@
 "use client";
 
-import { ChatData } from "@/services/Chat";
+import { Attachment, ChatData, ChatPayload } from "@/services/Chat";
 import { createContext } from "react";
 import { ContextProvider } from "../(home)/design-plan/one-off/interfaces";
 import useChat from "@/lib/useChat";
 import { Asset } from "@/lib/interfaces";
 
+
 interface ChatContextObject{
     message: string;
     chats: ChatData[];
-    sendMessage: (data: ChatData) => Promise<void>;
+    sendMessage: (data: ChatPayload) => Promise<void>;
     setAsset: (asset: Asset | null) => void;
     asset: Asset | null;
     loadingChats: boolean;
@@ -19,7 +20,7 @@ interface ChatContextObject{
 export const ChatContext = createContext<ChatContextObject>({
     message: "",
     chats: [],
-    sendMessage: async(data: ChatData) => {},
+    sendMessage: async(data: ChatPayload) => {},
     setAsset: (asset)=>{},
     asset: null,
     loadingChats: true,

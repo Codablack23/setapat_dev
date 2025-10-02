@@ -2,7 +2,7 @@ import { designPlans, designTypes, } from "@/app/constants";
 import { useCallback, useEffect, useState } from "react";
 import { DesignPackage,} from "./interface";
 import { getDefaultDesignType, getDesignTypeDetails, getDesignTypeDetailsByName } from "@/app/constants/designTypes";
-import { NewOrderData, NewOrderDesignPackage, NewOrderPageSetUp,PageSetupUpdateData } from "@/lib/interfaces";
+import { DesignClassKeys, NewOrderData, NewOrderDesignPackage, NewOrderPageSetUp,PageSetupUpdateData } from "@/lib/interfaces";
 import { transformOrderData } from "@/app/(home)/design-plan/one-off/lib/utils";
 import OrdersService from "@/services/OrdersService";
 import { useSearchParams } from "next/navigation";
@@ -127,6 +127,9 @@ export default function useOneOffOrder(){
             if(designType){
                 const {_unit,_paperType,_class,_height,_width} = getDesignTypeDetails(designType)
                 const extraDeliveryTime = getExtraDeliveryTime(pageSetup.length - 1,newOrder.quickDelivery)
+                const currentPackage = (designPlans[newOrder.designPackage] ?? designPlans.basic)
+                const price = currentPackage.price[_class] ?? currentPackage.price.A
+
                 setNewOrder({
                     designType:designType.name,
                     designPackage:"basic",
@@ -140,6 +143,7 @@ export default function useOneOffOrder(){
                     unit: _unit,
                     paperType: _paperType,
                     height: _height,
+                    price,
                     width: _width,
                     orientation: _width > _height ? "landscape" : "portrait",
                     designType: designType.name,
@@ -150,6 +154,7 @@ export default function useOneOffOrder(){
                         paperType: _paperType,
                         height: _height,
                         width: _width,
+                        price,
                         orientation: _width > _height ? "landscape" : "portrait",
                         designType: designType.name,
                     }
@@ -200,6 +205,7 @@ export default function useOneOffOrder(){
 
     async function submit(){
         const requestData = transformOrderData(newOrder,pageSetup)
+        console.log({requestData})
         return await OrdersService.createOrder(requestData)
     }
 

@@ -1,4 +1,4 @@
-import Accounts from "@/services/Accounts";
+import Accounts from "@/services/Auth";
 import { message, notification } from "antd";
 import { ChangeEventHandler, FormEventHandler, useState } from "react";
 

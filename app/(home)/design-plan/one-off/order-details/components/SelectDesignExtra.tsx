@@ -127,6 +127,7 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 					return {
 						...item,
 						...designExtra,
+						price:1000,
 					};
 				}
 				return item;

@@ -4,9 +4,9 @@ import { ApiResponse, RegistrationResponse } from "./type"
 interface RegisterDetails {
     email: string,
     password: string,
-    phoneNumber: string,
-    firstName: string,
-    lastName: string,
+    phone_number: string,
+    firstname: string,
+    lastname: string,
     [key: string]: any
 }
 interface UpdateDetails {
@@ -17,17 +17,13 @@ interface UpdateDetails {
     [key: string]: any
 }
 
-class Accounts {
-    private api: string = api as string
+class Auth {
+    private api: string = `${api}/auth`
     private config = ()=>getHeaderConfig()
-
-    getAuthToken(){
-        
-    }
 
     async getAuthState() {
         try {
-            const res = await axios.get<ApiResponse>(`${this.api}/accounts`, this.config())
+            const res = await axios.get<ApiResponse>(`${this.api}/status`, this.config())
             return res.data
         }
         catch (err: any) {
@@ -37,16 +33,16 @@ class Accounts {
 
     async login(email: string, password: string) {
         try {
-            const res = await axios.post<ApiResponse>(`${this.api}/accounts/login`, { email, password }, this.config())
+            const res = await axios.post<ApiResponse>(`${this.api}/login`, { email, password }, this.config())
             return res.data
         }
         catch (err: any) {
             return (err as AxiosError<ApiResponse>).response?.data as any;
         }
     }
-     async googleLogin(token:string) {
+     async googleLogin(access_token:string) {
         try {
-            const res = await axios.post<ApiResponse>(`${this.api}/auth/google`, { token }, this.config())
+            const res = await axios.post<ApiResponse>(`${this.api}/google-login`, { access_token }, this.config())
             return res.data
         }
         catch (err: any) {
@@ -56,7 +52,7 @@ class Accounts {
     }
     async logout() {
         try {
-            const res = await axios.post<ApiResponse>(`${this.api}/accounts/logout`, {}, this.config())
+            const res = await axios.post<ApiResponse>(`${this.api}/logout`, {}, this.config())
             return res.data
         }
         catch (err: any) {
@@ -102,7 +98,7 @@ class Accounts {
     }
     async register(details: RegisterDetails) {
         try {
-            const res = await axios.post<RegistrationResponse>(`${this.api}/accounts/create`, details, this.config())
+            const res = await axios.post<RegistrationResponse>(`${this.api}/register`, details, this.config())
             return res.data
         }
         catch (err: any) {
@@ -142,4 +138,4 @@ class Accounts {
     }
 }
 
-export default new Accounts() as Accounts
+export default new Auth() as Auth

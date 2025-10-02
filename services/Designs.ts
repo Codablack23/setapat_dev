@@ -1,7 +1,7 @@
 /** @format */
 
 import axios, { AxiosError } from "axios";
-import { api, getHeaderConfig } from "./repo";
+import { api, BASE_API_V1,getHeaderConfig } from "./repo";
 import { ApiResponseData } from "./type";
 
 interface OrderData {
@@ -74,7 +74,7 @@ class Query{
 }
 
 class DesignService {
-	private api: string = api as string;
+	private api: string = BASE_API_V1 as string;
 	async getDesignSamples(params?:Params) {
 		const query = Query.buildQuery(params)
 

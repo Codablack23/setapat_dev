@@ -1,17 +1,16 @@
 "use client";
-import ChatService, { ChatData } from "@/services/Chat";
+import ChatService, { ChatData, ChatPayload, MessageType } from "@/services/Chat";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { Asset } from "./interfaces";
-import { useParams } from "next/navigation";
 import SocketProvider from "@/services/Socket";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
-import { message as Message } from "antd";
 import { DateTime } from "luxon";
 import { v4 } from "uuid";
+import { AuthContext } from "@/app/contexts/AuthContext";
 
 
 export default function useChat() {
-    const params = useParams()
+    const { userDetail,user } = useContext(AuthContext)
     const { order } = useContext(OrderDetailContext)
     const [asset, setAsset] = useState<Asset | null>(null);
     const [loadingChats, setLoadingChats] = useState(true);
@@ -20,25 +19,24 @@ export default function useChat() {
 
     const getChats = useCallback(async () => {
         try {
-            const res = await ChatService.getMessageByOrderId(order?.id.toString() as string);
+            const res = await ChatService.getMessages(order?.conversation?.id.toString() as string);
             if (res.status === "success") {
-                const data = res.data;
-                const messages = (data?.messages as ChatData[]).map(message => ({
-                    ...message,
-                    sent: true,
-                    loading: false
-                }));
-                const sortedMessage = messages.sort((a, b) => {
-                    const dateA = new Date(a.createdAt as string) as any;
-                    const dateB = new Date(b.createdAt as string) as any;
-                    return dateA - dateB;
-                })
-                setChats(sortedMessage);
-                setLoadingChats(false)
 
+
+                if (res.data?.messages) {
+
+                    const messages = res.data?.messages
+
+                    const sortedMessage = messages.sort((a, b) => {
+                        const dateA = new Date(a.created_at as string) as any;
+                        const dateB = new Date(b.created_at as string) as any;
+                        return dateA - dateB;
+                    })
+                    setChats(sortedMessage.map(item => ({ ...item, sent: true })));
+                }
             }
         } finally {
-            // setLoadingChats(false)
+            setLoadingChats(false)
         }
     }
         , [order])
@@ -57,39 +55,50 @@ export default function useChat() {
         SocketProvider.eventListener("commencement", (data) => {
             getChats()
         })
-        
+
     }, [getChats])
 
-    const sendMessage = async (data: ChatData) => {
+    const sendMessage = async (data: ChatPayload) => {
+
+        const isAttachmentValid = !!(data.attachments && data.attachments.length > 0)
+
         const chatId = v4()
         const message: ChatData = {
-            ...data,
-            senderRole: "user",
-            createdAt: DateTime.now().toString(),
-            chatId,
-            id: chatId
+            content: data.content,
+            attachments: data.attachments ?? [],
+            sender: {
+                id: user?.id ?? userDetail?.id ?? "",
+            },
+            created_at: DateTime.now().toString(),
+            id: chatId,
+            sent: false,
+            loading: true,
+            type: isAttachmentValid ? MessageType.ATTACHMENT : MessageType.TEXT
         }
         setChats(prev => [...prev, message])
         setMessage("")
-        const res = await ChatService.sendMessage(message);
+        const res = await ChatService.sendMessage(order?.conversation.id, {
+            content: message.content,
+            attachments: message.attachments,
+        });
         if (res.status === "success") {
             const getUpdatedChat = (prev: ChatData[]) => (
                 prev.map(chat => {
-                    if (chat.chatId === chatId) {
+                    if (chat.id === chatId) {
                         return {
                             ...chat,
                             sent: true,
                             loading: false
                         };
                     }
-                    return chat
+                    return chat as ChatData
                 })
             )
             setChats(getUpdatedChat);
             return;
         }
         setChats(prev => prev.map(chat => {
-            if (chat.chatId === chatId) {
+            if (chat.id === chatId) {
                 return {
                     ...chat,
                     loading: false

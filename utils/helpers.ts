@@ -110,6 +110,6 @@ export function getFormattedTimeStamp(dateString: string): string {
   return messageTime;
 }
 
-export function sliceString(value:string,limit=10){
-  return value.length > limit ? value.slice(0, limit) + "..." : value
+export function sliceString(value?:string,limit=10){
+  return (value?.length ?? 0) > limit ? value?.slice(0, limit) + "..." : value
 }

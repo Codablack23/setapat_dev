@@ -26,7 +26,7 @@ export default function DeleteOrderButton(props:Props){
 
     async function handleSubmit(){
         setLoading(true);
-        const data = await OrdersService.deleteOrder(props.order.order_id);
+        const data = await OrdersService.deleteOrder(props.order.id);
         setLoading(false)
         if(data.status !== "success"){
             return messageApi.error(data.message);

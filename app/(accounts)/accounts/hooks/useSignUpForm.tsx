@@ -2,7 +2,7 @@ import { getCountries } from "@/services/Contentful";
 import { notification } from 'antd';
 import { ReactNode, useContext, useEffect, useState } from "react";
 import * as Yup from "yup";
-import Accounts from "@/services/Accounts";
+import Auth from "@/services/Auth";
 import { useRouter } from "next/navigation";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { CredentialResponse } from "@react-oauth/google";
@@ -26,7 +26,7 @@ interface FormValues {
 
 export default function useSignUpForm() {
 
-    const {openAlert} = useAlert()
+    const { openAlert } = useAlert()
 
     const { setUser } = useContext(AuthContext)
     const router = useRouter()
@@ -53,26 +53,35 @@ export default function useSignUpForm() {
         setCallCode(value)
     }
     const handleSubmit = async (values: FormValues) => {
+        setIsLoading(true)
         try {
-            setIsLoading(true)
-            const res = await Accounts.register({
-                ...values,
-                phoneNumber: `${call_code}${values.phone}`,
+            const res = await Auth.register({
+                email:values.email,
+                password:values.password,
+                firstname:values.firstName,
+                lastname:values.lastName,
+                phone_number: `${call_code}${values.phone}`,
             })
 
+            if (!res) {
+                throw new Error("An error occured in our servers please try again later")
+            }
+
             if (res.status != "success" || !res.data?.user) {
-                throw new Error(res.message)
+                throw new Error(res.message ?? "An error occured in our servers please try again later")
             }
 
             setUser(res.data.user)
-            localStorage.setItem("SETAPAT_AUTH_TOKEN",res.data.token)
+            localStorage.setItem("SETAPAT_AUTH_TOKEN", res.data.token)
             router.push("/accounts/onboarding")
         } catch (error) {
-            setLoading(false)
             openAlert({
                 alertType: "error",
-                message:(error as Error).message ?? "An error occured in our servers please try again later"
+                message: (error as Error).message ?? "An error occured in our servers please try again later"
             })
+        }
+        finally {
+            setIsLoading(false)
         }
 
     }
@@ -80,23 +89,23 @@ export default function useSignUpForm() {
     const handleGoogleSignup = async (credRes: CredentialResponse) => {
         setIsLoading(true)
         try {
-            const response = await Accounts.googleLogin(credRes.credential ?? "")
+            const response = await Auth.googleLogin(credRes.credential ?? "")
             if (response?.status !== "success" || !response.data.user) {
-                 openAlert({
+                openAlert({
                     alertType: "error",
-                    message:(response?.message || "An error occurred in our servers please try again later")
+                    message: (response?.message || "An error occurred in our servers please try again later")
                 })
                 return null
             }
             setUser(response.data.user)
-            localStorage.setItem("SETAPAT_AUTH_TOKEN",response.data.token)
+            localStorage.setItem("SETAPAT_AUTH_TOKEN", response.data.token)
             router.push("/")
 
         } catch (error) {
             setIsLoading(false)
-             openAlert({
+            openAlert({
                 alertType: "error",
-                message:(error as Error).message ?? "An error occured in our servers please try again later"
+                message: (error as Error).message ?? "An error occured in our servers please try again later"
             })
         }
     }

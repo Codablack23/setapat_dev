@@ -1,6 +1,6 @@
 /** @format */
 
-import { useContext } from "react";
+import { useContext, useMemo } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { A1_DESIGNS, designPlans, designTypes } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
@@ -38,14 +38,23 @@ function ResizeSummaryItem({ extra,resizeIndex }: ResizeSummaryItemProps) {
 
 function PageSummaryItem(props: PageSetupSummaryItemProps) {
 
+	const {voucher} = useContext(OrderDetailsContext)
+
+	const voucherPercentage = useMemo(()=>voucher?voucher.amount/100:0,[voucher])
 
 	const getPrice = () => {
 		const designObjectType = designTypes.find(
 			(designType) => designType.name === props.designType,
 		);
 		const packagePrices = designPlans[props.designPackage as DesignPlanKeys].price;
-		if (designObjectType) return props.isA1?packagePrices[designObjectType.class] * (props.pages ?? 1) :packagePrices[designObjectType.class];
-		return packagePrices.A * (props.isA1 ? (props.pages ?? 1) : 1);
+		if(!designObjectType) return packagePrices.A * (props.isA1 ? (props.pages ?? 1) : 1);
+		if(props.isA1) {
+			const price = packagePrices[designObjectType.class] * (props.pages ?? 1)
+			return price - (price * voucherPercentage)
+		} 
+		const price = packagePrices[designObjectType.class]
+		return price - (price * voucherPercentage)
+		
 	};
 
 	return (
@@ -73,13 +82,22 @@ function SummaryItem(props: PageSummaryItemProps) {
 	const { orderDetail, designExtras } = useContext(OrderDetailsContext);
 	const { pageSetup, pageNumber } = props;
 
+	console.log({designExtras,pageNumber})
+
 	function getDesignExtraByPage() {
-		return designExtras
-			.filter((extra) => extra.page === pageNumber)
+
+		const selectedExtras = designExtras
+			.filter((extra) => extra?.page == pageNumber)
+
+			console.log({selectedExtras})
+
+		return selectedExtras
 			.map((extra, index) => {
 				return <ResizeSummaryItem resizeIndex={index + 1} extra={extra} key={Math.random() * index} />;
 			});
 	}
+
+	
 
 	return (
 		<div>
@@ -98,6 +116,7 @@ function SummaryItem(props: PageSummaryItemProps) {
 
 export default function PagesOrderSummary() {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
+
 	if (
 		orderDetail &&
 		A1_DESIGNS.includes(orderDetail.designType.toLowerCase())
@@ -111,12 +130,14 @@ export default function PagesOrderSummary() {
 			/>
 		);
 	}
-	return pageSetup.map((page, pageNumber) => {
+	return [...pageSetup]
+	.sort((pageA,pageB)=>pageA.pageNumber - pageB.pageNumber)
+	.map((page, pageNumber) => {
 		return (
 			<SummaryItem
 				key={Math.random() * pageNumber}
 				pageSetup={page}
-				pageNumber={pageNumber + 1}
+				pageNumber={page.pageNumber}
 			/>
 		);
 	});

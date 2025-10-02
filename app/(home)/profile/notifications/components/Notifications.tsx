@@ -28,7 +28,7 @@ interface NotificationProps {
 function NotificationCard(props: NotificationProps) {
 	const {openAlert} = useAlert()
 	const { notification,refetch } = props;
-	const date = DateTime.fromJSDate(new Date(notification.createdAt));
+	const date = DateTime.fromJSDate(new Date(notification.created_at));
 	const {loading,deleteNotification} = useDeleteNotification(notification.id);
 	const [confirmationOpen,openConfirmation,closeConfirmation] = useModal()
 
@@ -64,7 +64,7 @@ function NotificationCard(props: NotificationProps) {
 					<SetapatLogo height={12} width={18} className="lg:hidden" />
 				</div>
 				<p className="font-bold text-[10px]  leading-3 sm:text-xl">
-					{notification.title}
+					{notification.caption}
 				</p>
 				<button onClick={openConfirmation} className="ml-auto mr-[12px] lg:mr-0 pt-[12px] lg:pt-0 h-6 w-6 sm:h-12 sm:w-12 flex items-start justify-center">
 					<TrashIcon
@@ -77,15 +77,15 @@ function NotificationCard(props: NotificationProps) {
 			</header>
 			<div className="px-8 sm:px-12 mt-[5px] lg:mt-2">
 				<p className="font-light text-[10px] w-[200px] lg:w-[360px] leading-3 sm:text-lg">
-					{notification.message}
+					{notification.description}
 				</p>
 				<div className="flex text-[10px] leading-3 sm:text-base items-center mt-[32px] lg:mt-[18px]">
 					<p className="flex-1 font-normal capitalize lg:font-bold">
 						{date.toRelativeCalendar()}
 					</p>
 					<div className="flex-1">
-						{(notification.type === "ORDER" && notification.payload.order_id) && (
-							<Link href={`/orders/${notification.payload.order_id}`}>
+						{(notification.type === "ORDER" && notification.order.id) && (
+							<Link href={`/orders/${notification.order.id}`}>
 								<button className="font-normal lg:font-bold">View Order</button>
 							</Link>
 						)}

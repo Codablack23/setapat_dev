@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useContext, useState, ReactNode } from 'react'
 import { AuthContext } from "@/app/contexts/AuthContext";
-import Accounts from "@/services/Accounts";
+import UserService from "@/services/User";
 import { message, notification } from "antd";
 import Spinner from '@/app/(home)/components/Spinner';
 import Loader from '@/app/(home)/profile/components/Loader';
@@ -13,7 +13,7 @@ import Reason from '@/app/(home)/profile/edit/components/Reason';
 export default function Page() {
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
-  const { loading, user: userDetail, setUser } = useContext(AuthContext)
+  const { loading, user: userDetail, updateUser } = useContext(AuthContext)
   const [firstName, setFirstName] = useState("")
   const [lastName, setLastName] = useState("")
   const [reason, setReason] = useState("")
@@ -26,13 +26,12 @@ export default function Page() {
     if (!loading && !userDetail) {
       window.location.assign(`/accounts/login`)
     } else {
-      setEmail(userDetail?.email)
-      setPhoneNumber(userDetail?.phoneNumber)
-      setLastName(userDetail?.lastName)
-      setFirstName(userDetail?.firstName)
-      setReason(userDetail?.reason)
-      if (userDetail?.telegramHandle) {
-        setTelegramHandle(userDetail?.telegramHandle)
+      setEmail(userDetail!.email)
+      setPhoneNumber(userDetail!.phone_number)
+      setLastName(userDetail!.lastname)
+      setFirstName(userDetail!.firstname)
+      if (userDetail?.telegram_handle) {
+        setTelegramHandle(userDetail?.telegram_handle)
       }
 
     }
@@ -50,22 +49,22 @@ export default function Page() {
 
   const handleSave = async () => {
     setIsLoading(true)
-    const res = await Accounts.updateProfile({
+    const res = await UserService.updateProfile({
       email,
-      lastName,
-      phoneNumber,
-      firstName,
-      telegramHandle,
+      lastname:lastName,
+      phone_number:phoneNumber,
+      firstname:firstName,
+      reason,
+      telegram_handle:telegramHandle,
     })
     if (res.status === "success") {
       message.success("Profile updated Successfully")
-      setUser({
-        ...userDetail,
+      updateUser({
         email,
-        lastName,
-        phoneNumber,
-        firstName,
-        telegramHandle,
+        lastname:lastName,
+        phone_number:phoneNumber,
+        firstname:firstName,
+        telegram_handle:telegramHandle,
       })
       router.push("/")
 

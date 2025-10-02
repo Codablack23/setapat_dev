@@ -121,13 +121,13 @@ function BottomBarButton(props: BottomBarButtonProps) {
 			<div className="text-center ">
 				<div className="relative flex items-center justify-center w-6 h-6 mx-auto text-center">
 					{props.isAvatar ? (
-						user?.photoURL ? (
+						user?.avatar ? (
 							<Image
 								width={24}
 								height={24}
-								alt={user.firstName}
+								alt={user.firstname}
 								className="rounded-full"
-								src={user.photoURL}
+								src={user.avatar}
 							/>
 						) : (
 							<link.Icon />

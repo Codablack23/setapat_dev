@@ -10,13 +10,13 @@ import { MoreModal } from "@/app/setapat-components/MoreModal";
 import useModal from "@/hooks/useModal";
 
 export default function SubmissionMessage(props: ChatMessageProps) {
-	const { submissionAttachments, createdAt, chatId } = props;
+	const { submissionAttachments, created_at, id } = props;
 
 	const [moreOpen, openMore, closeMore] = useModal();
 
 	if (!submissionAttachments) return null;
 
-	const jsDate = new Date(createdAt as string);
+	const jsDate = new Date(created_at as string);
 	const luxonDate = DateTime.fromJSDate(jsDate);
 	const timestamp = luxonDate.toFormat("HH:mm");
 	const timeOfDay: "am" | "pm" = luxonDate.hour > 12 ? "pm" : "am";

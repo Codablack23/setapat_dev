@@ -48,14 +48,14 @@ export interface OrderSubmissions {
 }
 
 export interface ResizeExtra {
-	value: string;
-	label: string;
+	id: string;
 	baseUnit: string;
+	designType:string,
 	width: string;
 	height: string;
 	price: number;
 	page: number;
-	id: number;
+	designPage:number,
 	unit: string;
 	orientation: string;
 }
@@ -289,7 +289,7 @@ export interface PageResizePreviewItemProps {
 	border: string;
 	pageSetup: PageSetUp;
 	pageNumber: number;
-	handleSelect: (extra: Data) => void;
+	handleSelect: (extra: ResizeExtra) => void;
 }
 export interface PageSummaryItemProps {
 	pageSetup: PageSetUp;

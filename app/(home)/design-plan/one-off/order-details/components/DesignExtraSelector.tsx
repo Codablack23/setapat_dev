@@ -7,6 +7,7 @@ import { generateFullUnit } from "@/utils/helpers";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import ContinueButton from "./ContinueButton";
 import PageDesignExtraSelector from "./PageDesignExtraSelector";
+import { ResizeExtra } from "@/lib/interfaces";
 
 interface Data {
 	[key: string]: any;
@@ -14,8 +15,8 @@ interface Data {
 
 interface DesignExtraItemProps {
 	index: number;
-	extra: Data;
-	removeDesignExtra: (id: number) => void;
+	extra: ResizeExtra;
+	removeDesignExtra: (id: string) => void;
 }
 interface DesignExtraSelectorProps{
 	openExtraSelector:()=>void;
@@ -34,7 +35,7 @@ function DesignExtraItem({
 					<p className="font-medium">Resize 1 - </p>
 					<p className="text-xs font-light lg:text-base">
 						{" "}
-						{extra.label}{" "}
+						{extra.designType}{" "}
 						<span>
 							({extra.width}x{extra.height}
 							{generateFullUnit(extra.unit)})
@@ -45,13 +46,13 @@ function DesignExtraItem({
 				<div className="flex items-center gap-[14px]">
 					<p className="ml-auto text-xs font-black sm:text-base">
 						₦
-						{parseFloat(extra.price).toLocaleString(undefined, {
+						{parseFloat(extra.price.toString()).toLocaleString(undefined, {
 							maximumFractionDigits: 4,
 						})}
 					</p>
 					<div className="">
 						<button
-							onClick={() => removeDesignExtra(index)}
+							onClick={() => removeDesignExtra(extra.id)}
 							className="flex items-center justify-center w-6 h-6">
 							<CircleCloseIcon
 								height={26}
@@ -71,7 +72,7 @@ function DesignExtraItem({
 			<section
 				className={`px-2 h-6 sm:h-11 text-gray-400 bg-[#F0F0F0] flex items-center gap-[1px] `}>
 				<div className="h-4 flex items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-[2] bg-white capitalize text-[9px] sm:text-base">
-					<p>{extra.label}</p>
+					<p>{extra.designType}</p>
 				</div>
 				<div className="h-4 flex items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] sm:text-base">
 					<p>
@@ -99,8 +100,8 @@ function DesignExtraItem({
 export default function DesignExtraSelector(props:DesignExtraSelectorProps) {
 	const { designExtras, updateDesignExtras, designBrief } = useContext(OrderDetailsContext);
 
-	const removeDesignExtras = (id: number) => {
-		const updatedExtras = designExtras.filter((extra, index) => index !== id);
+	const removeDesignExtras = (id: string) => {
+		const updatedExtras = designExtras.filter((extra) => extra.id !== id);
 		updateDesignExtras(updatedExtras);
 	};
 

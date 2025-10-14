@@ -4,19 +4,19 @@ import ChevronDown from "@/app/icons/chevron-down";
 import { ReactNode, useRef } from "react";
 import { Data } from "../../interfaces";
 
-interface Options {
+export interface SetapatDropdownOptions {
 	value: string;
 	label: string;
 	render?: (options?: Data) => ReactNode;
-	[key: string]: any;
+	disabled?:boolean
 }
 
 interface DropDownProps {
-	options: Options[];
+	options: SetapatDropdownOptions[];
 	disabled?: boolean;
 	placeHolder?: string;
 	value: string;
-	selectOption: (newValue: string, record: Data) => void;
+	selectOption: (value: string, record?: Data) => void;
 }
 
 export function SetapatSelectDropdown(props: DropDownProps) {
@@ -34,7 +34,7 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 		btnRef.current?.classList.toggle("rotate-0");
 	};
 
-	function handleSelect(option: Options) {
+	function handleSelect(option: SetapatDropdownOptions) {
 		return function () {
 			selectOption(option.value, option);
 			toggleDropdown();

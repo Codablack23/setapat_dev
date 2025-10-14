@@ -1,56 +1,57 @@
 import { useState, ChangeEvent, useEffect, FormEventHandler } from "react"
 import { Orientation, Data } from "../../interfaces"
 import { convertDimensions, convertDimensionsByBase } from '../../lib/utils';
+import { ResizeExtra } from "@/lib/interfaces";
 
 
-export interface AdjustDesignExtraProps{
-    designExtra:Data | null,
-    updateDesignExtra:(designExtra:Data)=>void,
-    closeModal:()=>void
-    next:()=>void
+export interface AdjustDesignExtraProps {
+    designExtra: ResizeExtra | null,
+    updateDesignExtra: (designExtra: ResizeExtra) => void,
+    closeModal: () => void
+    next: () => void
 }
-type setStateHandler = (value:string)=>void
+type setStateHandler = (value: string) => void
 
-export default function useAdjustDesign(props:AdjustDesignExtraProps) {
+export default function useAdjustDesign(props: AdjustDesignExtraProps) {
 
-    const [height,setHeight] = useState(props.designExtra?.width ?? "0")
-    const [orientation,setOrientation] = useState<Orientation>("portrait")
-    const [heightEditable,setHeightEditable] = useState(false)
-    const [widthEditable,setWidthEditable] = useState(false)
-    const [width,setWidth] = useState(props.designExtra?.height?? "0")
-    const [unit,setUnit] = useState("ft")
+    const [height, setHeight] = useState(props.designExtra?.width ?? "0")
+    const [orientation, setOrientation] = useState<Orientation>("portrait")
+    const [heightEditable, setHeightEditable] = useState(false)
+    const [widthEditable, setWidthEditable] = useState(false)
+    const [width, setWidth] = useState(props.designExtra?.height ?? "0")
+    const [unit, setUnit] = useState("ft")
 
-    const handleSelect=(value:string)=>{
+    const handleSelect = (value: string) => {
 
         console.log(value)
 
-        setWidth((prev:any)=>convertDimensionsByBase(prev,value,unit))
-        setHeight((prev:any)=>convertDimensionsByBase(prev,value,unit))
+        setWidth((prev: any) => convertDimensionsByBase(prev, value, unit))
+        setHeight((prev: any) => convertDimensionsByBase(prev, value, unit))
         setUnit(value)
     }
-    const editHeight=()=>{
-        setHeightEditable(prev=>!prev)
+    const editHeight = () => {
+        setHeightEditable(prev => !prev)
     }
-    const editWidth=()=>{
-        setWidthEditable(prev=>!prev)
+    const editWidth = () => {
+        setWidthEditable(prev => !prev)
     }
-    const handleInput=(dimension:"width" | "height")=>{
-        return (e:ChangeEvent<HTMLInputElement>)=>{
+    const handleInput = (dimension: "width" | "height") => {
+        return (e: ChangeEvent<HTMLInputElement>) => {
 
-            if(dimension==="width"){
+            if (dimension === "width") {
 
-                const convertedWidth  = parseFloat(e.target.value)
+                const convertedWidth = parseFloat(e.target.value)
                 const convertedHeight = parseFloat(width)
 
                 setWidth(e.target.value)
-                setOrientation(convertedWidth > convertedHeight ? "landscape" :"portrait" )
+                setOrientation(convertedWidth > convertedHeight ? "landscape" : "portrait")
                 return;
             }
-            const convertedHeight  = parseFloat(e.target.value)
+            const convertedHeight = parseFloat(e.target.value)
             const convertedWidth = parseFloat(width)
 
             setHeight(e.target.value)
-            setOrientation(convertedWidth > convertedHeight ? "landscape" :"portrait" )
+            setOrientation(convertedWidth > convertedHeight ? "landscape" : "portrait")
             return;
 
             // setState(e.target.value)
@@ -60,10 +61,10 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
         return () => {
             const currentWidth = parseFloat(width);
             const currentHeight = parseFloat(height);
-    
+
             const isPortrait = currentHeight > currentWidth;
             const isLandscape = currentWidth > currentHeight;
-    
+
             // If orientation is switching, and current layout doesn't match the target
             if (value === "landscape" && isPortrait) {
                 setWidth(height);
@@ -81,35 +82,40 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
             setOrientation(value)
         };
     };
-    const handleSubmit:FormEventHandler<HTMLFormElement>=(e)=>{
+    const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
         e.preventDefault()
 
-        props.updateDesignExtra({
-            ...props.designExtra,
-            height:convertDimensionsByBase(height,unit,unit),
-            width: convertDimensionsByBase(width,unit,unit),
-            orientation,
-            unit
-        })
-        props.next()
+        if (props.designExtra) {
+            props.updateDesignExtra({
+                ...props.designExtra,
+                height: convertDimensionsByBase(height, unit, unit),
+                width: convertDimensionsByBase(width, unit, unit),
+                orientation,
+                unit
+            })
+            props.next()
+
+        }
+
+
 
     }
 
-    useEffect(()=>{
+    useEffect(() => {
 
-       if(props.designExtra){
-         const currentWidth = parseFloat(props?.designExtra?.width);
-        const currentHeight = parseFloat(props.designExtra?.height);
+        if (props.designExtra) {
+            const currentWidth = parseFloat(props?.designExtra?.width);
+            const currentHeight = parseFloat(props.designExtra?.height);
 
-        const isPortrait = currentHeight > currentWidth;
+            const isPortrait = currentHeight > currentWidth;
 
-        setWidth(props.designExtra?.width)
-        setHeight(props.designExtra?.height)
-        setUnit(props.designExtra?.baseUnit)
-        setOrientation(isPortrait ? "portrait" : "landscape")
-       }
+            setWidth(props.designExtra?.width)
+            setHeight(props.designExtra?.height)
+            setUnit(props.designExtra?.baseUnit)
+            setOrientation(isPortrait ? "portrait" : "landscape")
+        }
 
-     },[props.designExtra])
+    }, [props.designExtra])
 
     //  useEffect(()=>{
     //     if(width > height){
@@ -119,7 +125,7 @@ export default function useAdjustDesign(props:AdjustDesignExtraProps) {
     //     }
     //  },[width,height])
 
-    return{
+    return {
         width,
         height,
         orientation,

@@ -7,24 +7,24 @@ import { DesignPlanKeys } from "@/app/constants/design-plans";
 import {
 	PageSetupSummaryItemProps,
 	PageSummaryItemProps,
+	ResizeExtra,
 } from "@/lib/interfaces";
 import { Data } from "../../interfaces";
 import { generateFullUnit } from "@/utils/helpers";
 
 interface ResizeSummaryItemProps {
-	extra: Data;
+	extra: ResizeExtra;
 	resizeIndex:number
 }
 
 function ResizeSummaryItem({ extra,resizeIndex }: ResizeSummaryItemProps) {
 	return (
 		<li
-			className="flex items-center justify-between h-[24px] lg:h-[44px] sm:text-base lg:py-2 px-[10px] lg:px-[28px] sm:border border-gray-200"
-			key={extra.value}>
+			className="flex items-center justify-between h-[24px] lg:h-[44px] sm:text-base lg:py-2 px-[10px] lg:px-[28px] sm:border border-gray-200">
 			<div className="flex-1">
 				<p className="text-xs lg:text-lg font-normal lg:font-medium lg:leading-[16px]">
 					Resize {resizeIndex} - <span className="font-light text-[10px] lg:text-base lg:leading-[16px]">
-					{extra.label} ({extra.height}x{extra.width}
+					{extra.designType} ({extra.height}x{extra.width}
 					<span className="lowercase">{generateFullUnit(extra.unit)}</span>)
 				</span>
 				</p>
@@ -82,18 +82,15 @@ function SummaryItem(props: PageSummaryItemProps) {
 	const { orderDetail, designExtras } = useContext(OrderDetailsContext);
 	const { pageSetup, pageNumber } = props;
 
-	console.log({designExtras,pageNumber})
 
 	function getDesignExtraByPage() {
 
 		const selectedExtras = designExtras
-			.filter((extra) => extra?.page == pageNumber)
-
-			console.log({selectedExtras})
+			.filter((extra) => extra?.designPage == pageNumber)
 
 		return selectedExtras
-			.map((extra, index) => {
-				return <ResizeSummaryItem resizeIndex={index + 1} extra={extra} key={Math.random() * index} />;
+			.map((extra) => {
+				return <ResizeSummaryItem resizeIndex={extra.page} extra={extra} key={extra.id} />;
 			});
 	}
 

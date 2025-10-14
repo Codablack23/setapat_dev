@@ -1,4 +1,5 @@
 import { UnitsType } from "@/app/constants"
+import { ResizeExtra } from "@/lib/interfaces"
 import { ReactNode } from "react"
 
 export interface Data{
@@ -104,7 +105,7 @@ export interface OrderDetailsObject{
   quickDeliveryAmount:number,
   completedStep:number[]
   goToStep:VoidFunctionWithParams<number>,
-  updateDesignExtras:VoidFunctionWithParams<Data[]>,
+  updateDesignExtras:VoidFunctionWithParams<ResizeExtra[]>,
   updateDesignPreference:VoidFunctionWithParams<string[]>,
   updateDesignUploads:VoidFunctionWithParams<string[]>,
   designBrief:string,
@@ -119,7 +120,7 @@ export interface OrderDetailsObject{
   voucher:Data| null,
   setVoucher:(voucher:Data)=>void
   orderDetail:OrderDetail | null,
-  designExtras:Data[],
+  designExtras:ResizeExtra[],
   designPreference:string[],
   designSamples:string[],
   designUploads:string[],

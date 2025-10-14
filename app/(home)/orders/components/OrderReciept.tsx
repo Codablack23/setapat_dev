@@ -341,7 +341,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 																							1}{" "}
 																						-
 																						<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
-																							{extra.label}
+																							{extra.designType}
 																						</span>
 																					</p>
 																					<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">

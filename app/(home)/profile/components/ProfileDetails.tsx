@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { useContext, useState } from "react";
 import { AuthContext } from "@/app/contexts/AuthContext";
-import Accounts from "@/services/Accounts";
+import Accounts from "@/services/Auth";
 import { useRouter } from "next/navigation";
 import { Image, message } from "antd";
 import CartIcon from "@/app/icons/cart";
@@ -67,7 +67,7 @@ const SettingsLinks = [
 function ProfilePicture() {
 	const { user } = useContext(AuthContext);
 
-	if (!user?.photoURL) {
+	if (!user?.avatar) {
 		return (
 			<>
 				<div className="w-[60px] h-[60px] rounded-full hidden lg:block">
@@ -84,21 +84,21 @@ function ProfilePicture() {
 			<div className="w-[36px] h-[36px] rounded-full lg:hidden">
 				<Image
 					className="w-full object-cover h-[36px] rounded-full"
-					src={user.photoURL}
+					src={user.avatar}
 					preview={false}
 					width={"100%"}
 					height={"100%"}
-					alt={user.firstName + user.lastName}
+					alt={user.firstname + user.lastname}
 				/>
 			</div>
 			<div className="w-[66px] h-[66px] rounded-full hidden lg:block">
 				<Image
 					className="w-full object-cover h-[66px] rounded-full"
-					src={user.photoURL}
+					src={user.avatar}
 					preview={false}
 					width={"100%"}
 					height={"100%"}
-					alt={user.firstName + user.lastName}
+					alt={user.email}
 				/>
 			</div>
 		</>
@@ -148,7 +148,7 @@ export default function ProfileDetails() {
 						<div className="flex items-center gap-[6px]">
 							<ProfilePicture />
 							<p className="text-sm font-bold md:text-xl">
-								Hi, {user.firstName}
+								Hi, {user.firstname}
 							</p>
 						</div>
 						<Link href={"/profile/edit"}>

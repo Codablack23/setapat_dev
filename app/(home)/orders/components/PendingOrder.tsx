@@ -25,11 +25,11 @@ export default function PendingOrder(props: Props) {
 			{contextProvider}
 			<section className="bg-[#F0F0F0] rounded-t-lg">
 				<header className="bg-[#333333] text-white h-6 justify-center md:h-11 flex items-center rounded-t-lg text-center uppercase text-xs sm:text-base">
-					<p>{order.orderStatus}</p>
+					<p>{order.status.replace("_"," ")}</p>
 				</header>
 				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
 					<div className="lg:placeholder flex lg:flex-[2]">
-						<Link href={`/orders/${order.order_id}`}>
+						<Link href={`/orders/${order.id}`}>
 							<div className="relative lg:mt-[10px] p-2 border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
 								<Image
 									className="object-scale-down max-w-full"
@@ -72,7 +72,7 @@ export default function PendingOrder(props: Props) {
 							<p
 								className="text-[9px] leading-3 sm:text-xl"
 								style={{ wordBreak: "break-word" }}>
-								{order.designBrief.slice(0, 100)}...
+								{order?.design_brief.slice(0, 100)}...
 							</p>
 							<div className="flex gap-2 my-3 sm:my-6 items-center">
 								<button className="h-6 w-6 sm:h-8 sm:w-8 flex items-center justify-center mt-[3px] lg:mt-0">

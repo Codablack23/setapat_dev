@@ -13,6 +13,7 @@ import {
 	OrderDetailData,
 	OrderEdit,
 	PageSetUp,
+	ResizeExtra,
 	RevisionCountObject,
 } from "@/lib/interfaces";
 import { getDesignTypeDetailsByName } from "@/app/constants/designTypes";
@@ -27,10 +28,10 @@ interface EditFormProps {
 	revisions: RevisionCountObject;
 	selectPage: (pageNumber: number) => void;
 	increaseRevision: (pageNumber: string) => void;
-	handleDeleteExtra: (id: number) => void;
+	handleDeleteExtra: (id: string) => void;
 	openPayment: () => void;
-	handleSelectResize: (extra: Data & { page: number }) => void;
-	editExtras: Data[];
+	handleSelectResize: (extra: ResizeExtra & { page: number }) => void;
+	editExtras: ResizeExtra[];
 	total: number;
 }
 
@@ -110,7 +111,7 @@ export default function EditForm({
 												extra={extra}
 												key={extra.id}
 												resizeIndex={index + 1}
-												designType={extra.label}
+												designType={extra.designType}
 												amount={extra.price}
 											/>
 										))}

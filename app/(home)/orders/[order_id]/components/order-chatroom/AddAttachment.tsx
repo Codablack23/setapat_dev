@@ -1,97 +1,122 @@
 /** @format */
 
 import Spinner from "@/app/(home)/components/Spinner";
-import { AuthContext } from "@/app/contexts/AuthContext";
 import { ChatContext } from "@/app/contexts/ChatContext";
 import AttachmentPin from "@/app/icons/file-attachment";
 import { fileFormats } from "@/lib/constants";
-import { useOrderDetail } from "@/lib/hooks";
-import { AttachmentButtonProps, AttachmentModalProps } from "@/lib/interfaces";
+import { AttachmentModalProps } from "@/lib/interfaces";
 import Firebase from "@/services/Firebase";
 import { Image, message } from "antd";
-import { useParams } from "next/navigation";
-import { useContext, useState } from "react";
-import { Data } from "../../interfaces";
-import { OrderDetailContext } from "@/app/contexts/OrderContext";
-import { UploadChatAttachmentBrief } from "@/app/(home)/design-plan/one-off/order-details/components/UploadChatAttachmentBrief";
+import { useContext, useMemo, useState } from "react";
+import { AttachmentPopup } from "./AttachmentPopup";
+import useModal from "@/hooks/useModal";
+import { AttachmentTypes } from "@/services/Chat";
 
-export function AttachmentButton(props: AttachmentButtonProps) {
-	const [open, setOpen] = useState(false);
+export function AttachmentButton() {
+	const [file, setFile] = useState<File | null>(null);
+	const [open, openPopup, closePopup] = useModal(false);
+	const [previewOpen, openPreview, closePreview] = useModal(false);
 
-	const openModal = () => setOpen(true);
-	const closeModal = () => setOpen(false);
+	function handleSelectFile(files: FileList) {
+		setFile(files.item(0));
+		openPreview();
+	}
+
 	return (
 		<>
-			<UploadChatAttachmentBrief open={open} closeModal={closeModal} />
-			<label htmlFor="attachment" className="curson-pointer">
+			<AttachmentPopup
+				onSelectFile={handleSelectFile}
+				closeModal={closePopup}
+				open={open}
+			/>
+			<button type="button" onClick={openPopup} className="curson-pointer">
 				<AttachmentPin
 					className="hidden md:inline-block"
 					height={26}
 					width={26}
 				/>
 				<AttachmentPin className="md:hidden" height={24} width={20} />
-			</label>
-			<input
-				onClick={openModal}
-				accept={fileFormats.join(",")}
-				onInput={props.handleSelect}
-				// type="file"
-				name=""
-				id="attachment"
-				className="hidden"
-			/>
+			</button>
+			{previewOpen && (
+				<AttachmentModal
+					onSuccess={() => {
+						closePreview();
+						closePopup();
+					}}
+					file={file}
+					closeModal={closePreview}
+				/>
+			)}
 		</>
 	);
 }
 
 export function AttachmentModal(
-	props: AttachmentModalProps & { asset?: Data },
+	props: AttachmentModalProps & {
+		file: File | null;
+		onSuccess: () => void;
+	},
 ) {
-	const { order } = useContext(OrderDetailContext);
-	const {
-		setMessage,
-		message: caption,
-		sendMessage,
-		asset: contextAsset,
-	} = useContext(ChatContext);
+	const { sendMessage } = useContext(ChatContext);
 
-	const asset = props.asset ?? contextAsset;
-	const handleSubmit = (assets: Data[]) => {
-		sendMessage({
-			message: caption,
-			attachments: assets,
-			orderId: order?.id ?? "",
-			sent: false,
-			loading: true,
-		});
-	};
+	const fileUrl = useMemo(
+		() => props.file && URL.createObjectURL(props.file),
+		[props.file],
+	);
 
+	const [caption, setCaption] = useState("");
 	const [uploading, setUploading] = useState(false);
-	const handleAddAttachment = async () => {
-		setUploading(true);
 
-		const assetURL = await Firebase.uploadFiles(asset?.file as File);
-		setUploading(false);
+	// detect type (kept inside the component)
+	const getAttachmentType = (file: File): AttachmentTypes => {
+		const mime = file.type.toLowerCase();
+		const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
 
-		if (!assetURL) {
-			message.error("Sorry could not upload attachment");
-			return;
-		}
-		props.closeModal();
+		if (mime.startsWith("image/")) return AttachmentTypes.IMAGE;
+		if (mime.startsWith("video/")) return AttachmentTypes.VIDEO;
+		if (mime.startsWith("audio/")) return AttachmentTypes.AUDIO;
 
-		const fileType = asset?.file.type as string;
+		// Common document extensions
+		const docExts = ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt"];
+		if (docExts.includes(ext)) return AttachmentTypes.DOCUMENT;
 
-		handleSubmit([
-			{
-				name: asset?.name as string,
-				size: asset?.size as number,
-				type: fileType.slice(fileType.indexOf("/") + 1),
-				fileURL: assetURL,
-			},
-		]);
+		return AttachmentTypes.DOCUMENT;
 	};
+
+	const handleAddAttachment = async () => {
+		if (!props.file) return;
+		setUploading(true);
+		try {
+			const file_url = await Firebase.uploadFiles(props.file);
+			if (!file_url) throw new Error("Sorry could not upload attachment");
+
+			const file = props.file as File;
+			const type = getAttachmentType(file);
+
+			sendMessage({
+				content: caption,
+				attachments: [
+					{
+						name: file.name,
+						file_url,
+						type,
+						file_size: file.size,
+						extension: file.name.split(".").pop() ?? "",
+					},
+				],
+			});
+
+			props.onSuccess();
+		} catch (e) {
+			const errMessage = (e as Error)?.message;
+			message.error(errMessage ?? "Sorry could not upload attachment");
+		} finally {
+			setUploading(false);
+		}
+	};
+
 	return (
-		<div className="bg-[rgba(0,0,0,0.3)] z-50 flex items-center px-4 justify-center fixed top-0 left-0 w-full h-full">
+		<div className="bg-[rgba(0,0,0,0.3)] z-[1000000] flex items-center px-4 justify-center fixed top-0 left-0 w-full h-full">
 			<div className="flex-1 lg:max-w-[450px] lg:max-h-[450px] py-3 lg:py-4 bg-white card rounded-md">
 				<header className="flex items-center justify-between px-3">
 					<p className="text-sm lg:text-lg font-normal">Send Attachment</p>
@@ -108,23 +133,56 @@ export function AttachmentModal(
 						/>
 					</button>
 				</header>
+
+				{/* Preview section */}
 				<div className="mx-auto lg:w-full px-3 h-[198px] lg:h-[250px] flex items-center justify-center relative my-3 lg:my-4">
 					{uploading && (
 						<div className="absolute h-full w-full bg-[rgba(250,250,250,0.4)] backdrop-blur-[2px] top-0 z-[10] flex items-center justify-center">
 							<Spinner />
 						</div>
 					)}
-					<Image
-						src={asset?.fileURL}
-						preview={false}
-						height={"100%"}
-						className="w-full object-contain"
-						alt={asset?.name}
-					/>
+
+					{props.file &&
+						(() => {
+							const type = getAttachmentType(props.file);
+							if (type === AttachmentTypes.IMAGE) {
+								return (
+									<Image
+										src={fileUrl ?? ""}
+										preview={false}
+										height={"100%"}
+										className="w-full object-contain"
+										alt={props.file?.name}
+									/>
+								);
+							}
+							if (type === AttachmentTypes.VIDEO) {
+								return (
+									<video
+										controls
+										className="w-full h-full object-contain"
+										src={fileUrl ?? ""}
+									/>
+								);
+							}
+							if (type === AttachmentTypes.AUDIO) {
+								return (
+									<audio controls src={fileUrl ?? ""} className="w-full" />
+								);
+							}
+							return (
+								<div className="text-gray-600 text-sm text-center">
+									<p className="font-medium">{props.file?.name}</p>
+									<p>{props.file?.type || "Unknown file type"}</p>
+								</div>
+							);
+						})()}
 				</div>
+
+				{/* Caption + Send */}
 				<div className="flex lg:gap-4 items-center justify-between px-3 my-2">
 					<input
-						onChange={(e) => setMessage(e.target.value)}
+						onChange={(e) => setCaption(e.target.value)}
 						value={caption}
 						style={{ outline: "none" }}
 						type="text"

@@ -49,7 +49,7 @@ function DesignCollection({ collection }: DCprops) {
 	);
 }
 
-export default function DesignCollections(props:Props) {
+export default function DesignCollections(props: Props) {
 	const collectionRef = useRef<HTMLDivElement>(null);
 	const [isAsStart, setIsAtStart] = useState(true);
 	const [isAtEnd, setIsAtEnd] = useState(false);
@@ -86,7 +86,6 @@ export default function DesignCollections(props:Props) {
 		return () => ref?.removeEventListener("scroll", checkScrollPosition);
 	}, []);
 
-
 	return (
 		<div className="main-container w-full relative mt-[29px] lg:mt-[52px]">
 			<h3 className="lg:text-[24px] px-4 lg:px-0 text-[16px] text-base leading-4 sm:leading-normal pb-2 font-normal text-black tracking-[0.15px] lg:font-bold">
@@ -100,13 +99,13 @@ export default function DesignCollections(props:Props) {
 				<button
 					onClick={scroll(-450)}
 					disabled={isAsStart}
-					className={`hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-[21px] bg-yellow-400 absolute top-1/2  `}>
+					className={`hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-[21px] bg-yellow-400 absolute top-40  `}>
 					<ArrowLeftIcon iconColor={isAsStart ? "#A8A8A8" : "#000000"} />
 				</button>
 				<button
 					onClick={scroll(2559 - 1096)}
 					disabled={isAtEnd}
-					className={`hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 right-[10px]`}>
+					className={`hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-40 right-[10px]`}>
 					<ArrowRightIcon iconColor={isAtEnd ? "#A8A8A8" : "#000000"} />
 				</button>
 				{props.collections.map((design) => (

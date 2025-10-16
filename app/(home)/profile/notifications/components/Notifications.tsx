@@ -28,7 +28,7 @@ interface NotificationProps {
 function NotificationCard(props: NotificationProps) {
 	const { openAlert } = useAlert();
 	const { notification, refetch } = props;
-	const date = DateTime.fromJSDate(new Date(notification.createdAt));
+	const date = DateTime.fromJSDate(new Date(notification.created_at));
 	const { loading, deleteNotification } = useDeleteNotification(
 		notification.id,
 	);
@@ -52,7 +52,7 @@ function NotificationCard(props: NotificationProps) {
 	};
 
 	return (
-		<>
+		<div>
 			<SetapatConfirmationModal
 				isOpen={confirmationOpen}
 				onCancel={closeConfirmation}
@@ -70,7 +70,7 @@ function NotificationCard(props: NotificationProps) {
 						<SetapatLogo height={12} width={18} className="lg:hidden" />
 					</div>
 					<p className="font-bold text-[10px]  leading-3 sm:text-xl">
-						{notification.title}
+						{notification.caption}
 					</p>
 					<button
 						onClick={openConfirmation}
@@ -83,28 +83,29 @@ function NotificationCard(props: NotificationProps) {
 						<TrashIcon className="lg:hidden" height={18} width={14} />
 					</button>
 				</header>
-				<div className="px-8 sm:px-12 mt-[5px] lg:mt-2">
+			</li>
+			<div className="px-8 sm:px-12 mt-[5px] lg:mt-2">
+				<li>
 					<p className="font-light text-[10px] w-[200px] lg:w-[360px] leading-3 sm:text-lg">
-						{notification.message}
+						{notification.description}
 					</p>
 					<div className="flex text-[10px] leading-3 sm:text-base items-center mt-[32px] lg:mt-[18px]">
 						<p className="flex-1 font-normal capitalize lg:font-bold">
 							{date.toRelativeCalendar()}
 						</p>
 						<div className="flex-1">
-							{notification.type === "ORDER" &&
-								notification.payload.order_id && (
-									<Link href={`/orders/${notification.payload.order_id}`}>
-										<button className="font-normal lg:font-bold">
-											View Order
-										</button>
-									</Link>
-								)}
+							{notification.type === "ORDER" && notification.order.id && (
+								<Link href={`/orders/${notification.order.id}`}>
+									<button className="font-normal lg:font-bold">
+										View Order
+									</button>
+								</Link>
+							)}
 						</div>
 					</div>
-				</div>
-			</li>
-		</>
+				</li>
+			</div>
+		</div>
 	);
 }
 

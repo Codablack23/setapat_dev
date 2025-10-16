@@ -8,14 +8,14 @@ import { AuthContext } from "@/app/contexts/AuthContext";
 import EditProfileHeader from "./components/Header";
 import EditProfileForm from "./components/Form";
 import Reason from "./components/Reason";
-import Accounts from "@/services/Accounts";
+import UserService from "@/services/User";
 import { message, notification } from "antd";
 import Spinner from "../../components/Spinner";
 import { BackHeader2 } from "../../components/shared/BackHeader";
 
 export default function Page() {
 	const [isLoading, setIsLoading] = useState(false);
-	const { loading, user: userDetail, setUser } = useContext(AuthContext);
+	const { loading, user: userDetail, updateUser } = useContext(AuthContext);
 	const [firstName, setFirstName] = useState("");
 	const [lastName, setLastName] = useState("");
 	const [reason, setReason] = useState("");
@@ -28,14 +28,17 @@ export default function Page() {
 		if (!loading && !userDetail) {
 			window.location.assign(`/accounts/login?next=/profile/edit`);
 		} else {
-			setEmail(userDetail?.email);
-			setPhoneNumber(userDetail?.phoneNumber);
-			setLastName(userDetail?.lastName);
-			setFirstName(userDetail?.firstName);
-			setReason(userDetail?.reason);
-			if (userDetail?.telegramHandle) {
-				setTelegramHandle(userDetail?.telegramHandle);
+			if (userDetail) {
+				setEmail(userDetail!.email);
+				setPhoneNumber(userDetail!.phone_number);
+				setLastName(userDetail!.lastname);
+				setFirstName(userDetail!.firstname);
+				setReason(userDetail!.reason ?? "");
+				if (userDetail?.telegram_handle) {
+					setTelegramHandle(userDetail?.telegram_handle);
+				}
 			}
+
 		}
 	}, [loading, userDetail]);
 	const [api, contextHolder] = notification.useNotification();
@@ -50,24 +53,23 @@ export default function Page() {
 
 	const handleSave = async () => {
 		setIsLoading(true);
-		const res = await Accounts.updateProfile({
+		const res = await UserService.updateProfile({
 			email,
-			lastName,
-			phoneNumber,
-			firstName,
-			telegramHandle,
+			lastname: lastName,
+			phone_number: phoneNumber,
+			firstname: firstName,
+			telegram_handle: telegramHandle,
 			reason
 		});
 		setIsLoading(false);
 		if (res.status === "success") {
 			message.success("Profile updated Successfully");
-			setUser({
-				...userDetail,
+			updateUser({
 				email,
-				lastName,
-				phoneNumber,
-				firstName,
-				telegramHandle,
+				lastname: lastName,
+				phone_number: phoneNumber,
+				firstname: firstName,
+				telegram_handle: telegramHandle,
 				reason
 			})
 			setIsEditing(false);

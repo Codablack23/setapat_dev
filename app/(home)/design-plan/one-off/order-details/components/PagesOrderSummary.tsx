@@ -1,30 +1,30 @@
 /** @format */
 
-import { useContext } from "react";
+import { useContext, useMemo } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { A1_DESIGNS, designPlans, designTypes } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import {
 	PageSetupSummaryItemProps,
 	PageSummaryItemProps,
+	ResizeExtra,
 } from "@/lib/interfaces";
 import { Data } from "../../interfaces";
 import { generateFullUnit } from "@/utils/helpers";
 
 interface ResizeSummaryItemProps {
-	extra: Data;
+	extra: ResizeExtra;
 	resizeIndex:number
 }
 
 function ResizeSummaryItem({ extra,resizeIndex }: ResizeSummaryItemProps) {
 	return (
 		<li
-			className="flex items-center justify-between h-[24px] lg:h-[44px] sm:text-base lg:py-2 px-[10px] lg:px-[28px] sm:border border-gray-200"
-			key={extra.value}>
+			className="flex items-center justify-between h-[24px] lg:h-[44px] sm:text-base lg:py-2 px-[10px] lg:px-[28px] sm:border border-gray-200">
 			<div className="flex-1">
 				<p className="text-xs lg:text-lg font-normal lg:font-medium lg:leading-[16px]">
 					Resize {resizeIndex} - <span className="font-light text-[10px] lg:text-base lg:leading-[16px]">
-					{extra.label} ({extra.height}x{extra.width}
+					{extra.designType} ({extra.height}x{extra.width}
 					<span className="lowercase">{generateFullUnit(extra.unit)}</span>)
 				</span>
 				</p>
@@ -38,14 +38,23 @@ function ResizeSummaryItem({ extra,resizeIndex }: ResizeSummaryItemProps) {
 
 function PageSummaryItem(props: PageSetupSummaryItemProps) {
 
+	const {voucher} = useContext(OrderDetailsContext)
+
+	const voucherPercentage = useMemo(()=>voucher?voucher.amount/100:0,[voucher])
 
 	const getPrice = () => {
 		const designObjectType = designTypes.find(
 			(designType) => designType.name === props.designType,
 		);
 		const packagePrices = designPlans[props.designPackage as DesignPlanKeys].price;
-		if (designObjectType) return props.isA1?packagePrices[designObjectType.class] * (props.pages ?? 1) :packagePrices[designObjectType.class];
-		return packagePrices.A * (props.isA1 ? (props.pages ?? 1) : 1);
+		if(!designObjectType) return packagePrices.A * (props.isA1 ? (props.pages ?? 1) : 1);
+		if(props.isA1) {
+			const price = packagePrices[designObjectType.class] * (props.pages ?? 1)
+			return price - (price * voucherPercentage)
+		} 
+		const price = packagePrices[designObjectType.class]
+		return price - (price * voucherPercentage)
+		
 	};
 
 	return (
@@ -73,13 +82,19 @@ function SummaryItem(props: PageSummaryItemProps) {
 	const { orderDetail, designExtras } = useContext(OrderDetailsContext);
 	const { pageSetup, pageNumber } = props;
 
+
 	function getDesignExtraByPage() {
-		return designExtras
-			.filter((extra) => extra.page === pageNumber)
-			.map((extra, index) => {
-				return <ResizeSummaryItem resizeIndex={index + 1} extra={extra} key={Math.random() * index} />;
+
+		const selectedExtras = designExtras
+			.filter((extra) => extra?.designPage == pageNumber)
+
+		return selectedExtras
+			.map((extra) => {
+				return <ResizeSummaryItem resizeIndex={extra.page} extra={extra} key={extra.id} />;
 			});
 	}
+
+	
 
 	return (
 		<div>
@@ -98,6 +113,7 @@ function SummaryItem(props: PageSummaryItemProps) {
 
 export default function PagesOrderSummary() {
 	const { pageSetup, orderDetail } = useContext(OrderDetailsContext);
+
 	if (
 		orderDetail &&
 		A1_DESIGNS.includes(orderDetail.designType.toLowerCase())
@@ -111,12 +127,14 @@ export default function PagesOrderSummary() {
 			/>
 		);
 	}
-	return pageSetup.map((page, pageNumber) => {
+	return [...pageSetup]
+	.sort((pageA,pageB)=>pageA.pageNumber - pageB.pageNumber)
+	.map((page, pageNumber) => {
 		return (
 			<SummaryItem
 				key={Math.random() * pageNumber}
 				pageSetup={page}
-				pageNumber={pageNumber + 1}
+				pageNumber={page.pageNumber}
 			/>
 		);
 	});

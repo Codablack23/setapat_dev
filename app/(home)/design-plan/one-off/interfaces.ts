@@ -1,4 +1,5 @@
 import { UnitsType } from "@/app/constants"
+import { ResizeExtra } from "@/lib/interfaces"
 import { ReactNode } from "react"
 
 export interface Data{
@@ -94,8 +95,8 @@ export interface BriefAttachment{
 export interface ContextProvider{
     children:ReactNode
 }
-export type AddDesignBriefFunction = (onError: ErrorHandle)=> Promise<void>
-export type VoidSubmitFormFunction = (onError: ErrorHandle)=> Promise<void>
+export type AddDesignBriefFunction = (onError: ErrorHandle)=> Promise<any>
+export type VoidSubmitFormFunction = (onError: ErrorHandle)=> Promise<any>
 export interface OrderDetailsObject{
   nextStep:VoidFunction,
   addDesignBrief:AddDesignBriefFunction,
@@ -104,7 +105,7 @@ export interface OrderDetailsObject{
   quickDeliveryAmount:number,
   completedStep:number[]
   goToStep:VoidFunctionWithParams<number>,
-  updateDesignExtras:VoidFunctionWithParams<Data[]>,
+  updateDesignExtras:VoidFunctionWithParams<ResizeExtra[]>,
   updateDesignPreference:VoidFunctionWithParams<string[]>,
   updateDesignUploads:VoidFunctionWithParams<string[]>,
   designBrief:string,
@@ -116,8 +117,10 @@ export interface OrderDetailsObject{
   baseOrderAmount:number,
   amount:number,
   loading:boolean,
+  voucher:Data| null,
+  setVoucher:(voucher:Data)=>void
   orderDetail:OrderDetail | null,
-  designExtras:Data[],
+  designExtras:ResizeExtra[],
   designPreference:string[],
   designSamples:string[],
   designUploads:string[],

@@ -9,42 +9,42 @@ import EditedOrderDetails from "./components/EditedOrder";
 import NotFoundErrorPage from "@/app/setapat-components/NotFoundError";
 
 
-function OrderDetailPage(){
-  const {loading,order} = useContext(OrderDetailContext)
+function OrderDetailPage() {
+  const { loading, order } = useContext(OrderDetailContext)
 
-  if(loading){
-    return <OrderDetailLoader/>
+  if (loading) {
+    return <OrderDetailLoader />
   }
 
-  if(!order){
-    return(
-      <NotFoundErrorPage/>
+  if (!order) {
+    return (
+      <NotFoundErrorPage />
     );
   }
-  if(order?.activeEdit && (order?.activeEdit?.status !== "COMPLETED")){
+  if (order?.activeEdit && (order?.activeEdit?.status !== "COMPLETED")) {
     return (
       <div className="px-4 mx-auto sm:max-w-[600px] md:max-w-[1126px] pb-20">
-        <EditedOrderDetails currentEdit={order.activeEdit}/>
+        <EditedOrderDetails currentEdit={order.activeEdit} />
       </div>
     )
   }
 
-  if(order?.completed){
-    return(
+  if (order?.completed) {
+    return (
       <section className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4 pb-20">
-        <CompletedOrderDetails/>
+        <CompletedOrderDetails />
       </section>
     )
   }
   return (
     <section className="px-4 mx-auto sm:max-w-[600px] md:max-w-[1126px] pb-20">
-      <OrderDetails/>
+      <OrderDetails />
     </section>
   )
 }
 
-export default function Page(){
-    return (
-          <OrderDetailPage/>
-    )
+export default function Page() {
+  return (
+    <OrderDetailPage />
+  )
 }

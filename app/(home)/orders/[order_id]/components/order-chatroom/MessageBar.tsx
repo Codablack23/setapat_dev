@@ -1,18 +1,13 @@
 /** @format */
 
-import { AuthContext } from "@/app/contexts/AuthContext";
 import { ChatContext } from "@/app/contexts/ChatContext";
-import MicIcon from "@/app/icons/mic";
 import SendIcon from "@/app/icons/send";
-import { useAttachment, useOrderDetail } from "@/lib/hooks";
-import { useParams } from "next/navigation";
-import { FormEventHandler, useCallback, useContext, useEffect, useState } from "react";
+import { useAttachment } from "@/lib/hooks";
+import { FormEventHandler, useContext, useEffect, useState } from "react";
 import { AttachmentButton, AttachmentModal } from "./AddAttachment";
 import RecordButton from "../RecordButton";
 import { useAudioRecord } from "@/hooks/useAudioRecord";
 import { getformattedRecordingTime } from "@/utils/helpers";
-import { ref } from "yup";
-import { OrderDetailContext } from "@/app/contexts/OrderContext";
 
 function useRecording() {
 	const hookData = useAudioRecord();
@@ -50,30 +45,17 @@ function useRecording() {
 export default function MessageBar() {
 	const { hookData, stopRecord, recordingMinutes, recordingSeconds } =
 		useRecording();
-	const params = useParams();
-	// const orderId = params.order_id as string;
-	const { user } = useContext(AuthContext);
-	const { order } = useContext(OrderDetailContext);
 	const { message, setMessage, sendMessage } = useContext(ChatContext);
-	const { open, closeModal, handleSelect } = useAttachment();
 
-	const handleSubmit = () => {
-		sendMessage({
-			message,
-			name: user?.firstName,
-			orderId: order?.id ?? "",
-			sent: false,
-			loading: true,
-		});
-	}
 	const handleSendMessage: FormEventHandler<HTMLFormElement> = (e) => {
 		e.preventDefault();
-		handleSubmit();
+		if (message) {
+			sendMessage({ content: message });
+		}
 	};
 
 	return (
 		<>
-			{open && <AttachmentModal closeModal={closeModal} />}
 			<form onSubmit={handleSendMessage} className="lg:h-[70px] w-full left-0">
 				<div className="flex rounded-[7px] items-center bg-[#F0F0F0] gap-3 h-[48px] px-[14px] lg:h-[70px] lg:rounded-sm">
 					{!hookData.isRecording ? (
@@ -108,9 +90,7 @@ export default function MessageBar() {
 							</button>
 						) : (
 							<>
-								{!hookData.isRecording && (
-									<AttachmentButton handleSelect={handleSelect} />
-								)}
+								{!hookData.isRecording && <AttachmentButton />}
 								<RecordButton {...hookData} stop={stopRecord} />
 							</>
 						)}

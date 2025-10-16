@@ -48,14 +48,14 @@ export interface OrderSubmissions {
 }
 
 export interface ResizeExtra {
-	value: string;
-	label: string;
+	id: string;
 	baseUnit: string;
+	designType:string,
 	width: string;
 	height: string;
 	price: number;
 	page: number;
-	id: number;
+	designPage:number,
 	unit: string;
 	orientation: string;
 }
@@ -150,7 +150,6 @@ export interface OrderDetailData {
 	assigned: boolean;
 	assignedTo: string;
 	completed: boolean;
-	completedDesignURL: string[] | null;
 	confidential: boolean;
 	createdAt: string;
 	createdBy: string;
@@ -211,6 +210,7 @@ export interface NewOrderPageSetUp {
 	designType: string;
 	orientation: Orientation;
 	paperType: string;
+	price?:number,
 	unit: UnitsType;
 	width: string | number;
 }
@@ -289,7 +289,7 @@ export interface PageResizePreviewItemProps {
 	border: string;
 	pageSetup: PageSetUp;
 	pageNumber: number;
-	handleSelect: (extra: Data) => void;
+	handleSelect: (extra: ResizeExtra) => void;
 }
 export interface PageSummaryItemProps {
 	pageSetup: PageSetUp;
@@ -375,7 +375,6 @@ export interface ResizeAttachment
 }
 
 export interface ChatMessageProps extends ChatData {
-	user: Data | null;
 	senderRole?: "user" | "designer";
 	submissionAttachments?: {
 		resize: ResizeAttachment[];

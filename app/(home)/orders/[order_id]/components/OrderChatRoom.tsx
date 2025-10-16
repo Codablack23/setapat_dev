@@ -57,8 +57,6 @@ function MessageBox() {
 		)
 	}
 
-	console.log({loadingChats,chats})
-
 	return (
 		<div ref={chatListContainer} className="bg-[#F0F0F0] rounded-t-lg">
 			{((!loadingChats) && (chats.length > 0)) && (

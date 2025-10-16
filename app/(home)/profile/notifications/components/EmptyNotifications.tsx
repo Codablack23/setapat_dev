@@ -28,7 +28,7 @@ export default function EmptyNotication() {
 						No Notification
 					</p>
 					<p className="mt-[7px] lg:mt-[16px] text-xs lg:text-[24px]">
-						Hi {user?.firstName ?? user?.lastName}, you have no notifications here.
+						Hi {user?.firstname ?? user?.lastname}, you have no notifications here.
 					</p>
 				</div>
 			</div>

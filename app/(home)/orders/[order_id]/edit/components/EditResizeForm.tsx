@@ -1,12 +1,12 @@
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import AdjustDesignExtra from "@/app/(home)/design-plan/one-off/order-details/components/AdjustDesignExtra";
-import { Data } from "@/lib/interfaces";
+import { Data, ResizeExtra } from "@/lib/interfaces";
 
 interface EditResizeFormProps{
-    currentResize:Data,
+    currentResize:ResizeExtra,
     closeResizeForm:()=>void,
     setResizeFormOpen:(value:boolean)=>void,
-    updateDesignExtra:(extra:Data)=>void
+    updateDesignExtra:(extra:ResizeExtra)=>void
 }
 
 export default function EditResizeForm({

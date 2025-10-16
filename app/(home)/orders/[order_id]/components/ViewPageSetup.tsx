@@ -7,7 +7,7 @@ import {
 	ResizeExtra,
 	RevisionCountObject,
 } from "@/lib/interfaces";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { Data } from "../interfaces";
 import { designTypes, designPlans, A1_DESIGNS } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
@@ -33,10 +33,12 @@ interface PageSetupViewItemProps {
 }
 
 function PageSummaryItem(props: PageSetupViewItemProps) {
-	const { order } = useContext(OrderDetailContext);
+	const { order, voucher } = useContext(OrderDetailContext);
 
 	const { designPackage, designType: orderDesignType } =
 		order as OrderDetailData;
+
+	const voucherDecimal = useMemo(() => voucher ? voucher.amount / 100 : 0, [voucher])
 
 	const getPrice = () => {
 		if (props.isEdit) {
@@ -63,14 +65,14 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			(designType) => designType.name == props.pageSetup.designType,
 		);
 		const packagePrices = designPlans[designPackage as DesignPlanKeys].price;
-		if (designObjectType)
-			return (
-				packagePrices[designObjectType.class] *
+		if (designObjectType) {
+			const designPrice = packagePrices[designObjectType.class] *
 				(props.isA1 ? (order?.pageSetup.length as number) : 1)
-			);
-		return (
-			packagePrices.A * (props.isA1 ? (order?.pageSetup.length as number) : 1)
-		);
+			return designPrice - (voucherDecimal * designPrice)
+		}
+
+		const designPrice = packagePrices.A * (props.isA1 ? (order?.pageSetup.length as number) : 1)
+		return designPrice - (voucherDecimal * designPrice)
 	};
 
 	const themeColor = props.isEdit ? "bg-primary" : "lg:bg-[#f0f0f0]";
@@ -157,9 +159,9 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 }
 function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 
-	const {order} = useContext(OrderDetailContext)
+	const { order } = useContext(OrderDetailContext)
 
-	const resize = order?.designExtras.filter(extra=>extra.page === props.pageNumber)
+	const resize = order?.designExtras.filter(extra => extra.page === props.pageNumber)
 
 	return (
 		<div className="mb-[14px]">
@@ -185,9 +187,9 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 				if (extra.page !== props.pageNumber) return null;
 				return (
 					<DesignExtraItem
-						isEdit 
+						isEdit
 						extra={extra}
-						resizeIndex={index + 1 + (resize?.length ?? 0) }
+						resizeIndex={index + 1 + (resize?.length ?? 0)}
 						key={`${Math.random() * props.pageNumber}`}
 					/>
 				);
@@ -240,8 +242,7 @@ function DesignExtraItem({ extra, isEdit, resizeIndex }: ExtraItemProps) {
 }
 
 function Total() {
-	const { order, orderEditTotal } = useContext(OrderDetailContext);
-	const { amount } = order as OrderDetailData;
+	const { amount } = useContext(OrderDetailContext);
 
 	return (
 		<div className="flex uppercase md:capitalize justify-between mt-2 mb-2 text-[#333333] bg-[#f0f0f0] text-sm sm:text-lg items-center h-6 lg:h-11  pl-[14px] pr-3 lg:px-4 border-2 border-gray-200">
@@ -250,7 +251,7 @@ function Total() {
 			</p>
 			<p className="text-xs font-black sm:text-lg">
 				₦
-				{(amount + orderEditTotal).toLocaleString(undefined, {
+				{(amount).toLocaleString(undefined, {
 					maximumFractionDigits: 4,
 				})}
 			</p>
@@ -259,11 +260,13 @@ function Total() {
 }
 
 function PageSetupViewModal(props: PageSetupViewModalProps) {
-	const { order, orderEditTotal } = useContext(OrderDetailContext);
+	const { order, } = useContext(OrderDetailContext);
 	const { pageSetup, quickDelivery, designPackage, activeEdit } =
 		order as OrderDetailData;
 
-	const getPrice = (orderDesignType: string) => {
+
+
+	const getFullPrice = (orderDesignType: string) => {
 		const designObjectType = designTypes.find(
 			(designType) => designType.name == orderDesignType,
 		);
@@ -273,7 +276,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 	};
 
 	const quickDeliveryAmount = pageSetup
-		.map((page) => getPrice(page.designType) * 0.25)
+		.map((page) => getFullPrice(page.designType) * 0.25)
 		.reduce((acc, price) => acc + price, 0);
 
 	const modalProps = {

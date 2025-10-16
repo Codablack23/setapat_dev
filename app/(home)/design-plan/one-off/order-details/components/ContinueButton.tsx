@@ -19,8 +19,7 @@ interface Props {
 export default function ContinueButton(props: Props) {
 	const [api, contextHolder] = notification.useNotification();
 	const { isValid } = props;
-	const { addDesignBrief, orderDetail, designExtras,amount } =
-		useContext(OrderDetailsContext);
+	const { addDesignBrief,amount } = useContext(OrderDetailsContext);
 	const handleSubmit = () => {
 		addDesignBrief((error) => {
 			api.error({
@@ -110,7 +109,7 @@ export function PaymentContinueBtn() {
 			setLoading(false)
 			return;
 		}
-		const response = await OrdersService.startOrder(orderDetail?.order_id);
+		const response = await OrdersService.startOrder(orderDetail?.id);
 		if (response.status !== "success") {
 			setLoading(false);
 			api.error({
@@ -120,7 +119,7 @@ export function PaymentContinueBtn() {
 			return;
 		}
 		router.push(
-			`/design-plan/one-off/order-details/${orderDetail?.order_id}?step=4`,
+			`/design-plan/one-off/order-details/${orderDetail?.id}?step=4`,
 		);
 	};
 

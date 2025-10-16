@@ -22,7 +22,7 @@ class SocketService implements SocketServiceInterface{
 
     constructor(){
         this.socket = io(
-            process.env.NEXT_PUBLIC_API?process.env.NEXT_PUBLIC_API:"http://localhost:5505",
+            process.env.NEXT_PUBLIC_API?process.env.NEXT_PUBLIC_API:"http://localhost:5506",
             {autoConnect:true}
         ).connect()
     }

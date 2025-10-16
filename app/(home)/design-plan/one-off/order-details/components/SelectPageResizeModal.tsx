@@ -9,6 +9,7 @@ import { DesignPlanKeys } from "@/app/constants/design-plans";
 import {
 	PageSetupSummaryItemProps,
 	PageResizePreviewItemProps,
+	ResizeExtra,
 } from "@/lib/interfaces";
 import { DESIGN_EXTRAS_OPTIONS } from "@/lib/constants";
 import { SetapatSelectDropdown } from "./SetapatSelectDropDown";
@@ -16,10 +17,11 @@ import { Data } from "../../interfaces";
 import CircleCloseIcon from "@/app/icons/close-circle";
 import PagePreviewDetailCard from "@/app/(home)/components/shared/PagePreviewDetailCard";
 import { ResizeOptionCard } from "./SelectDesignExtra";
+import { v4 } from "uuid";
 
 interface Props {
-	handleSelect: (extra: Data) => void;
-	resizeExtras: Data[];
+	handleSelect: (extra: ResizeExtra) => void;
+	resizeExtras: ResizeExtra[];
 	closeModal: () => void;
 	handleDeleteExtra: (id: string) => void;
 }
@@ -59,14 +61,32 @@ function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 }
 
 function PageResizePreviewItem(props: PageResizePreviewItemProps) {
-	const { orderDetail } = useContext(OrderDetailsContext);
+	const { orderDetail,designExtras } = useContext(OrderDetailsContext);
 	const { pageSetup, pageNumber, handleSelect } = props;
 
-	const selectDesignExtra = (value: string, record: Data) => {
-		handleSelect({
-			...record,
-			page: pageNumber,
-		});
+	const selectDesignExtra = (value: string) => {
+
+		const currentOrderPageList = designExtras.filter((item)=>item.designPage == pageNumber)
+
+		const currentResize = DESIGN_EXTRAS_OPTIONS.find((item)=>item.value == value)
+
+		const id = v4()
+
+		const resize:ResizeExtra = {
+			designType:currentResize?.value ?? "Custom",
+			width:(currentResize?.width ?? 7).toString(),
+			height:(currentResize?.height ?? 7).toString(),
+			designPage:pageNumber,
+			page:currentOrderPageList.length + 1,
+			unit:currentResize?.baseUnit ?? "ft",
+			baseUnit:currentResize?.baseUnit ?? "ft",
+			price:currentResize?.price ?? 1000,
+			orientation:currentResize ? currentResize?.width > currentResize?.height? "landscape" :"portrait": "portrait",
+			id,
+
+		}
+
+		handleSelect(resize);
 	};
 
 	return (
@@ -109,7 +129,7 @@ export default function PageResizeModal(props: Props) {
 
 	const getDesignExtraForPage = useCallback(
 		(pageNumber: number) => {
-			return props.resizeExtras.filter(({ page }) => page === pageNumber);
+			return props.resizeExtras.filter(({ designPage }) => designPage === pageNumber);
 		},
 		[props.resizeExtras],
 	);
@@ -124,7 +144,9 @@ export default function PageResizeModal(props: Props) {
 					border={""}
 				/>
 			) : (
-				pageSetup.map((page, pageNumber) => (
+				[...pageSetup]
+				.sort((pageA,pageB)=>pageA.pageNumber - pageB.pageNumber)
+				.map((page, pageNumber) => (
 					<div
 						key={`${page.designType}-${pageNumber}`}
 						className="lg:py-14 space-y-[14px] pb-[30px]">
@@ -136,7 +158,7 @@ export default function PageResizeModal(props: Props) {
 							border={""}
 						/>
 						{getDesignExtraForPage(page.pageNumber).map(
-							(extra: Data, index) => (
+							(extra, index) => (
 								<ResizeOptionCard
 									key={page.designType + "-resize-" + index}
 									resizeIndex={index + 1}

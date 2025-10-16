@@ -1,6 +1,6 @@
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { EDIT_FEE } from "@/lib/constants";
-import { RevisionCountObject, Data } from "@/lib/interfaces";
+import { RevisionCountObject, Data, ResizeExtra } from "@/lib/interfaces";
 import { useState, useContext, useEffect, useMemo, useCallback } from "react";
 import useModal from "./useModal";
 import usePayment from "./usePayment";
@@ -13,6 +13,7 @@ import { usePaystackPayment } from "react-paystack";
 import { designPlans } from "@/app/constants/design-plans";
 import { getDesignTypeDetailsByName } from "@/app/constants/designTypes";
 import { DesignPackage } from "@/app/contexts/one-off-order/interface";
+import { v4 } from "uuid";
 
 
 
@@ -27,8 +28,8 @@ export default function useEditForm() {
   const { order, loading, refetch } = useContext(OrderDetailContext);
   const [selectedPage, setSelectedPage] = useState<number[]>([1]);
   const [revisions, setRevisions] = useState<RevisionCountObject>({});
-  const [editExtras, setEditExtras] = useState<Data[]>([]);
-  const [currentResize, setCurrentResize] = useState<Data | null>(null);
+  const [editExtras, setEditExtras] = useState<ResizeExtra[]>([]);
+  const [currentResize, setCurrentResize] = useState<ResizeExtra | null>(null);
 
    const getEditFee = useCallback((pageNumber:number)=>{
 
@@ -73,19 +74,19 @@ export default function useEditForm() {
   };
 
   // Handle updating of a design extra
-  const updateDesignExtra = (extra: Data) => {
+  const updateDesignExtra = (extra: ResizeExtra) => {
     setEditExtras((prev) => [...prev, extra]);
   };
 
   // Delete a resize extra
-  const handleDeleteExtra = (id: number) => {
+  const handleDeleteExtra = (id: string) => {
     setEditExtras((prev) => prev.filter((item) => item.id !== id));
   };
 
   // When selecting a resize, open the form
-  const handleSelectResize = (extraDetails: Data & { page?: number }) => {
-    const unit = extraDetails.defaultUnit;
-    const id = editExtras.length + 1;
+  const handleSelectResize = (extraDetails: ResizeExtra & { page?: number }) => {
+    const unit = extraDetails.baseUnit;
+    const id = v4();
     setCurrentResize({ ...extraDetails, id, unit });
     setResizeFormOpen(true);
   };

@@ -1,4 +1,5 @@
 export const api = process.env.NEXT_PUBLIC_API;
+export const BASE_API_V1 = "https://api.setapat.com"
 
 
 export const getHeaderConfig = () => {

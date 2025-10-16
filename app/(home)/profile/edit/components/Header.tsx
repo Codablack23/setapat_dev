@@ -5,14 +5,13 @@
 import { useAlert } from "@/app/contexts/Alert";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import AvatarIcon from "@/app/icons/avatar";
-import Accounts from "@/services/Accounts";
+import UserService from "@/services/User";
 import { Image } from "antd";
 import { ChangeEventHandler, useContext, useEffect, useState } from "react";
 import FirebaseService from "@/services/Firebase";
 import Spinner from "@/app/(home)/components/Spinner";
+import { Gender } from "@/services/User";
 
-// Type for gender
-type Gender = "male" | "female";
 
 // Props for reusable gender button
 interface GenderProps {
@@ -35,7 +34,7 @@ function GenderButton({ genderType, setGender, isActive }: GenderProps) {
 
 	return (
 		<div className="flex items-center">
-			<p className="text-sm capitalize lg:text-base">{genderType}</p>
+			<p className="text-sm capitalize lg:text-base">{genderType.toLowerCase()}</p>
 			<div className="flex items-center justify-center w-12 h-12">
 				<button
 					onClick={!isActive ? handleSelectGender : undefined}
@@ -50,10 +49,10 @@ function GenderButton({ genderType, setGender, isActive }: GenderProps) {
 // Main component
 export default function EditProfileHeader() {
 	const { openAlert } = useAlert();
-	const { user, setUser } = useContext(AuthContext);
+	const { user, updateUser } = useContext(AuthContext);
 
 	const [headerForm, setHeaderForm] = useState<HeaderForm>({
-		gender: "male",
+		gender: Gender.MALE,
 		photoURL: "",
 	});
 	const [removingPhoto, setRemovingPhoto] = useState(false);
@@ -63,23 +62,17 @@ export default function EditProfileHeader() {
 	useEffect(() => {
 		if (user) {
 			setHeaderForm({
-				gender: user.gender ?? "male",
-				photoURL: user.photoURL ?? "",
+				gender: user.gender ?? Gender.MALE,
+				photoURL: user.avatar ?? "",
 			});
 		}
 	}, [user]);
 
 	// Common update handler
-	const handleUpdate = async (gender: Gender, photoURL: string) => {
+	const handleUpdate = async (gender: Gender) => {
 		if (!user) throw new Error("Sorry, you must be logged in to do this!");
 
-		const res = await Accounts.updateProfile({
-			email: user.email,
-			lastName: user.lastName,
-			phoneNumber: user.phoneNumber,
-			firstName: user.firstName,
-			telegramHandle: user.telegramHandle,
-			photoURL,
+		const res = await UserService.updateProfile({
 			gender,
 		});
 
@@ -97,8 +90,8 @@ export default function EditProfileHeader() {
 		setHeaderForm((prev) => ({ ...prev, gender }));
 
 		try {
-			await handleUpdate(gender, headerForm.photoURL);
-			setUser({ ...user, gender })
+			await handleUpdate(gender);
+			updateUser({ gender })
 		} catch (error) {
 			// Roll back to previous state if update fails
 			setHeaderForm((prev) => ({ ...prev, gender: prevGender }));
@@ -112,7 +105,8 @@ export default function EditProfileHeader() {
 	const removePhoto = async () => {
 		try {
 			setRemovingPhoto(true);
-			await handleUpdate(headerForm.gender, "");
+			const res = await UserService.updateAvatar("")
+			if (res.status !== "success") throw new Error(res.message ?? "An error occurred could not update profile profile")
 			setHeaderForm((prev) => ({ ...prev, photoURL: "" }));
 		} catch (error) {
 			const message = (error as Error).message ?? "An error occurred. Please try again later.";
@@ -140,9 +134,10 @@ export default function EditProfileHeader() {
 
 			if (!photoURL) throw new Error("Could not update photo. Please try again later.");
 
-			await handleUpdate(headerForm.gender, photoURL);
+			const res = await UserService.updateAvatar(photoURL)
+			if (res.status !== "success") throw new Error(res.message ?? "An error occurred could not update profile profile");
 			setHeaderForm((prev) => ({ ...prev, photoURL }));
-			setUser({ ...user, photoURL })
+			updateUser({ avatar: photoURL })
 		} catch (error) {
 			const message = (error as Error).message ?? "An error occurred. Please try again later.";
 			openAlert({ alertType: "error", message });
@@ -178,13 +173,13 @@ export default function EditProfileHeader() {
 				{/* Gender buttons */}
 				<div className="flex flex-1 lg:gap-3 justify-end gap-[5px] items-center mb-2">
 					<GenderButton
-						isActive={headerForm.gender === "male"}
-						genderType="male"
+						isActive={headerForm.gender === Gender.MALE}
+						genderType={Gender.MALE}
 						setGender={setGender}
 					/>
 					<GenderButton
-						isActive={headerForm.gender === "female"}
-						genderType="female"
+						isActive={headerForm.gender === Gender.FEMALE}
+						genderType={Gender.FEMALE}
 						setGender={setGender}
 					/>
 				</div>

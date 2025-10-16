@@ -5,9 +5,8 @@ export const QUICK_DELIVERY__TIME_PER_PAGE_IN_HRS = 4
 export const EDIT_FEE = 1250
 
 export const DESIGN_EXTRAS_OPTIONS = [
-    // {value:"",label:"Select Resize Option"},
     {
-        value:"roll-up-banner",
+        value:"Roll Up Banner",
         label:"Roll Up Banner",
         baseUnit:"ft",
         width:3,
@@ -15,7 +14,7 @@ export const DESIGN_EXTRAS_OPTIONS = [
         price:1000
     },
     {
-        value:"flex-banner",
+        value:"Flex Banner",
         label:"Flex Banner",
         baseUnit:"ft",
         width:3,
@@ -23,7 +22,7 @@ export const DESIGN_EXTRAS_OPTIONS = [
         price:1000
     },
     {
-        value:"tags",
+        value:"Tags",
         label:"Tags",
         baseUnit:"ft",
         disabled:true,
@@ -32,7 +31,7 @@ export const DESIGN_EXTRAS_OPTIONS = [
         price:1000
     },
     {
-        value:"custom",
+        value:"Custom",
         label:"Custom",
         width:3,
         height:7,

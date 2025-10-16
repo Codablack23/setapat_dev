@@ -12,7 +12,7 @@ interface Props {
 export default function AllOrders(props: Props) {
 	if (props.orders.length === 0) {
 		return (
-			<section className="px-4">
+			<section className="lg:px-4">
 				<EmptyOrders />
 			</section>
 		);

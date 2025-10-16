@@ -129,7 +129,7 @@ class OrdersService {
   }
   async addDesignBrief(id: string, data: OrderData) {
     try {
-      const res = await axios.post<APIResponse>(`${this.api}/orders/design-brief/${id}`, data, getHeaderConfig())
+      const res = await axios.patch<APIResponse>(`${this.api}/orders/${id}/design-brief`, data, getHeaderConfig())
       return res.data
     }
     catch (err: any) {
@@ -150,11 +150,24 @@ class OrdersService {
       }
       return this.defaultResponse
     }
+  } 
+  async updateConfidentiality(id: string, confidential = false) {
+
+    try {
+      const res = await axios.patch<APIResponse>(`${this.api}/orders/${id}/make-confidential`, {confidential}, getHeaderConfig())
+      return res.data
+    }
+    catch (err: any) {
+      if(err instanceof AxiosError){
+        return err.response?.data as APIResponse
+      }
+      return this.defaultResponse
+    }
   }
 
   async startOrder(id: string) {
     try {
-      const res = await axios.post<APIResponse>(`${this.api}/orders/start-order/${id}`, {paymentStatus: "paid"}, getHeaderConfig())
+      const res = await axios.post<APIResponse>(`${this.api}/orders/${id}/payment/complete`, {}, getHeaderConfig())
       return res.data
     }
     catch (err: any) {

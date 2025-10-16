@@ -1,4 +1,5 @@
-import Accounts from "@/services/Accounts";
+import Accounts from "@/services/Auth";
+import Notifications from "@/services/Notifications";
 import { useCallback, useState } from "react";
 
 type DeleteNotificationParams = {
@@ -13,8 +14,8 @@ export default function useDeleteNotification(id: string) {
         setLoading(true);
         try {
 
-            const res = await Accounts.deleteNotification(id);
-            if (res.status === "failed") {
+            const res = await Notifications.deleteNotification(id);
+            if (res?.status !== "success") {
                 params?.onError?.(res.message ?? "An unknown error occured please try again later");
                 return;
             }

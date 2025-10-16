@@ -16,8 +16,10 @@ import {
 	PageSetUp,
 	RevisionCountObject,
 	Data,
+	ResizeExtra,
 } from "@/lib/interfaces";
 import { useCallback } from "react";
+import { v4 } from "uuid";
 
 interface Props {
 	page: PageSetUp;
@@ -26,9 +28,9 @@ interface Props {
 	revisions: RevisionCountObject;
 	selectPage: (pageNumber: number) => void;
 	increaseRevision: (pageNumber: string) => void;
-	handleDeleteExtra: (id: number) => void;
-	handleSelectResize: (extra: Data & { page: number }) => void;
-	editExtras: Data[];
+	handleDeleteExtra: (id: string) => void;
+	handleSelectResize: (extra: ResizeExtra & { page: number }) => void;
+	editExtras: ResizeExtra[];
 }
 export default function PageCard({
 	page,
@@ -135,8 +137,21 @@ export default function PageCard({
 						);
 					},
 				}))}
-				selectOption={(_, record) =>
-					handleSelectResize({ ...record, page: page.pageNumber })
+				selectOption={(_, record) =>{
+					const id = v4()
+					handleSelectResize({
+						id: v4(),
+						baseUnit: "",
+						designType: "",
+						width: "",
+						height: "",
+						price: 0,
+						page: 0,
+						designPage: 0,
+						unit: "",
+						orientation: ""
+					})
+				}
 				}
 			/>
 			<div className="mt-[14px]">

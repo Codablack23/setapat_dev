@@ -9,7 +9,6 @@ import RecordButton from "../RecordButton";
 import { useAudioRecord } from "@/hooks/useAudioRecord";
 import { getformattedRecordingTime } from "@/utils/helpers";
 
-
 function useRecording() {
 	const hookData = useAudioRecord();
 	const { isRecording } = hookData;
@@ -44,13 +43,14 @@ function useRecording() {
 }
 
 export default function MessageBar() {
-	const { hookData, stopRecord, recordingMinutes, recordingSeconds } = useRecording();
+	const { hookData, stopRecord, recordingMinutes, recordingSeconds } =
+		useRecording();
 	const { message, setMessage, sendMessage } = useContext(ChatContext);
 
 	const handleSendMessage: FormEventHandler<HTMLFormElement> = (e) => {
 		e.preventDefault();
-		if(message){
-			sendMessage({ content: message, });
+		if (message) {
+			sendMessage({ content: message });
 		}
 	};
 
@@ -90,9 +90,7 @@ export default function MessageBar() {
 							</button>
 						) : (
 							<>
-								{!hookData.isRecording && (
-									<AttachmentButton />
-								)}
+								{!hookData.isRecording && <AttachmentButton />}
 								<RecordButton {...hookData} stop={stopRecord} />
 							</>
 						)}

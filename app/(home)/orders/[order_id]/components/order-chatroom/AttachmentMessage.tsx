@@ -28,7 +28,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 			if (chat.attachments) return true;
 		});
 		return messagesWithAttachment.map((chat) => {
-			const attachment = (chat.attachments)[0] ?? {};
+			const attachment = chat.attachments[0] ?? {};
 			return {
 				url: attachment.file_url,
 				name: attachment.name,
@@ -62,8 +62,8 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 						<div className="relative flex gap-3 mr-1">
 							<div className="lg:mt-1">
 								<ImageHolder
-									next={() => { }}
-									prev={() => { }}
+									next={() => {}}
+									prev={() => {}}
 									fileInfo={{
 										url: attachment.file_url,
 										name: attachment.name,
@@ -71,7 +71,10 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 										size: attachment.file_size,
 										format: attachment.extension,
 									}}
-									isPdf={attachment.type == AttachmentTypes.DOCUMENT || attachment.extension === "pdf"}
+									isPdf={
+										attachment.type == AttachmentTypes.DOCUMENT ||
+										attachment.extension === "pdf"
+									}
 									attachments={allAttachments}
 								/>
 							</div>
@@ -142,8 +145,8 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 						<div className="lg:mt-1">
 							<div className="flex items-center justify-center w-[90px] h-[90px]">
 								<ImageHolder
-									next={() => { }}
-									prev={() => { }}
+									next={() => {}}
+									prev={() => {}}
 									fileInfo={{
 										url: attachment.file_url,
 										name: attachment.name,
@@ -151,7 +154,10 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 										size: attachment.file_size,
 										format: attachment.extension,
 									}}
-									isPdf={attachment.type == AttachmentTypes.DOCUMENT || attachment.extension === "pdf"}
+									isPdf={
+										attachment.type == AttachmentTypes.DOCUMENT ||
+										attachment.extension === "pdf"
+									}
 									attachments={allAttachments}
 								/>
 							</div>

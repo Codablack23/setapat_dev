@@ -2,6 +2,21 @@ import axios, { AxiosError } from "axios"
 import { api, getHeaderConfig } from "./repo"
 import { ApiResponse } from "./type"
 
+export interface MessageSubmission {
+  id: string;
+  type: "ORDER" | string;
+  page_type: "PAGE" | "RESIZE" | string;
+  resize_page: string | null;
+  export_format: "PNG" | "JPG" | "PDF" | string;
+  page: string;
+  file_url: string;
+  file_name: string;
+  file_size: string;
+  file_type: AttachmentTypes;
+  file_extension: string;
+}
+
+
 
 export interface ChatData{
     content?:string,
@@ -12,6 +27,7 @@ export interface ChatData{
     is_delivered?:boolean,
     id?:string,
     attachments:Attachment[],
+    order_submissions?:MessageSubmission[]
     created_at:string,
     sender:{
         id:string,

@@ -139,6 +139,22 @@ export interface DesignPackageDetails {
 	extraPageDesignTime: number;
 }
 
+export interface RevisionPerPage{
+	 total: number;
+    count: number;
+    resize?: {
+      [page: string]: {
+        total: number;
+        count: number;
+      };
+    };
+}
+
+export interface RevisionsPerPage {
+  [page: string]: RevisionPerPage
+}
+
+
 export interface OrderDetailData {
 	order_id: string;
 	id: string;
@@ -176,6 +192,7 @@ export interface OrderDetailData {
 	order_reviews: Review[];
 	order_submissions: OrderSubmissions[];
 	order_assignments: OrderAssignments;
+	revisions_per_page?:RevisionsPerPage
 }
 
 export interface RevisionCountObject {
@@ -540,6 +557,7 @@ export interface PageSetUp {
 	id: string;
 	paperType: string;
 	unit: UnitsType;
+	page_resizes:ResizeExtra[],
 	width: string | number;
 }
 

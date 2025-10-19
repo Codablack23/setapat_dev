@@ -15,8 +15,8 @@ export default function EmptyOrders() {
 						<div className="relative lg:mt-[10px] border p-2 rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
 							<Image
 								preview={false}
-								src="/images/empty-order-image.png"
-								className="sm:object-cover lg:py-2"
+								src="/icons/order-image-placeholder.svg"
+								className="object-scale-down max-w-full"
 								height={"100%"}
 								width={"100%"}
 								alt="no-order"

@@ -5,6 +5,7 @@ import AttachmentPin from "@/app/icons/file-attachment";
 import { useState } from "react";
 import { UploadAttachmentBrief } from "./UploadFiles";
 
+
 export default function AddAttachmentBrief() {
 	const [open, setOpen] = useState(false);
 
@@ -20,6 +21,8 @@ export default function AddAttachmentBrief() {
 				<AttachmentPin className="hidden lg:block" width={24} height={24} />
 				<AttachmentPin className="lg:hidden" width={22} height={24} />
 			</button>
+
+			
 		</>
 	);
 }

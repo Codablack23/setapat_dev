@@ -1,88 +1,97 @@
+/** @format */
+
 "use client";
 
 import { useAlert } from "@/app/contexts/Alert";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import Accounts from "@/services/Auth";
 import { CredentialResponse } from "@react-oauth/google";
-import { notification, message } from 'antd';
+import { notification, message } from "antd";
 import { useRouter } from "next/navigation";
-import { ReactNode, useState, ChangeEvent, FormEventHandler, useContext } from "react";
+import {
+	ReactNode,
+	useState,
+	ChangeEvent,
+	FormEventHandler,
+	useContext,
+} from "react";
 
 export default function useLoginForm() {
-  const { setUser } = useContext(AuthContext)
-  const { openAlert } = useAlert()
-  const router = useRouter();
-  const [api, contextHolder] = notification.useNotification();
+	const { setUser } = useContext(AuthContext);
+	const { openAlert } = useAlert();
+	const router = useRouter();
+	const [api, contextHolder] = notification.useNotification();
 
+	const handleGoogleLogin = async (credRes: CredentialResponse) => {
+		setLoading(true);
+		try {
+			const response = await Accounts.googleLogin(credRes.credential ?? "");
+			if (response?.status !== "success" || !response.data.user) {
+				throw new Error(response.message);
+			}
+			setUser(response.data.user);
+			localStorage.setItem("SETAPAT_AUTH_TOKEN", response.data.token);
+			router.push("/");
+		} catch (error) {
+			setLoading(false);
+			openAlert({
+				alertType: "error",
+				message:
+					(error as Error)?.message ||
+					"An error occurred in our servers please try again later",
+			});
+		}
+	};
 
-  const handleGoogleLogin = async (credRes: CredentialResponse) => {
-    setLoading(true)
-    try {
-      const response = await Accounts.googleLogin(credRes.credential ?? "")
-      if (response?.status !== "success" || !response.data.user) {
-        throw new Error(response.message)
-      }
-      setUser(response.data.user)
-      localStorage.setItem("SETAPAT_AUTH_TOKEN",response.data.token)
-      router.push('/')
-    } catch (error) {
-      setLoading(false)
-      openAlert({
-        alertType: "error",
-        message: ((error as Error)?.message || "An error occurred in our servers please try again later")
-      })
-      
-    }
-  }
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [passwordShown, setPasswordShown] = useState(false);
+	const [loading, setLoading] = useState(false);
 
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [passwordShown, setPasswordShown] = useState(false)
-  const [loading, setLoading] = useState(false)
+	function togglePasswordVisibility() {
+		setPasswordShown((prev) => !prev);
+	}
 
-  function togglePasswordVisibility() {
-    setPasswordShown(prev => !prev)
-  }
+	const handleEmailInput = (e: ChangeEvent<HTMLInputElement>) => {
+		setEmail(e.target.value);
+	};
+	const handlePasswordInput = (e: ChangeEvent<HTMLInputElement>) => {
+		setPassword(e.target.value);
+	};
 
+	const handleSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
+		e.preventDefault();
+		setLoading(true);
+		try {
+			setLoading(true);
+			const response = await Accounts.login(email, password);
+			if (response?.status !== "success" || !response.data.user) {
+				throw new Error(response.message);
+			}
+			setUser(response.data.user);
+			localStorage.setItem("SETAPAT_AUTH_TOKEN", response.data.token);
+			window.location.assign("/");
+		} catch (error) {
+			setLoading(false);
+			openAlert({
+				alertType: "error",
+				message:
+					(error as Error)?.message ||
+					"An error occurred in our servers please try again later",
+			});
+		}
+	};
 
-  const handleEmailInput = (e: ChangeEvent<HTMLInputElement>) => {
-    setEmail(e.target.value)
-  }
-  const handlePasswordInput = (e: ChangeEvent<HTMLInputElement>) => {
-    setPassword(e.target.value)
-  }
-
-  const handleSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
-    e.preventDefault()
-    setLoading(true)
-    try {
-      setLoading(true)
-      const response = await Accounts.login(email, password)
-      if (response?.status !== "success" || !response.data.user) {
-        throw new Error(response.message)
-      }
-      setUser(response.data.user)
-      localStorage.setItem("SETAPAT_AUTH_TOKEN",response.data.token)
-      router.push('/')
-    } catch (error) {
-      setLoading(false)
-      openAlert({
-        alertType: "error",
-        message: ((error as Error)?.message || "An error occurred in our servers please try again later")
-      })
-    }
-  }
-
-  return {
-    email,
-    password,
-    loading,
-    passwordShown,
-    contextHolder,
-    handleEmailInput,
-    handlePasswordInput,
-    togglePasswordVisibility,
-    handleGoogleLogin,
-    handleSubmit,
-  }
+	return {
+		email,
+		password,
+		loading,
+		passwordShown,
+		contextHolder,
+		handleEmailInput,
+		handlePasswordInput,
+		togglePasswordVisibility,
+		handleGoogleLogin,
+		handleSubmit,
+	};
 }

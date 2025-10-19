@@ -83,7 +83,7 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 			<div className="my-[6px] sm:mb-8">
 				<header className="bg-[#333333] h-6 sm:h-11 flex items-center rounded-t-md p-2 px-4 text-white uppercase">
 					<p className="text-xs lg:font-medium sm:text-base">
-						design delivery Time
+						delivery Time
 					</p>
 				</header>
 				<div className="mt-[7px] lg:mt-[15px] px-4 lg:px-0">

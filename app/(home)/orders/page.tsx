@@ -8,15 +8,16 @@ import AllOrders from "./components/AllOrders";
 import OrderSearch from "./components/OrderSearch";
 import Header from "../cart/components/header";
 import { OrderDetailData } from "@/lib/interfaces";
-import { BackHeader2, BackHeaderWithoutArrow } from "../components/shared/BackHeader";
+import {
+	BackHeader2,
+	BackHeaderWithoutArrow,
+} from "../components/shared/BackHeader";
 import useGetOrders from "@/hooks/useGetOrders";
-
 
 export default function Page() {
 	const { orders, loading, refetch } = useGetOrders();
 	const [activeTab, setActiveTab] = useState("pending");
 	const [searchQuery, setSearchQuery] = useState("");
-
 
 	const totalOrders = useMemo(() => {
 		if (activeTab === "pending") {
@@ -26,20 +27,20 @@ export default function Page() {
 				const isIncomplete = !order.completed;
 				return isActiveEdit || isPending || isIncomplete;
 			});
-
 		}
 		if (activeTab === "billing") return [];
 		return orders;
-	}, [orders, activeTab])
-
+	}, [orders, activeTab]);
 
 	const allOrders = useMemo(() => {
 		if (totalOrders.length === 0) return totalOrders;
-		return totalOrders.filter(order => order.order_id.toLowerCase().includes(searchQuery))
-	}, [totalOrders,searchQuery])
+		return totalOrders.filter((order) =>
+			order.order_id.toLowerCase().includes(searchQuery),
+		);
+	}, [totalOrders, searchQuery]);
 
 	return (
-		<div >
+		<div>
 			<div className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">
 				<BackHeaderWithoutArrow backButtonHidden title="Order Summary" />
 			</div>
@@ -48,7 +49,11 @@ export default function Page() {
 					<OrdersTabHeader activeTab={activeTab} setActiveTab={setActiveTab} />
 					<OrderSearch searchOrder={setSearchQuery} />
 				</div>
-				{loading ? <OrdersLoader /> : <AllOrders refetch={refetch} orders={allOrders} />}
+				{loading ? (
+					<OrdersLoader />
+				) : (
+					<AllOrders refetch={refetch} orders={allOrders} />
+				)}
 			</section>
 		</div>
 	);

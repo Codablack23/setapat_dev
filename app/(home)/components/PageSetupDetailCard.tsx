@@ -26,7 +26,7 @@ export function PageSetupDetailCard({
 	isEdit,
 	pages,
 }: PageSetupProps) {
-	const bgColor = isEdit ? "bg-primary" : "bg-[#F0F0F0]";
+	const bgColor = isEdit ? "bg-[#ffcc00]" : "bg-[#F0F0F0]";
 
 	return (
 		<section

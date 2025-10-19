@@ -303,7 +303,7 @@ export default function TopDesigns(props: Props) {
 					<button
 						onClick={scroll("left")}
 						disabled={scrollLeft === 0}
-						className="hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-4 bg-yellow-400 absolute top-1/2 text-black">
+						className="hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-4 bg-yellow-400 absolute top-52 text-black">
 						<ArrowLeftIcon
 							iconColor={scrollLeft === 0 ? "#A8A8A8" : "#000000"}
 						/>
@@ -312,7 +312,7 @@ export default function TopDesigns(props: Props) {
 					<button
 						onClick={scroll("right")}
 						disabled={scrollLeft >= maxScroll}
-						className="hidden lg:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-1/2 -right-[18px] text-black">
+						className="hidden lg:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-52 -right-[0px] text-black">
 						<ArrowRightIcon
 							iconColor={scrollLeft >= maxScroll ? "#A8A8A8" : "#000000"}
 						/>

@@ -8,18 +8,26 @@ export default function Page() {
 	return (
 		<section className="text-xs  sm:text-base max-w-[1126px] mx-auto">
 			<div className="lg:px-1">
-				<BackHeader2 title="Report an Issue" />
+				<BackHeader2 title="Customer Support" />
 			</div>
 			<div className="">
 				<div className="lg:my-8 max-w-[615px] px-4 lg:px-0 mx-auto">
 					<div>
 						<header className="h-14 px-[14px] sm:h-[79px] lg:my-2 flex items-center gap-3 bg-[#E3E3E3]">
-							<div className="h-6 w-6 flex items-center justify-center">
+							<div className="h-6 w-6 md:hidden items-center justify-center">
 								<Image
 									src={"/icons/customer.svg"}
 									alt="a lady with a headset icon"
 									width={24}
 									height={24}
+								/>
+							</div>
+							<div className="h-[36px] w-[36px] hidden lg:flex items-center justify-center">
+								<Image
+									src={"/icons/customer.svg"}
+									alt="a lady with a headset icon"
+									width={36}
+									height={36}
 								/>
 							</div>
 							<p className="font-semibold text-sm md:text-lg">

@@ -9,11 +9,13 @@ import { EDIT_FEE } from "@/lib/constants";
 import PageCard from "./PageCard";
 import {
 	Data,
+	DesignPage,
 	EditCountObject,
 	OrderDetailData,
 	OrderEdit,
 	PageSetUp,
 	ResizeExtra,
+	ResizeExtraItem,
 	RevisionCountObject,
 } from "@/lib/interfaces";
 import { getDesignTypeDetailsByName } from "@/app/constants/designTypes";
@@ -22,7 +24,7 @@ import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { useCallback } from "react";
 
 interface EditFormProps {
-	allPages: PageSetUp[];
+	allPages: DesignPage[];
 	order: OrderDetailData;
 	selectedPage: number[];
 	revisions: RevisionCountObject;
@@ -30,8 +32,8 @@ interface EditFormProps {
 	increaseRevision: (pageNumber: string) => void;
 	handleDeleteExtra: (id: string) => void;
 	openPayment: () => void;
-	handleSelectResize: (extra: ResizeExtra & { page: number }) => void;
-	editExtras: ResizeExtra[];
+	handleSelectResize: (extra: ResizeExtraItem & { page: number }) => void;
+	editExtras: ResizeExtraItem[];
 	total: number;
 }
 
@@ -50,16 +52,16 @@ export default function EditForm({
 }: EditFormProps) {
 	const getEditFee = useCallback(
 		(pageNumber: number) => {
-			const pageSetup = order.pageSetup.find(
-				(page) => page.pageNumber == pageNumber,
+			const pageSetup = order.pages.find(
+				(page) => page.page_number == pageNumber,
 			);
 			const designType = getDesignTypeDetailsByName(
-				pageSetup?.designType ?? "Flyer",
+				pageSetup?.design_type ?? "Flyer",
 			);
 
 			if (!designType) return EDIT_FEE;
 			const pricing =
-				designPlans[(order.designPackage as DesignPlanKeys) ?? "basic"].price[
+				designPlans[(order.design_package.toLowerCase() as DesignPlanKeys) ?? "basic"].price[
 					designType._class
 				] ?? designPlans.basic.price.A;
 			return pricing * 0.25;
@@ -88,30 +90,30 @@ export default function EditForm({
 				<div>
 					<ul>
 						{allPages
-							.filter((page) => selectedPage.includes(page.pageNumber))
+							.filter((page) => selectedPage.includes(page.page_number))
 							.map((page, index) => (
 								<>
 									<PageSummaryItem
-										key={page.pageNumber}
-										designPackage={order.designPackage}
-										pageNumber={page.pageNumber}
-										designType={page.designType}
+										key={page.page_number}
+										designPackage={order.design_package.toLowerCase()}
+										pageNumber={page.page_number}
+										designType={page.design_type}
 										showEdit
-										editIndex={order.order_edits.length + 1}
-										revisions={revisions[page.pageNumber.toString()]}
+										editIndex={(order.order_edits?.length ?? 0) + 1}
+										revisions={revisions[page.page_number.toString()]}
 										amount={
-											getEditFee(page.pageNumber) *
-											revisions[page.pageNumber.toString()]
+											getEditFee(page.page_number) *
+											revisions[page.page_number.toString()]
 										}
 									/>
 									{editExtras
-										.filter((extra) => extra.page === page.pageNumber)
+										.filter((extra) => extra.page == page.page_number)
 										.map((extra, index) => (
 											<ResizeSummaryItem
 												extra={extra}
 												key={extra.id}
 												resizeIndex={index + 1}
-												designType={extra.designType}
+												designType={extra.design_type}
 												amount={extra.price}
 											/>
 										))}

@@ -41,13 +41,13 @@ export default function OrderDateDetails(props: Props) {
 							Delivery Time
 						</p>
 						<p className="text-[10px] leading-3 sm:text-base">
-							{order.deliveryTime}hrs or Less
+							{order.delivery_time}hrs or Less
 						</p>
 					</div>
 					<div className="flex items-center justify-between mb-1">
 						<p className="text-xs lg:font-medium sm:text-base">Order Time</p>
 						<p className="text-[10px] leading-3 sm:text-base">
-							{orderTime}{getMeridian(order.dateAssigned)}
+							{orderTime}{getMeridian(order.started_at)}
 						</p>
 					</div>
 				</div>

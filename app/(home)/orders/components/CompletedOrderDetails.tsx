@@ -105,7 +105,7 @@ export default function CompletedOrderDetails() {
 	const [receiptOpen, setRecieptOpen] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
 	const uploadorder = orderDetail as OrderDetailData;
-	const designAssets = uploadorder.designAssets;
+
 
 	if (!order) {
 		return null;
@@ -129,7 +129,7 @@ export default function CompletedOrderDetails() {
 	};
 
 	const orderTime = DateTime.fromJSDate(
-		new Date(order?.dateAssigned as string),
+		new Date(order?.started_at as string),
 	).toFormat("dd LLL yyyy | hh:mm");
 	const getReadyDate = (date: string) =>
 		DateTime.fromJSDate(new Date(date)).toFormat("dd LLL yyyy | hh:mm");
@@ -141,7 +141,11 @@ export default function CompletedOrderDetails() {
 		return (
 			<UploadModal
 				open={uploadOpen}
-				designAssets={designAssets}
+				designAssets={{
+					images: order.design_assets ?? [],
+					preferences: order.design_preferences ?? [],
+					designSamples: order.design_samples ?? []
+				}}
 				onClose={() => {
 					setUploadOpen(false);
 				}}
@@ -168,7 +172,7 @@ export default function CompletedOrderDetails() {
 			<BackHeader2 title="Design Summary" />
 			<section className="">
 				<header className="max-w-[800px] mx-auto">
-					<OrdersTabHeader setActiveTab={() => {}} activeTab="order history" />
+					<OrdersTabHeader setActiveTab={() => { }} activeTab="order history" />
 				</header>
 
 				{/* ===>> ====>> MOBILE VIEW ONLY ===>> ===>> */}
@@ -176,8 +180,8 @@ export default function CompletedOrderDetails() {
 					<header className="flex justify-between lg:hidden mt-[36px] ">
 						<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
 							<p className="text-[10px] lg:text-[22px] leading-3">
-								{order?.designType} -{" "}
-								<span className="capitalize">{order?.designPackage}</span>
+								{order?.design_type} -{" "}
+								<span className="capitalize">{order?.design_package}</span>
 							</p>
 							<Link href={`${pathname}/edit`}>
 								<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
@@ -212,7 +216,7 @@ export default function CompletedOrderDetails() {
 
 					<div className="mt-[7px] mb-[14px] block lg:hidden bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">
 						<p className="text-xs leading-[18px] whitespace-pre-wrap lg:text-lg sm:font-light">
-							{order?.designBrief}
+							{order?.design_brief}
 						</p>
 					</div>
 				</div>
@@ -227,8 +231,8 @@ export default function CompletedOrderDetails() {
 						<header className="hidden justify-between lg:block">
 							<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
 								<p className="text-[10px] lg:text-[22px] leading-3">
-									{order?.designType} -{" "}
-									<span className="capitalize">{order?.designPackage}</span>
+									{order?.design_type} -{" "}
+									<span className="capitalize">{order?.design_package}</span>
 								</p>
 								<Link href={`${pathname}/edit`}>
 									<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
@@ -265,7 +269,11 @@ export default function CompletedOrderDetails() {
 							<ViewPageSetup />
 							<ViewUploads
 								openModal={openUploadModal}
-								designAssets={designAssets}
+								designAssets={{
+									images: order.design_assets ?? [],
+									preferences: order.design_preferences ?? [],
+									designSamples: order.design_samples ?? []
+								}}
 							/>
 							<div className="mt-[7px] sm:mt-4 lg:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
 								<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
@@ -291,7 +299,7 @@ export default function CompletedOrderDetails() {
 						{/* ===>> ===>> DESKTOP VIEW ONLY ===>> ===>> */}
 						<div className="mt-[7px] hidden lg:block bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">
 							<p className="text-xs leading-[18px] whitespace-pre-wrap lg:text-lg sm:font-light">
-								{order?.designBrief}
+								{order?.design_brief}
 							</p>
 						</div>
 
@@ -334,30 +342,30 @@ export default function CompletedOrderDetails() {
 										Delivery Time
 									</p>
 									<p className="text-[10px] leading-3 sm:text-lg">
-										{getReadyDate(order?.deliveryDate as string)}{" "}
-										{getMeridian(order?.deliveryDate as string)}
+										{getReadyDate(order?.delivery_date as string)}{" "}
+										{getMeridian(order?.delivery_date as string)}
 									</p>
 								</div>
 								<div className="flex justify-between mt-[7px]">
 									<p className="text-xs sm:text-lg sm:font-medium">
 										Order Time
 									</p>
-									<p className="text-[10px] leading-3 sm:text-lg"> 
-										{orderTime} {getMeridian(order?.dateAssigned as string)}
+									<p className="text-[10px] leading-3 sm:text-lg">
+										{orderTime} {getMeridian(order?.started_at as string)}
 									</p>
 								</div>
 							</div>
 						</div>
-						<ReceiptButton
+						{/* <ReceiptButton
 							isReceiptGenerated={order?.order_receipts?.length > 0}
 							openReceiptPage={openModal}
 							orderId={order.order_id}
-						/>
-						{(order?.order_reviews?.length as number) === 0 && (
+						/> */}
+						{/* {(order?.order_reviews?.length as number) === 0 && (
 							<div className="lg:mt-[28px] mt-[30px]">
 								<RateOrderForm />
 							</div>
-						)}
+						)} */}
 					</div>
 				</div>
 			</section>

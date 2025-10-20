@@ -254,8 +254,8 @@ export default function SubmissionMessage({ chatData }: SubmissionMessageProps) 
   const { order } = useContext(OrderDetailContext);
 
   // Sort pages by page_number
-  const pages = (order?.pageSetup ?? []).sort(
-    (a, b) => a.pageNumber - b.pageNumber
+  const pages = (order?.pages ?? []).sort(
+    (a, b) => a.page_number - b.page_number
   );
 
   // Build lookup map for submissions
@@ -288,17 +288,17 @@ export default function SubmissionMessage({ chatData }: SubmissionMessageProps) 
   return (
     <ul>
       {pages.map((page) => {
-        const submission = submissionGroup[page.pageNumber.toString()];
+        const submission = submissionGroup[page.page_number.toString()];
         if (!submission) return null;
 
-		const pageRevision = order?.revisions_per_page?.[page.pageNumber.toString()]
+		const pageRevision = order?.revisions_per_page?.[page.page_number.toString()]
 		const resizePageRevision = pageRevision?.resize;
 
         return (
-          <div key={page.pageNumber}>
+          <div key={page.page_number}>
             {/* Order page submissions */}
             <SubmissionCard
-              pageNumber={page.pageNumber}
+              pageNumber={page.page_number}
               submissions={submission.order_pages}
 			  revisionCount={pageRevision?.count}
 			  revisions={pageRevision?.total}
@@ -312,7 +312,7 @@ export default function SubmissionMessage({ chatData }: SubmissionMessageProps) 
               return (
                 <SubmissionCard
                   key={resizeItem.page}
-                  pageNumber={page.pageNumber}
+                  pageNumber={page.page_number}
                   submissions={resizeSubmission}
                   isResize
                   resizePageNumber={resizeItem.page}

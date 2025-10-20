@@ -1,6 +1,7 @@
 import axios, { AxiosError, AxiosResponse } from "axios"
 import { api, getHeaderConfig } from "./repo"
-import { Data, RevisionCountObject } from "@/lib/interfaces"
+import { Data, OrderDetailData, RevisionCountObject } from "@/lib/interfaces"
+import { ApiResponse } from "./type"
 
 interface OrderData {
   [key: string]: any
@@ -23,12 +24,10 @@ interface CreateOrderEditRequest{
   resizeExtras:Data[]
 }
 
-interface APIResponse {
+interface APIResponse<T=Record<string,any>> {
   status: "failed" | "success",
   blob?:Blob,
-  data?: {
-    [key: string]: any
-  },
+  data?: T,
   message?: string
 }
 
@@ -52,16 +51,15 @@ class OrdersService {
     }
   }
   async getOrder(id: string) {
-    let apiResponse = { ...this.defaultResponse }
     try {
-      const res = await axios.get<APIResponse>(`${this.api}/orders/${id}`, getHeaderConfig())
+      const res = await axios.get<APIResponse<{order:OrderDetailData}>>(`${this.api}/orders/${id}`, getHeaderConfig())
       return res.data
     }
     catch (err: any) {
       if(err instanceof AxiosError) {
-        return err.response?.data as APIResponse
+        return err.response?.data as APIResponse<{order:OrderDetailData}>
       }
-      return this.defaultResponse;
+      return this.defaultResponse as ApiResponse<{order:OrderDetailData}>;
     }
   }
   async deleteOrder(id: string) {
@@ -71,9 +69,9 @@ class OrdersService {
     }
     catch (err: any) {
       if(err instanceof AxiosError) {
-        return err.response?.data as APIResponse
+        return err.response?.data as ApiResponse<{order:OrderDetailData}>
       }
-      return this.defaultResponse;
+      return this.defaultResponse as ApiResponse<{order:OrderDetailData}>;
     }
   }
   async createOrder(data: OrderData) {

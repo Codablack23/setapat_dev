@@ -77,7 +77,7 @@ export default function useChat() {
         }
         setChats(prev => [...prev, message])
         setMessage("")
-        const res = await ChatService.sendMessage(order?.conversation.id, {
+        const res = await ChatService.sendMessage(order?.conversation.id ?? "", {
             content: message.content,
             attachments: message.attachments,
         });

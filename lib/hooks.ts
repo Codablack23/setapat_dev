@@ -74,18 +74,18 @@ export function useOrderDetail() {
     const orderDetail = order
     if (orderDetail) {
       const order = orderDetail as OrderDetailData
-      return order.pageSetup.reduce((total, page) => {
-        const designType = designTypes.find((dType) => dType.name.toLowerCase() == page.designType.toLowerCase())
+      return order.pages.reduce((total, page) => {
+        const designType = designTypes.find((dType) => dType.name.toLowerCase() == page.design_type.toLowerCase())
 
         if (designType) {
           const { _class } = getDesignTypeDetails(designType)
-          const designPrice = designPlans[order.designPackage as DesignPackage].price[_class]
+          const designPrice = designPlans[order.design_package.toLowerCase() as DesignPackage]?.price[_class]
 
           return total + designPrice - (voucher ? (voucher.amount / 100) * designPrice : 0)
 
         }
 
-        const designPrice = designPlans[order.designPackage as DesignPackage].price.A
+        const designPrice = designPlans[order.design_package as DesignPackage].price.A
 
         return total + designPrice - (voucher ? (voucher.amount / 100) * designPrice : 0)
 
@@ -100,17 +100,17 @@ export function useOrderDetail() {
     const orderDetail = order
     if (orderDetail) {
       const order = orderDetail as OrderDetailData
-      return order.pageSetup.reduce((total, page) => {
-        const designType = designTypes.find((dType) => dType.name.toLowerCase() == page.designType.toLowerCase())
+      return order.pages.reduce((total, page) => {
+        const designType = designTypes.find((dType) => dType.name.toLowerCase() == page.design_type.toLowerCase())
 
         if (designType) {
           const { _class } = getDesignTypeDetails(designType)
-          const designPrice = designPlans[order.designPackage as DesignPackage].price[_class]
+          const designPrice = designPlans[order.design_package.toLowerCase() as DesignPackage]?.price[_class]
 
           return total + designPrice
         }
 
-        const designPrice = designPlans[order.designPackage as DesignPackage].price.A
+        const designPrice = designPlans[order.design_package as DesignPackage].price.A
 
         return total + designPrice
 
@@ -122,7 +122,7 @@ export function useOrderDetail() {
 
 
   const resizeTotal = useMemo(() =>
-    order?.designExtras ? order.designExtras.reduce((acc,item)=>acc + item.price,0) : 0
+    order?.resize_extras ? order.resize_extras.reduce((acc,item)=>acc + item.price,0) : 0
     , [order])
 
   const quickDeliveryAmount = useMemo(() => {
@@ -137,8 +137,7 @@ export function useOrderDetail() {
     if (order) {
       setOrder({
         ...order,
-        completed: true,
-        orderStatus: "COMPLETED"
+        status:"COMPLETED"
       });
     }
   };
@@ -159,66 +158,7 @@ export function useOrderDetail() {
           setVoucher(order.discount)
         }
 
-        setOrder({
-          id: order.id,
-          designType: order.design_type,
-          completed: false,
-          amount: order.amount,
-          designAssets: {
-            designSamples: order.design_samples ?? [],
-            images: order.design_assets ?? [],
-            preferences: order.design_preferences ?? []
-          },
-          order_edits: order.order_edits ?? [],
-          briefAttachments: order?.brief_attachments?.map((item: any) => {
-            return {
-              name: item.name,
-              type: item.type.toLowerCase(),
-              fileSize: item.file_size,
-              extension: item.extension,
-              audio_length: item.audio_length,
-              fileURL: item.file_url
-            }
-          }) ?? [],
-          designExtras: order.resize_extras.map((item:any) => ({
-            height: item.height,
-            label: item.design_type,
-            value: item.design_type.toLowerCase().replace(" ", "-"),
-            orientation: item.height > item.width ? "portrait" : "landscape",
-            page: parseFloat(item.order_page.page_number),
-            amount: item.price,
-            price: item.price,
-            id: item.page,
-            designType: item.design_type,
-            paperType: item.paper_type,
-            unit: item.unit,
-            baseUnit: "ft",
-            width: item.width
-          })),
-        assignedTo: "",
-          order_id: order.order_id,
-          deliveryTime: order.delivery_time,
-          quickDelivery: order.quick_delivery,
-          dateAssigned: order.started_at,
-          ...order,
-          designPackage: order.design_package.toLowerCase(),
-          designBrief: order.design_brief,
-          pageSetup: order.pages.map((item: Record<string, any>) => {
-            const page = {
-              height: item.height,
-              orientation: item.orientation.toLowerCase(),
-              pages: item.page_number,
-              pageNumber: item.page_number,
-              id: item.id,
-              ...item,
-              designType: item.design_type,
-              paperType: item.paper_type,
-              unit: item.unit,
-              width: item.width
-            }
-            return page
-          })
-        });
+        setOrder(res.data.order);
       }
     } catch (err) {
       console.error("Failed to fetch order:", err);

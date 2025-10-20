@@ -47,3 +47,4 @@ export const ORDER_FORMATS:{
     standard:["jpeg","png","pdf","ai"],
     premium:["jpeg","png","pdf","ai","svg"]
 }
+export type designPackages = "premium" | "basic" | "standard"

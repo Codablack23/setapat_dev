@@ -21,15 +21,15 @@ function OrderDetailPage() {
       <NotFoundErrorPage />
     );
   }
-  if (order?.activeEdit && (order?.activeEdit?.status !== "COMPLETED")) {
-    return (
-      <div className="px-4 mx-auto sm:max-w-[600px] md:max-w-[1126px] pb-20">
-        <EditedOrderDetails currentEdit={order.activeEdit} />
-      </div>
-    )
-  }
+  // if (order?.activeEdit && (order?.activeEdit?.status !== "COMPLETED")) {
+  //   return (
+  //     <div className="px-4 mx-auto sm:max-w-[600px] md:max-w-[1126px] pb-20">
+  //       <EditedOrderDetails currentEdit={order.activeEdit} />
+  //     </div>
+  //   )
+  // }
 
-  if (order?.completed) {
+  if (order?.status == "COMPLETED") {
     return (
       <section className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4 pb-20">
         <CompletedOrderDetails />

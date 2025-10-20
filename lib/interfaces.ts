@@ -14,6 +14,44 @@ export interface IconProps {
 	className?: string;
 }
 
+export enum DesignExportFormats {
+	PNG = 'PNG',
+	JPEG = 'JPEG',
+	PDF = 'PDF',
+	SVG = 'SVG',
+	AI = 'AI',
+}
+
+type PartialFormats = Partial<
+	Record<DesignExportFormats, SubmissionFile>
+>;
+
+export type Submissions = {
+	[page: string]: {
+		formats: PartialFormats;
+		resize?: {
+			[page: string]: {
+				formats: PartialFormats;
+			};
+		};
+	};
+};
+
+export interface SubmissionFile {
+	id: string;
+	type: "ORDER" | "EDIT"; // e.g. "ORDER"
+	page_type: "PAGE" | "RESIZE"; // e.g. "PAGE"
+	resize_page?: string;
+	export_format: DesignExportFormats; // e.g. "PNG"
+	page: string;
+	file_url: string;
+	file_name: string;
+	file_size: string; // consider number if you parse it
+	file_type: string; // e.g. "IMAGE"
+	file_extension: string; // e.g. "png"
+}
+
+
 export interface Review {
 	id: string;
 	rating: number;
@@ -27,14 +65,20 @@ export interface FileVariant {
 }
 
 export interface DesignPage {
-	pageNumber: number;
-	files: {
-		[key: string]: FileVariant;
-	};
-	resize: ResizeAttachment[];
-	revisionCount: number;
-	revisions: number;
+  id: string;
+  is_default: boolean;
+  design_type: string;
+  paper_size: string;
+  paper_type: string;
+  unit: string;
+  orientation: "PORTRAIT" | "LANDSCAPE";
+  page_number: number;
+  page_resizes:ResizeExtraItem[]
+  price: number;
+  width: number;
+  height: number;
 }
+
 
 export interface OrderSubmissions {
 	id: string;
@@ -50,12 +94,12 @@ export interface OrderSubmissions {
 export interface ResizeExtra {
 	id: string;
 	baseUnit: string;
-	designType:string,
+	designType: string,
 	width: string;
 	height: string;
 	price: number;
 	page: number;
-	designPage:number,
+	designPage: number,
 	unit: string;
 	orientation: string;
 }
@@ -139,60 +183,70 @@ export interface DesignPackageDetails {
 	extraPageDesignTime: number;
 }
 
-export interface RevisionPerPage{
-	 total: number;
-    count: number;
-    resize?: {
-      [page: string]: {
-        total: number;
-        count: number;
-      };
-    };
+export interface RevisionPerPage {
+	total: number;
+	count: number;
+	resize?: {
+		[page: string]: {
+			total: number;
+			count: number;
+		};
+	};
 }
 
 export interface RevisionsPerPage {
-  [page: string]: RevisionPerPage
+	[page: string]: RevisionPerPage
 }
 
+export interface ResizeExtraItem {
+	id: string;
+	design_type: string;
+	unit: string;
+	page: number;
+	price: number;
+	width: number;
+	height: number;
+	order_page: Partial<DesignPage>,
+}
 
 export interface OrderDetailData {
-	order_id: string;
 	id: string;
-	designBrief: string;
-	activeEdit?: OrderEdit;
-	order_edits: OrderEdit[];
-	[key: string]: any;
+	design_class: string;
+	order_id: string;
+	design_brief: string;
+	design_package: string;
+	type: string;
+	design_type: string;
+	design_assets: any[];
+	design_preferences: any[];
+	design_samples: any[];
+	discount:any,
+	conversation: {
+		id: string,
+		[key: string]: any,
+	},
+	status: "PENDING" | "DRAFT" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
 	amount: number;
-	assigned: boolean;
-	assignedTo: string;
-	completed: boolean;
+	delivery_time: number;
 	confidential: boolean;
-	createdAt: string;
-	createdBy: string;
-	dateAssigned: string;
-	dateCommenced: null | string;
-	deliveryDate: string;
-	deliveryTime: string | number;
-	briefAttachments: (BriefAttachment & { id: string })[];
-	designAssets: {
-		images: string[];
-		preferences: string[];
-		designSamples: string[];
-	};
-	designExtras: DesignExtra[];
-	designPackage: string;
-	designPackageDetails: DesignPackageDetails;
-	designType: string;
-	designer: string | null;
-	orderStarted: boolean;
-	orderStatus: string;
-	pageSetup: PageSetUp[];
-	order_receipts: OrderReceipt[];
-	quickDelivery: boolean;
-	order_reviews: Review[];
-	order_submissions: OrderSubmissions[];
-	order_assignments: OrderAssignments;
-	revisions_per_page?:RevisionsPerPage
+	quick_delivery: boolean;
+	delivery_date: string;
+	started_at: string;
+	commenced_at: string | null;
+	completed_at: string | null;
+	last_edited_at: string | null;
+	resize_extras: ResizeExtraItem[];
+	order_edits: any[];
+	order_assignments: OrderAssignment[];
+	brief_attachments: any[];
+	pages: DesignPage[];
+	submissions: Submissions;
+	created_at: string;
+	updated_at: string;
+	revisions_per_page?: RevisionsPerPage,
+	total_revisions: number,
+	activeEdit:any,
+	order_receipts:any[]
 }
 
 export interface RevisionCountObject {
@@ -227,7 +281,7 @@ export interface NewOrderPageSetUp {
 	designType: string;
 	orientation: Orientation;
 	paperType: string;
-	price?:number,
+	price?: number,
 	unit: UnitsType;
 	width: string | number;
 }
@@ -304,12 +358,13 @@ export interface PageSetupPreviewItemProps {
 }
 export interface PageResizePreviewItemProps {
 	border: string;
-	pageSetup: PageSetUp;
+	pageSetup: DesignPage;
 	pageNumber: number;
-	handleSelect: (extra: ResizeExtra) => void;
+	designExtras:ResizeExtraItem[],
+	handleSelect: (extra: ResizeExtraItem) => void;
 }
 export interface PageSummaryItemProps {
-	pageSetup: PageSetUp;
+	pageSetup: DesignPage;
 	pageNumber: number;
 	pages?: number;
 	isA1?: boolean;
@@ -557,7 +612,7 @@ export interface PageSetUp {
 	id: string;
 	paperType: string;
 	unit: UnitsType;
-	page_resizes:ResizeExtra[],
+	page_resizes: ResizeExtra[],
 	width: string | number;
 }
 

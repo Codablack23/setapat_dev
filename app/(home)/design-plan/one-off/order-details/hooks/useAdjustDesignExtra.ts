@@ -1,16 +1,15 @@
 import { useState, ChangeEvent, useEffect, FormEventHandler } from "react"
 import { Orientation, Data } from "../../interfaces"
 import { convertDimensions, convertDimensionsByBase } from '../../lib/utils';
-import { ResizeExtra } from "@/lib/interfaces";
+import { ResizeExtra, ResizeExtraItem } from "@/lib/interfaces";
 
 
 export interface AdjustDesignExtraProps {
-    designExtra: ResizeExtra | null,
-    updateDesignExtra: (designExtra: ResizeExtra) => void,
+    designExtra: ResizeExtraItem | null,
+    updateDesignExtra: (designExtra: ResizeExtraItem) => void,
     closeModal: () => void
     next: () => void
 }
-type setStateHandler = (value: string) => void
 
 export default function useAdjustDesign(props: AdjustDesignExtraProps) {
 
@@ -41,14 +40,14 @@ export default function useAdjustDesign(props: AdjustDesignExtraProps) {
             if (dimension === "width") {
 
                 const convertedWidth = parseFloat(e.target.value)
-                const convertedHeight = parseFloat(width)
+                const convertedHeight = parseFloat(width.toString())
 
                 setWidth(e.target.value)
                 setOrientation(convertedWidth > convertedHeight ? "landscape" : "portrait")
                 return;
             }
             const convertedHeight = parseFloat(e.target.value)
-            const convertedWidth = parseFloat(width)
+            const convertedWidth = parseFloat(width.toString())
 
             setHeight(e.target.value)
             setOrientation(convertedWidth > convertedHeight ? "landscape" : "portrait")
@@ -59,8 +58,8 @@ export default function useAdjustDesign(props: AdjustDesignExtraProps) {
     }
     const changeOrientation = (value: Orientation) => {
         return () => {
-            const currentWidth = parseFloat(width);
-            const currentHeight = parseFloat(height);
+            const currentWidth = parseFloat(width.toString());
+            const currentHeight = parseFloat(height.toString());
 
             const isPortrait = currentHeight > currentWidth;
             const isLandscape = currentWidth > currentHeight;
@@ -88,9 +87,8 @@ export default function useAdjustDesign(props: AdjustDesignExtraProps) {
         if (props.designExtra) {
             props.updateDesignExtra({
                 ...props.designExtra,
-                height: convertDimensionsByBase(height, unit, unit),
-                width: convertDimensionsByBase(width, unit, unit),
-                orientation,
+                height: parseFloat(convertDimensionsByBase(height.toString(), unit, unit)),
+                width: parseFloat(convertDimensionsByBase(width.toString(), unit, unit)),
                 unit
             })
             props.next()
@@ -104,14 +102,14 @@ export default function useAdjustDesign(props: AdjustDesignExtraProps) {
     useEffect(() => {
 
         if (props.designExtra) {
-            const currentWidth = parseFloat(props?.designExtra?.width);
-            const currentHeight = parseFloat(props.designExtra?.height);
+            const currentWidth = parseFloat(props?.designExtra?.width.toString());
+            const currentHeight = parseFloat(props.designExtra?.height.toString());
 
             const isPortrait = currentHeight > currentWidth;
 
             setWidth(props.designExtra?.width)
             setHeight(props.designExtra?.height)
-            setUnit(props.designExtra?.baseUnit)
+            setUnit(props.designExtra?.unit)
             setOrientation(isPortrait ? "portrait" : "landscape")
         }
 

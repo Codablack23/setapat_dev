@@ -6,7 +6,7 @@ import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard
 import SetapatCheckBox from "@/app/(home)/components/SetapatCheckbox";
 import { ResizeOptionCard } from "@/app/(home)/design-plan/one-off/order-details/components/SelectDesignExtra";
 import { SetapatSelectDropdown } from "@/app/(home)/design-plan/one-off/order-details/components/SetapatSelectDropDown";
-import { designPlans } from "@/app/constants";
+import { designPlans, UnitsType } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { getDesignTypeDetailsByName } from "@/app/constants/designTypes";
 import PlusIcon from "@/app/icons/plus";
@@ -17,20 +17,23 @@ import {
 	RevisionCountObject,
 	Data,
 	ResizeExtra,
+	DesignPage,
+	Orientation,
+	ResizeExtraItem,
 } from "@/lib/interfaces";
 import { useCallback } from "react";
 import { v4 } from "uuid";
 
 interface Props {
-	page: PageSetUp;
+	page: DesignPage;
 	order: OrderDetailData;
 	selectedPage: number[];
 	revisions: RevisionCountObject;
 	selectPage: (pageNumber: number) => void;
 	increaseRevision: (pageNumber: string) => void;
 	handleDeleteExtra: (id: string) => void;
-	handleSelectResize: (extra: ResizeExtra & { page: number }) => void;
-	editExtras: ResizeExtra[];
+	handleSelectResize: (extra: ResizeExtraItem & { page: number }) => void;
+	editExtras: ResizeExtraItem[];
 }
 export default function PageCard({
 	page,
@@ -43,21 +46,21 @@ export default function PageCard({
 	handleSelectResize,
 	handleDeleteExtra,
 }: Props) {
-	const pageStr = page.pageNumber.toString();
-	const isSelected = selectedPage.includes(page.pageNumber);
+	const pageStr = page.page_number.toString();
+	const isSelected = selectedPage.includes(page.page_number);
 
 	const getEditFee = useCallback(
 		(pageNumber: number) => {
-			const pageSetup = order.pageSetup.find(
-				(page) => page.pageNumber == pageNumber,
+			const pageSetup = order.pages.find(
+				(page) => page.page_number == pageNumber,
 			);
 			const designType = getDesignTypeDetailsByName(
-				pageSetup?.designType ?? "Flyer",
+				pageSetup?.design_type ?? "Flyer",
 			);
 
 			if (!designType) return EDIT_FEE;
 			const pricing =
-				designPlans[(order.designPackage as DesignPlanKeys) ?? "basic"].price[
+				designPlans[(order.design_package.toLowerCase() as DesignPlanKeys) ?? "basic"].price[
 					designType._class
 				] ?? designPlans.basic.price.A;
 			return pricing * 0.25;
@@ -69,34 +72,34 @@ export default function PageCard({
 		<div key={page.id}>
 			<header className="flex gap-x-[11px] items-center px-4 text-lg text-white bg-black rounded-t-lg h-6 md:h-11">
 				<p className="text-xs md:uppercase md:text-base">
-					Page {page.pageNumber}
+					Page {page.page_number}
 				</p>
 				<p className="ml-auto text-[10px] md:text-base">Edit Page</p>
 				<SetapatCheckBox
 					checked={isSelected}
-					onClick={() => selectPage(page.pageNumber)}
+					onClick={() => selectPage(page.page_number)}
 					fillColor="#ffffff"
 					checkColor="#ffffff"
 				/>
 			</header>
 			<header className="h-6 md:h-11 text-setapat-black md:bg-[#F0F0F0] flex items-center px-4">
 				<p className="text-xs md:text-lg">
-					{page.designType}{" "}
+					{page.design_type}{" "}
 					<span className="text-[10px] md:text-base font-light capitalize">
-						- {order.designPackage}
+						- {order.design_package.toLowerCase()}
 					</span>
 				</p>
 				<p className="ml-auto text-xs font-black md:text-lg">
-					₦{getEditFee(page.pageNumber).toLocaleString()}
+					₦{getEditFee(page.page_number).toLocaleString()}
 				</p>
 			</header>
 			<PageSetupDetailCard
 				width={page.width}
 				height={page.height}
-				paperType={page.paperType}
-				orientation={page.orientation}
-				unit={page.unit}
-				pages={page.pageNumber}
+				paperType={page.paper_type}
+				orientation={page.orientation.toLowerCase() as Orientation}
+				unit={page.unit as UnitsType}
+				pages={page.page_number}
 			/>
 			<div className="mt-[11px] lg:mt-[14px] gap-x-4 flex items-center px-4 border-b md:border-t border-[#A8A8A8] pt-0 pb-2 md:pb-[14px] md:pt-[14px]">
 				<p className="text-xs font-medium md:text-lg">Number of Revisions</p>
@@ -137,26 +140,31 @@ export default function PageCard({
 						);
 					},
 				}))}
-				selectOption={(_, record) =>{
+				selectOption={(value) =>{
 					const id = v4()
+
+					const extrasPerPage = editExtras.filter(item=>item.order_page.page_number == page.page_number)
+
+					const currentResize = DESIGN_EXTRAS_OPTIONS.find((item)=>item.value == value ) ?? DESIGN_EXTRAS_OPTIONS[0]
+
 					handleSelectResize({
-						id: v4(),
-						baseUnit: "",
-						designType: "",
-						width: "",
-						height: "",
-						price: 0,
-						page: 0,
-						designPage: 0,
-						unit: "",
-						orientation: ""
+						id,
+						design_type:currentResize.value,
+						width: currentResize.width,
+						height: currentResize.height,
+						price: 1000,
+						page: extrasPerPage.length + 1,
+						order_page:{
+							page_number:page.page_number
+						},
+						unit:currentResize.baseUnit,
 					})
 				}
 				}
 			/>
 			<div className="mt-[14px]">
 				{editExtras
-					.filter((item) => item.page === page.pageNumber)
+					.filter((item) => item.page === page.page_number)
 					.map((extra, index) => (
 						<ResizeOptionCard
 							key={extra.id}

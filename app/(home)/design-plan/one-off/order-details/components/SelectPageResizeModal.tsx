@@ -4,12 +4,14 @@ import CustomModal from "@/app/(home)/components/shared/Modal";
 import { useCallback, useContext } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
-import { A1_DESIGNS, designPlans, designTypes } from "@/app/constants";
+import { A1_DESIGNS, designPlans, designTypes, UnitsType } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import {
 	PageSetupSummaryItemProps,
 	PageResizePreviewItemProps,
 	ResizeExtra,
+	ResizeExtraItem,
+	Orientation,
 } from "@/lib/interfaces";
 import { DESIGN_EXTRAS_OPTIONS } from "@/lib/constants";
 import { SetapatSelectDropdown } from "./SetapatSelectDropDown";
@@ -18,10 +20,11 @@ import CircleCloseIcon from "@/app/icons/close-circle";
 import PagePreviewDetailCard from "@/app/(home)/components/shared/PagePreviewDetailCard";
 import { ResizeOptionCard } from "./SelectDesignExtra";
 import { v4 } from "uuid";
+import { DesignPackage } from "@/app/contexts/one-off-order/interface";
 
 interface Props {
-	handleSelect: (extra: ResizeExtra) => void;
-	resizeExtras: ResizeExtra[];
+	handleSelect: (extra: ResizeExtraItem) => void;
+	resizeExtras: ResizeExtraItem[];
 	closeModal: () => void;
 	handleDeleteExtra: (id: string) => void;
 }
@@ -61,27 +64,29 @@ function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 }
 
 function PageResizePreviewItem(props: PageResizePreviewItemProps) {
-	const { orderDetail,designExtras } = useContext(OrderDetailsContext);
-	const { pageSetup, pageNumber, handleSelect } = props;
+	const { orderDetail } = useContext(OrderDetailsContext);
+	const { pageSetup, pageNumber, designExtras = [],handleSelect } = props;
 
 	const selectDesignExtra = (value: string) => {
 
-		const currentOrderPageList = designExtras.filter((item)=>item.designPage == pageNumber)
+		const currentOrderPageList = designExtras.filter(({order_page})=>order_page.page_number == pageSetup.page_number)
 
 		const currentResize = DESIGN_EXTRAS_OPTIONS.find((item)=>item.value == value)
 
 		const id = v4()
 
-		const resize:ResizeExtra = {
-			designType:currentResize?.value ?? "Custom",
-			width:(currentResize?.width ?? 7).toString(),
-			height:(currentResize?.height ?? 7).toString(),
-			designPage:pageNumber,
+		console.log({currentOrderPageList,currentResize})
+
+		const resize:ResizeExtraItem = {
+			design_type:currentResize?.value ?? "Custom",
+			width:(currentResize?.width ?? 7),
+			height:(currentResize?.height ?? 3),
+			order_page:{
+				page_number:pageNumber
+			},
 			page:currentOrderPageList.length + 1,
 			unit:currentResize?.baseUnit ?? "ft",
-			baseUnit:currentResize?.baseUnit ?? "ft",
 			price:currentResize?.price ?? 1000,
-			orientation:currentResize ? currentResize?.width > currentResize?.height? "landscape" :"portrait": "portrait",
 			id,
 
 		}
@@ -97,10 +102,17 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 			<PageResizeSummaryItem
 				pageNumber={pageNumber}
 				key={Math.random()}
-				designType={pageSetup.designType}
-				designPackage={orderDetail?.designPackage}
+				designType={pageSetup.design_type}
+				designPackage={orderDetail?.design_package.toLowerCase() as DesignPackage}
 			/>
-			<PageSetupDetailCard {...pageSetup} pages={pageNumber} />
+			<PageSetupDetailCard 
+				width={pageSetup.width.toString()} 
+				height={pageSetup.height.toString()} 
+				paperType={pageSetup.paper_type} 
+				orientation={pageSetup.orientation.toLowerCase() as Orientation} 
+				unit={pageSetup.unit.toLowerCase() as UnitsType} 
+				pages={pageSetup.page_number}			 
+			/>
 			<SetapatSelectDropdown
 				value=""
 				options={DESIGN_EXTRAS_OPTIONS.map((option) => {
@@ -129,39 +141,43 @@ export default function PageResizeModal(props: Props) {
 
 	const getDesignExtraForPage = useCallback(
 		(pageNumber: number) => {
-			return props.resizeExtras.filter(({ designPage }) => designPage === pageNumber);
+			return props.resizeExtras.filter(({ order_page }) => order_page?.page_number == pageNumber);
 		},
 		[props.resizeExtras],
 	);
 
 	return (
 		<section className="max-w-[615px] mx-auto">
-			{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
+			{orderDetail && A1_DESIGNS.includes(orderDetail?.design_type?.toLowerCase()) ? (
 				<PageResizePreviewItem
 					handleSelect={props.handleSelect}
 					pageSetup={pageSetup[0]}
 					pageNumber={1}
+					designExtras={props.resizeExtras}
 					border={""}
 				/>
 			) : (
 				[...pageSetup]
-				.sort((pageA,pageB)=>pageA.pageNumber - pageB.pageNumber)
-				.map((page, pageNumber) => (
+				.sort((pageA,pageB)=>pageA.page_number - pageB.page_number)
+				.map((page) => (
 					<div
-						key={`${page.designType}-${pageNumber}`}
+						key={`${page.design_type}-${page.page_number}`}
 						className="lg:py-14 space-y-[14px] pb-[30px]">
 						<PageResizePreviewItem
 							handleSelect={props.handleSelect}
-							key={pageNumber}
+							key={page.id}
 							pageSetup={page}
-							pageNumber={pageNumber + 1}
+							designExtras={props.resizeExtras}
+							pageNumber={page.page_number}
 							border={""}
 						/>
-						{getDesignExtraForPage(page.pageNumber).map(
+						{[...getDesignExtraForPage(page.page_number)]
+						.sort((a,b)=>a.page - b.page)
+						.map(
 							(extra, index) => (
 								<ResizeOptionCard
-									key={page.designType + "-resize-" + index}
-									resizeIndex={index + 1}
+									key={page.design_type + "-resize-" + index}
+									resizeIndex={extra.page}
 									extra={extra}
 									handleDeleteExtra={() => props.handleDeleteExtra(extra.id)}
 								/>
@@ -182,11 +198,12 @@ export function PageResizePreviewModal(props: PageResizePreviewModalProps) {
 
 	return (
 		<section className="max-w-[615px] lg:pl-3 mx-auto">
-			{A1_DESIGNS.includes(orderDetail?.designType.toLowerCase()) ? (
+			{orderDetail && A1_DESIGNS.includes(orderDetail?.design_type.toLowerCase()) ? (
 				<PageResizePreviewItem
 					handleSelect={props.handleSelect}
 					pageSetup={pageSetup[0]}
 					pageNumber={1}
+					designExtras={props.resizeExtras}
 					border={""}
 				/>
 			) : (
@@ -196,6 +213,7 @@ export function PageResizePreviewModal(props: PageResizePreviewModalProps) {
 						key={pageNumber}
 						pageSetup={page}
 						pageNumber={pageNumber + 1}
+						designExtras={props.resizeExtras}
 						border={""}
 					/>
 				))

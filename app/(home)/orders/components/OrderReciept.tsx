@@ -51,7 +51,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		return time.hour < 12 ? "am" : "pm";
 	};
 	const orderTime = DateTime.fromJSDate(
-		new Date(order?.dateAssigned as string),
+		new Date(order?.started_at as string),
 	).toFormat("dd LLL yyyy | hh:mm");
 	async function generateReceiptAssets(
 		callback: () => void,
@@ -210,7 +210,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							<p className="text-xs sm:text-lg">ONE - OFF PLAN</p>
 							<p className="text-[10px] sm:text-lg leading-5">
 								{orderTime}
-								{getMeridian(order?.dateAssigned as string)}
+								{getMeridian(order?.started_at as string)}
 							</p>
 						</header>
 						<div className="pb-4 pt-[14px] px-[15px] lg:pl-[22px] lg:pr-[25px] border-0 border-[#E3E3E3] sm:border">
@@ -227,7 +227,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									Design Type/Package:
 								</p>
 								<p className="leading-6 text-[10px] lg:text-lg font-normal tracking-tighter lg:tracking-normal capitalize">
-									{order?.designType} Design /{order?.designPackage}
+									{order?.design_type} Design /{order?.design_package.toLowerCase()}
 								</p>
 							</div>
 
@@ -235,23 +235,23 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								<p className="text-xs sm:text-lg">Order Time</p>
 								<p className="leading-3 text-[10px] tracking-tighter sm:tracking-normal sm:text-lg">
 									{orderTime}
-									{getMeridian(order?.dateAssigned as string)}
+									{getMeridian(order?.started_at as string)}
 								</p>
 							</div>
 							<div className="flex items-center mt-[6px] justify-between">
 								<p className="text-xs sm:text-lg">Delivery Time</p>
 								<p className="leading-3 text-[10px] sm:text-lg sm:tracking-normal tracking-tighter">
-									{order?.deliveryTime}hrs or Less
+									{order?.delivery_time}hrs or Less
 								</p>
 							</div>
 						</div>
 						<div className="mb-[7px]">
-							{[...(order?.pageSetup as PageSetUp[])]
-								.sort((pageA, pageB) => pageA.pageNumber - pageB.pageNumber)
+							{[...(order?.pages)]
+								.sort((pageA, pageB) => pageA.page_number - pageB.page_number)
 								.map((setup, i) => {
 									const priceAsNumber = getPagePriceAsNumber(
-										setup.designType,
-										order.designPackage as DesignPlanKeys,
+										setup.design_type,
+										order.design_package.toLowerCase() as DesignPlanKeys,
 									);
 									const price = priceAsNumber.toLocaleString(undefined, {
 										maximumFractionDigits: 2,
@@ -262,17 +262,17 @@ export default function OrderReciept(props: OrderRecieptProps) {
 												key={v4()}
 												className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 												<p className="text-xs font-medium leading-6 sm:text-lg">
-													{setup.pageNumber}. {setup.designType}{" "}
+													{setup.page_number}. {setup.page_number}{" "}
 													<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
-														- {order.designPackage}
+														- {order.design_package.toLowerCase()}
 													</span>
 												</p>
 												<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
 													₦{price}
 												</p>
 											</div>
-											{order.designExtras
-												.filter((extra) => extra.page == setup.pageNumber)
+											{order.resize_extras
+												.filter((extra) => extra.page == setup.page_number)
 												.map((extra, index) => {
 													return (
 														<div
@@ -281,7 +281,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 															<p className="text-xs font-medium leading-6 sm:text-lg">
 																Resize {index + 1} {""}
 																<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
-																	- {extra.label} ({extra.width}x{extra.height}
+																	- {extra.design_type} ({extra.width}x{extra.height}
 																	{generateFullUnit(extra.unit)})
 																</span>
 															</p>
@@ -293,14 +293,13 @@ export default function OrderReciept(props: OrderRecieptProps) {
 												})}
 											{order.order_edits.map((edit, editIndex) => {
 												return edit.pages
-													.filter((editPage) => editPage == setup.pageNumber)
+													// .filter((editPage) => editPage == setup.pageNumber)
 													.map(() => {
-														const revisionCount =
-															edit.revisions[setup.pageNumber.toString()] ?? 1;
+														// const revisionCount = edit.revisions[setup.pageNumber.toString()] ?? 1;
 
 														return (
 															<>
-																<div
+																{/* <div
 																	key={v4()}
 																	className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 																	<p className="text-xs font-medium leading-6 sm:text-lg">
@@ -323,8 +322,8 @@ export default function OrderReciept(props: OrderRecieptProps) {
 																			maximumFractionDigits: 2,
 																		})}
 																	</p>
-																</div>
-																{edit.resizeExtras
+																</div> */}
+																{/* {edit.resizeExtras
 																	.filter(
 																		(extra) => extra.page == setup.pageNumber,
 																	)
@@ -350,7 +349,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 																				</div>
 																			</>
 																		);
-																	})}
+																	})} */}
 															</>
 														);
 													});
@@ -358,7 +357,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 										</>
 									);
 								})}
-							{order.quickDelivery && (
+							{order.quick_delivery && (
 								<>
 									{/* <div
 									key={v4()}
@@ -375,7 +374,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 										type="outline"
 										quickDelivery
 										quickDeliveryAmount={quickDeliveryAmount}
-										pages={order.pageSetup.length}
+										pages={order.pages.length}
 									/>
 								</>
 							)}

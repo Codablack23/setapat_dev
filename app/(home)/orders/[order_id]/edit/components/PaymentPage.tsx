@@ -45,17 +45,17 @@ export default function Payment({
 }: PaymentProps) {
 	const getEditFee = useCallback(
 		(pageNumber: number) => {
-			const pageSetup = order.pageSetup.find(
-				(page) => page.pageNumber == pageNumber,
+			const pageSetup = order.pages.find(
+				(page) => page.page_number == pageNumber,
 			);
 			const designType = getDesignTypeDetailsByName(
-				pageSetup?.designType ?? "Flyer",
+				pageSetup?.design_type ?? "Flyer",
 			);
 
 			if (!designType) return EDIT_FEE;
 			const pricing =
-				designPlans[(order.designPackage as DesignPlanKeys) ?? "basic"].price[
-					designType._class
+				designPlans[(order.design_package?.toLowerCase() as DesignPlanKeys) ?? "basic"].price[
+				designType._class
 				] ?? designPlans.basic.price.A;
 			return pricing * 0.25;
 		},
@@ -111,32 +111,31 @@ export default function Payment({
 							<p className="text-2xl font-bold">Order Items</p>
 						</header>
 						<ul className="mt-[38px]">
-							{order.pageSetup
-								.filter((page) => selectedPage.includes(page.pageNumber))
+							{order.pages
+								.filter((page) => selectedPage.includes(page.page_number))
 								.map((page, index) => (
 									<>
 										<PageSummaryItem
-											key={page.pageNumber}
+											key={page.page_number}
 											editIndex={order.order_edits.length + 1}
-											revisions={revisions[page.pageNumber.toString()]}
-											designPackage={order.designPackage}
-											pageNumber={page.pageNumber}
-											designType={page.designType}
+											revisions={revisions[page.page_number.toString()]}
+											designPackage={order.design_package}
+											pageNumber={page.page_number}
+											designType={page.design_type}
 											showEdit
 											amount={
-												getEditFee(page.pageNumber) *
-												revisions[page.pageNumber.toString()]
+												getEditFee(page.page_number) *
+												revisions[page.page_number.toString()]
 											}
 										/>
 										{editExtras
-											.filter((extra) => extra.page === page.pageNumber)
+											.filter((extra) => extra.page === page.page_number)
 											.map((extra, index) => (
 												<PaymentResizeSummaryItem
 													key={extra.id}
 													resizeIndex={index + 1}
-													title={`${extra.label} (${extra.height}x${
-														extra.width
-													}${generateFullUnit(extra.unit)})`}
+													title={`${extra.label} (${extra.height}x${extra.width
+														}${generateFullUnit(extra.unit)})`}
 													amount={extra.price}
 												/>
 											))}

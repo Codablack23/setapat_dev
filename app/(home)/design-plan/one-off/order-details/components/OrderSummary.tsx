@@ -17,11 +17,16 @@ export default function OrderSummary() {
 		pageSetup,
 	} = useContext(OrderDetailsContext);
 
+
+	if(!orderDetails){
+		return null;
+	}
+
 	const designType = designTypes.find(
-		(design) => design.name === orderDetails?.designType,
+		(design) => design.name === orderDetails?.design_type,
 	);
 	const designClass = designType?.class as string;
-	const designPlan: DesignPlanKeys = orderDetails?.designPackage.toLowerCase();
+	const designPlan = orderDetails?.design_package.toLowerCase() as DesignPlanKeys;
 	const price = designPlans[designPlan].price[designClass];
 
 	const designExtrasTotal = designExtras.length * 1000;
@@ -34,7 +39,7 @@ export default function OrderSummary() {
 			</div>
 			<ul className="sm:mt-8 lg:min-h-[100px]">
 				<PagesOrderSummary />
-				{orderDetails?.quickDelivery && (
+				{orderDetails?.quick_delivery && (
 					<>
 						{/* <div className="flex items-center text-xs lg:text-base justify-between border-t sm:border border-gray-200 h-[24px] lg:h-[44px] lg:px-[28px] px-[10px]">
 						<p className="font-normal lg:font-medium text-xs lg:text-[18px]">

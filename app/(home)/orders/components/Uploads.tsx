@@ -13,13 +13,17 @@ interface UploadsContainerProps {
 }
 
 export default function UploadContainer(props: UploadsContainerProps) {
-	const { order: orderDetail,orderEditTotal } = useContext(OrderDetailContext);
+	const { order: orderDetail, orderEditTotal } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
-	const designAssets = order.designAssets;
+	const designAssets = {
+		images: order.design_assets,
+		preferences: order.design_preferences,
+		designSamples: order.design_samples
+	};
 
 	return (
 		<div className="relative">
-			<DesignSubmissions submission={order.order_submissions[order.order_submissions.length - 1]} />
+			<DesignSubmissions submission={order.submissions} />
 			<div className="hidden lg:block">
 				<div className="h-[1px] bg-[#A8A8A8] my-2" />
 				<ViewPageSetup />

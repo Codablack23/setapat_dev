@@ -26,8 +26,8 @@ export default function AllOrders(props: Props) {
 			<div className="">
 				{props.orders
 					.sort((a, b) => {
-						const dateA = new Date(a.createdAt).getTime();
-						const dateB = new Date(b.createdAt).getTime();
+						const dateA = new Date(a.created_at).getTime();
+						const dateB = new Date(b.created_at).getTime();
 
 						return dateB - dateA;
 					})

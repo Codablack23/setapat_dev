@@ -8,12 +8,14 @@ import {
 	PageSetupSummaryItemProps,
 	PageSummaryItemProps,
 	ResizeExtra,
+	ResizeExtraItem,
 } from "@/lib/interfaces";
 import { Data } from "../../interfaces";
 import { generateFullUnit } from "@/utils/helpers";
+import { DesignPackage } from "@/app/contexts/one-off-order/interface";
 
 interface ResizeSummaryItemProps {
-	extra: ResizeExtra;
+	extra: ResizeExtraItem;
 	resizeIndex:number
 }
 
@@ -24,7 +26,7 @@ function ResizeSummaryItem({ extra,resizeIndex }: ResizeSummaryItemProps) {
 			<div className="flex-1">
 				<p className="text-xs lg:text-lg font-normal lg:font-medium lg:leading-[16px]">
 					Resize {resizeIndex} - <span className="font-light text-[10px] lg:text-base lg:leading-[16px]">
-					{extra.designType} ({extra.height}x{extra.width}
+					{extra.design_type} ({extra.height}x{extra.width}
 					<span className="lowercase">{generateFullUnit(extra.unit)}</span>)
 				</span>
 				</p>
@@ -86,9 +88,10 @@ function SummaryItem(props: PageSummaryItemProps) {
 	function getDesignExtraByPage() {
 
 		const selectedExtras = designExtras
-			.filter((extra) => extra?.designPage == pageNumber)
+			.filter((extra) => extra?.order_page?.page_number == pageNumber)
 
-		return selectedExtras
+		return [...selectedExtras]
+			.sort((a,b)=>a.page - b.page)
 			.map((extra) => {
 				return <ResizeSummaryItem resizeIndex={extra.page} extra={extra} key={extra.id} />;
 			});
@@ -103,8 +106,8 @@ function SummaryItem(props: PageSummaryItemProps) {
 				pages={props.pages}
 				pageNumber={pageNumber}
 				isA1={props.isA1}
-				designType={pageSetup.designType}
-				designPackage={orderDetail?.designPackage}
+				designType={pageSetup.design_type}
+				designPackage={orderDetail?.design_package.toLowerCase() as DesignPackage}
 			/>
 			{getDesignExtraByPage()}
 		</div>
@@ -116,7 +119,7 @@ export default function PagesOrderSummary() {
 
 	if (
 		orderDetail &&
-		A1_DESIGNS.includes(orderDetail.designType.toLowerCase())
+		A1_DESIGNS.includes(orderDetail.design_type.toLowerCase())
 	) {
 		return (
 			<SummaryItem
@@ -128,13 +131,13 @@ export default function PagesOrderSummary() {
 		);
 	}
 	return [...pageSetup]
-	.sort((pageA,pageB)=>pageA.pageNumber - pageB.pageNumber)
+	.sort((pageA,pageB)=>pageA.page_number - pageB.page_number)
 	.map((page, pageNumber) => {
 		return (
 			<SummaryItem
 				key={Math.random() * pageNumber}
 				pageSetup={page}
-				pageNumber={page.pageNumber}
+				pageNumber={page.page_number}
 			/>
 		);
 	});

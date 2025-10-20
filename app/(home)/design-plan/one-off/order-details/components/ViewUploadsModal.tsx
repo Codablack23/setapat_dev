@@ -226,8 +226,7 @@ export function ViewUploadModal(props: UploadModalProps) {
         };
         if (tab === "preferences") {
             updateDesignPreference(filteredPreferences)
-            closePrefUpload()
-            
+            return closePrefUpload()
         };
         updateDesignUploads(filteredUploads)
         return closeImageUpload();

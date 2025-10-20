@@ -11,7 +11,7 @@ import CircleCloseIcon from "@/app/icons/close-circle";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 import ConfirmationModal from "../../components/PackageModal";
 import { generateFullUnit } from "@/utils/helpers";
-import { ResizeExtra, UnitsType } from "@/lib/interfaces";
+import { ResizeExtra, ResizeExtraItem, UnitsType } from "@/lib/interfaces";
 import { UnitType } from "dayjs";
 
 interface SelectDesignExtraProps {
@@ -19,7 +19,7 @@ interface SelectDesignExtraProps {
 }
 
 interface ResizeOptionCardProps {
-	extra: ResizeExtra;
+	extra: ResizeExtraItem;
 	resizeIndex: number;
 	handleDeleteExtra: () => void;
 }
@@ -29,8 +29,6 @@ export function ResizeOptionCard({
 	handleDeleteExtra,
 	resizeIndex,
 }: ResizeOptionCardProps) {
-	console.log(extra);
-
 	const [openConfirmation, setOpenConfirmation] = useState(false);
 
 	return (
@@ -52,7 +50,7 @@ export function ResizeOptionCard({
 						<p className="font-medium">Resize {resizeIndex} - </p>
 						<p className="text-xs font-light lg:text-base">
 							{" "}
-							{extra.designType}{" "}
+							{extra.design_type}{" "}
 							<span>
 								({extra.width}x{extra.height}
 								{generateFullUnit(extra.unit)})
@@ -78,8 +76,8 @@ export function ResizeOptionCard({
 				<PageSetupDetailCard
 					width={extra.width}
 					height={extra.height}
-					paperType={extra.designType}
-					orientation={extra.orientation as Orientation}
+					paperType={extra.design_type}
+					orientation={extra.width > extra.height ? "portrait" :"landscape"}
 					unit={extra.unit as UnitsType}
 					pages={extra.page}
 				/>
@@ -93,20 +91,16 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 
 	const { designExtras, updateDesignExtras } = useContext(OrderDetailsContext);
 
-	const [resizeExtras, setResizeExtras] = useState<ResizeExtra[]>(designExtras);
-	const [currentDesignExtra, setCurrentDesignExtra] = useState<ResizeExtra | null>(
+	const [resizeExtras, setResizeExtras] = useState<ResizeExtraItem[]>(designExtras);
+	const [currentDesignExtra, setCurrentDesignExtra] = useState<ResizeExtraItem | null>(
 		null,
 	);
 
-	const handleSelect = (extraDetails: ResizeExtra) => {
-		const unit = extraDetails.baseUnit;
+	const handleSelect = (extraDetails: ResizeExtraItem) => {
 		const id = v4();
-
-		setCurrentDesignExtra({ ...extraDetails, id, unit });
+		setCurrentDesignExtra({ ...extraDetails, id });
 		window.scrollTo(0, 0);
-		setResizeExtras((prev) => {
-			return [...prev, { ...extraDetails, id, unit }];
-		});
+		setResizeExtras((prev) => [...prev, { ...extraDetails, id }]);
 		setResizeFormShown(true);
 	};
 
@@ -120,8 +114,10 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 		props.closeSelection();
 	};
 
-	const handleUpdateCurrentDesignExtra = (designExtra: ResizeExtra) => {
+	const handleUpdateCurrentDesignExtra = (designExtra: ResizeExtraItem) => {
 		setCurrentDesignExtra(designExtra);
+
+		console.log({designExtra})
 
 		setResizeExtras((prev) => {
 			return prev.map((item) => {
@@ -137,12 +133,12 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 		});
 	};
 
-	const selectDesignExtraOption = (extra: ResizeExtra) => {
+	const selectDesignExtraOption = (extra: ResizeExtraItem) => {
 		handleSelect(extra);
 		setResizeFormShown(true);
 	};
 
-	if (resizeFormShown) {
+	if (resizeFormShown && currentDesignExtra) {
 		return (
 			<section className="max-w-[1126px] mx-auto px-4">
 				<BackHeader2
@@ -151,7 +147,7 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 				/>
 				<AdjustDesignExtra
 					key={v4()}
-					designExtra={currentDesignExtra as ResizeExtra}
+					designExtra={currentDesignExtra}
 					updateDesignExtra={handleUpdateCurrentDesignExtra}
 					closeModal={() => setResizeFormShown(false)}
 					next={() => setResizeFormShown(false)}

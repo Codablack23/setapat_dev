@@ -11,13 +11,13 @@ import { useAlert } from "@/app/contexts/Alert";
 import Spinner from "@/app/(home)/components/Spinner";
 import { shareDataNative, validateDeviceType } from "@/utils/helpers";
 import { DownloadModal } from "@/app/setapat-components/DownloadModal";
-import { PageSetUp } from "@/lib/interfaces";
+import { DesignPage, Orientation, PageSetUp, UnitsType } from "@/lib/interfaces";
 import { MoreModal } from "@/app/setapat-components/MoreModal";
 
 export interface UploadProps {
 	fileName: string;
 	src: string;
-	pageSetup: PageSetUp;
+	pageSetup: DesignPage;
 	total: number;
 	format: string;
 	index: number;
@@ -125,10 +125,10 @@ export const UploadItem = (props: UploadProps) => {
 				<PageSetupDetailCard
 					width={props.pageSetup?.width}
 					height={props.pageSetup?.height}
-					orientation={props.pageSetup?.orientation}
-					unit={props.pageSetup?.unit}
-					pages={props.pageSetup?.pageNumber}
-					paperType={props.pageSetup?.designType}
+					orientation={props.pageSetup?.orientation as Orientation}
+					unit={props.pageSetup?.unit as UnitsType}
+					pages={props.pageSetup?.page_number}
+					paperType={props.pageSetup?.paper_type}
 				/>
 				<div className="flex items-center gap-4">
 					<button

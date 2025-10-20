@@ -14,7 +14,7 @@ import {
 import { designPlans, designTypes } from "@/app/constants";
 import { getDesignTypeDetails } from "@/app/constants/designTypes";
 import { DesignPackage } from "@/app/contexts/one-off-order/interface";
-import { OrderDetailData, ResizeExtra } from "@/lib/interfaces";
+import { DesignPage, OrderDetailData, ResizeExtra, ResizeExtraItem } from "@/lib/interfaces";
 import { notification } from "antd";
 
 export const useOrderDetails: UseOrderDetailFunction = () => {
@@ -33,13 +33,13 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   const [submitting, setSubmitting] = useState(false);
   const [voucher, setVoucher] = useState<Record<string, any> | null>(null)
   const [designBrief, setDesignBrief] = useState("");
-  const [orderDetail, setOrderDetail] = useState<OrderDetail | null>(null);
-  const [designExtras, setDesignExtras] = useState<ResizeExtra[]>([]);
+  const [orderDetail, setOrderDetail] = useState<OrderDetailData | null>(null);
+  const [designExtras, setDesignExtras] = useState<ResizeExtraItem[]>([]);
   const [designSamples, setDesignSamples] = useState<string[]>([]);
   const [designPreference, setDesignPreferences] = useState<string[]>([])
   const [designUploads, setDesignUploads] = useState<string[]>([]);
   const [confidential, setConfidential] = useState(false);
-  const [pageSetup, setPageSetup] = useState<PageSetUp[]>([]);
+  const [pageSetup, setPageSetup] = useState<DesignPage[]>([]);
   const [briefAttachment, setBriefAttachment] = useState<BriefAttachment[]>([]);
 
   const lastSavedPayload = useRef<string>(""); // Prevents unnecessary API calls
@@ -58,7 +58,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   };
   const updateDesignPreference = (_preferences: string[]) => setDesignPreferences(_preferences);
   const updateDesignUploads = (_uploads: string[]) => setDesignUploads(_uploads);
-  const updateDesignExtras = (_extras: ResizeExtra[]) => setDesignExtras(_extras);
+  const updateDesignExtras = (_extras: ResizeExtraItem[]) => setDesignExtras(_extras);
 
   // ─── Fetch Order Details ─────────────────────────────────────────
   useEffect(() => {
@@ -67,53 +67,17 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
       try {
         const res = await OrdersService.getOrder(orderId);
 
-        if (res.status === "success") {
+        if (res.status === "success" && res.data?.order) {
           const order = res.data?.order;
 
-          if (order.discount) {
+          if (order?.discount) {
             setVoucher(order.discount)
           }
 
-          setOrderDetail({
-            id: order.id,
-            quickDelivery: order.quick_delivery,
-            designType: order.design_type,
-            completed: false,
-            amount: order.amount,
-            briefAttachment: order.brief_attachments.map((item: any) => {
-              return {
-                name: item.name,
-                type: item.type.toLowerCase(),
-                fileSize: item.file_size,
-                extension: item.extension,
-                audio_length: item.audio_length,
-                fileURL: item.file_url
-              }
-            }),
-            assignedTo: "",
-            order_id: order.order_id,
-            deliveryTime: order.deliveryTime,
-            dateAssigned: order.assigned_at,
-            designPackage: order.design_package.toLowerCase(),
-            designBrief: order.design_brief,
-            pageSetup: order.pages.map((item: Record<string, any>) => {
-              const page: PageSetUp = {
-                height: item.height,
-                orientation: item.orientation.toLowerCase(),
-                pages: item.page_number,
-                pageNumber: item.page_number,
-                id: item.id,
-                designType: item.design_type,
-                paperType: item.paper_type,
-                unit: item.unit,
-                width: item.width
-              }
-              return page
-            })
-          })
+          setOrderDetail(order ?? null)
 
           // setOrderDetail(order);
-          setBriefAttachment(order.brief_attachments.map((item: any) => {
+          setBriefAttachment(order?.brief_attachments.map((item: any) => {
             return {
               name: item.name,
               type: item.type.toLowerCase(),
@@ -123,37 +87,13 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
               fileURL: item.file_url
             }
           }))
-          const pages = order?.pages.sort((a: Record<string, any>, b: Record<string, any>) => a.page_number - b.pageNumber) || []
-          setPageSetup(
-            pages.map((item: Record<string, any>) => ({
-              height: item.height,
-              orientation: item.orientation.toLowerCase(),
-              pages: item.page_number,
-              price: item.price,
-              pageNumber: item.page_number,
-              id: item.id,
-              designType: item.design_type,
-              paperType: item.paper_type,
-              unit: item.unit,
-              width: item.width
-            }))
-          );
+          const pages = order.pages.sort((a: Record<string, any>, b: Record<string, any>) => a.page_number - b.pageNumber) || []
+          setPageSetup(pages);
+
+          console.log(order?.resize_extras)
 
           if (order.design_brief) setDesignBrief(order.design_brief);
-          if (order.resize_extras) setDesignExtras(order.resize_extras.map((item: Record<string,any>) => {
-            return {
-              orientation: item.height > item.width ? "portrait" : "landscape",
-              page: item.page,
-              designPage:item.order_page.page_number,
-              price: item.price,
-              id: item.id,
-              designType: item.design_type,
-              unit: item.unit,
-              baseUnit: "ft",
-              width: item.width,
-              height: item.height,
-            } as ResizeExtra
-          }));
+          if (order.resize_extras) setDesignExtras(order.resize_extras);
 
           if (order?.design_samples?.length) setDesignSamples(order.design_samples);
           if (order?.design_assets) setDesignUploads(order.design_assets);
@@ -204,10 +144,10 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
       amount: orderDetail.amount + designExtras.length * 1000,
 
 
-      resize_extras: designExtras.map((item, index) => ({
-        design_type: item.designType,
+      resize_extras: designExtras.map((item) => ({
+        design_type: item.design_type,
         page: item.page,
-        design_page:item.designPage,
+        design_page:item.order_page.page_number,
         unit: item.unit,
         price: item.price,
         width: item.width,
@@ -245,19 +185,19 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
 
     if (orderDetail) {
       const order = orderDetail as OrderDetailData
-      return order.pageSetup.reduce((total, page) => {
-        const designType = designTypes.find((dType) => dType.name.toLowerCase() == page.designType.toLowerCase())
+      return order.pages.reduce((total, page) => {
+        const designType = designTypes.find((dType) => dType.name.toLowerCase() == page.design_type.toLowerCase())
 
         if (designType) {
           const { _class } = getDesignTypeDetails(designType)
-          const designPrice = designPlans[order.designPackage.toLowerCase() as DesignPackage].price[_class]
+          const designPrice = designPlans[order.design_package.toLowerCase() as DesignPackage].price[_class]
 
 
           return total + designPrice - (voucher ? ((parseFloat(voucher.amount) / 100) * designPrice) : 0)
 
         }
 
-        const designPrice = designPlans[order.designPackage as DesignPackage].price.A
+        const designPrice = designPlans[order.design_package as DesignPackage].price.A
 
         return total + designPrice - (voucher ? ((parseFloat(voucher.amount) / 100) * designPrice) : 0)
 
@@ -271,19 +211,19 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
 
     if (orderDetail) {
       const order = orderDetail as OrderDetailData
-      return order.pageSetup.reduce((total, page) => {
-        const designType = designTypes.find((dType) => dType.name.toLowerCase() == page.designType.toLowerCase())
+      return order.pages.reduce((total, page) => {
+        const designType = designTypes.find((dType) => dType.name.toLowerCase() == page.design_type.toLowerCase())
 
         if (designType) {
           const { _class } = getDesignTypeDetails(designType)
-          const designPrice = designPlans[order.designPackage.toLowerCase() as DesignPackage].price[_class]
+          const designPrice = designPlans[order.design_package.toLowerCase() as DesignPackage].price[_class]
 
 
           return total + designPrice
 
         }
 
-        const designPrice = designPlans[order.designPackage as DesignPackage].price.A
+        const designPrice = designPlans[order.design_package.toLowerCase() as DesignPackage].price.A
 
         return total + designPrice
 
@@ -301,7 +241,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
 
   const amount = useMemo(() => {
     const total = (baseOrderAmount) + (designExtras.length * 1000)
-    if (orderDetail?.quickDelivery) {
+    if (orderDetail?.quick_delivery) {
       return total + (baseOrderWithoutDiscount * 0.25)
     }
     return total;
@@ -356,8 +296,8 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
 
 
       resize_extras: designExtras.map((item) => ({
-        design_type: item.designType,
-        design_page: item.designPage,
+        design_type: item.design_type,
+        design_page: item.order_page.page_number,
         page: item.page,
         unit: item.unit,
         price: item.price,
@@ -385,7 +325,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
 
     console.log({ confidential })
 
-    const response = await OrdersService.updateConfidentiality(orderDetail?.id, confidential);
+    const response = await OrdersService.updateConfidentiality(orderDetail?.id ?? "", confidential);
     setSubmitting(false);
 
     if (response.status === "success") {

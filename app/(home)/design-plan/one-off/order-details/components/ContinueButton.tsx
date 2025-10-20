@@ -109,7 +109,7 @@ export function PaymentContinueBtn() {
 			setLoading(false)
 			return;
 		}
-		const response = await OrdersService.startOrder(orderDetail?.id);
+		const response = await OrdersService.startOrder(orderDetail?.id ?? "");
 		if (response.status !== "success") {
 			setLoading(false);
 			api.error({

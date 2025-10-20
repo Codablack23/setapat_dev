@@ -40,9 +40,9 @@ export function convertByte(byte: number) {
   return `${mbString}MB`
 }
 
-export function getDesignPlan(plan: any) {
-  if (plan.toLowerCase() === "premium") return "premium";
-  if (plan.toLowerCase() === "standard") return "standard";
+export function getDesignPlan(plan?:string) {
+  if (plan?.toLowerCase() == "premium") return "premium";
+  if (plan?.toLowerCase() == "standard") return "standard";
   return "basic"
 }
 

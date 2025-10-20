@@ -1,14 +1,11 @@
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { EDIT_FEE } from "@/lib/constants";
-import { RevisionCountObject, Data, ResizeExtra } from "@/lib/interfaces";
+import { RevisionCountObject, Data, ResizeExtra, ResizeExtraItem } from "@/lib/interfaces";
 import { useState, useContext, useEffect, useMemo, useCallback } from "react";
 import useModal from "./useModal";
-import usePayment from "./usePayment";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import OrdersService from "@/services/OrdersService";
 import { useAlert } from "@/app/contexts/Alert";
-import { FlutterWaveResponse } from "flutterwave-react-v3/dist/types";
-import { closePaymentModal } from "flutterwave-react-v3";
 import { usePaystackPayment } from "react-paystack";
 import { designPlans } from "@/app/constants/design-plans";
 import { getDesignTypeDetailsByName } from "@/app/constants/designTypes";
@@ -28,18 +25,18 @@ export default function useEditForm() {
   const { order, loading, refetch } = useContext(OrderDetailContext);
   const [selectedPage, setSelectedPage] = useState<number[]>([1]);
   const [revisions, setRevisions] = useState<RevisionCountObject>({});
-  const [editExtras, setEditExtras] = useState<ResizeExtra[]>([]);
-  const [currentResize, setCurrentResize] = useState<ResizeExtra | null>(null);
+  const [editExtras, setEditExtras] = useState<ResizeExtraItem[]>([]);
+  const [currentResize, setCurrentResize] = useState<ResizeExtraItem | null>(null);
 
    const getEditFee = useCallback((pageNumber:number)=>{
 
       if(!order) return EDIT_FEE;
 
-      const pageSetup = order.pageSetup.find(page =>page.pageNumber == pageNumber)
-      const designType  = getDesignTypeDetailsByName(pageSetup?.designType ?? "Flyer")
+      const pageSetup = order.pages.find(page =>page.page_number == pageNumber)
+      const designType  = getDesignTypeDetailsByName(pageSetup?.design_type ?? "Flyer")
 
       if(!designType) return EDIT_FEE;
-      const pricing = designPlans[order.designPackage as DesignPackage ?? "basic"].price[designType._class] ?? designPlans.basic.price.A
+      const pricing = designPlans[order.design_package.toLowerCase() as DesignPackage ?? "basic"].price[designType._class] ?? designPlans.basic.price.A
       return pricing * 0.25;
     },[order])
 
@@ -47,8 +44,8 @@ export default function useEditForm() {
   useEffect(() => {
     if (order) {
       setRevisions(
-        order.pageSetup.reduce((acc, item) => {
-          acc[item.pageNumber.toString()] = 1;
+        order.pages.reduce((acc, item) => {
+          acc[item.page_number.toString()] = 1;
           return acc;
         }, {} as RevisionCountObject)
       );
@@ -74,7 +71,7 @@ export default function useEditForm() {
   };
 
   // Handle updating of a design extra
-  const updateDesignExtra = (extra: ResizeExtra) => {
+  const updateDesignExtra = (extra: ResizeExtraItem) => {
     setEditExtras((prev) => [...prev, extra]);
   };
 
@@ -84,10 +81,9 @@ export default function useEditForm() {
   };
 
   // When selecting a resize, open the form
-  const handleSelectResize = (extraDetails: ResizeExtra & { page?: number }) => {
-    const unit = extraDetails.baseUnit;
+  const handleSelectResize = (extraDetails: ResizeExtraItem & { page?: number }) => {
     const id = v4();
-    setCurrentResize({ ...extraDetails, id, unit });
+    setCurrentResize({ ...extraDetails, id, });
     setResizeFormOpen(true);
   };
 
@@ -106,8 +102,8 @@ export default function useEditForm() {
   const allPages = useMemo(
     () =>
       order
-        ? [...order.pageSetup].sort(
-          (page1, page2) => page1.pageNumber - page2.pageNumber
+        ? [...order.pages].sort(
+          (page1, page2) =>page1.page_number - page2.page_number
         )
         : [],
     [order]
@@ -131,6 +127,9 @@ export default function useEditForm() {
       if (res?.status === "error") {
         return;
       }
+
+      console.log({editExtras,total,revisions,selectPage})
+
       const response = await OrdersService.createEdit(order?.order_id ?? "", {
         resizeExtras: editExtras,
         revisions,
@@ -164,14 +163,16 @@ export default function useEditForm() {
   const handleSubmit = async () => {
     startSubmitting()
     try {
-      const response = await OrdersService.checkEditStatus(order?.order_id ?? "");
-      if (response.status !== "success") {
-        throw new Error(response.message)
-      }
-      makPayment({
-        onClose:()=>stopSubmitting(),
-        onSuccess:onFlutterWave
-      });
+      console.log({editExtras,total,revisions,selectPage})
+
+      // const response = await OrdersService.checkEditStatus(order?.order_id ?? "");
+      // if (response.status !== "success") {
+      //   throw new Error(response.message)
+      // }
+      // makPayment({
+      //   onClose:()=>stopSubmitting(),
+      //   onSuccess:onFlutterWave
+      // });
     } catch (error) {
       stopSubmitting()
       openAlert({

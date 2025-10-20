@@ -76,8 +76,8 @@ export default function DraftOrder(props: Props) {
 							<p
 								className="text-[9px] leading-3 sm:text-xl"
 								style={{ wordBreak: "break-word" }}>
-								{order.designBrief
-									? order.designBrief.slice(0, 100) + "..."
+								{order.design_brief
+									? order.design_brief.slice(0, 100) + "..."
 									: ""}
 							</p>
 							<div className="flex items-center gap-2 my-3 sm:my-6">

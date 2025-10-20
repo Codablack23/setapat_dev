@@ -2,7 +2,7 @@
 
 "use client";
 
-import { DesignAssets, OrderDetailData, OrderEdit } from "@/lib/interfaces";
+import { DesignAssets, OrderDetailData, OrderEdit, UnitsType } from "@/lib/interfaces";
 import ConfidentialButton from "./ConfidentialButton";
 import OrderNumber from "./OrderNumber";
 import OrderDateDetails, { EditedOrderDateDetails } from "./OrderDateDetails";
@@ -30,11 +30,15 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
     const [open, setOpen] = useState(false);
     const [promptShown, setPromptShown] = useState(false);
     const [confidentialpromptShown, setConfidentialPromptShown] = useState(false);
-    const { order: orderDetail,orderEditTotal } = useContext(OrderDetailContext);
+    const { order: orderDetail, orderEditTotal } = useContext(OrderDetailContext);
     const order = orderDetail as OrderDetailData;
-    const pageSetup = order.pageSetup[0];
-    const designAssets = order.designAssets
-    const designExtras = order.designExtras;
+    const pageSetup = order.pages[0];
+    const designAssets = {
+        images: order.design_assets ?? [],
+        designSamples: order?.design_samples ?? [],
+        preferences: order.design_preferences ?? []
+    }
+    const designExtras = order.resize_extras;
     async function copyOrderId() {
         await navigator.clipboard.writeText(order.order_id);
         openCopyAlert()
@@ -60,7 +64,7 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
                     <header className="lg:my-[10px] flex items-center justify-between">
                         <div className="lg:min-w-[148px]">
                             <p className="sm:text-[#A8A8A8] lg:font-bold text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
-                                {order.designType} Design - {order.designPackage}
+                                {order.design_type} Design - {order.design_package.toLowerCase()}
                             </p>
                         </div>
                         {/* ====>====>====> ORDERID FOR MOBILE SCREEN ====>====>====> */}
@@ -74,13 +78,20 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
                             <p
                                 className="text-xs whitespace-pre-wrap leading-[18px] sm:text-base"
                                 style={{ wordBreak: "break-all" }}>
-                                {order.designBrief}
+                                {order.design_brief}
                             </p>
-                            {order.briefAttachments.map((item, index) => {
+                            {order.brief_attachments.map((item, index) => {
                                 return <BriefAttachmentItem key={item.id} item={item} id={index} hideClose />
                             })}
                         </div>
-                        <PageSetupDetailCard {...pageSetup} />
+                        <PageSetupDetailCard
+                            width={pageSetup.width.toString()}
+                            height={pageSetup.height.toString()}
+                            paperType={pageSetup.paper_type}
+                            orientation={pageSetup.height > pageSetup.width?"portrait":"landscape"}
+                            unit={pageSetup.unit as UnitsType}
+                            pages={pageSetup.page_number}
+                        />
                     </div>
 
                     <div className="mt-[7px] lg:mt-[14px]">

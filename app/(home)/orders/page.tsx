@@ -23,8 +23,8 @@ export default function Page() {
 		if (activeTab === "pending") {
 			return orders.filter((order: OrderDetailData) => {
 				const isActiveEdit = !!order.activeEdit;
-				const isPending = order.orderStatus === "pending";
-				const isIncomplete = !order.completed;
+				const isPending = order.status === "PENDING";
+				const isIncomplete = order.status != "COMPLETED";
 				return isActiveEdit || isPending || isIncomplete;
 			});
 		}

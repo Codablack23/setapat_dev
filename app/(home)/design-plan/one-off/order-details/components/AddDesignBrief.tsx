@@ -11,20 +11,17 @@ import ContinueButton from "./ContinueButton";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 import SetapatLoader from "@/app/setapat-components/SetapatLoader";
-import PageDesignExtraSelector from "./PageDesignExtraSelector";
 import SelectDesignExtra from "./SelectDesignExtra";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import StepHeader from "../[oid]/StepHeader";
 import { scrollToTopInstantly } from "@/utils/helpers";
 
-interface Data {
-	[key: string]: any;
-}
 
 export default function AddDesignBrief() {
 	const [extraSelectorShown, setExtraselectorShown] = useState(false);
-	const { designBrief, submitting, pageSetup } =
-		useContext(OrderDetailsContext);
+	const { designBrief, submitting, pageSetup } = useContext(OrderDetailsContext);
+	const openExtraSelector = () => setExtraselectorShown(true)
+	const closeExtraSelector = () => setExtraselectorShown(false)
 
 	useEffect(() => {
 		if (extraSelectorShown) {
@@ -38,13 +35,7 @@ export default function AddDesignBrief() {
 	const isValid = designBrief.trim().length > 1;
 
 	if (extraSelectorShown) {
-		return (
-			<SelectDesignExtra
-				closeSelection={() => {
-					setExtraselectorShown(false);
-				}}
-			/>
-		);
+		return <SelectDesignExtra closeSelection={closeExtraSelector}/>
 	}
 
 	return (
@@ -56,17 +47,19 @@ export default function AddDesignBrief() {
 				{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
 				<div className="w-full lg:col-span-4">
 					<DesignBriefForm />
-					<PageSetupDetailCard {...pageSetup[0]} pages={1} />
+					<PageSetupDetailCard 
+						width={pageSetup[0].width.toString()} 
+						height={pageSetup[0].height.toString()} 
+						paperType={pageSetup[0].height.toString()} 
+						orientation={pageSetup[0].width > pageSetup[0].height ?"landscape":"portrait"} 
+						unit={"px"} 
+						pages={pageSetup[0].page_number.toString()}  
+					/>
 					<DesignAssetPicker />
 					<div className="lg:hidden">
 						<ContinueButton isValid={isValid} />
 					</div>
-
-					<DesignExtraSelector
-						openExtraSelector={() => {
-							setExtraselectorShown(true);
-						}}
-					/>
+					<DesignExtraSelector openExtraSelector={openExtraSelector}/>
 				</div>
 
 				<div></div>

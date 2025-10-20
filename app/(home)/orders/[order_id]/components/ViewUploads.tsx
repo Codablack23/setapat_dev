@@ -195,9 +195,9 @@ export default function ViewUploads(props: Props) {
 	const { designAssets } = props;
 
 	const totalUploads =
-		designAssets.designSamples.length +
-		designAssets.images.length +
-		designAssets.preferences.length;
+		(designAssets.designSamples?.length ?? 0) +
+		(designAssets.images?.length ?? 0) +
+		(designAssets.preferences?.length ?? 0);
 
 	return (
 		<div className="flex items-center gap-2 my-2">

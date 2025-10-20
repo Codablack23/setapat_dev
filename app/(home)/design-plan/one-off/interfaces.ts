@@ -1,5 +1,5 @@
 import { UnitsType } from "@/app/constants"
-import { ResizeExtra } from "@/lib/interfaces"
+import { DesignPage, OrderDetailData, ResizeExtra, ResizeExtraItem } from "@/lib/interfaces"
 import { ReactNode } from "react"
 
 export interface Data{
@@ -105,7 +105,7 @@ export interface OrderDetailsObject{
   quickDeliveryAmount:number,
   completedStep:number[]
   goToStep:VoidFunctionWithParams<number>,
-  updateDesignExtras:VoidFunctionWithParams<ResizeExtra[]>,
+  updateDesignExtras:VoidFunctionWithParams<ResizeExtraItem[]>,
   updateDesignPreference:VoidFunctionWithParams<string[]>,
   updateDesignUploads:VoidFunctionWithParams<string[]>,
   designBrief:string,
@@ -119,12 +119,12 @@ export interface OrderDetailsObject{
   loading:boolean,
   voucher:Data| null,
   setVoucher:(voucher:Data)=>void
-  orderDetail:OrderDetail | null,
-  designExtras:ResizeExtra[],
+  orderDetail:OrderDetailData | null,
+  designExtras:ResizeExtraItem[],
   designPreference:string[],
   designSamples:string[],
   designUploads:string[],
-  pageSetup:PageSetUp[],
+  pageSetup:DesignPage[],
   briefAttachment:BriefAttachment[],
   setBriefAttachment:(value:BriefAttachment[])=>void
 }

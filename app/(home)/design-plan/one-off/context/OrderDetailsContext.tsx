@@ -24,7 +24,7 @@ const defaultContext:OrderDetailsObject  = {
     setConfidential:(value)=>{},
     step:1,
     loading:true,
-    orderDetail:{},
+    orderDetail:null,
     designExtras:[],
     designPreference:[],
     designSamples:[],

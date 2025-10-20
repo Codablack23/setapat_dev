@@ -40,26 +40,26 @@ export default function CompletedOrder(props: Props) {
 		messageApi.success("order number copied to your clipboard");
 	};
 
-	useEffect(() => {
-		if (order) {
-			if (!order?.order_submissions || order.order_submissions.length === 0)
-				return;
-			const orderDesigns =
-				order?.order_submissions[order.order_submissions.length - 1].design;
-			const designs = orderDesigns.reduce((acc, design) => {
-				const allFormats = [...acc];
-				const formats = Object.keys(design.files).map(
-					(format) => design.files[format],
-				);
+	// useEffect(() => {
+	// 	if (order) {
+	// 		if (!order?.submissions || order.order_submissions.length === 0)
+	// 			return;
+	// 		const orderDesigns =
+	// 			order?.order_submissions[order.order_submissions.length - 1].design;
+	// 		const designs = orderDesigns.reduce((acc, design) => {
+	// 			const allFormats = [...acc];
+	// 			const formats = Object.keys(design.files).map(
+	// 				(format) => design.files[format],
+	// 			);
 
-				return [...allFormats, ...formats];
-			}, [] as any[]);
-			setUploads(designs.map((item) => {
-				return item.url
-			}));
+	// 			return [...allFormats, ...formats];
+	// 		}, [] as any[]);
+	// 		setUploads(designs.map((item) => {
+	// 			return item.url
+	// 		}));
 			
-		}
-	}, [order]);
+	// 	}
+	// }, [order]);
 
 	return (
 		<div className="w-full lg:px-4">
@@ -70,7 +70,7 @@ export default function CompletedOrder(props: Props) {
 				</header>
 				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
 					<div className="lg:placeholder flex items-center lg:flex-[2]">
-						<Link href={`/orders/${order.order_id}`}>
+						<Link href={`/orders/${order.id}`}>
 							<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
 								<Image
 									className="object-contain max-w-full"
@@ -118,7 +118,7 @@ export default function CompletedOrder(props: Props) {
 							<p
 								className="text-[9px] leading-3 sm:text-xl"
 								style={{ wordBreak: "break-word" }}>
-								{order.designBrief.slice(0, 100)}...
+								{order.design_brief.slice(0, 100)}...
 							</p>
 							<div className="flex items-center gap-3 lg:my-6">
 								<button className="w-6 h-6 sm:h-8 sm:w-8 mt-[3px] lg:mt-0">

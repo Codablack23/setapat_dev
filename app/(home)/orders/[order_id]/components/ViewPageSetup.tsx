@@ -2,30 +2,33 @@
 
 import SetapatModal from "@/app/(home)/components/shared/Modal";
 import {
+	DesignPage,
 	OrderDetailData,
 	PageSetUp,
 	ResizeExtra,
+	ResizeExtraItem,
 	RevisionCountObject,
 } from "@/lib/interfaces";
 import { useContext, useEffect, useMemo, useState } from "react";
-import { Data } from "../interfaces";
-import { designTypes, designPlans, A1_DESIGNS } from "@/app/constants";
+import { Data, Orientation } from "../interfaces";
+import { designTypes, designPlans, A1_DESIGNS, UnitsType } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { generateFullUnit, parseJSON } from "@/utils/helpers";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 import { QuickDelivery } from "@/app/(home)/design-plan/one-off/components/QuickDelivery";
 import { EDIT_FEE } from "@/lib/constants";
+import { CssSyntaxError } from "postcss";
 
 interface PageSetupViewModalProps {
 	isOpen: boolean;
 	closeModal: () => void;
 }
 interface PageSetupViewItemProps {
-	pageSetup: PageSetUp;
+	pageSetup: DesignPage;
 	isA1?: boolean;
 	isEdit?: boolean;
-	resizeExtras?: ResizeExtra[];
+	resizeExtras?: ResizeExtraItem[];
 	pageNumber: number;
 	editIndex?: number;
 	revisions?: number;
@@ -35,7 +38,7 @@ interface PageSetupViewItemProps {
 function PageSummaryItem(props: PageSetupViewItemProps) {
 	const { order, voucher } = useContext(OrderDetailContext);
 
-	const { designPackage, designType: orderDesignType } =
+	const { design_package: designPackage, design_type: orderDesignType } =
 		order as OrderDetailData;
 
 	const voucherDecimal = useMemo(() => voucher ? voucher.amount / 100 : 0, [voucher])
@@ -43,35 +46,35 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 	const getPrice = () => {
 		if (props.isEdit) {
 			const designObjectType = designTypes.find(
-				(designType) => designType.name == props.pageSetup.designType,
+				(designType) => designType.name == props.pageSetup.design_type,
 			);
 			const packagePrices = designPlans[designPackage as DesignPlanKeys].price;
 			if (designObjectType)
 				return (
 					packagePrices[designObjectType.class] *
-					(props.isA1 ? (order?.pageSetup.length as number) : 1) *
+					(props.isA1 ? (order?.pages.length as number) : 1) *
 					0.25 *
 					(props.revisions ?? 1)
 				);
 			return (
 				packagePrices.A *
-				(props.isA1 ? (order?.pageSetup.length as number) : 1) *
+				(props.isA1 ? (order?.pages.length as number) : 1) *
 				0.25 *
 				(props.revisions ?? 1)
 			);
 		}
 
 		const designObjectType = designTypes.find(
-			(designType) => designType.name == props.pageSetup.designType,
+			(designType) => designType.name == props.pageSetup.design_type,
 		);
-		const packagePrices = designPlans[designPackage as DesignPlanKeys].price;
+		const packagePrices = designPlans[designPackage.toLowerCase() as DesignPlanKeys]?.price;
 		if (designObjectType) {
 			const designPrice = packagePrices[designObjectType.class] *
-				(props.isA1 ? (order?.pageSetup.length as number) : 1)
+				(props.isA1 ? (order?.pages.length as number) : 1)
 			return designPrice - (voucherDecimal * designPrice)
 		}
 
-		const designPrice = packagePrices.A * (props.isA1 ? (order?.pageSetup.length as number) : 1)
+		const designPrice = packagePrices.A * (props.isA1 ? (order?.pages.length as number) : 1)
 		return designPrice - (voucherDecimal * designPrice)
 	};
 
@@ -83,7 +86,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 			<div className="flex items-center text-sm sm:text-base">
 				<p className="text-xs font-medium lg:text-lg">
 					<span>{props.pageNumber}.</span> {""}
-					{props.pageSetup.designType} {""}{" "}
+					{props.pageSetup.design_type} {""}{" "}
 					{props.isEdit && `(Edit ${props.editIndex})`}
 				</p>
 				<p className="font-light text-[10px] lg:text-base ml-1 capitalize">
@@ -91,7 +94,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 				</p>
 
 				<p className="font-light text-[10px] md:mt-0 lg:text-base ml-1 capitalize">
-					- {order?.designPackage}{" "}
+					- {order?.design_package}{" "}
 					{props.revisions &&
 						`(${props.revisions} Revision${props.revisions > 1 ? "s" : ""})`}
 				</p>
@@ -105,27 +108,26 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 
 function PageSetupViewItem(props: PageSetupViewItemProps) {
 	const { order } = useContext(OrderDetailContext);
-	const { designExtras } = order as OrderDetailData;
-	const extras = order?.designExtras ?? [];
+	const extras = order?.resize_extras ?? [];
 
 	const designExtraList = extras.filter(
 		(extra) => extra.page === props.pageNumber,
-	);
+	);CssSyntaxError
 	const isA1Design = A1_DESIGNS.includes(
-		order?.designType.toLowerCase() as string,
+		order?.design_type.toLowerCase() as string,
 	);
 
 	const getHeader = () => {
 		if (isA1Design) {
 			return (
 				<header className="h-6 lg:h-12 flex uppercase items-center bg-setapat-black rounded-t-[7px] px-4 text-xs lg:text-lg text-white">
-					Page {props.pageSetup.pageNumber} - {order?.pageSetup.length}
+					Page {props.pageSetup.page_number} - {order?.pages.length}
 				</header>
 			);
 		}
 		return (
 			<header className="h-6 lg:h-12 flex uppercase items-center bg-setapat-black rounded-t-[7px] px-4 text-xs lg:text-lg text-white">
-				Page {props.pageSetup.pageNumber}
+				Page {props.pageSetup.page_number}
 			</header>
 		);
 	};
@@ -137,15 +139,19 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 				<PageSummaryItem
 					isA1={props.isA1}
 					isEdit={props.isEdit}
-					pageNumber={props.pageSetup.pageNumber}
+					pageNumber={props.pageSetup.page_number}
 					// revisions={props.revisions[page.pageNumber.toString()]}
 					pageSetup={props.pageSetup}
 				/>
 			</div>
-			<PageSetupDetailCard
+			<PageSetupDetailCard 
 				isEdit={props.isEdit}
-				{...props.pageSetup}
-				pages={props.pageNumber}
+				width={props.pageSetup.width.toString()} 
+				height={props.pageSetup.height.toString()} 
+				paperType={props.pageSetup.paper_type} 
+				orientation={props.pageSetup.orientation.toLowerCase() as Orientation} 
+				unit={props.pageSetup.unit as UnitsType}
+				pages={props.pageNumber}				
 			/>
 			{designExtraList.map((extra, index) => (
 				<DesignExtraItem
@@ -161,7 +167,7 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 
 	const { order } = useContext(OrderDetailContext)
 
-	const resize = order?.designExtras.filter(extra => extra.page === props.pageNumber)
+	const resize = order?.resize_extras.filter(extra => extra.page === props.pageNumber)
 
 	return (
 		<div className="mb-[14px]">
@@ -180,8 +186,12 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 			</div>
 			<PageSetupDetailCard
 				isEdit={props.isEdit}
-				{...props.pageSetup}
-				pages={props.pageNumber}
+				width={props.pageSetup.width.toString()} 
+				height={props.pageSetup.height.toString()} 
+				paperType={props.pageSetup.paper_type} 
+				orientation={props.pageSetup.orientation.toLowerCase() as Orientation} 
+				unit={props.pageSetup.unit as UnitsType}
+				pages={props.pageNumber}	
 			/>
 			{props.resizeExtras?.map((extra, index) => {
 				if (extra.page !== props.pageNumber) return null;
@@ -199,7 +209,7 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps) {
 }
 
 interface ExtraItemProps {
-	extra: Data;
+	extra: ResizeExtraItem;
 	resizeIndex?: number;
 	isEdit?: boolean;
 }
@@ -215,7 +225,7 @@ function DesignExtraItem({ extra, isEdit, resizeIndex }: ExtraItemProps) {
 					Resize {resizeIndex} {""}
 					<span className="font-light text-[10px] lg:text-base capitalize">
 						- {""}
-						{extra.label}{" "}
+						{extra.design_type}{" "}
 						<span>
 							({extra.width}x{extra.height}
 							{generateFullUnit(extra.unit)})
@@ -224,7 +234,7 @@ function DesignExtraItem({ extra, isEdit, resizeIndex }: ExtraItemProps) {
 				</p>
 				<p className="ml-auto text-xs font-black lg:text-lg">
 					₦
-					{parseFloat(extra.price).toLocaleString(undefined, {
+					{extra.price.toLocaleString(undefined, {
 						maximumFractionDigits: 4,
 					})}
 				</p>
@@ -232,9 +242,9 @@ function DesignExtraItem({ extra, isEdit, resizeIndex }: ExtraItemProps) {
 			<PageSetupDetailCard
 				width={extra.width}
 				height={extra.height}
-				paperType={extra.label}
-				orientation={extra.orientation}
-				unit={extra.unit}
+				paperType={extra.design_type}
+				orientation={extra.width > extra.height ?"landscape" :"portrait"}
+				unit={extra.unit as UnitsType}
 				pages={extra.page}
 			/>
 		</div>
@@ -261,7 +271,7 @@ function Total() {
 
 function PageSetupViewModal(props: PageSetupViewModalProps) {
 	const { order, } = useContext(OrderDetailContext);
-	const { pageSetup, quickDelivery, designPackage, activeEdit } =
+	const { pages: pageSetup, quick_delivery: quickDelivery, design_package: designPackage, activeEdit } =
 		order as OrderDetailData;
 
 
@@ -270,13 +280,13 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 		const designObjectType = designTypes.find(
 			(designType) => designType.name == orderDesignType,
 		);
-		const packagePrices = designPlans[designPackage as DesignPlanKeys].price;
+		const packagePrices = designPlans[designPackage.toLowerCase() as DesignPlanKeys]?.price;
 		if (designObjectType) return packagePrices[designObjectType.class];
 		return packagePrices.A;
 	};
 
 	const quickDeliveryAmount = pageSetup
-		.map((page) => getFullPrice(page.designType) * 0.25)
+		.map((page) => getFullPrice(page.design_type) * 0.25)
 		.reduce((acc, price) => acc + price, 0);
 
 	const modalProps = {
@@ -286,8 +296,10 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 	};
 
 	const isA1Design = A1_DESIGNS.includes(
-		order?.designType.toLowerCase() as string,
+		order?.design_type.toLowerCase() as string,
 	);
+
+	const firstPage = (order as OrderDetailData ).pages[0]
 
 	useEffect(() => {
 		window.scrollBy(0, 0);
@@ -298,7 +310,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 			<section className="max-w-[625px] lg:pt-10 lg:pl-2 mx-auto pb-[200px]">
 				{!isA1Design ? (
 					[...pageSetup]
-						.sort((pageA, pageB) => pageA.pageNumber - pageB.pageNumber)
+						.sort((pageA, pageB) => pageA.page_number - pageB.page_number)
 						.map((page, pageNumber) => (
 							<>
 								<PageSetupViewItem
@@ -307,9 +319,9 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 									pageSetup={page}
 								/>
 								{order?.order_edits
-									.filter((edit) => {
-										return edit.pages.some((p) => {
-											if (p !== page.pageNumber) return false;
+									?.filter((edit) => {
+										return edit.pages.some((p:any) => {
+											if (p != page.page_number) return false;
 											return true;
 										});
 									})
@@ -319,12 +331,12 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 												<EditPageSetupViewItem
 													pageNumber={pageNumber + 1}
 													isEdit
-													revisions={edit.revisions[page.pageNumber.toString()]}
+													revisions={edit.revisions[page.page_number.toString()]}
 													editIndex={index + 1}
 													pageSetup={page}
-													resizeExtras={edit.resizeExtras.filter(
-														(extra) => page.pageNumber === extra.page,
-													)}
+												// resizeExtras={edit.resizeExtras.filter(
+												// 	(extra) => page.pageNumber === extra.page,
+												// )}
 												/>
 											</>
 										);
@@ -335,7 +347,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 					<PageSetupViewItem
 						isA1={isA1Design}
 						pageNumber={1}
-						pageSetup={order?.pageSetup[0] as PageSetUp}
+						pageSetup={pageSetup[0]}
 					/>
 				)}
 				<QuickDelivery
@@ -381,7 +393,7 @@ function ExtraPageTerms() {
 
 export default function ViewPageSetup() {
 	const { order } = useContext(OrderDetailContext);
-	const { pageSetup } = order as OrderDetailData;
+	const { pages } = order as OrderDetailData;
 
 	const [open, setOpen] = useState(false);
 	const openModal = () => setOpen(true);
@@ -399,7 +411,7 @@ export default function ViewPageSetup() {
 				</button>
 				<div className="text-[10px] leading-3 sm:text-sm">
 					<p>Added</p>
-					<p>({pageSetup.length} items)</p>
+					<p>({pages.length} items)</p>
 				</div>
 			</div>
 		</>

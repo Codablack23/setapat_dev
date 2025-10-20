@@ -74,7 +74,7 @@ export default function EditOrder(props: Props) {
 							<p
 								className="text-[9px] leading-3 sm:text-xl"
 								style={{ wordBreak: "break-word" }}>
-								{order.designBrief.slice(0, 100)}...
+								{order.design_brief.slice(0, 100)}...
 							</p>
 							<div className="flex items-center gap-3 my-3 sm:my-6">
 								<button className="w-6 h-6 sm:h-8 sm:w-8">

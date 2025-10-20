@@ -9,7 +9,6 @@ import { DesignPlanKeys } from "@/app/constants/design-plans";
 import ContinueButton from "./ContinueButton";
 import PagesOrderSummary from "./PagesOrderSummary";
 import { QuickDelivery } from "../../components/QuickDelivery";
-import { pages } from "next/dist/build/templates/app-page";
 
 interface QuickDeliveryCostProps {
 	pages?: number;
@@ -26,10 +25,10 @@ export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 	} = useContext(OrderDetailsContext);
 
 	const designType = designTypes.find(
-		(design) => design.name === orderDetails?.designType,
+		(design) => design.name === orderDetails?.design_type,
 	);
 	const designClass = designType?.class as string;
-	const designPlan: DesignPlanKeys = orderDetails?.designPackage.toLowerCase();
+	const designPlan = orderDetails?.design_package.toLowerCase() as DesignPlanKeys;
 	const price = designPlans[designPlan].price[designClass];
 
 	// const designExtrasTotal = designExtras.length * 1000;
@@ -41,7 +40,7 @@ export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 			</div>
 			<ul className="lg:mt-8 min-h-[100px]">
 				<PagesOrderSummary />
-				{orderDetails?.quickDelivery && (
+				{orderDetails?.quick_delivery && (
 					<>
 						{/* <div className="flex text-xs lg:text-lg justify-between border-b sm:border border-gray-200  py-3 px-3 lg:px-[28px]">
 						<p className="font-normal lg:font-medium">

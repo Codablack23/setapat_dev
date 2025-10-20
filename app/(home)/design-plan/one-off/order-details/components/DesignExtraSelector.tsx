@@ -7,7 +7,7 @@ import { generateFullUnit } from "@/utils/helpers";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import ContinueButton from "./ContinueButton";
 import PageDesignExtraSelector from "./PageDesignExtraSelector";
-import { ResizeExtra } from "@/lib/interfaces";
+import { ResizeExtra, ResizeExtraItem } from "@/lib/interfaces";
 
 interface Data {
 	[key: string]: any;
@@ -15,7 +15,7 @@ interface Data {
 
 interface DesignExtraItemProps {
 	index: number;
-	extra: ResizeExtra;
+	extra: ResizeExtraItem;
 	removeDesignExtra: (id: string) => void;
 }
 interface DesignExtraSelectorProps{
@@ -32,10 +32,10 @@ function DesignExtraItem({
 		<div className="my-2 " key={`designExtra-${index}`}>
 			<header className="bg-[#E3E3E3] flex justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-[20px] h-6 sm:h-12">
 				<div className="flex items-center gap-1 ">
-					<p className="font-medium">Resize 1 - </p>
+					<p className="font-medium">Resize {extra.page} - </p>
 					<p className="text-xs font-light lg:text-base">
 						{" "}
-						{extra.designType}{" "}
+						{extra.design_type}{" "}
 						<span>
 							({extra.width}x{extra.height}
 							{generateFullUnit(extra.unit)})
@@ -72,7 +72,7 @@ function DesignExtraItem({
 			<section
 				className={`px-2 h-6 sm:h-11 text-gray-400 bg-[#F0F0F0] flex items-center gap-[1px] `}>
 				<div className="h-4 flex items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-[2] bg-white capitalize text-[9px] sm:text-base">
-					<p>{extra.designType}</p>
+					<p>{extra.design_type}</p>
 				</div>
 				<div className="h-4 flex items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] sm:text-base">
 					<p>
@@ -83,14 +83,14 @@ function DesignExtraItem({
 					<p>{generateFullUnit(extra.unit)}</p>
 				</div>
 				<div className="lg:w-[42px] w-[22px] h-4 sm:h-8 flex justify-center items-center">
-					{extra.orientation === "portrait" ? (
+					{extra.width < extra.height ? (
 						<div className="flex items-center h-[16px] w-[11px] sm:h-[30px] sm:w-[22px] bg-[#A8A8A8]"></div>
 					) : (
 						<div className="flex items-center h-[11px] w-[16px] sm:h-[22px] sm:w-[30px] bg-[#A8A8A8]"></div>
 					)}
 				</div>
 				<div className="flex items-center h-4 sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] sm:text-base">
-					<p>page {extra.page} </p>
+					<p>page {extra?.order_page?.page_number} </p>
 				</div>
 			</section>
 		</div>
@@ -120,7 +120,10 @@ export default function DesignExtraSelector(props:DesignExtraSelectorProps) {
 				/>
 			</div>
 			{designExtras.length > 0 &&
-				designExtras.map((extra, index) => (
+				[...designExtras
+				.sort((a,b)=> Number(a.order_page?.page_number) - Number(b.order_page?.page_number))]
+				.sort((a,b)=>a.page - b.page)
+				.map((extra, index) => (
 					<DesignExtraItem
 						key={`design-extra-${index}`}
 						index={index}

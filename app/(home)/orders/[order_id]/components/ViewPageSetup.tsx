@@ -19,6 +19,7 @@ import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard
 import { QuickDelivery } from "@/app/(home)/design-plan/one-off/components/QuickDelivery";
 import { EDIT_FEE } from "@/lib/constants";
 import { CssSyntaxError } from "postcss";
+import Link from "next/link";
 
 interface PageSetupViewModalProps {
 	isOpen: boolean;
@@ -94,7 +95,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 				</p>
 
 				<p className="font-light text-[10px] md:mt-0 lg:text-base ml-1 capitalize">
-					- {order?.design_package}{" "}
+					- {order?.design_package.toLowerCase()}{" "}
 					{props.revisions &&
 						`(${props.revisions} Revision${props.revisions > 1 ? "s" : ""})`}
 				</p>
@@ -255,7 +256,7 @@ function Total() {
 	const { amount } = useContext(OrderDetailContext);
 
 	return (
-		<div className="flex uppercase md:capitalize justify-between mt-2 mb-2 text-[#333333] bg-[#f0f0f0] text-sm sm:text-lg items-center h-6 lg:h-11  pl-[14px] pr-3 lg:px-4 border-2 border-gray-200">
+		<div className="flex uppercase md:capitalize justify-between mt-2 mb-2 text-[#333333] bg-[#f0f0f0] text-sm sm:text-lg items-center h-6 lg:h-11  pl-[14px] pr-3 lg:px-4">
 			<p className="uppercase leading-tight text-[10px] lg:text-lg">
 				Total Cost
 			</p>
@@ -350,12 +351,16 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 						pageSetup={pageSetup[0]}
 					/>
 				)}
+
+				<div className="border-b border-[#333333] mt-[14px] mb-[14px] lg:mb-[7px]"></div>
+
 				<QuickDelivery
 					type="fill"
 					quickDelivery={quickDelivery}
 					quickDeliveryAmount={quickDeliveryAmount}
 					pages={pageSetup.length}
 				/>
+				<div className="mt-7 lg:mt-10"></div>
 				<Total />
 				<ExtraPageTerms />
 			</section>
@@ -386,6 +391,10 @@ function ExtraPageTerms() {
 					<b>Quick Delivery</b> charges apply per page at{" "}
 					<b>four hours (4hrs) per extra page</b>.
 				</p>
+
+				<Link href={"/plans-pricing"}>
+				 <button className="text-center w-full text-[#A8A8A8] text-xl mt-[68px]">See <b>Plans & Pricing</b> Here</button>
+				</Link>
 			</div>
 		</section>
 	);

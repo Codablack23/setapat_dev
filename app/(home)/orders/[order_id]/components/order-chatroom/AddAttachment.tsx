@@ -11,6 +11,7 @@ import { useContext, useMemo, useState } from "react";
 import { AttachmentPopup } from "./AttachmentPopup";
 import useModal from "@/hooks/useModal";
 import { AttachmentTypes } from "@/services/Chat";
+import CloseCircleIcon from "@/app/icons/closeicon";
 
 export function AttachmentButton() {
 	const [file, setFile] = useState<File | null>(null);
@@ -117,20 +118,15 @@ export function AttachmentModal(
 
 	return (
 		<div className="bg-[rgba(0,0,0,0.3)] z-[1000000] flex items-center px-4 justify-center fixed top-0 left-0 w-full h-full">
-			<div className="flex-1 lg:max-w-[450px] lg:max-h-[450px] py-3 lg:py-4 bg-white card rounded-md">
+			<div className="flex-1 lg:max-w-[600px] lg:max-h-[450px] py-3 lg:py-4 bg-white card rounded-md">
 				<header className="flex items-center justify-between px-3">
 					<p className="text-sm lg:text-lg font-normal">Send Attachment</p>
 					<button
 						disabled={uploading}
 						onClick={props.closeModal}
 						className="disabled:cursor-not-allowed">
-						<Image
-							src="/icons/cancel_fill.svg"
-							alt="close icon"
-							width={24}
-							height={24}
-							preview={false}
-						/>
+						<CloseCircleIcon className="lg:hidden" height={24} width={24}/>
+						<CloseCircleIcon className="hidden lg:inline-block" />
 					</button>
 				</header>
 
@@ -151,6 +147,7 @@ export function AttachmentModal(
 										src={fileUrl ?? ""}
 										preview={false}
 										height={"100%"}
+										width={"100%"}
 										className="w-full object-contain"
 										alt={props.file?.name}
 									/>
@@ -187,9 +184,9 @@ export function AttachmentModal(
 						style={{ outline: "none" }}
 						type="text"
 						placeholder="Add Caption"
-						className="w-full px-2 py-1 lg:w-[260px] text-base border-b border-gray-300"
+						className="w-full px-2 py-1 flex-1 text-base border-b border-gray-300"
 					/>
-					<div className="flex items-center justify-between px-6 font-bold bg-setapat-black rounded-lg text-white w-[71px] h-[24px] lg:w-[181px] lg:h-[51px]">
+					<div className="flex items-center justify-between px-6 font-bold bg-setapat-black rounded-lg text-white flex-1 w-[71px] h-[24px] lg:max-w-[181px] lg:h-[51px]">
 						<button
 							disabled={uploading}
 							onClick={handleAddAttachment}

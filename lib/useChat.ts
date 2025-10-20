@@ -18,6 +18,7 @@ export default function useChat() {
     const [message, setMessage] = useState("");
 
     const getChats = useCallback(async () => {
+        setLoadingChats(true)
         try {
             const res = await ChatService.getMessages(order?.conversation?.id.toString() as string);
             if (res.status === "success") {
@@ -27,19 +28,19 @@ export default function useChat() {
 
                     const messages = res.data?.messages
 
-                    const sortedMessage = messages.sort((a, b) => {
+                    const sortedMessage = [...messages].sort((a, b) => {
                         const dateA = new Date(a.created_at as string) as any;
                         const dateB = new Date(b.created_at as string) as any;
                         return dateA - dateB;
                     })
+
                     setChats(sortedMessage.map(item => ({ ...item, sent: true })));
                 }
             }
         } finally {
             setLoadingChats(false)
         }
-    }
-        , [order])
+    },[order])
 
     useEffect(() => {
         getChats();
@@ -107,6 +108,8 @@ export default function useChat() {
             return chat
         }));
     }
+
+    console.log({hookChats:chats})
 
     return {
         message,

@@ -21,7 +21,6 @@ interface ChatMap {
 export default function ChatList() {
 	const { chats } = useContext(ChatContext);
 
-
 	const groupedChats = useMemo(() => {
 
 		const chatMap: ChatMap = {}
@@ -54,7 +53,7 @@ export default function ChatList() {
 						<p className="my-6 text-sm text-center md:text-lg">{groupChat.date.toFormat("MMM dd yyyy")}</p>
 						<div>
 							{groupChat.chats.map((chat) => {
-								if (chat.type = MessageType.SUBMISSION) {
+								if (chat.type == MessageType.SUBMISSION) {
 									return <SubmissionMessage key={chat.id} chatData={chat} />;
 								}
 								if ((chat.type == MessageType.ATTACHMENT) && (chat.attachments.length > 0)) {

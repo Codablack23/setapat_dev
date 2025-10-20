@@ -8,6 +8,8 @@ import ChevronDown from "@/app/icons/chevron-down";
 import ChatList from "./order-chatroom/ChatList";
 import { ChatContext } from "@/app/contexts/ChatContext";
 import { Skeleton } from "antd";
+import MicIcon2 from "@/app/icons/mic-2";
+import AttachmentPin from "@/app/icons/file-attachment";
 
 
 function MessageBox() {
@@ -19,11 +21,49 @@ function MessageBox() {
 	const { order } = useContext(OrderDetailContext);
 	const { chats, loadingChats } = useContext(ChatContext)
 
+	const emptyChat = []
 
 	useEffect(() => {
 		const scrollHeight = chatListRef.current?.scrollHeight as number;
 		chatListRef.current?.scrollBy(0, scrollHeight + 10);
 	}, [chats]);
+
+	if (loadingChats) {
+		return (
+			<div ref={chatListContainer} className="bg-[#F0F0F0] flex items-center px-4 lg:h-[70px]">
+				<i className="text-[#A8A8A8]">Loading Chats...</i>
+				<button
+					type="submit"
+					disabled
+					className="ml-auto">
+					<AttachmentPin
+						className="hidden md:inline-block"
+						height={26}
+						width={26}
+						fillColor="#A8A8A8"
+					/>
+					<AttachmentPin fillColor="#A8A8A8" className="md:hidden" height={24} width={20} />
+				</button>
+				<button
+					type="submit"
+					disabled
+					className="">
+					<MicIcon2
+						width={24}
+						className="md:hidden"
+						fillColor={"#a8a8a8"}
+						height={24}
+					/>
+					<MicIcon2
+						className="hidden md:inline-block"
+						fillColor={"#a8a8a8"}
+						height={28}
+						width={28}
+					/>
+				</button>
+			</div>
+		)
+	}
 
 
 
@@ -61,21 +101,23 @@ function MessageBox() {
 		<div ref={chatListContainer} className="bg-[#F0F0F0] rounded-t-lg">
 			{((!loadingChats) && (chats.length > 0)) && (
 				<header className="bg-setapat-black text-white flex w-full items-center pl-[14px] pr-[18px] lg:px-4 justify-between rounded-t-lg h-6 lg:h-[45px]">
-				<p className="text-xs uppercase lg:text-base">MESSAGING</p>
-				<button onClick={toggleExpand} className={`rotate-180 lg:pr-[12px]`}>
-					<ChevronDown fillColor="#fff" className="hidden lg:inline-block" />
-					<ChevronDown
-						fillColor="#fff"
-						width={12}
-						height={7}
-						className="lg:hidden"
-					/>
-				</button>
-			</header>
-			) }
-			<div ref={chatListRef} className="max-h-[55vh] overflow-x-hidden scroll-smooth bg-[#F0F0F0] overflow-y-auto w-full">
-				{loadingChats ? <ChatLoader /> : <ChatList />}
-			</div>
+					<p className="text-xs uppercase lg:text-base">MESSAGING</p>
+					<button onClick={toggleExpand} className={`rotate-180 lg:pr-[12px]`}>
+						<ChevronDown fillColor="#fff" className="hidden lg:inline-block" />
+						<ChevronDown
+							fillColor="#fff"
+							width={12}
+							height={7}
+							className="lg:hidden"
+						/>
+					</button>
+				</header>
+			)}
+			{chats.length > 0
+				&& (<div ref={chatListRef} className="max-h-[55vh] overflow-x-hidden scroll-smooth bg-[#F0F0F0] overflow-y-auto w-full">
+					{loadingChats ? <ChatLoader /> : <ChatList />}
+				</div>
+				)}
 			{order && (order.status != "COMPLETED" || !!order.activeEdit) && <MessageBar />}
 		</div>
 	)

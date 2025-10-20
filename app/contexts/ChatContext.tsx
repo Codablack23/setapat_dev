@@ -29,6 +29,7 @@ export const ChatContext = createContext<ChatContextObject>({
 
 export default function ChatProvider(props:ContextProvider){
     const contextValues = useChat()
+
     return (
         <ChatContext.Provider value={contextValues}>
             {props.children}

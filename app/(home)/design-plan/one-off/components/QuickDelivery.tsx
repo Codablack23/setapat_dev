@@ -27,14 +27,14 @@ export function QuickDelivery(props: QuickDeliveryCostProps) {
 	if (!props.quickDelivery) return null;
 
 	const getButtonStyle = () => {
-		if (props.type === "outline") return "border-b md:border border-gray-200 ";
+		if (props.type === "outline") return "border-b md:border border-[#dddddd]";
 
 		return "bg-[#f0f0f0]";
 	};
 
 	const buttonStyle = getButtonStyle;
 	return (
-		<div className="border-t lg:pt-0 border-[#dddddd]">
+		<div className="">
 			<li
 				className={`flex text-sm md:text-base ${buttonStyle} ${
 					props.type === "fill" ? "bg-[#f0f0f0]" : ""

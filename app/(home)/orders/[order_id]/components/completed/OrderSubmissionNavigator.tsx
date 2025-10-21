@@ -18,7 +18,7 @@ export function OrderSubmissionNavigator({is_resize=false,...props}: OrderSubmis
 	return (
 		<section
 			className={`px-2 h-6 sm:h-11 text-gray-400 bg-[#F0F0F0] flex items-center justify-between gap-[1px]`}>
-			<div className="flex gap-[1px]">
+			<div className="flex gap-[1px] flex-[3]">
 				<div className="h-4 flex w-[70px] lg:w-[127px] items-center sm:h-8 pl-[7px] sm:pl-[14px] flex-1 bg-white capitalize text-[9px] lg:text-base">
 					<p className="font-normal text-black">{props.format.toUpperCase()}</p>
 				</div>
@@ -27,7 +27,7 @@ export function OrderSubmissionNavigator({is_resize=false,...props}: OrderSubmis
 				</div>
 			</div>
 
-			<div className="flex items-center lg:pr-[10px]">
+			<div className="flex items-center flex-[3] justify-between lg:pr-[10px]">
 				<div onClick={props.prevPage} className="flex items-end text-right cursor-pointer capitalize text-[9px] sm:text-base">
 					<ArrowLeftIcon iconColor={props.hasPrevPage?undefined:"#a8a8a8"} className="hidden lg:block" width={20} height={20} />
 					<ArrowLeftIcon iconColor={props.hasPrevPage?undefined:"#a8a8a8"} className="lg:hidden" />

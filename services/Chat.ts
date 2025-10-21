@@ -16,6 +16,16 @@ export interface MessageSubmission {
   file_extension: string;
 }
 
+export interface RevisionPerPage {
+  [page: string]: {
+    count: number;
+    resize?: {
+      [page: string]: {
+        count: number;
+      };
+    };
+  };
+}
 
 
 export interface ChatData{
@@ -33,7 +43,9 @@ export interface ChatData{
         id:string,
         [key:string]:any
 
-    }
+    },
+    revisions?:RevisionPerPage
+
 }
 
 export enum AttachmentTypes {

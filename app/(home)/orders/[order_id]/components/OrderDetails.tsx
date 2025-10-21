@@ -2,7 +2,12 @@
 
 "use client";
 
-import { DesignAssets, OrderDetailData, Orientation, UnitsType } from "@/lib/interfaces";
+import {
+	DesignAssets,
+	OrderDetailData,
+	Orientation,
+	UnitsType,
+} from "@/lib/interfaces";
 import ConfidentialButton from "./ConfidentialButton";
 import OrderNumber from "./OrderNumber";
 import OrderDateDetails from "./OrderDateDetails";
@@ -20,8 +25,7 @@ import { useCopyAlert } from "@/app/contexts/CopyAlert";
 import BriefAttachmentItem from "@/app/(home)/design-plan/one-off/order-details/components/BriefAttachmentItem";
 
 export default function OrderDetails() {
-
-	const { openCopyAlert } = useCopyAlert()
+	const { openCopyAlert } = useCopyAlert();
 
 	const [open, setOpen] = useState(false);
 	const [promptShown, setPromptShown] = useState(false);
@@ -29,15 +33,18 @@ export default function OrderDetails() {
 	const { order: orderDetail, amount } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
 	const pageSetup = order.pages[0];
-	const designAssets = useMemo(() => ({
-		designSamples: order.design_samples,
-		preferences: order.design_preferences,
-		images: order.design_assets
-	}), [order])
+	const designAssets = useMemo(
+		() => ({
+			designSamples: order.design_samples,
+			preferences: order.design_preferences,
+			images: order.design_assets,
+		}),
+		[order],
+	);
 
 	async function copyOrderId() {
 		await navigator.clipboard.writeText(order.order_id);
-		openCopyAlert()
+		openCopyAlert();
 	}
 
 	if (open) {
@@ -60,7 +67,8 @@ export default function OrderDetails() {
 					<header className="lg:my-[10px] flex items-center justify-between">
 						<div className="lg:min-w-[148px]">
 							<p className="sm:text-[#A8A8A8] lg:font-bold text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
-								{order.design_type} Design - {order.design_package.toLowerCase()}
+								{order.design_type} Design -{" "}
+								{order.design_package.toLowerCase()}
 							</p>
 						</div>
 						{/* ====>====>====> ORDERID FOR MOBILE SCREEN ====>====>====> */}
@@ -77,7 +85,14 @@ export default function OrderDetails() {
 								{order.design_brief}
 							</p>
 							{order.brief_attachments.map((item, index) => {
-								return <BriefAttachmentItem key={item.id} item={item} id={index} hideClose />
+								return (
+									<BriefAttachmentItem
+										key={item.id}
+										item={item}
+										id={index}
+										hideClose
+									/>
+								);
 							})}
 						</div>
 						<PageSetupDetailCard
@@ -97,7 +112,7 @@ export default function OrderDetails() {
 							designAssets={designAssets}
 						/>
 					</div>
-					<div className="mt-[7px] sm:mt-4 sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
+					<div className="mt-[7px] sm:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
 						<p className="uppercase font-normal text-[10px] lg:text-lg text-[#333333]">
 							total Cost
 						</p>
@@ -111,6 +126,7 @@ export default function OrderDetails() {
 
 				<div className="col-span-3">
 					<div className="md:hidden">
+						<div className="border-b w-full pt-2 border-[#838383]" />
 						{order.confidential && (
 							<ConfidentialButton
 								confidential={order.confidential}

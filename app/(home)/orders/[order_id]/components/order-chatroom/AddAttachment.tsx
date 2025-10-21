@@ -118,14 +118,14 @@ export function AttachmentModal(
 
 	return (
 		<div className="bg-[rgba(0,0,0,0.3)] z-[1000000] flex items-center px-4 justify-center fixed top-0 left-0 w-full h-full">
-			<div className="flex-1 lg:max-w-[600px] lg:max-h-[450px] py-3 lg:py-4 bg-white card rounded-md">
+			<div className="flex-1 lg:max-w-[450px] lg:max-h-[450px] py-3 lg:py-4 bg-white card rounded-md">
 				<header className="flex items-center justify-between px-3">
 					<p className="text-sm lg:text-lg font-normal">Send Attachment</p>
 					<button
 						disabled={uploading}
 						onClick={props.closeModal}
 						className="disabled:cursor-not-allowed">
-						<CloseCircleIcon className="lg:hidden" height={24} width={24} />
+						<CloseCircleIcon className="lg:hidden" />
 						<CloseCircleIcon
 							className="hidden lg:block"
 							width={48}
@@ -181,16 +181,18 @@ export function AttachmentModal(
 				</div>
 
 				{/* Caption + Send */}
-				<div className="flex lg:gap-4 items-center justify-between px-3 my-2">
-					<input
-						onChange={(e) => setCaption(e.target.value)}
-						value={caption}
-						style={{ outline: "none" }}
-						type="text"
-						placeholder="Add Caption"
-						className="w-full px-2 py-1 flex-1 text-base border-b border-gray-300"
-					/>
-					<div className="flex items-center justify-between px-6 font-bold bg-setapat-black rounded-lg text-white flex-1 w-[71px] h-[24px] lg:max-w-[181px] lg:h-[51px]">
+				<div className="flex gap-3 lg:gap-4 items-center justify-between px-3 my-2">
+					<div className="lg:max-w-[280px] w-[230px]">
+						<input
+							onChange={(e) => setCaption(e.target.value)}
+							value={caption}
+							style={{ outline: "none" }}
+							type="text"
+							placeholder="Add Caption"
+							className="w-full h-[24px] text-sm lg:h-[48px] px-2 flex-1 lg:text-base border-b border-gray-300"
+						/>
+					</div>
+					<div className="flex items-center justify-between px-6 font-bold bg-setapat-black rounded-lg text-white flex-1 w-[41px] h-[24px] lg:w-[181px] lg:h-[48px]">
 						<button
 							disabled={uploading}
 							onClick={handleAddAttachment}

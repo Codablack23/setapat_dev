@@ -4,13 +4,13 @@
 
 import Link from "next/link";
 import { message, Image } from "antd";
-import { OrderDetailData } from "@/lib/interfaces";
+import { DesignExportFormats, OrderDetailData } from "@/lib/interfaces";
 import DownloadIcon from "@/app/icons/download";
 import EditIcon from "@/app/icons/edit";
 import ShareIcon from "@/app/icons/share";
 import { parseJSON } from "@/utils/helpers";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 interface Props {
 	order: OrderDetailData;
@@ -30,7 +30,6 @@ interface DesignSubmissionsDesignObject {
 
 export default function CompletedOrder(props: Props) {
 	const params = useParams();
-	const [uploads, setUploads] = useState<string[]>([]);
 
 	const [messageApi, contextProvider] = message.useMessage();
 	const { order } = props;
@@ -40,26 +39,36 @@ export default function CompletedOrder(props: Props) {
 		messageApi.success("order number copied to your clipboard");
 	};
 
-	// useEffect(() => {
-	// 	if (order) {
-	// 		if (!order?.submissions || order.order_submissions.length === 0)
-	// 			return;
-	// 		const orderDesigns =
-	// 			order?.order_submissions[order.order_submissions.length - 1].design;
-	// 		const designs = orderDesigns.reduce((acc, design) => {
-	// 			const allFormats = [...acc];
-	// 			const formats = Object.keys(design.files).map(
-	// 				(format) => design.files[format],
-	// 			);
+	const uploads = useMemo(() => {
+		if (!order?.pages?.length) return [];
 
-	// 			return [...allFormats, ...formats];
-	// 		}, [] as any[]);
-	// 		setUploads(designs.map((item) => {
-	// 			return item.url
-	// 		}));
-			
-	// 	}
-	// }, [order]);
+		return order.pages.flatMap(page => {
+			const pageSubmission = order.submissions?.[page.page_number.toString()];
+			if (!pageSubmission) return [];
+
+			const urls: string[] = [];
+
+			// 🧩 Main formats
+			for (const key of Object.keys(pageSubmission.formats ?? {})) {
+				const format = pageSubmission.formats[key as DesignExportFormats];
+				if (format?.file_url) urls.push(format.file_url);
+			}
+
+			// 📐 Resize formats
+			const resizeEntries = Object.values(pageSubmission.resize ?? {});
+			for (const resize of resizeEntries) {
+				for (const key of Object.keys(resize.formats ?? {})) {
+					const format = resize.formats[key as DesignExportFormats];
+					if (format?.file_url) urls.push(format.file_url);
+				}
+			}
+
+			return urls;
+		});
+	}, [order]);
+
+
+	const keys = Object.keys(props.order)
 
 	return (
 		<div className="w-full lg:px-4">

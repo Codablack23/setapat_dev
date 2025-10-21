@@ -31,46 +31,46 @@ const getAttachmentType: AttachmentTypeHandler = (fileType: string) => {
 
 const useUpload: UseUpload = (onSuccess) => {
 	const [loading, setLoading] = useState(false);
-	const {openAlert} = useAlert()
+	const { openAlert } = useAlert();
 
 	const handleChange = async (selectedFiles: FileList | null) => {
 		setLoading(true);
 		try {
 			const files = convertFileList(selectedFiles as FileList);
-		const promises = await Promise.all(
-			files.map(async (file) => {
-				const uploads = await Firebase.uploadFiles(file);
+			const promises = await Promise.all(
+				files.map(async (file) => {
+					const uploads = await Firebase.uploadFiles(file);
 
-				const uploadedFiles = {
-					...file,
-					name: file.name,
-					extension: file.type.slice(file.type.indexOf("/") + 1),
-					type: file.type,
-					size: file.size,
-					uploadURL: uploads,
-				};
-				return uploadedFiles;
-			}),
-		);
+					const uploadedFiles = {
+						...file,
+						name: file.name,
+						extension: file.type.slice(file.type.indexOf("/") + 1),
+						type: file.type,
+						size: file.size,
+						uploadURL: uploads,
+					};
+					return uploadedFiles;
+				}),
+			);
 
-		const uploadedFiles = promises.filter((file) => file.uploadURL != null);
-		const uploads: string[] = uploadedFiles.map(
-			(file) => file.uploadURL,
-		) as string[];
-		setLoading(false);
+			const uploadedFiles = promises.filter((file) => file.uploadURL != null);
+			const uploads: string[] = uploadedFiles.map(
+				(file) => file.uploadURL,
+			) as string[];
+			setLoading(false);
 
-		onSuccess(uploads as string[], uploadedFiles);
+			onSuccess(uploads as string[], uploadedFiles);
 		} catch (error) {
-
-			const message = (error as Error).message ?? "Sorry could not upload images at this time please try again later"
+			const message =
+				(error as Error).message ??
+				"Sorry could not upload images at this time please try again later";
 
 			openAlert({
-				alertType:"error",
-				message
-			})
-		}
-		finally{
-			setLoading(false)
+				alertType: "error",
+				message,
+			});
+		} finally {
+			setLoading(false);
 		}
 	};
 
@@ -139,128 +139,128 @@ export function UploadOption(props: UploadOptionProps) {
 }
 
 export function UploadImage(props: UploadProps) {
-	const { updateDesignUploads,designUploads } = useContext(OrderDetailsContext);
+	const { updateDesignUploads, designUploads } =
+		useContext(OrderDetailsContext);
 	const [loading, handleChange] = useUpload((files) => {
-		updateDesignUploads([...files,...designUploads]);
+		updateDesignUploads([...files, ...designUploads]);
 		props.closeModal();
 	});
 
-	const [] = useModal()
+	const [] = useModal();
 
 	return (
 		<>
-		
-		<div
-			className={`${
-				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
-			} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
-			<div className="bg-[#F0F0F0] flex-1 relative z-[1000] max-w-full sm:max-w-lg mx-auto p-4 py-6 mt-0 lg:mt-0">
-				<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
-					Upload Image
-				</p>
-				<input
-					multiple
-					onChange={(e) => handleChange(e.target.files)}
-					type="file"
-					className="hidden"
-					name="image-upload"
-					id="image-upload"
-				/>
-				<div className="my-2">
-					<UploadOption
-						rounded="top"
-						title={"From Gallery"}
-						icon={
-							<>
-								<div className="flex items-center lg:hidden">
-									<Image
-										preview={false}
-										height={20}
-										width={20}
-										className="lg:hidden"
-										src="/icons/image-icon-2.png"
-										alt="gallery-image"
-									/>
-								</div>
-								<div className="items-center hidden lg:flex">
-									<Image
-										preview={false}
-										width={28}
-										height={28}
-										className="hidden lg:block"
-										src="/icons/image-icon-2.png"
-										alt="gallery-image"
-									/>
-								</div>
-							</>
-						}
-						loading={loading}
-						htmlFor="image-upload"
-					/>
-					<UploadOption
-						title={"From Google Drive"}
-						icon={
-							<div className="flex items-center">
-								<div className="flex items-center lg:hidden">
-									<Image
-										preview={false}
-										height={20}
-										width={20}
-										className="lg:hidden"
-										src="/icons/google-drive.png"
-										alt="google-drive image"
-									/>
-								</div>
-
-								<div className="items-center hidden lg:flex">
-									<Image
-										preview={false}
-										height={28}
-										width={28}
-										src="/icons/google-drive.png"
-										alt="google-drive image"
-									/>
-								</div>
-							</div>
-						}
-						loading={false}
-						disabled
-					/>
-					<UploadOption
-						title={"From DropBox"}
-						icon={
-							<>
-								<div className="flex items-center lg:hidden">
-									<Image
-										preview={false}
-										height={20}
-										width={20}
-										className="lg:hidden"
-										src="/icons/dropbox.png"
-										alt="dropbox-image"
-									/>
-								</div>
-
-								<div className="items-center hidden lg:flex">
-									<Image
-										preview={false}
-										height={28}
-										width={28}
-										src="/icons/dropbox.png"
-										alt="dropbox-image"
-									/>
-								</div>
-							</>
-						}
-						loading={false}
-						disabled
-					/>
-				</div>
-			</div>
 			<div
-				onClick={props.closeModal}
-				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
-		</div>
+				className={`${
+					props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
+				} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
+				<div className="bg-[#F0F0F0] flex-1 relative z-[1000] max-w-full sm:max-w-lg mx-auto p-4 py-6 mt-0 lg:mt-0">
+					<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
+						Upload Image
+					</p>
+					<input
+						multiple
+						onChange={(e) => handleChange(e.target.files)}
+						type="file"
+						className="hidden"
+						name="image-upload"
+						id="image-upload"
+					/>
+					<div className="my-2">
+						<UploadOption
+							rounded="top"
+							title={"From Gallery"}
+							icon={
+								<>
+									<div className="flex items-center lg:hidden">
+										<Image
+											preview={false}
+											height={20}
+											width={20}
+											className="lg:hidden"
+											src="/icons/image-icon-2.png"
+											alt="gallery-image"
+										/>
+									</div>
+									<div className="items-center hidden lg:flex">
+										<Image
+											preview={false}
+											width={28}
+											height={28}
+											className="hidden lg:block"
+											src="/icons/image-icon-2.png"
+											alt="gallery-image"
+										/>
+									</div>
+								</>
+							}
+							loading={loading}
+							htmlFor="image-upload"
+						/>
+						<UploadOption
+							title={"From Google Drive"}
+							icon={
+								<div className="flex items-center">
+									<div className="flex items-center lg:hidden">
+										<Image
+											preview={false}
+											height={20}
+											width={20}
+											className="lg:hidden"
+											src="/icons/google-drive.png"
+											alt="google-drive image"
+										/>
+									</div>
+
+									<div className="items-center hidden lg:flex">
+										<Image
+											preview={false}
+											height={28}
+											width={28}
+											src="/icons/google-drive.png"
+											alt="google-drive image"
+										/>
+									</div>
+								</div>
+							}
+							loading={false}
+							disabled
+						/>
+						<UploadOption
+							title={"From DropBox"}
+							icon={
+								<>
+									<div className="flex items-center lg:hidden">
+										<Image
+											preview={false}
+											height={20}
+											width={20}
+											className="lg:hidden"
+											src="/icons/dropbox.png"
+											alt="dropbox-image"
+										/>
+									</div>
+
+									<div className="items-center hidden lg:flex">
+										<Image
+											preview={false}
+											height={28}
+											width={28}
+											src="/icons/dropbox.png"
+											alt="dropbox-image"
+										/>
+									</div>
+								</>
+							}
+							loading={false}
+							disabled
+						/>
+					</div>
+				</div>
+				<div
+					onClick={props.closeModal}
+					className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
+			</div>
 		</>
 	);
 }
@@ -315,8 +315,11 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 		<div
 			className={`${
 				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
-			} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
-			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full lg:max-w-lg lg:mx-auto sm:ml-14 p-4 py-6 mt-5">
+			} text-[#333333] fixed  flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
+			<div
+				className={`${
+					props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
+				} bg-[#F0F0F0] 0 flex-1 main-transition relative z-[1000] max-w-full lg:max-w-lg lg:mx-auto sm:ml-14 p-4 py-6 mt-5`}>
 				<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
 					Attachment
 				</p>
@@ -406,9 +409,10 @@ export function UploadAttachmentBrief(props: UploadAttachmentProps) {
 }
 
 export function UploadPreference(props: UploadProps) {
-	const { updateDesignPreference,designPreference } = useContext(OrderDetailsContext);
+	const { updateDesignPreference, designPreference } =
+		useContext(OrderDetailsContext);
 	const [loading, handleChange] = useUpload((files) => {
-		updateDesignPreference([...files,...designPreference]);
+		updateDesignPreference([...files, ...designPreference]);
 		props.closeModal();
 	});
 	return (

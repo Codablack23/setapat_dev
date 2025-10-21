@@ -34,7 +34,7 @@ export default function Page() {
 			</header>
 			<div className="sm:my-8 max-w-[615px] md:mx-auto">
 				<div>
-					<header className="px-[14px] h-14 sm:h-[79px] mx-4 md:mx-auto my-2 flex gap-[7px] lg:gap-[14px] items-center bg-gray-200">
+					<header className="px-[14px] h-14 sm:h-[79px] mx-4 md:mx-auto mb-2 flex gap-[7px] lg:gap-[14px] items-center bg-gray-200">
 						<p className="">
 							<FaqIcon width={36} height={36} />
 						</p>
@@ -50,7 +50,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 1</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -88,7 +88,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 2</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -124,7 +124,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 3</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -161,7 +161,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 4</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -197,7 +197,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 5</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -231,7 +231,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 6</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -265,7 +265,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 7</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -301,7 +301,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 8</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -337,7 +337,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 9</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -373,7 +373,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 10</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -408,7 +408,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 11</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -443,7 +443,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 12</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -478,7 +478,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 13</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -512,7 +512,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 14</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -564,7 +564,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 15</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -601,7 +601,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 16</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -639,7 +639,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 17</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -674,7 +674,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 18</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -709,7 +709,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 19</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -746,7 +746,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 20</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -782,7 +782,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 21</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -818,7 +818,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 22</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -853,7 +853,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 23</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -889,7 +889,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 24</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -925,7 +925,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 25</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -960,7 +960,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 26</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>
@@ -996,7 +996,7 @@ export default function Page() {
 									<p className="font-normal text-sm md:text-lg">Question 27</p>
 								</div>
 								<div
-									className="border-b max-w-[280px] border-[#838383] md:border-gray-[#838383]"
+									className="border-b max-w-[180px] lg:max-w-[280px] border-[#838383] md:border-gray-[#838383]"
 									style={{ flex: 2 }}
 								/>
 							</div>

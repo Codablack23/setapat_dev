@@ -83,28 +83,28 @@ function NotificationCard(props: NotificationProps) {
 						<TrashIcon className="lg:hidden" height={18} width={14} />
 					</button>
 				</header>
-			</li>
-			<div className="px-8 sm:px-12 mt-[5px] lg:mt-2">
-				<li>
-					<p className="font-light text-[10px] w-[200px] lg:w-[360px] leading-3 sm:text-lg">
-						{notification.description}
-					</p>
-					<div className="flex text-[10px] leading-3 sm:text-base items-center mt-[32px] lg:mt-[18px]">
-						<p className="flex-1 font-normal capitalize lg:font-bold">
-							{date.toRelativeCalendar()}
+				<div className="px-8 sm:px-14 mt-[5px] lg:mt-2">
+					<li>
+						<p className="font-light text-[10px] w-[200px] lg:w-[360px] leading-3 sm:text-lg">
+							{notification.description}
 						</p>
-						<div className="flex-1">
-							{notification.type === "ORDER" && notification.order.id && (
-								<Link href={`/orders/${notification.order.id}`}>
-									<button className="font-normal lg:font-bold">
-										View Order
-									</button>
-								</Link>
-							)}
+						<div className="flex text-[10px] leading-3 sm:text-base items-center mt-[32px] lg:mt-[18px]">
+							<p className="flex-1 font-normal capitalize lg:font-bold">
+								{date.toRelativeCalendar()}
+							</p>
+							<div className="flex-1">
+								{notification.type === "ORDER" && notification.order.id && (
+									<Link href={`/orders/${notification.order.id}`}>
+										<button className="font-normal lg:font-bold">
+											View Order
+										</button>
+									</Link>
+								)}
+							</div>
 						</div>
-					</div>
-				</li>
-			</div>
+					</li>
+				</div>
+			</li>
 		</div>
 	);
 }

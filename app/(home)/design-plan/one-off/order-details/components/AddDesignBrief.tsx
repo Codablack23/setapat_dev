@@ -50,7 +50,7 @@ export default function AddDesignBrief() {
 					<PageSetupDetailCard 
 						width={pageSetup[0].width.toString()} 
 						height={pageSetup[0].height.toString()} 
-						paperType={pageSetup[0].height.toString()} 
+						paperType={pageSetup[0].design_type.toString()} 
 						orientation={pageSetup[0].width > pageSetup[0].height ?"landscape":"portrait"} 
 						unit={"px"} 
 						pages={pageSetup[0].page_number.toString()}  

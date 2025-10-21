@@ -4,6 +4,7 @@ import { OneOffOrderContext } from "@/app/contexts/one-off-order/OneOffOrderCont
 import { useContext } from "react";
 import { designPlans, designTypes } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
+import Link from "next/link";
 
 interface Props {
 	pages: number;
@@ -86,17 +87,32 @@ export default function PageSetupTerms(props: Props) {
 				</p>
 			</header>
 			<div className="lg:my-0 pt-[7px] text-black text-xs sm:text-xl">
-				<p>Design is one page (one-sided). Use the <b>Plus Icon</b> button to add more pages <b>(Charges Apply)</b> and specify in the corresponding contents in the <b>“Design Brief”</b> text
-					field.
+				<p>
+					Design is one page (one-sided). Use the <b>Plus Icon</b> button to add
+					more pages <b>(Charges Apply)</b> and specify in the corresponding
+					contents in the <b>“Design Brief”</b> text field.
 				</p>
 				<p className="lg:mt-6 my-[14px]">
-					<b>NB:</b>  Every extra page will incur additional <b>six hours (6hrs)</b> to the default delivery time across packages.
-					<br />That is <b>six hours 6 hours per extra page.</b>
+					<b>NB:</b> Every extra page will incur additional{" "}
+					<b>six hours (6hrs)</b> to the default delivery time across packages.
+					<br />
+					That is <b>six hours 6 hours per extra page.</b>
 				</p>
 
 				<p className="text-[12px] lg:text-[20px] font-normal pb-[14px] lg:pb-[25px]">
-					<b>Quick Delivery</b> charges apply per page at <b>four hours (4hrs) per extra page</b>.
+					<b>Quick Delivery</b> charges apply per page at{" "}
+					<b>four hours (4hrs) per extra page</b>.
+				</p>
+			</div>
 
+			<div className="mx-auto text-center mt-8">
+				<p className="font-light lg:text-[18px] text-sm text-[#707070]">
+					See{" "}
+					<span className="font-bold">
+						<Link href={"/plans-pricing"}>Plans & Pricing </Link>
+					</span>{" "}
+					{""}
+					Here
 				</p>
 			</div>
 		</div>

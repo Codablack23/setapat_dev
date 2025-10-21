@@ -31,7 +31,7 @@ function MessageBox() {
 	if (loadingChats) {
 		return (
 			<div ref={chatListContainer} className="bg-[#F0F0F0] flex items-center px-4 lg:h-[70px]">
-				<i className="text-[#A8A8A8]">Loading Chats...</i>
+				<i className="text-[#A8A8A8] text-xs lg:text-base">Loading Chats...</i>
 				<button
 					type="submit"
 					disabled

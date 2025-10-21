@@ -181,82 +181,84 @@ interface SubmissionMessageProps {
   chatData: ChatData;
 }
 
-  // Internal component for rendering a single submission card
-  const SubmissionCard = ({
-    pageNumber,
-    submissions,
-    isResize = false,
-	revisionCount = 0,
-	revisions=2,
-    resizePageNumber,
-  }: {
-    pageNumber: string | number;
-    submissions: Record<string, MessageSubmission>;
-    isResize?: boolean;
-	revisionCount?:number,
-	revisions?:number
-    resizePageNumber?: string | number;
-  }) => {
-    const formats = Object.keys(submissions);
-    if (formats.length === 0) return null;
+// Internal component for rendering a single submission card
+const SubmissionCard = ({
+  pageNumber,
+  submissions,
+  isResize = false,
+  revisionCount = 0,
+  revisions = 2,
+  resizePageNumber,
+}: {
+  pageNumber: string | number;
+  submissions: Record<string, MessageSubmission>;
+  isResize?: boolean;
+  revisionCount?: number,
+  revisions?: number
+  resizePageNumber?: string | number;
+}) => {
+  const formats = Object.keys(submissions);
+  if (formats.length === 0) return null;
 
-    return (
-      <li className="relative flex justify-end my-2">
-        <div className="chat-angle-right"></div>
-        <div className="inline-block mr-1 md:w-[300px] rounded-lg">
-          <div className="flex items-center h-10 px-4 rounded-t-lg bg-primary gap-x-4">
-            <p className="text-xs font-medium text-setapat-black no-underline">
+  return (
+    <li className="relative flex justify-end my-2">
+      <div className="chat-angle-right"></div>
+      <div className="inline-block mr-1 md:w-[323px] rounded-lg">
+        <div className="flex items-center flex-1 h-10 px-4 rounded-t-lg bg-primary gap-x-4">
+          <div>
+            <p className="text-xs font-medium text-setapat-black">
               EXPORT FORMATS | PAGE.{pageNumber}
+              {revisionCount > 0 &&<br />}
               {isResize && resizePageNumber ? ` (RESIZE ${resizePageNumber})` : ""}
             </p>
-            {revisionCount > 0 &&
-				<p className="ml-auto text-xs text-setapat-black">Revisions {revisionCount}/{revisions}</p>
-			}
+            {/* <p className="text-xs font-medium text-setapat-black"> </p> */}
           </div>
-          <div className="relative bg-[#000] p-2">
-            <button className="absolute rotate-90 right-2 top-4">
-              <i className="bi bi-three-dots"></i>
-            </button>
-            {formats.map((format) => {
-              const fileInfo = submissions[format];
-              return (
-                <div key={fileInfo.id} className="flex gap-5 my-1 mr-2">
-                  <div className="w-[90px] h-[90px] overflow-clip cursor-pointer">
-                    <ImageHolder
-                      fileInfo={{
-                        format,
-                        url: fileInfo.file_url,
-                        size: parseFloat(fileInfo.file_size) ?? 0,
-                        name: fileInfo.file_name,
-                      }}
-                      next={() => {}}
-                      prev={() => {}}
-                      isPdf={fileInfo.export_format === "pdf"}
-                    />
-                  </div>
-                  <div className="text-sm text-white">
-                    <p>{fileInfo.file_name.slice(0, 15) + "..."}</p>
-                    <p className="text-xs">
-                      {convertByte(parseFloat(fileInfo.file_size) ?? 0)}{" "}
-                      {format.toUpperCase()}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+          {revisionCount > 0 &&
+            <p className="ml-auto text-xs text-setapat-black">Revisions {revisionCount}/{revisions}</p>
+          }
         </div>
-      </li>
-    );
-  };
+        <div className="relative bg-[#000] p-2">
+          <button className="absolute rotate-90 right-2 top-4">
+            <i className="bi bi-three-dots"></i>
+          </button>
+          {formats.map((format) => {
+            const fileInfo = submissions[format];
+            return (
+              <div key={fileInfo.id} className="flex gap-5 my-1 mr-2">
+                <div className="w-[90px] h-[90px] overflow-clip cursor-pointer">
+                  <ImageHolder
+                    fileInfo={{
+                      format,
+                      url: fileInfo.file_url,
+                      size: parseFloat(fileInfo.file_size) ?? 0,
+                      name: fileInfo.file_name,
+                    }}
+                    next={() => { }}
+                    prev={() => { }}
+                    isPdf={fileInfo.export_format === "pdf"}
+                  />
+                </div>
+                <div className="text-sm text-white">
+                  <p>{fileInfo.file_name.slice(0, 15) + "..."}</p>
+                  <p className="text-xs">
+                    {convertByte(parseFloat(fileInfo.file_size) ?? 0)}{" "}
+                    {format.toUpperCase()}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </li>
+  );
+};
 
 export default function SubmissionMessage({ chatData }: SubmissionMessageProps) {
   const { order } = useContext(OrderDetailContext);
 
   // Sort pages by page_number
-  const pages = (order?.pages ?? []).sort(
-    (a, b) => a.page_number - b.page_number
-  );
+  const pages = (order?.pages ?? []).sort((a, b) => a.page_number - b.page_number)
 
   // Build lookup map for submissions
   const submissionGroup = useMemo<SubmissionMap>(() => {
@@ -288,20 +290,21 @@ export default function SubmissionMessage({ chatData }: SubmissionMessageProps) 
   return (
     <ul>
       {pages.map((page) => {
-        const submission = submissionGroup[page.page_number.toString()];
+        const submission = submissionGroup[page.page_number];
         if (!submission) return null;
 
-		const pageRevision = order?.revisions_per_page?.[page.page_number.toString()]
-		const resizePageRevision = pageRevision?.resize;
+        const pageRevision = chatData?.revisions?.[page.page_number.toString()]
+        const resizePageRevision = pageRevision?.resize;
 
+        console.log(submission.order_pages, submission)
         return (
           <div key={page.page_number}>
             {/* Order page submissions */}
             <SubmissionCard
               pageNumber={page.page_number}
               submissions={submission.order_pages}
-			  revisionCount={pageRevision?.count}
-			  revisions={pageRevision?.total}
+              revisionCount={pageRevision?.count}
+              revisions={order?.total_revisions}
             />
 
             {/* Resize page submissions */}
@@ -316,8 +319,8 @@ export default function SubmissionMessage({ chatData }: SubmissionMessageProps) 
                   submissions={resizeSubmission}
                   isResize
                   resizePageNumber={resizeItem.page}
-				  revisionCount={resizePageRevision?.[resizeItem.page].count}
-				  revisions={resizePageRevision?.[resizeItem.page].total}
+                  revisionCount={resizePageRevision?.[resizeItem.page].count}
+                  revisions={order?.total_revisions}
                 />
               );
             })}

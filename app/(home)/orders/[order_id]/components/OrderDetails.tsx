@@ -55,8 +55,8 @@ export default function OrderDetails() {
 	return (
 		<>
 			<BackHeader2 title="Order Summary" />
-			<div className="lg:grid lg:grid-cols-8 lg:mt-7">
-				<div className="lg:col-span-4">
+			<div className="lg:grid lg:grid-cols-12 lg:mt-7">
+				<div className="lg:col-span-6">
 					<header className="lg:my-[10px] flex items-center justify-between">
 						<div className="lg:min-w-[148px]">
 							<p className="sm:text-[#A8A8A8] lg:font-bold text-[10px] sm:text-lg capitalize pt-6 sm:pt-0">
@@ -109,7 +109,7 @@ export default function OrderDetails() {
 
 				<div></div>
 
-				<div className="col-span-3">
+				<div className="col-span-5">
 					<div className="md:hidden">
 						{order.confidential && (
 							<ConfidentialButton

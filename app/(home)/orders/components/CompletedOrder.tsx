@@ -70,29 +70,6 @@ export default function CompletedOrder(props: Props) {
 
 	const keys = Object.keys(props.order)
 
-	// console.log({order:props.order.})
-
-	// useEffect(() => {
-	// 	if (order) {
-	// 		if (!order?.submissions || order.order_submissions.length === 0)
-	// 			return;
-	// 		const orderDesigns =
-	// 			order?.order_submissions[order.order_submissions.length - 1].design;
-	// 		const designs = orderDesigns.reduce((acc, design) => {
-	// 			const allFormats = [...acc];
-	// 			const formats = Object.keys(design.files).map(
-	// 				(format) => design.files[format],
-	// 			);
-
-	// 			return [...allFormats, ...formats];
-	// 		}, [] as any[]);
-	// 		setUploads(designs.map((item) => {
-	// 			return item.url
-	// 		}));
-
-	// 	}
-	// }, [order]);
-
 	return (
 		<div className="w-full lg:px-4">
 			{contextProvider}

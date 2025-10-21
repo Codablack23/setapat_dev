@@ -25,15 +25,11 @@ export default function DesignBriefForm(props: Props) {
 	// Input text and recording state
 	const [text, setText] = useState("");
 	const [recordingTime, setRecordingTime] = useState(0); // Timer for UI display
-	const [audioLength, setAudioLength] = useState(0);     // Final duration in ms
+	const [audioLength, setAudioLength] = useState(0); // Final duration in ms
 
 	// Shared context for managing brief text and attachments
-	const {
-		designBrief,
-		setDesignBrief,
-		briefAttachment,
-		setBriefAttachment,
-	} = useContext(OrderDetailsContext);
+	const { designBrief, setDesignBrief, briefAttachment, setBriefAttachment } =
+		useContext(OrderDetailsContext);
 
 	// Refs for auto-resizing textarea and styling wrapper
 	const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -74,7 +70,7 @@ export default function DesignBriefForm(props: Props) {
 				ref.current?.classList.add("flex");
 			}
 		}
-	}, [text,designBrief]);
+	}, [text, designBrief]);
 
 	/**
 	 * Adds the current input text to the design brief.
@@ -124,49 +120,61 @@ export default function DesignBriefForm(props: Props) {
 				{/* Attachment preview (mobile first) */}
 				<div className="max-h-[300px] overflow-y-auto lg:hidden">
 					{briefAttachment.map((attachment, id) => (
-						<BriefAttachmentItem hideClose={readOnly} id={id} item={attachment} key={v4()} />
+						<BriefAttachmentItem
+							hideClose={readOnly}
+							id={id}
+							item={attachment}
+							key={v4()}
+						/>
 					))}
 				</div>
-
 
 				{/* Attachment preview (desktop) */}
 				<div className="max-h-[300px] overflow-y-auto hidden lg:block">
 					{briefAttachment.map((attachment, id) => (
-						<BriefAttachmentItem hideClose={readOnly} id={id} item={attachment} key={v4()} />
+						<BriefAttachmentItem
+							hideClose={readOnly}
+							id={id}
+							item={attachment}
+							key={v4()}
+						/>
 					))}
 				</div>
-				
+
 				{/* Display design brief text */}
 				{readOnly && designBrief && (
-					<p className="pt-4 text-xs whitespace-pre-wrap md:text-lg">{designBrief}</p>
+					<p className="pt-4 text-xs whitespace-pre-wrap md:text-lg">
+						{designBrief}
+					</p>
 				)}
 
 				{/* Input section */}
 				{!readOnly && (
 					<div
 						ref={ref}
-						className="bg-[#F0F0F0] placeholder:relative w-full flex items-center rounded-md"
-					>
-							<textarea
-								readOnly={readOnly}
-								ref={inputRef}
-								style={{
-									outline: "none",
-									wordBreak: "break-word",
-									textWrap: "wrap",
-								}}
-								onChange={(e) => setDesignBrief(e.target.value)}
-								rows={1}
-								value={designBrief}
-								placeholder="Add Text..."
-								className="placeholder:text-gray-500 text-xs text-black font-normal sm:text-base bg-[#F0F0F0] rounded-md pt-2 resize-none w-full"
-							/>
+						className="bg-[#F0F0F0] placeholder:relative w-full flex items-center rounded-md">
+						<textarea
+							readOnly={readOnly}
+							ref={inputRef}
+							style={{
+								outline: "none",
+								wordBreak: "break-word",
+								textWrap: "wrap",
+							}}
+							onChange={(e) => setDesignBrief(e.target.value)}
+							rows={1}
+							value={designBrief}
+							placeholder="Add Text..."
+							className="placeholder:text-gray-500 text-xs text-black font-normal sm:text-base bg-[#F0F0F0] rounded-md pt-2 resize-none w-full"
+						/>
 						<div className="flex items-center">
-							{isRecording && (<div className="flex-1">
-								<p>
-									{recordingMinutes}:{recordingSeconds}
-								</p>
-							</div>)}
+							{isRecording && (
+								<div className="flex-1">
+									<p>
+										{recordingMinutes}:{recordingSeconds}
+									</p>
+								</div>
+							)}
 							<div className="flex items-center h-12 ml-auto">
 								{!isRecording && <AddAttachmentBrief />}
 								<AddAudioBrief

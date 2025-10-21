@@ -125,8 +125,12 @@ export function AttachmentModal(
 						disabled={uploading}
 						onClick={props.closeModal}
 						className="disabled:cursor-not-allowed">
-						<CloseCircleIcon className="lg:hidden" height={24} width={24}/>
-						<CloseCircleIcon className="hidden lg:inline-block" />
+						<CloseCircleIcon className="lg:hidden" height={24} width={24} />
+						<CloseCircleIcon
+							className="hidden lg:block"
+							width={48}
+							height={48}
+						/>
 					</button>
 				</header>
 

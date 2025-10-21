@@ -55,14 +55,15 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 				)}
 				<li
 					key={props.id}
-					className="relative flex justify-end my-2 pr-[0px] lg:pr-[12px]">
+					className="relative flex justify-end my-2 pl-3 pr-[0px] lg:pr-[12px]">
 					<div className="chat-angle-right"></div>
-					<div className={`bg-black items-center inline-block p-2 max-h-[200px] lg:min-h-[115px]  mr-2 w-full lg:max-w-[300px] rounded-md `}>
+					<div
+						className={`bg-black items-center inline-block p-2 max-h-[200px] lg:min-h-[115px]  mr-2 w-full lg:max-w-[300px] rounded-md `}>
 						<div className="relative flex gap-3 mr-1">
 							<div className="lg:mt-1">
 								<ImageHolder
-									next={() => { }}
-									prev={() => { }}
+									next={() => {}}
+									prev={() => {}}
 									fileInfo={{
 										url: attachment.file_url,
 										name: attachment.name,
@@ -83,11 +84,18 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 										{sliceString(attachment.name, 10)}
 									</p>
 									<p className="hidden text-base font-normal lg:block">
-										{sliceString(attachment.name, 10)}
+										{sliceString(attachment.name, 15)}
 									</p>
-									{/* <p className="text-xs leading-6 lg:text-sm font-light">
-										{convertByte(attachment.size)}
-									</p> */}
+
+									<div className="flex items-center gap-3 lg:gap-5">
+										<p className="text-xs leading-6 lg:text-sm font-light">
+											{convertByte(attachment.file_size)}
+										</p>
+
+										<p className="text-xs leading-6 uppercase lg:text-sm font-light">
+											{attachment.extension}
+										</p>
+									</div>
 								</div>
 								<div className="flex items-center justify-end pt-6 lg:mt-2">
 									{props.loading ? (
@@ -121,7 +129,11 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 								</button>
 							</div>
 						</div>
-						<p className="text-white font-light text-xs leading-[14px] my-[7px]">{props.content}</p>
+						<div className="">
+							<p className="text-white font-light text-xs lg:text-sm leading-[14px] lg:leading-[18px] my-[7px]">
+								{props.content}
+							</p>
+						</div>
 					</div>
 				</li>
 			</>
@@ -145,8 +157,8 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 						<div className="lg:mt-1">
 							<div className="flex items-center justify-center w-[90px] h-[90px]">
 								<ImageHolder
-									next={() => { }}
-									prev={() => { }}
+									next={() => {}}
+									prev={() => {}}
 									fileInfo={{
 										url: attachment.file_url,
 										name: attachment.name,
@@ -207,7 +219,9 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 							/>
 						</button>
 					</div>
-					<p className="text-white font-light text-xs leading-[14px] my-[7px]">{props.content}</p>
+					<p className="text-white font-light text-xs leading-[14px] my-[7px]">
+						{props.content}
+					</p>
 				</div>
 			</li>
 		</>

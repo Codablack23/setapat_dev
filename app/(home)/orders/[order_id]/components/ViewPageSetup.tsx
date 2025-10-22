@@ -112,7 +112,7 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
 	const extras = order?.resize_extras ?? [];
 
 	const designExtraList = extras.filter(
-		(extra) => extra.order_page.page_number === props.pageNumber,
+		(extra) => extra?.order_page?.page_number === props.pageNumber,
 	);CssSyntaxError
 	const isA1Design = A1_DESIGNS.includes(
 		order?.design_type.toLowerCase() as string,

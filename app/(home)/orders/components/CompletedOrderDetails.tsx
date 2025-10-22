@@ -10,7 +10,7 @@ import UploadContainer from "./Uploads";
 import EditIcon from "@/app/icons/edit";
 import CopyIcon from "@/app/icons/copy";
 import OrderReciept from "./OrderReciept";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { DateTime } from "luxon";
 import RateOrderForm from "../[order_id]/components/RateOrderForm";
@@ -107,9 +107,20 @@ export default function CompletedOrderDetails() {
 	const uploadorder = orderDetail as OrderDetailData;
 
 
+	const turnAroundTime = useMemo(()=>{
+		if(!order) return DateTime.now().toFormat("dd LLL yyyy | hh:mma");
+		const dateAccepted = order.order_assignments.find((item)=>item.status == "ACCEPTED")
+		const date = new Date(dateAccepted?.createdAt ?? order.started_at)
+		return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma")
+	},[order])
+
+
 	if (!order) {
 		return null;
 	}
+
+
+
 
 	const closeModal = () => {
 		setRecieptOpen(false);
@@ -322,8 +333,8 @@ export default function CompletedOrderDetails() {
 						</div>
 						{/* ===>>===>> */}
 						<div className="mt-[7px] lg:mt-[14px]">
-							<header className="h-6 lg:h-[44px] px-[15px] bg-setapat-black text-white flex items-center rounded-t-[7px]">
-								<p className="text-xs sm:text-lg">DESIGN DELIVERY TIME</p>
+							<header className="h-6 lg:h-[44px] px-[15px] bg-black text-white flex items-center rounded-t-[7px]">
+								<p className="text-xs sm:text-lg uppercase">Order Delivery Schedule</p>
 							</header>
 							<header className="h-6 lg:h-11 px-[15px] bg-[#E3E3E3] lg:hidden text-setapat-black hidden items-center justify-between">
 								<p className="text-[10px] leading-3 lg:text-lg font-normal">
@@ -336,22 +347,30 @@ export default function CompletedOrderDetails() {
 									})}
 								</p>
 							</header>
-							<div className="px-[14px] py-[7px]">
+							<div className="px-[14px] py-[7px] space-y-[7px]">
 								<div className="flex justify-between">
 									<p className="text-xs sm:text-lg sm:font-medium">
 										Delivery Time
 									</p>
 									<p className="text-[10px] leading-3 sm:text-lg">
-										{getReadyDate(order?.delivery_date as string)}{" "}
-										{getMeridian(order?.delivery_date as string)}
+										{order.delivery_time}hrs or Less
 									</p>
 								</div>
-								<div className="flex justify-between mt-[7px]">
+								<div className="flex justify-between">
 									<p className="text-xs sm:text-lg sm:font-medium">
 										Order Time
 									</p>
 									<p className="text-[10px] leading-3 sm:text-lg">
-										{orderTime} {getMeridian(order?.started_at as string)}
+										{getReadyDate(order?.started_at as string)}{" "}
+										{getMeridian(order?.started_at as string)}
+									</p>
+								</div>
+								<div className="flex justify-between">
+									<p className="text-xs sm:text-lg sm:font-medium">
+										Turn Around Time
+									</p>
+									<p className="text-[10px] leading-3 sm:text-lg">
+										{turnAroundTime}
 									</p>
 								</div>
 							</div>

@@ -9,6 +9,7 @@ import Designs from "@/services/Designs";
 import { Suspense } from "react";
 import DesignCollectionLoader from "./components/loaders/DesignCollectionLoader";
 import BottomBar from "./BottomBar";
+import CustomButton from "./components/CustomButton";
 
 export const revalidate = 60;
 
@@ -48,7 +49,20 @@ export default async function Home() {
 					</Suspense>
 
 					<div className="px-[17px] lg:px-0">
-						<div className="my-2 hidden lg:block pr-[30px] max-w-[1126px] mx-auto">
+						<div className="mb-2 lg:block lg:pr-[30px] max-w-full lg:max-w-[1126px] mx-auto">
+							<div className="border-b border-gray-300" />
+						</div>
+
+						<div className="lg:max-w-[539px] w-full lg:mx-auto lg:flex lg:items-center lg:justify-center">
+							<CustomButton
+								href="https://wa.me/message/L42RAH5BAFGJA1"
+								newTab={true}
+								className="w-full rounded-md">
+								Print Here
+							</CustomButton>
+						</div>
+
+						<div className="my-2 lg:pt-4  lg:block lg:pr-[30px] max-w-full lg:max-w-[1126px] mx-auto">
 							<div className="border-b border-gray-300" />
 						</div>
 						<Testimonial />

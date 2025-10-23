@@ -25,7 +25,7 @@ export default function CustomButton(props: CustomButtonProps) {
 	};
 	return (
 		<>
-			<div className={`${className} pt-[14px] lg:w-full`}>
+			<div className={`${className} lg:pt-[14px] lg:w-full`}>
 				{href && (
 					<button
 						className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 lg:h-[51px] w-full text-base lg:text-[18px] flex items-center justify-center gap-3"

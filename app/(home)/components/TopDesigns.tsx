@@ -287,7 +287,7 @@ export default function TopDesigns(props: Props) {
 	// SCROLLS BY FOUR CARDS
 	return (
 		<>
-			<div className="main-container relative mt-[37px] lg:mt-[56px] mb-4 lg:mb-[48px] pr-0 lg:pr-0">
+			<div className="main-container relative mt-[37px] lg:mt-[56px] mb-0 lg:mb-[48px] pr-0 lg:pr-0">
 				<header className="flex items-center justify-between px-[17px] lg:px-0">
 					<h3 className="text-[16px]  text-base lg:leading-normal lg:text-[24px] lg:font-bold lg:mb-[17px]">
 						Top Designs

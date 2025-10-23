@@ -96,7 +96,7 @@ export default function Testimonial() {
 		return () => designRef.current?.scrollBy(x, 0);
 	}
 	return (
-		<div className="main-container relative lg:mt-[56px] mt-[37px] lg:mb-[47px] mb-[26px]">
+		<div className="main-container relative lg:mt-[40px] mt-[17px] lg:mb-[47px] mb-[26px]">
 			<div className="flex justify-between items-center">
 				<p className="text-base leading-4 sm:leading-normal lg:text-[24px] lg:font-bold mt-4  mb-4 text-[#333333]">
 					What our Customers are saying

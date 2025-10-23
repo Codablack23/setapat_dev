@@ -87,7 +87,7 @@ function MessageBox() {
 					</div>
 
 					{/* Message Bar: sticky to bottom */}
-					{order && (order.status != "COMPLETED" || !!order.activeEdit) && (
+					{order && (order.status != "COMPLETED" || !!order.active_edit) && (
 						<div className="bg-[#F0F0F0]">
 							<MessageBar />
 						</div>
@@ -118,7 +118,7 @@ function MessageBox() {
 					{loadingChats ? <ChatLoader /> : <ChatList />}
 				</div>
 				)}
-			{order && (order.status != "COMPLETED" || !!order.activeEdit) && <MessageBar />}
+			{order && (order.status != "COMPLETED" || !!order.active_edit) && <MessageBar />}
 		</div>
 	)
 

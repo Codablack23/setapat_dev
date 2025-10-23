@@ -50,11 +50,11 @@ export default function CompleteOrderButton(props: Props) {
 		}
 	};
 	const handleCompleteEditOrder = async () => {
-		if (!order?.activeEdit) return;
-		console.log(order?.activeEdit)
+		if (!order?.active_edit) return;
+		console.log(order?.active_edit)
 		try {
 			setLoading(true);
-			const res = await OrdersService.completeOrderEdit(order?.activeEdit.id as string);
+			const res = await OrdersService.completeOrderEdit(order?.active_edit.id as string);
 			console.log(res)
 			if (res.status !== "success") {
 				openAlert({
@@ -86,7 +86,7 @@ export default function CompleteOrderButton(props: Props) {
 			{modalShown && (
 				<ConfirmationModal
 					onCancel={closeModal}
-					onContinue={order?.activeEdit ? handleCompleteEditOrder : handleCompleteOrder}
+					onContinue={order?.active_edit ? handleCompleteEditOrder : handleCompleteOrder}
 					title={order?.order_id}
 					description={
 						<p>
@@ -96,7 +96,7 @@ export default function CompleteOrderButton(props: Props) {
 					continueButton={
 						<button
 							disabled={loading}
-							onClick={order?.activeEdit ? handleCompleteEditOrder : handleCompleteOrder}
+							onClick={order?.active_edit ? handleCompleteEditOrder : handleCompleteOrder}
 							className="flex items-center justify-center w-full h-12 rounded-md disabled:opacity-50 sm:h-14 bg-primary">
 							{loading ? <Spinner /> : <span>Continue</span>}
 						</button>

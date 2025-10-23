@@ -53,11 +53,11 @@ export default async function Home() {
 							<div className="border-b border-gray-300" />
 						</div>
 
-						<div className="bg-red-400 lg:max-w-[539px] w-full lg:mx-auto lg:flex lg:items-center lg:justify-center">
+						<div className="lg:max-w-[539px] w-full lg:mx-auto lg:flex lg:items-center lg:justify-center">
 							<CustomButton
 								href="https://wa.me/message/L42RAH5BAFGJA1"
 								newTab={true}
-								className="w-full ">
+								className="w-full rounded-md">
 								Print Here
 							</CustomButton>
 						</div>

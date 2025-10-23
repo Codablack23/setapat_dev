@@ -25,12 +25,12 @@ export default function PendingOrder(props: Props) {
 			{contextProvider}
 			<section className="bg-[#F0F0F0] rounded-t-lg">
 				<header className="bg-[#333333] text-white h-6 justify-center md:h-11 flex items-center rounded-t-lg text-center uppercase text-xs sm:text-base">
-					<p>{order.status.replace("_"," ")}</p>
+					<p>{order.status.replace("_", " ")}</p>
 				</header>
 				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
 					<div className="lg:placeholder flex lg:flex-[2]">
 						<Link href={`/orders/${order.id}`}>
-							<div className="relative lg:mt-[10px] p-2 border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
+							<div className="relative lg:mt-[10px] p-2 border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[300px] lg:h-[300px]">
 								<Image
 									className="object-scale-down max-w-full"
 									height={"100%"}

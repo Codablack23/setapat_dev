@@ -60,9 +60,9 @@ export default function PageCard({
 
 			if (!designType) return EDIT_FEE;
 			const pricing =
-				designPlans[(order.design_package.toLowerCase() as DesignPlanKeys) ?? "basic"].price[
-					designType._class
-				] ?? designPlans.basic.price.A;
+				designPlans[
+					(order.design_package.toLowerCase() as DesignPlanKeys) ?? "basic"
+				].price[designType._class] ?? designPlans.basic.price.A;
 			return pricing * 0.25;
 		},
 		[order],
@@ -101,7 +101,7 @@ export default function PageCard({
 				unit={page.unit as UnitsType}
 				pages={page.page_number}
 			/>
-			<div className="mt-[11px] lg:mt-[14px] gap-x-4 flex items-center px-4 border-b md:border-t border-[#A8A8A8] pt-0 pb-2 md:pb-[14px] md:pt-[14px]">
+			<div className="mt-[11px] lg:mt-[14px] gap-x-4 flex items-center px-4 lg:border-t border-[#A8A8A8] pt-0 pb-2 md:pb-[14px] md:pt-[14px]">
 				<p className="text-xs font-medium md:text-lg">Number of Revisions</p>
 				<div className="h-9 md:h-[51px] border rounded-md px-[14px] border-setapat-black flex items-center justify-between text-xs md:text-lg max-w-[123px] md:max-w-[191px] flex-1">
 					<div className="flex-1">
@@ -140,27 +140,30 @@ export default function PageCard({
 						);
 					},
 				}))}
-				selectOption={(value) =>{
-					const id = v4()
+				selectOption={(value) => {
+					const id = v4();
 
-					const extrasPerPage = editExtras.filter(item=>item.order_page.page_number == page.page_number)
+					const extrasPerPage = editExtras.filter(
+						(item) => item.order_page.page_number == page.page_number,
+					);
 
-					const currentResize = DESIGN_EXTRAS_OPTIONS.find((item)=>item.value == value ) ?? DESIGN_EXTRAS_OPTIONS[0]
+					const currentResize =
+						DESIGN_EXTRAS_OPTIONS.find((item) => item.value == value) ??
+						DESIGN_EXTRAS_OPTIONS[0];
 
 					handleSelectResize({
 						id,
-						design_type:currentResize.value,
+						design_type: currentResize.value,
 						width: currentResize.width,
 						height: currentResize.height,
 						price: 1000,
 						page: extrasPerPage.length + 1,
-						order_page:{
-							page_number:page.page_number
+						order_page: {
+							page_number: page.page_number,
 						},
-						unit:currentResize.baseUnit,
-					})
-				}
-				}
+						unit: currentResize.baseUnit,
+					});
+				}}
 			/>
 			<div className="mt-[14px]">
 				{editExtras

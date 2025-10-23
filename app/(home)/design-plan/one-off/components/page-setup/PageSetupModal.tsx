@@ -10,6 +10,7 @@ import PageSetupForm from "./PageSetupForm";
 import ConfirmationModal from "../PackageModal";
 import Footer from "@/app/(home)/Footer";
 import useModal from "@/hooks/useModal";
+import Link from "next/link";
 
 interface Props {
 	closeModal: () => void;
@@ -95,6 +96,8 @@ export default function PageSetupModal(props: Props) {
 								seePreview={() => setPreviewOpen(true)}
 							/>
 						</div>
+
+						
 					</div>
 				</div>
 				<Footer />

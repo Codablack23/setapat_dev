@@ -7,7 +7,7 @@ import Image from "next/image";
 export default function Page() {
 	return (
 		<section className="text-xs  sm:text-base max-w-[1126px] mx-auto">
-			<div className="lg:px-1">
+			<div className="lg:px-1 pr-[14px] lg:pr-0">
 				<BackHeader2 title="Customer Support" />
 			</div>
 			<div className="">
@@ -30,14 +30,14 @@ export default function Page() {
 									height={36}
 								/>
 							</div>
-							<p className="font-semibold text-sm md:text-lg">
+							<p className="font-semibold capitalize text-sm md:text-lg">
 								Customer Support
 							</p>
 						</header>
 
 						<div className="">
 							<div className="lg:mt-[25px] mt-[28px] text-sm lg:text-lg">
-								<h1 className="font-bold">Got a question? </h1>
+								<h1 className="font-bold capitalize">Got a question? </h1>
 								<p className="font-light leading-5">
 									We’re just one click away. Hit the WhatsApp button and let’s
 									sort it out together.

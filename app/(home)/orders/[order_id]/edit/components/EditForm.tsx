@@ -107,7 +107,7 @@ export default function EditForm({
 										}
 									/>
 									{editExtras
-										.filter((extra) => extra.page == page.page_number)
+										.filter((extra) => extra.order_page.page_number == page.page_number)
 										.map((extra, index) => (
 											<ResizeSummaryItem
 												extra={extra}

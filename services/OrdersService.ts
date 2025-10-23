@@ -1,32 +1,41 @@
 import axios, { AxiosError, AxiosResponse } from "axios"
 import { api, getHeaderConfig } from "./repo"
-import { Data, OrderDetailData, RevisionCountObject } from "@/lib/interfaces"
+import { Data, OrderDetailData, ResizeExtraItem, RevisionCountObject } from "@/lib/interfaces"
 import { ApiResponse } from "./type"
 
 interface OrderData {
   [key: string]: any
 }
 
-interface RateFormData{
-  rating:number,
-  message?:string
+interface RateFormData {
+  rating: number,
+  message?: string
 }
 
-interface ReceiptFilesRequestData{
-  imageUrl:string,
-  pdfUrl:string
+interface ReceiptFilesRequestData {
+  imageUrl: string,
+  pdfUrl: string
 }
 
-interface CreateOrderEditRequest{
-  revisions:RevisionCountObject,
-  pages:number[],
-  amount:number,
-  resizeExtras:Data[]
+interface CreateOrderEditRequest {
+  pages: {
+    page: number,
+    price: number,
+    page_resizes: {
+      unit: string,
+      page: number,
+      amount: number,
+      height: number,
+      width: number,
+      design_type: string
+    }[],
+    revisions: number
+  }[]
 }
 
-interface APIResponse<T=Record<string,any>> {
+interface APIResponse<T = Record<string, any>> {
   status: "failed" | "success",
-  blob?:Blob,
+  blob?: Blob,
   data?: T,
   message?: string
 }
@@ -44,7 +53,7 @@ class OrdersService {
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError) {
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse;
@@ -52,14 +61,14 @@ class OrdersService {
   }
   async getOrder(id: string) {
     try {
-      const res = await axios.get<APIResponse<{order:OrderDetailData}>>(`${this.api}/orders/${id}`, getHeaderConfig())
+      const res = await axios.get<APIResponse<{ order: OrderDetailData }>>(`${this.api}/orders/${id}`, getHeaderConfig())
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError) {
-        return err.response?.data as APIResponse<{order:OrderDetailData}>
+      if (err instanceof AxiosError) {
+        return err.response?.data as APIResponse<{ order: OrderDetailData }>
       }
-      return this.defaultResponse as ApiResponse<{order:OrderDetailData}>;
+      return this.defaultResponse as ApiResponse<{ order: OrderDetailData }>;
     }
   }
   async deleteOrder(id: string) {
@@ -68,10 +77,10 @@ class OrdersService {
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError) {
-        return err.response?.data as ApiResponse<{order:OrderDetailData}>
+      if (err instanceof AxiosError) {
+        return err.response?.data as ApiResponse<{ order: OrderDetailData }>
       }
-      return this.defaultResponse as ApiResponse<{order:OrderDetailData}>;
+      return this.defaultResponse as ApiResponse<{ order: OrderDetailData }>;
     }
   }
   async createOrder(data: OrderData) {
@@ -85,9 +94,9 @@ class OrdersService {
       return this.defaultResponse
     }
   }
-  async generateReceipt(order_id:string) {
+  async generateReceipt(order_id: string) {
     try {
-      const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/${order_id}/`,{}, getHeaderConfig())
+      const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/${order_id}/`, {}, getHeaderConfig())
       return res.data as APIResponse
     } catch (err) {
       if (err instanceof AxiosError) {
@@ -95,10 +104,10 @@ class OrdersService {
       }
       return this.defaultResponse as APIResponse
     }
-  }  
-  async generateReceiptFiles(receiptId:string,data:ReceiptFilesRequestData) {
+  }
+  async generateReceiptFiles(receiptId: string, data: ReceiptFilesRequestData) {
     try {
-      const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/files/${receiptId}/`,data, getHeaderConfig())
+      const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/files/${receiptId}/`, data, getHeaderConfig())
       return res.data as APIResponse
     } catch (err) {
       console.log(err)
@@ -107,16 +116,16 @@ class OrdersService {
       }
       return this.defaultResponse as APIResponse
     }
-  } 
-  async downloadReceipt(order_id:string,receiptType : "image" | "pdf" ="image") {
+  }
+  async downloadReceipt(order_id: string, receiptType: "image" | "pdf" = "image") {
     try {
-      const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/${order_id}/downloads`,{receiptType}, {
+      const res: AxiosResponse = await axios.post<APIResponse>(`${this.api}/orders/receipt/${order_id}/downloads`, { receiptType }, {
         ...getHeaderConfig(),
-        responseType:"blob"
+        responseType: "blob"
       })
       return {
         blob: res.data as Blob,
-        status:"success"
+        status: "success"
       } as APIResponse
     } catch (err) {
       if (err instanceof AxiosError) {
@@ -131,7 +140,7 @@ class OrdersService {
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError) {
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse
@@ -143,20 +152,20 @@ class OrdersService {
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError){
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse
     }
-  } 
+  }
   async updateConfidentiality(id: string, confidential = false) {
 
     try {
-      const res = await axios.patch<APIResponse>(`${this.api}/orders/${id}/make-confidential`, {confidential}, getHeaderConfig())
+      const res = await axios.patch<APIResponse>(`${this.api}/orders/${id}/make-confidential`, { confidential }, getHeaderConfig())
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError){
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse
@@ -169,31 +178,31 @@ class OrdersService {
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError){
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse
     }
-  } 
-  async createEdit(id: string,reqData:CreateOrderEditRequest) {
+  }
+  async createEdit(id: string, reqData: CreateOrderEditRequest) {
     try {
-      const res = await axios.post<APIResponse>(`${this.api}/orders/order-edit/${id}`, reqData, getHeaderConfig())
+      const res = await axios.post<APIResponse>(`${this.api}/orders/${id}/edit`, reqData, getHeaderConfig())
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError){
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse
     }
-  } 
+  }
   async checkEditStatus(id: string) {
     try {
-      const res = await axios.get<APIResponse>(`${this.api}/orders/order-edit/${id}`, getHeaderConfig())
+      const res = await axios.get<APIResponse>(`${this.api}/orders/${id}/edit`, getHeaderConfig())
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError){
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse
@@ -205,7 +214,7 @@ class OrdersService {
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError){
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse
@@ -217,22 +226,23 @@ class OrdersService {
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError){
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse
     }
   }
-  async rateOrder(id: string,formData:RateFormData) {
+  async rateOrder(id: string, formData: RateFormData) {
     try {
       const res = await axios.post<APIResponse>(`${this.api}/orders/reviews/${id}`, {
-        ...formData,message:formData.message || undefined},
+        ...formData, message: formData.message || undefined
+      },
         getHeaderConfig()
       )
       return res.data
     }
     catch (err: any) {
-      if(err instanceof AxiosError){
+      if (err instanceof AxiosError) {
         return err.response?.data as APIResponse
       }
       return this.defaultResponse

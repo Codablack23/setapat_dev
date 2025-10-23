@@ -26,7 +26,7 @@ export default function SuccessPage() {
 							<p className="my-4 mt-4 text-sm sm:text-base">
 								Thank you for choosing us!
 							</p>
-							<Link href={`/orders/${order?.order_id}`}>
+							<Link href={`/orders/${order?.id}`}>
 								<button className="w-10/12 md:w-full text-black bg-white rounded-md mt-4 lg:my-4 h-[48px] text-base sm:text-lg">
 									View Order
 								</button>

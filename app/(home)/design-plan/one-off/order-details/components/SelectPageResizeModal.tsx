@@ -45,9 +45,8 @@ function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 
 	return (
 		<li
-			className={`flex items-center text-sm lg:text-base bg-[#F0F0F0] justify-between font-medium h-[24px] lg:h-[44px] px-3 lg:px-6 ${
-				props.border && "border-y sm:border border-gray-200"
-			}`}>
+			className={`flex items-center text-sm lg:text-base bg-[#F0F0F0] justify-between font-medium h-[24px] lg:h-[44px] px-3 lg:px-6 ${props.border && "border-y sm:border border-gray-200"
+				}`}>
 			<div className="flex items-center ">
 				<p className="text-xs font-medium lg:text-lg">
 					{props.pageNumber}. {props.designType}
@@ -65,28 +64,28 @@ function PageResizeSummaryItem(props: PageSetupSummaryItemProps) {
 
 function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 	const { orderDetail } = useContext(OrderDetailsContext);
-	const { pageSetup, pageNumber, designExtras = [],handleSelect } = props;
+	const { pageSetup, pageNumber, designExtras = [], handleSelect } = props;
 
 	const selectDesignExtra = (value: string) => {
 
-		const currentOrderPageList = designExtras.filter(({order_page})=>order_page.page_number == pageSetup.page_number)
+		const currentOrderPageList = designExtras.filter(({ order_page }) => order_page.page_number == pageSetup.page_number)
 
-		const currentResize = DESIGN_EXTRAS_OPTIONS.find((item)=>item.value == value)
+		const currentResize = DESIGN_EXTRAS_OPTIONS.find((item) => item.value == value)
 
 		const id = v4()
 
-		console.log({currentOrderPageList,currentResize})
+		console.log({ currentOrderPageList, currentResize })
 
-		const resize:ResizeExtraItem = {
-			design_type:currentResize?.value ?? "Custom",
-			width:(currentResize?.width ?? 7),
-			height:(currentResize?.height ?? 3),
-			order_page:{
-				page_number:pageNumber
+		const resize: ResizeExtraItem = {
+			design_type: currentResize?.value ?? "Custom",
+			width: (currentResize?.width ?? 7),
+			height: (currentResize?.height ?? 3),
+			order_page: {
+				page_number: pageNumber
 			},
-			page:currentOrderPageList.length + 1,
-			unit:currentResize?.baseUnit ?? "ft",
-			price:currentResize?.price ?? 1000,
+			page: currentOrderPageList.length + 1,
+			unit: currentResize?.baseUnit ?? "ft",
+			price: currentResize?.price ?? 1000,
 			id,
 
 		}
@@ -105,13 +104,13 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 				designType={pageSetup.design_type}
 				designPackage={orderDetail?.design_package.toLowerCase() as DesignPackage}
 			/>
-			<PageSetupDetailCard 
-				width={pageSetup.width.toString()} 
-				height={pageSetup.height.toString()} 
-				paperType={pageSetup.paper_type} 
-				orientation={pageSetup.orientation.toLowerCase() as Orientation} 
-				unit={pageSetup.unit.toLowerCase() as UnitsType} 
-				pages={pageSetup.page_number}			 
+			<PageSetupDetailCard
+				width={pageSetup.width.toString()}
+				height={pageSetup.height.toString()}
+				paperType={pageSetup.paper_type}
+				orientation={pageSetup.orientation.toLowerCase() as Orientation}
+				unit={pageSetup.unit.toLowerCase() as UnitsType}
+				pages={pageSetup.page_number}
 			/>
 			<SetapatSelectDropdown
 				value=""
@@ -149,42 +148,56 @@ export default function PageResizeModal(props: Props) {
 	return (
 		<section className="max-w-[615px] mx-auto">
 			{orderDetail && A1_DESIGNS.includes(orderDetail?.design_type?.toLowerCase()) ? (
-				<PageResizePreviewItem
-					handleSelect={props.handleSelect}
-					pageSetup={pageSetup[0]}
-					pageNumber={1}
-					designExtras={props.resizeExtras}
-					border={""}
-				/>
-			) : (
-				[...pageSetup]
-				.sort((pageA,pageB)=>pageA.page_number - pageB.page_number)
-				.map((page) => (
-					<div
-						key={`${page.design_type}-${page.page_number}`}
-						className="lg:py-14 space-y-[14px] pb-[30px]">
-						<PageResizePreviewItem
-							handleSelect={props.handleSelect}
-							key={page.id}
-							pageSetup={page}
-							designExtras={props.resizeExtras}
-							pageNumber={page.page_number}
-							border={""}
-						/>
-						{[...getDesignExtraForPage(page.page_number)]
-						.sort((a,b)=>a.page - b.page)
+				<>
+					<PageResizePreviewItem
+						handleSelect={props.handleSelect}
+						pageSetup={pageSetup[0]}
+						pageNumber={1}
+						designExtras={props.resizeExtras}
+						border={""}
+					/>
+					{props.resizeExtras
+						.sort((a, b) => a.page - b.page)
 						.map(
 							(extra, index) => (
 								<ResizeOptionCard
-									key={page.design_type + "-resize-" + index}
+									key={extra.design_type + "-resize-" + index}
 									resizeIndex={extra.page}
 									extra={extra}
 									handleDeleteExtra={() => props.handleDeleteExtra(extra.id)}
 								/>
 							),
 						)}
-					</div>
-				))
+				</>
+			) : (
+				[...pageSetup]
+					.sort((pageA, pageB) => pageA.page_number - pageB.page_number)
+					.map((page) => (
+						<div
+							key={`${page.design_type}-${page.page_number}`}
+							className="lg:py-14 space-y-[14px] pb-[30px]">
+							<PageResizePreviewItem
+								handleSelect={props.handleSelect}
+								key={page.id}
+								pageSetup={page}
+								designExtras={props.resizeExtras}
+								pageNumber={page.page_number}
+								border={""}
+							/>
+							{[...getDesignExtraForPage(page.page_number)]
+								.sort((a, b) => a.page - b.page)
+								.map(
+									(extra, index) => (
+										<ResizeOptionCard
+											key={page.design_type + "-resize-" + index}
+											resizeIndex={extra.page}
+											extra={extra}
+											handleDeleteExtra={() => props.handleDeleteExtra(extra.id)}
+										/>
+									),
+								)}
+						</div>
+					))
 			)}
 		</section>
 	);

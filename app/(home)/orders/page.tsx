@@ -22,7 +22,7 @@ export default function Page() {
 	const totalOrders = useMemo(() => {
 		if (activeTab === "pending") {
 			return orders.filter((order: OrderDetailData) => {
-				const isActiveEdit = !!order.activeEdit;
+				const isActiveEdit = order.status == "EDIT";
 				const isPending = order.status === "PENDING";
 				const isIncomplete = order.status != "COMPLETED";
 				return isActiveEdit || isPending || isIncomplete;

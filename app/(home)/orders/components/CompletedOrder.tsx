@@ -10,7 +10,8 @@ import EditIcon from "@/app/icons/edit";
 import ShareIcon from "@/app/icons/share";
 import { parseJSON } from "@/utils/helpers";
 import { useParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useDownload } from "@/app/setapat-components/DownloadBtn";
 
 interface Props {
 	order: OrderDetailData;
@@ -29,7 +30,6 @@ interface DesignSubmissionsDesignObject {
 }
 
 export default function CompletedOrder(props: Props) {
-	const params = useParams();
 
 	const [messageApi, contextProvider] = message.useMessage();
 	const { order } = props;
@@ -69,6 +69,16 @@ export default function CompletedOrder(props: Props) {
 
 
 	const keys = Object.keys(props.order)
+
+	const {handleDownloadFile}  = useDownload({
+		url: ""
+	})
+
+	const downloadAll = useCallback(async()=>{
+		await Promise.all(uploads.map(url=>{
+			return handleDownloadFile({url})
+		}))
+	},[uploads,handleDownloadFile])
 
 	return (
 		<div className="w-full lg:px-4">
@@ -130,7 +140,7 @@ export default function CompletedOrder(props: Props) {
 								{order.design_brief.slice(0, 100)}...
 							</p>
 							<div className="flex items-center gap-3 lg:my-6">
-								<button className="w-6 h-6 sm:h-8 sm:w-8 mt-[3px] lg:mt-0">
+								<button onClick={downloadAll} className="w-6 h-6 sm:h-8 sm:w-8 mt-[3px] lg:mt-0">
 									<DownloadIcon className="sm:hidden" height={16} width={16} />
 									<DownloadIcon
 										className="hidden sm:inline-block"
@@ -139,14 +149,20 @@ export default function CompletedOrder(props: Props) {
 									/>
 								</button>
 								<button className="w-6 h-6 sm:h-8 sm:w-8">
-									<ShareIcon className="sm:hidden" height={17} width={17} />
+									<ShareIcon 
+										fillColor="#A8A8A8"
+										className="sm:hidden" 
+										height={17} 
+										width={17} 
+									/>
 									<ShareIcon
 										className="hidden sm:inline-block"
 										height={24}
+										fillColor="#A8A8A8"
 										width={24}
 									/>
 								</button>
-								<Link href={`/orders/${order.order_id}/edit`} className="mt-2 lg:mt-0">
+								<Link href={`/orders/${order.id}/edit`} className="mt-2 lg:mt-0">
 									<button className="w-6 h-6 sm:h-8 sm:w-8">
 										<EditIcon className="sm:hidden" height={17} width={17} />
 										<EditIcon

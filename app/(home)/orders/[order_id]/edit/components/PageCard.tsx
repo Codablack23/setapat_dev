@@ -164,7 +164,7 @@ export default function PageCard({
 			/>
 			<div className="mt-[14px]">
 				{editExtras
-					.filter((item) => item.page === page.page_number)
+					.filter((item) => item.order_page.page_number === page.page_number)
 					.map((extra, index) => (
 						<ResizeOptionCard
 							key={extra.id}

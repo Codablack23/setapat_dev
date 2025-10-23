@@ -1,13 +1,15 @@
 /** @format */
 
 "use client";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import CircleCloseIcon from "@/app/icons/close-circle";
 import { generateFullUnit } from "@/utils/helpers";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import ContinueButton from "./ContinueButton";
 import PageDesignExtraSelector from "./PageDesignExtraSelector";
 import { ResizeExtra, ResizeExtraItem } from "@/lib/interfaces";
+import useModal from "@/hooks/useModal";
+import ConfirmationModal from "@/app/(home)/components/ConfirmationModal";
 
 interface Data {
 	[key: string]: any;
@@ -18,8 +20,8 @@ interface DesignExtraItemProps {
 	extra: ResizeExtraItem;
 	removeDesignExtra: (id: string) => void;
 }
-interface DesignExtraSelectorProps{
-	openExtraSelector:()=>void;
+interface DesignExtraSelectorProps {
+	openExtraSelector: () => void;
 }
 
 
@@ -97,43 +99,64 @@ function DesignExtraItem({
 	);
 }
 
-export default function DesignExtraSelector(props:DesignExtraSelectorProps) {
+export default function DesignExtraSelector(props: DesignExtraSelectorProps) {
 	const { designExtras, updateDesignExtras, designBrief } = useContext(OrderDetailsContext);
 
-	const removeDesignExtras = (id: string) => {
-		const updatedExtras = designExtras.filter((extra) => extra.id !== id);
+	const [currentId, setCurrentId] = useState<string | null>(null)
+
+	const [confirmationOpen, openConfirmation, closeConfirmation] = useModal(false)
+	const removeDesignExtras = () => {
+		const updatedExtras = designExtras.filter((extra) => extra.id !== currentId);
 		updateDesignExtras(updatedExtras);
+		setCurrentId(null)
+		closeConfirmation()
 	};
 
+	const handleRemoveDesignExtras = (id: string) => {
+		openConfirmation()
+		setCurrentId(id)
+	}
+
 	return (
-		<div className="my-4 mt-[55px] lg:mt-20">
-			<header className="bg-[#333333] lg:px-4 px-[15px] rounded-t-md h-[24px] lg:h-[44px] flex items-center  text-white text-[12px] lg:text-lg uppercase">
-				<p className="font-normal">ADD DESIGN EXTRAS</p>
-			</header>
-			<p className="text-xs pl-[15px] lg:pl-0 lg:text-lg uppercase my-2">
-				Resize design for multipurpose use
-			</p>
-			<div className="my-2">
-				<PageDesignExtraSelector
-					disabled={designBrief.trim().length < 1}
-					openSelector={props.openExtraSelector}
+		<>
+
+			{confirmationOpen && (
+				<ConfirmationModal
+					onCancel={closeConfirmation}
+					onContinue={removeDesignExtras}
+					title="Delete Resize Option"
+					description="Are you sure you want to remove this resize extra"
 				/>
-			</div>
-			{designExtras.length > 0 &&
-				[...designExtras
-				.sort((a,b)=> Number(a.order_page?.page_number) - Number(b.order_page?.page_number))]
-				.sort((a,b)=>a.page - b.page)
-				.map((extra, index) => (
-					<DesignExtraItem
-						key={`design-extra-${index}`}
-						index={index}
-						extra={extra}
-						removeDesignExtra={removeDesignExtras}
-					/>
-				))}
-			{designExtras.length > 0 && (
-				<ContinueButton isValid={designBrief.trim().length > 1} />
 			)}
-		</div>
+			<div className="my-4 mt-[55px] lg:mt-20">
+				<header className="bg-[#333333] lg:px-4 px-[15px] rounded-t-md h-[24px] lg:h-[44px] flex items-center  text-white text-[12px] lg:text-lg uppercase">
+					<p className="font-normal">ADD DESIGN EXTRAS</p>
+				</header>
+				<p className="text-xs pl-[15px] lg:pl-0 lg:text-lg uppercase my-2">
+					Resize design for multipurpose use
+				</p>
+				<div className="my-2">
+					<PageDesignExtraSelector
+						disabled={designBrief.trim().length < 1}
+						openSelector={props.openExtraSelector}
+					/>
+				</div>
+				{designExtras.length > 0 &&
+					[...designExtras
+						.sort((a, b) => Number(a.order_page?.page_number) - Number(b.order_page?.page_number))]
+						.sort((a, b) => a.page - b.page)
+						.map((extra, index) => (
+							<DesignExtraItem
+								key={`design-extra-${index}`}
+								index={index}
+								extra={extra}
+								removeDesignExtra={handleRemoveDesignExtras}
+							/>
+						))}
+				{designExtras.length > 0 && (
+					<ContinueButton isValid={designBrief.trim().length > 1} />
+				)}
+			</div>
+		</>
 	);
 }

@@ -31,7 +31,7 @@ export default function EditOrder(props: Props) {
 				</header>
 				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
 					<div className="lg:placeholder flex items-center lg:flex-[2]">
-						<Link href={`/orders/${order.order_id}`}>
+						<Link href={`/orders/${order.id}`}>
 							<div className="relative lg:mt-[10px] border rounded-md bg-white p-2 border-[#A8A8A8] h-[166px] w-[166px] lg:w-[324px] lg:h-[300px]">
 								<Image
 									className="object-scale-down max-w-full"

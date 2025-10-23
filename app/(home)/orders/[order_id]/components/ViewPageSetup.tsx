@@ -272,7 +272,7 @@ function Total() {
 
 function PageSetupViewModal(props: PageSetupViewModalProps) {
 	const { order, } = useContext(OrderDetailContext);
-	const { pages: pageSetup, quick_delivery: quickDelivery, design_package: designPackage, activeEdit } =
+	const { pages: pageSetup, quick_delivery: quickDelivery, design_package: designPackage, active_edit } =
 		order as OrderDetailData;
 
 
@@ -301,6 +301,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 	);
 
 	const firstPage = (order as OrderDetailData ).pages[0]
+	console.log(order?.order_edits)
 
 	useEffect(() => {
 		window.scrollBy(0, 0);

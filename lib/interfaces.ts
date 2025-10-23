@@ -225,7 +225,7 @@ export interface OrderDetailData {
 		id: string,
 		[key: string]: any,
 	},
-	status: "PENDING" | "DRAFT" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+	status: "PENDING" | "DRAFT" | "IN_PROGRESS" | "COMPLETED" | "EDIT";
 	amount: number;
 	delivery_time: number;
 	confidential: boolean;
@@ -245,7 +245,7 @@ export interface OrderDetailData {
 	updated_at: string;
 	revisions_per_page?: RevisionsPerPage,
 	total_revisions: number,
-	activeEdit:any,
+	active_edit:any,
 	order_receipts:any[]
 }
 

@@ -27,18 +27,19 @@ export default function useEditForm() {
   const [revisions, setRevisions] = useState<RevisionCountObject>({});
   const [editExtras, setEditExtras] = useState<ResizeExtraItem[]>([]);
   const [currentResize, setCurrentResize] = useState<ResizeExtraItem | null>(null);
+  const [paymentMade, setPaymentMade] = useState(false)
 
-   const getEditFee = useCallback((pageNumber:number)=>{
+  const getEditFee = useCallback((pageNumber: number) => {
 
-      if(!order) return EDIT_FEE;
+    if (!order) return EDIT_FEE;
 
-      const pageSetup = order.pages.find(page =>page.page_number == pageNumber)
-      const designType  = getDesignTypeDetailsByName(pageSetup?.design_type ?? "Flyer")
+    const pageSetup = order.pages.find(page => page.page_number == pageNumber)
+    const designType = getDesignTypeDetailsByName(pageSetup?.design_type ?? "Flyer")
 
-      if(!designType) return EDIT_FEE;
-      const pricing = designPlans[order.design_package.toLowerCase() as DesignPackage ?? "basic"].price[designType._class] ?? designPlans.basic.price.A
-      return pricing * 0.25;
-    },[order])
+    if (!designType) return EDIT_FEE;
+    const pricing = designPlans[order.design_package.toLowerCase() as DesignPackage ?? "basic"].price[designType._class] ?? designPlans.basic.price.A
+    return pricing * 0.25;
+  }, [order])
 
   // Set default revision count to 1 for each page
   useEffect(() => {
@@ -103,7 +104,7 @@ export default function useEditForm() {
     () =>
       order
         ? [...order.pages].sort(
-          (page1, page2) =>page1.page_number - page2.page_number
+          (page1, page2) => page1.page_number - page2.page_number
         )
         : [],
     [order]
@@ -115,11 +116,34 @@ export default function useEditForm() {
       .filter(([key]) => selectedPage.includes(parseInt(key)))
       .reduce((acc, [key, val]) => acc + val, 0);
 
-      const totalEditCost = selectedPage.reduce((acc,item)=>getEditFee(item),0)
+    const totalEditCost = selectedPage.reduce((acc, item) => getEditFee(item), 0)
 
     const resizeTotal = editExtras.reduce((acc, item) => acc + item.price, 0);
     return (selectedRevisionsTotal * totalEditCost) + resizeTotal;
-  }, [revisions, selectedPage, editExtras,getEditFee]);
+  }, [revisions, selectedPage, editExtras, getEditFee]);
+
+
+
+  const editRequest = useMemo(() => {
+    const pages = selectedPage.map(item => {
+      return {
+        page: item,
+        revisions: revisions[item.toString()],
+        price: getEditFee(item),
+        page_resizes: editExtras
+          .filter(extra => extra?.order_page?.page_number == item)
+          .map((resize) => ({
+            unit: resize.unit,
+            page: resize.page,
+            amount: resize.price,
+            height: resize.height,
+            width: resize.width,
+            design_type: resize.design_type
+          }))
+      }
+    })
+    return { pages }
+  }, [selectedPage, revisions, editExtras, getEditFee])
 
 
   const onFlutterWave = async (res: any) => {
@@ -128,14 +152,11 @@ export default function useEditForm() {
         return;
       }
 
-      console.log({editExtras,total,revisions,selectPage})
+      setPaymentMade(true)
 
-      const response = await OrdersService.createEdit(order?.order_id ?? "", {
-        resizeExtras: editExtras,
-        revisions,
-        amount: total,
-        pages: selectedPage,
-      });
+      console.log({ editExtras, total, revisions, selectPage })
+
+      const response = await OrdersService.createEdit(order?.id as string, editRequest);
       if (response.status !== "success") {
         throw new Error(response.message)
       }
@@ -156,23 +177,33 @@ export default function useEditForm() {
   const makPayment = usePaystackPayment({
     amount: total * 100,
     reference: (new Date()).getTime().toString(),
-    email:user?.email,
-    publicKey:process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY ?? ""
+    email: user?.email,
+    publicKey: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY ?? ""
   });
 
   const handleSubmit = async () => {
     startSubmitting()
     try {
-      console.log({editExtras,total,revisions,selectPage})
+      const response = await OrdersService.checkEditStatus(order?.id ?? "");
+      if (response.status !== "success") {
+        throw new Error(response.message)
+      }
 
-      // const response = await OrdersService.checkEditStatus(order?.order_id ?? "");
-      // if (response.status !== "success") {
-      //   throw new Error(response.message)
-      // }
-      // makPayment({
-      //   onClose:()=>stopSubmitting(),
-      //   onSuccess:onFlutterWave
-      // });
+      if (paymentMade) {
+        const response = await OrdersService.createEdit(order?.id as string, editRequest);
+        if (response.status !== "success") {
+          throw new Error(response.message)
+        }
+        openSuccess()
+        refetch()
+      } else {
+        makPayment({
+          onClose: () => stopSubmitting(),
+          onSuccess: onFlutterWave
+        });
+      }
+
+
     } catch (error) {
       stopSubmitting()
       openAlert({

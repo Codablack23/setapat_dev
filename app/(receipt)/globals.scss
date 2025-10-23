@@ -1,0 +1,245 @@
+/** @format */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*::-webkit-scrollbar {
+	background: transparent;
+}
+
+*{
+	text-decoration: none !important;
+}
+body {
+	color: black;
+	font-size: 16px;
+	scrollbar-gutter: stable;
+}
+.main-container {
+	max-width: 1126px;
+	margin-left: auto;
+	margin-right: auto;
+}
+.main-transition {
+	transition: all ease 0.4s;
+}
+* {
+	font-family: "Roboto", sans-serif;
+	word-wrap: break-word;
+	text-wrap: wrap;
+	// scroll-behavior: smooth;
+}
+.smooth-scroll,
+.smooth-scroll > * {
+	scroll-behavior: smooth;
+}
+*::placeholder {
+	font-family: "Roboto", sans-serif;
+}
+.navbar-search {
+	max-width: 724px;
+	width: 100%;
+}
+.card {
+	box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.2);
+}
+.card-inner {
+	box-shadow: inset 0 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+.card-inner-2 {
+	box-shadow: inset 0 2px 8px 0 rgba(0, 0, 0, 0.2);
+}
+.triangle-left {
+	width: 0;
+	height: 0;
+	border-radius: 8px;
+	border-top: 15px solid transparent;
+	border-right: 20px solid #fff;
+	border-bottom: 15px solid transparent;
+}
+.design-collection-container {
+	max-width: 1096px;
+	padding-bottom: 18px;
+	// overflow: scroll;
+}
+.design-collection {
+	min-width: 116px;
+	min-height: 150px;
+	.img-container {
+		height: 112px;
+	}
+}
+.top-design {
+	min-width: 250px;
+	min-height: 280px;
+	.img-container {
+		height: 180px;
+	}
+}
+
+.testimony {
+	min-width: 300px;
+}
+.select-design-container {
+	max-width: 750px;
+	margin-inline: auto;
+}
+
+.drop-down-transition {
+	transition: all ease 0.7s;
+}
+.modal-dark {
+	background-color: rgba(0, 0, 0, 0.4);
+}
+.modal-hidden {
+	opacity: 0;
+	z-index: -1;
+}
+.modal-shown {
+	opacity: 1;
+	z-index: 1000;
+}
+.modal {
+	transition: all ease 0.5s;
+}
+.helper {
+	transition: all ease 0.5s;
+}
+.order-container {
+	max-width: 800px;
+	margin-inline: auto;
+}
+.plans-container {
+	max-width: 600px;
+	margin-inline: auto;
+}
+.receipt-container {
+	max-width: 480px;
+	margin-inline: auto;
+}
+.text-box-height {
+	min-height: 160px;
+}
+
+.favorite-search {
+	max-width: 600px;
+	input {
+		border: none;
+		outline: none;
+		width: 90%;
+		background: none;
+	}
+}
+.bg-dark {
+	background: rgba(0, 0, 0, 1);
+}
+.text-dark {
+	color: rgba(0, 0, 0, 1);
+}
+
+.bg-grey-300 {
+	background: #d9d9d9;
+}
+.bg-grey-100 {
+	background: #f0f0f0;
+}
+.bg-primary {
+	background: #ffcc00;
+}
+
+.text-primary {
+	color: #ffcc00;
+}
+.bg-danger {
+	background-color: #fc0101;
+}
+.text-danger {
+	color: #fc0101;
+}
+.bg-grey-800 {
+	background-color: #333333;
+}
+.text-grey-800 {
+	color: #333333;
+}
+
+.chat-angle-left {
+	position: absolute;
+	bottom: -1px;
+	border-left: 8px solid transparent;
+	border-right: 8px solid transparent;
+	border-top: 8px solid black;
+	transform: rotate(-45deg);
+}
+
+.submission-chat-angle-left {
+	position: absolute;
+	bottom: -1px;
+	left: -9px;
+	border-left: 8px solid transparent;
+	border-right: 8px solid transparent;
+	border-top: 8px solid black;
+	transform: rotate(-45deg);
+}
+
+.submission-chat-angle-right {
+	position: absolute;
+	bottom: -1px;
+	right: 13px;
+	border-left: 8px solid transparent;
+	border-right: 8px solid transparent;
+	border-top: 8px solid black;
+	transform: rotate(45deg);
+}
+.chat-angle-right {
+	position: absolute;
+	bottom: -1px;
+	// right: 14px;
+	border-left: 8px solid transparent;
+	border-right: 8px solid transparent;
+	border-bottom: 8px solid black;
+	transform: rotate(-135deg);
+}
+
+@media screen and (max-width: 600px) {
+	.plans-container {
+		padding: 1em 0.35em;
+	}
+	.receipt-container {
+		padding: 1em 0.35em;
+	}
+}
+
+.top-design-card {
+	box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.pulse-animation {
+	animation: pulsating 1s linear infinite;
+}
+.rotating-animation {
+	animation: rotating 0.5s linear infinite;
+}
+
+@keyframes pulsating {
+	from {
+		transform: scale(1);
+		background-color: rgba(250, 250, 250, 0.3);
+	}
+	to {
+		transform: scale(1.5);
+		background-color: rgba(250, 250, 250, 0.7);
+	}
+}
+
+@keyframes rotating {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}

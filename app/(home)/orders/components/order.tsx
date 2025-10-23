@@ -15,7 +15,7 @@ interface Props{
 export function Order(props:Props){
   const {order} = props
 
-  if(!!order.activeEdit) return <EditOrder order={order}/>
+  if(order.status == "EDIT") return <EditOrder order={order}/>
   if(order.status === "COMPLETED") return <CompletedOrder order={order} />
   if(order.status == "DRAFT") return <DraftOrder order={order} refetchOrders={props.refetch}/>;
   if(order.status === "IN_PROGRESS") return <ProgressOrder order={order}/>

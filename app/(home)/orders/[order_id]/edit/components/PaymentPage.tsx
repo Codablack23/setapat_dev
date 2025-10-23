@@ -7,6 +7,7 @@ import {
 	Data,
 	OrderDetailData,
 	PageSetUp,
+	ResizeExtraItem,
 	RevisionCountObject,
 } from "@/lib/interfaces";
 import {
@@ -30,7 +31,7 @@ interface PaymentProps {
 	closePaymentPage: () => void;
 	submitting: boolean;
 	total: number;
-	editExtras: Data[];
+	editExtras: ResizeExtraItem[];
 	selectedPage: number[];
 }
 export default function Payment({
@@ -113,13 +114,13 @@ export default function Payment({
 						<ul className="mt-[38px]">
 							{order.pages
 								.filter((page) => selectedPage.includes(page.page_number))
-								.map((page, index) => (
+								.map((page) => (
 									<>
 										<PageSummaryItem
 											key={page.page_number}
 											editIndex={order.order_edits.length + 1}
 											revisions={revisions[page.page_number.toString()]}
-											designPackage={order.design_package}
+											designPackage={order.design_package.toLowerCase()}
 											pageNumber={page.page_number}
 											designType={page.design_type}
 											showEdit
@@ -129,12 +130,12 @@ export default function Payment({
 											}
 										/>
 										{editExtras
-											.filter((extra) => extra.page === page.page_number)
+											.filter((extra) => extra.order_page.page_number === page.page_number)
 											.map((extra, index) => (
 												<PaymentResizeSummaryItem
 													key={extra.id}
 													resizeIndex={index + 1}
-													title={`${extra.label} (${extra.height}x${extra.width
+													title={`${extra.design_type} (${extra.height}x${extra.width
 														}${generateFullUnit(extra.unit)})`}
 													amount={extra.price}
 												/>

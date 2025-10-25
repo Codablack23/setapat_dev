@@ -66,13 +66,13 @@ export default function PageSetupModal(props: Props) {
 						))}
 					{newOrder.class === "A1" && <PageSetupForm pageNumber={1} />}
 
-					<div className="lg:max-w-[600px] mx-auto">
-						<div className=" flex my-[7px] mx-auto sm:my-[14px] items-center gap-4 text-sm sm:text-base font-bold pl-2 lg:pl-3">
-							<div className="flex-[5] md:flex-1 lg:px-[14px] border-t border-[#A8A8A8]">
+					<div className="lg:max-w-[600px] mx-auto border-t border-[#A8A8A8] my-[7px] lg:my-[14px] ">
+						<div className=" flex items-center gap-4 lg:gap-2 text-sm sm:text-base font-bold pl-2 lg:pl-3">
+							<div className="flex-[5] w-full lg:flex-[2]">
 								<PagesField pages={pageSetup.length} addPage={addExtraPage} />
 							</div>
 							{newOrder.class.toLowerCase() === "a1" && (
-								<div className="flex-[5] pt-5 font-normal md:flex-1">
+								<div className="flex-[2] pt-5 font-normal md:flex-[2]">
 									<p>
 										Multiples <br />
 										of 4 Pages

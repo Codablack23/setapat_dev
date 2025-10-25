@@ -30,9 +30,9 @@ export default function PageSetupTerms(props: Props) {
 		return (
 			<div className="my-4">
 				<li
-					className={`flex text-sm sm:text-base justify-between font-medium h-6 sm:h-12 px-3 sm:px-6 border-y border-b-[0.5px] border-gray-200`}></li>
+					className={`flex text-sm sm:text-base justify-between font-medium h-6 sm:h-12 px-3 lg:px-6 border-y border-b-[0.5px] border-gray-200`}></li>
 				<li
-					className={`flex text-sm sm:text-base justify-between font-medium py-3 px-3 sm:px-6 border-y border-t-[0.5px] border-gray-200`}>
+					className={`flex text-sm sm:text-base justify-between font-medium py-3 px-3 lg:px-6 border-y border-t-[0.5px] border-gray-200`}>
 					<div className="flex items-center text-sm sm:text-base">
 						<p className="font-medium">
 							1. {newOrder.designType} ({pageSetup.length})
@@ -42,21 +42,20 @@ export default function PageSetupTerms(props: Props) {
 						</p>
 					</div>
 					<p className="font-bold">
-						N
+						₦
 						{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 					</p>
 				</li>
-				<div className="flex uppercase md:capitalize justify-between mb-2 sm:mt-8 text-[#333333] md:text-white bg-[#E3E3E3] md:bg-[#333333] text-sm sm:text-lg py-2 px-3 sm:px-6 border-2 border-gray-200">
-					<p className="md:hidden">Total Cost</p>
-					<p className="hidden md:block">Total</p>
+				<div className="flex uppercase md:capitalize justify-between mb-2 text-[#333333] md:text-white bg-[#E3E3E3] md:bg-[#333333] text-sm sm:text-lg py-2 px-3 lg:px-[20px] border-2 border-gray-200">
+					<p className="uppercase">Total Cost</p>
 					<p className="font-bold">
-						N
+						₦
 						{getPrice().toLocaleString(undefined, { maximumFractionDigits: 4 })}
 					</p>
 				</div>
 				<button
 					onClick={applySetup}
-					className="bg-setapat-black flex items-center justify-center w-full rounded-md text-base md:text-2xl mt-4 sm:mt-16  h-12 text-white">
+					className="bg-setapat-black flex items-center justify-center w-full rounded-md text-base lg:text-[20px] mt-4 sm:mt-16  h-12 text-white">
 					Apply
 				</button>
 			</div>

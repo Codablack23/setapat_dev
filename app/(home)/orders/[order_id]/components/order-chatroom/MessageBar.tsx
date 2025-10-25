@@ -87,7 +87,7 @@ export default function MessageBar(){
                             <p>{recordingMinutes}:{recordingSeconds}</p>
                         </div>
                     }
-                    <div className="flex justify-end gap-2">
+                    <div className="flex items-center justify-end gap-2">
                         {message.length > 0 ?(
                             <button type="submit" disabled={message.trim().length === 0} className="disabled:opacity-50">
                                     <SendIcon className="hidden md:inline-block" height={26} width={26}/>

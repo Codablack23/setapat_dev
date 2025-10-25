@@ -170,7 +170,7 @@ export default function PageSetupForm(props: Props) {
 						/>
 					</div>
 					<div className="mb-[7px] sm:mb-[14px]"></div>
-					<div className="flex-1 text-sm sm:text-base">
+					<div className="lg:flex-1 text-sm sm:text-base">
 						<OrientationField
 							orientation={orientation}
 							changeOrientation={setOrientation}

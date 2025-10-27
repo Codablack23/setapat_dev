@@ -52,7 +52,7 @@ export default function ContinueButton() {
 			<button
 				onClick={handleSubmit}
 				className="bg-primary hover:shadow-md border border-primary hover:border-setapat-black hover:bg-white rounded-md text-center font-normal h-12 w-full text-base">
-				Continue <b className="font-bold">₦{orderTotal}</b>
+				Continue <b className="font-black">₦{orderTotal}</b>
 			</button>
 		</>
 	);

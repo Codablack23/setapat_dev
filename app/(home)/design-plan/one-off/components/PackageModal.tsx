@@ -11,7 +11,7 @@ interface ConfirmationModalProps{
 export default function ConfirmationModal(props:ConfirmationModalProps){
     const {showCancelButton = true} = props
     return (
-        <div className="flex px-[14px] items-center justify-center w-full h-full bg-white top-0 left-0 fixed z-[10000]">
+        <div className="flex px-[14px] items-center justify-center w-full h-full bg-white bg-opacity-90 top-0 left-0 fixed z-[10000]">
         <div className="flex-1 max-w-[500px] mx-auto">
             <div className="bg-setapat-black text-white rounded-lg px-16 py-9 text-center">
                 <div className="sm:text-xl min-w-[200px] inline-block border-b pb-4 border-[#707070]">

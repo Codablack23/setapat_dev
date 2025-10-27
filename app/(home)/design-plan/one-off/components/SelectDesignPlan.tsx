@@ -27,7 +27,7 @@ function QuickDeliveryCard(props: QuickDelivery) {
 					Quick Delivery (6hrs or Less)
 				</p>
 			</div>
-			<p className="text-xs sm:text-base font-bold">
+			<p className="text-xs sm:text-base font-black">
 				₦{quickDeliveryPrice.toLocaleString(undefined)}
 			</p>
 		</li>
@@ -39,7 +39,7 @@ function ListItem(props: ListItemProps) {
 	return (
 		<li className="flex px-4 lg:px-[28px] border border-gray-100 justify-between h-6 lg:h-11 items-center">
 			<p className="font-light text-xs sm:text-base">{title}</p>
-			<p className="font-semibold text-xs sm:text-base capitalize">{value}</p>
+			<p className="font-medium text-xs sm:text-base capitalize">{value}</p>
 		</li>
 	);
 }

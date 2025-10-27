@@ -134,7 +134,7 @@ export function UploadImage(props: UploadProps) {
 			className={`${
 				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
 			} text-[#333333] fixed main-transition flex items-end lg:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
-			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-full sm:max-w-lg sm:ml-14 p-4 py-6 mt-5">
+			<div className="bg-[#F0F0F0] flex-1 relative z-[1000] max-w-full sm:max-w-lg mx-auto p-4 py-6 mt-0 lg:mt-0">
 				<p className="text-[#A8A8A8] text-base px-[14px] sm:text-lg">
 					Upload Image
 				</p>
@@ -194,7 +194,7 @@ export function UploadImage(props: UploadProps) {
 			</div>
 			<div
 				onClick={props.closeModal}
-				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
+				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
 		</div>
 	);
 }
@@ -320,7 +320,7 @@ export function UploadPreference(props: UploadProps) {
 			className={`${
 				props.open ? "-translate-y-[-0%]" : "-translate-y-[-100%]"
 			} text-[#333333] fixed main-transition flex items-end sm:items-center sm:p-4 top-0 left-0 w-full h-full z-[2000]`}>
-			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000]  max-w-lg sm:ml-14 p-4 py-6 mt-5">
+			<div className="bg-[#F0F0F0] 0 flex-1 relative z-[1000] max-w-lg sm:ml-14 p-4 py-6 lg:mx-auto">
 				<p className="text-gray-400">Upload Preference</p>
 				<input
 					multiple
@@ -384,7 +384,7 @@ export function UploadPreference(props: UploadProps) {
 			</div>
 			<div
 				onClick={props.closeModal}
-				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-white z-[999]"></div>
+				className="absolute cursor-pointer top-0 left-0 w-full h-full bg-[#00000028] z-[999]"></div>
 		</div>
 	);
 }

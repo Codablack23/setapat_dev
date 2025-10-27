@@ -2,6 +2,7 @@
 
 "use client";
 
+import Footer from "../../Footer";
 import { BackHeader2 } from "./BackHeader";
 
 interface SetpatModalProps {
@@ -32,6 +33,7 @@ export default function SetapatModal({
 				<BackHeader2 title={title || "Design Samples"} action={closeModal} />
 			</div>
 			<div>{children}</div>
+			<Footer />
 		</div>
 	);
 }

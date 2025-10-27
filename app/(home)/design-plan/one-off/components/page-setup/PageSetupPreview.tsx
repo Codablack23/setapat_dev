@@ -17,6 +17,7 @@ import { generateFullUnit } from "@/utils/helpers";
 import { designPlans, designTypes } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
+import Footer from "@/app/(home)/Footer";
 
 interface Props {
 	isOpen: boolean;
@@ -158,6 +159,7 @@ export default function PageSetupPreviewModal(props: Props) {
 						</button>
 					</section>
 				</div>
+				<Footer />
 			</div>
 		</div>
 	);

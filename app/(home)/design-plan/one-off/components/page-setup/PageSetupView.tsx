@@ -13,6 +13,7 @@ import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 import { getOrderTotal, getQuickDeliveryCost } from "../../lib/utils";
 import { QuickDeliveryCost } from "../QuickDelivery";
+import Footer from "@/app/(home)/Footer";
 
 function PageSetupSummaryItem(props: PageSetupSummaryItemProps) {
 	const getPrice = () => {
@@ -118,6 +119,7 @@ export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 						<PageSetupSummary />
 					</section>
 				</section>
+				<Footer />
 			</div>
 		</div>
 	);

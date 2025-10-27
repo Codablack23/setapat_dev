@@ -44,11 +44,11 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 		<div className={`relative`}>
 			<header
 				onClick={disabled ? undefined : toggleDropdown}
-				className={`gap-2 rounded-lg flex text-[18px] sm:text-base items-center justify-between border ${
+				className={`gap-2 rounded-lg flex text-[14px] lg:text-[18px] items-center justify-between border ${
 					disabled
 						? "border-[#A8A8A8] cursor-not-allowed"
 						: "sm:hover:bg-[#E3E3E3] border-[#333333] cursor-pointer"
-				} w-full lg:h-[51px] h-[36px] px-[14px] mt-[14px]`}>
+				} w-full lg:h-[51px] h-[36px] px-[14px] lg:px-0 lg:pl-[14px] lg:pr-6 mt-[14px]`}>
 				<div className="flex-1 sm:font-bold">
 					<p
 						className={`lg:text-[18px] text-[14px] leading-6 ${
@@ -61,7 +61,7 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 							: "Select Resize Option"}
 					</p>
 				</div>
-				<button disabled={disabled} ref={btnRef} className="rotate-0 lg:pr-1">
+				<button disabled={disabled} ref={btnRef} className="rotate-0">
 					<ChevronDown
 						height={"10px"}
 						width={"12px"}
@@ -69,7 +69,9 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 						fillColor={disabled ? "#A8A8A8" : ""}
 					/>
 					<ChevronDown
-						className="hidden lg:inline-block"
+						height={"11.11px"}
+						width={"18px"}
+						className="hidden lg:block"
 						fillColor={disabled ? "#A8A8A8" : ""}
 					/>
 				</button>
@@ -81,7 +83,7 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 				}>
 				{options.map((option) => (
 					<li
-						className="py-3 cursor-pointer text-sm lg:text-base font-bold border-b border-b-[#BDBDBD]"
+						className="py-3 cursor-pointer text-sm lg:text-[18px] font-bold border-b border-b-[#BDBDBD]"
 						onClick={handleSelect(option)}
 						key={option.value}>
 						{option.render ? option.render(option) : option.label}

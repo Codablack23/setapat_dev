@@ -48,7 +48,7 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 					disabled
 						? "border-[#A8A8A8] cursor-not-allowed"
 						: "sm:hover:bg-[#E3E3E3] border-[#333333] cursor-pointer"
-				} w-full lg:h-[51px] h-[36px] px-[14px] lg:px-0 lg:pl-[14px] lg:pr-6 mt-[14px]`}>
+				} w-full lg:h-[51px] h-[36px] pl-[14px] pr-6 lg:px-0 lg:pl-[14px] lg:pr-6 mt-[14px]`}>
 				<div className="flex-1 sm:font-bold">
 					<p
 						className={`lg:text-[18px] text-[14px] leading-6 ${

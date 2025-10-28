@@ -84,8 +84,8 @@ function PageSetupPreviewItem(props: PageSetupPreviewItemProps) {
 	const { pageSetup, pageNumber } = props;
 	return (
 		<div className="lg:pt-14 pb-[30px] lg:pb-0 mx-auto lg:max-w-[600px]">
-			<header className="h-6 md:h-12 bg-black flex items-center px-4 rounded-t-[7px] text-sm md:text-lg capitalize text-white">
-				page {pageNumber}
+			<header className="h-6 md:h-12 bg-[#333333] flex items-center px-4 rounded-t-[7px] capitalize text-white">
+				<p className="text-xs uppercase lg:text-lg">page {pageNumber}</p>
 			</header>
 			<PageSetupSummaryItem
 				pageNumber={pageNumber}

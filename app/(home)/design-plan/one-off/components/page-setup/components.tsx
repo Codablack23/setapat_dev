@@ -137,7 +137,7 @@ export const PagesField = (props: PagesFieldProps) => (
 			<p className="font-normal lg:font-medium lg:w-full">Number of Pages</p>
 		</div>
 		<div className="flex-1 flex border pr-[14px] max-w-[123px] lg:max-w-[155px] lg:min-h-[51px] min-h-[36px] border-setapat-black rounded-md items-center font-normal lg:font-bold">
-			<p className="w-full pl-[14px] text-[14px] lg:text-[18px]">
+			<p className="w-full pl-[14px] text-[12px] lg:text-[18px]">
 				{props.pages}
 			</p>
 			<button

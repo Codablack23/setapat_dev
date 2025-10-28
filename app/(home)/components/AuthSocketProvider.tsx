@@ -2,7 +2,7 @@
 import { AuthContext } from "@/app/contexts/AuthContext";
 import SocketProvider from "@/services/Socket";
 import { ReactNode, useCallback, useEffect, useContext } from "react";
-import useNotification from "@/hooks/useNotification";
+import useNotification, { MessageNotificationData } from "@/hooks/useNotification";
 
 interface Props {
     children: ReactNode
@@ -18,9 +18,13 @@ export default function AuthSocketProvider(props: Props) {
     useEffect(() => {
         if (user) {
             SocketProvider.connectUser(user.email, user.id ?? user.id)
-            SocketProvider.eventListener("connected user", (data) => {})
+            SocketProvider.eventListener("connected", (data) => {
+                console.log(data)
+            })
             const unsubscribeFromNotification = SocketProvider.eventListener("notify-user", notifyUsers)
-            const unsubscribeFromMessageNotification = SocketProvider.eventListener("message", listenforMessage)
+            const unsubscribeFromMessageNotification = SocketProvider.eventListener("new-message", (data)=>{
+                listenforMessage(data as MessageNotificationData)
+            })
 
             return ()=>{
                 unsubscribeFromNotification()

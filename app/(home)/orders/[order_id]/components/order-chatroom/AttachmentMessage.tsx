@@ -17,6 +17,7 @@ import { useContext, useMemo } from "react";
 import { ChatContext } from "@/app/contexts/ChatContext";
 import { AttachmentTypes } from "@/services/Chat";
 import { AuthContext } from "@/app/contexts/AuthContext";
+import BubbleTail from "@/app/icons/bubble-tail";
 
 export default function AttachmentMessage(props: ChatMessageProps) {
 	const { chats } = useContext(ChatContext);
@@ -55,9 +56,11 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 				)}
 				<li
 					key={props.id}
-					className="relative flex justify-end my-2 pl-3 pr-[0px] lg:pr-[12px]">
-					<div className="chat-angle-right"></div>
-					<div className={`bg-black items-center inline-block p-2 lg:min-h-[115px]  mr-2 w-full lg:max-w-[300px] rounded-md `}>
+					className="relative flex justify-end my-2 pl-3 pr-[12px]">
+					 <div className="absolute bottom-0 right-0">
+							  <BubbleTail />
+							</div>
+					<div className={`bg-black items-center inline-block p-2 lg:min-h-[115px]  w-full lg:max-w-[300px] rounded-t-md rounded-l-md `}>
 						<div className="relative flex gap-3 mr-1">
 							<div className="lg:mt-1">
 								<ImageHolder
@@ -149,9 +152,11 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 				/>
 			)}
 			<li key={props.id} className="relative my-4">
-				<div className="chat-angle-left"></div>
+				<div className="absolute bottom-0 -rotate-90 left-0">
+						<BubbleTail />
+					  </div>
 				<div
-					className={`bg-black relative items-center lg:inline-block p-2 py-2 lg:min-w-[300px] lg:min-h-[115px] ml-2 rounded-t-md rounded-br-md`}>
+					className={`bg-black relative items-center lg:inline-block p-2 py-2 lg:min-w-[300px] lg:min-h-[115px] ml-3 rounded-t-md rounded-br-md`}>
 					<div className="flex gap-5">
 						<div className="lg:mt-1">
 							<div className="flex items-center justify-center w-[90px] h-[90px]">

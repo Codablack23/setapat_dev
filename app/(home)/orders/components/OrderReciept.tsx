@@ -58,7 +58,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		startLoading: () => void,
 		stopLoading: () => void,
 	) {
-		if (!order?.order_receipts || order?.order_receipts.length === 0) {
+		if (!order?.receipts || order?.receipts.length === 0) {
 			openAlert({
 				alertType: "error",
 				message: "No receipt has been generated yet",
@@ -66,7 +66,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 			return;
 		}
 
-		const defaultReceipt = order.order_receipts[0];
+		const defaultReceipt = order.receipts[0];
 		if (!receiptRef.current) return;
 
 		startLoading();
@@ -262,7 +262,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 												key={v4()}
 												className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
 												<p className="text-xs font-medium leading-6 sm:text-lg">
-													{setup.page_number}. {setup.page_number}{" "}
+													{setup.page_number}.{setup.design_type}{" "}
 													<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
 														- {order.design_package.toLowerCase()}
 													</span>

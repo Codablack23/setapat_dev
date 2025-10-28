@@ -8,6 +8,7 @@ import ArrowRightIcon from "@/app/icons/arrow-right";
 import reviews from "@/lib/data/reviews.json";
 import StarIcon from "@/app/icons/star";
 import StarIconOutlined from "@/app/icons/star-outline";
+import { v4 } from "uuid";
 interface TDprops {
 	author: string;
 	comment: string;
@@ -20,7 +21,7 @@ function RatingStars({ rating }: { rating: number }) {
 	return (
 		<p className="flex items-center sm:mt-0 md:gap-1">
 			{new Array(rating).fill("").map((item, i) => (
-				<>
+				<span key={v4()}>
 					{/* ===>>==>>== PC SCREEN */}
 					<span
 						className="items-center w-6 h-8 justify-center lg:hidden"
@@ -33,10 +34,10 @@ function RatingStars({ rating }: { rating: number }) {
 						key={`star-${item}-filled-${i}`}>
 						<StarIcon height={18} width={18} className="" fillColor="#ffcc00" />
 					</span>
-				</>
+				</span>
 			))}
 			{new Array(5 - rating).fill("").map((item, i) => (
-				<>
+				<span key={v4()}>
 					{/* ===>>==>>== PC SCREEN */}
 					<span
 						className="items-center justify-center w-6 h-8 lg:hidden"
@@ -49,7 +50,7 @@ function RatingStars({ rating }: { rating: number }) {
 						key={`star-${item}-outlined-${i}`}>
 						<StarIconOutlined height={18} width={18} key={`star-filled-${i}`} />
 					</span>
-				</>
+				</span>
 			))}
 		</p>
 	);

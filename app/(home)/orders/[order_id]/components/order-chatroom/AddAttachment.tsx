@@ -17,9 +17,13 @@ export function AttachmentButton() {
 	const [file, setFile] = useState<File | null>(null);
 	const [open, openPopup, closePopup] = useModal(false);
 	const [previewOpen, openPreview, closePreview] = useModal(false);
+	const [attachmentType,setAttachmentType] = useState<AttachmentTypes|null>(null)
 
-	function handleSelectFile(files: FileList) {
+	function handleSelectFile(files: FileList,type?:AttachmentTypes) {
 		setFile(files.item(0));
+		if(type){
+			setAttachmentType(type)
+		}
 		openPreview();
 	}
 
@@ -46,6 +50,7 @@ export function AttachmentButton() {
 					}}
 					file={file}
 					closeModal={closePreview}
+					attachmentType={attachmentType}
 				/>
 			)}
 		</>
@@ -56,6 +61,8 @@ export function AttachmentModal(
 	props: AttachmentModalProps & {
 		file: File | null;
 		onSuccess: () => void;
+		attachmentType?:AttachmentTypes | null,
+		
 	},
 ) {
 	const { sendMessage } = useContext(ChatContext);
@@ -92,7 +99,7 @@ export function AttachmentModal(
 			if (!file_url) throw new Error("Sorry could not upload attachment");
 
 			const file = props.file as File;
-			const type = getAttachmentType(file);
+			const type = props.attachmentType ?? getAttachmentType(file);
 
 			sendMessage({
 				content: caption,

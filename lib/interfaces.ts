@@ -1,6 +1,6 @@
 /** @format */
 
-import { BriefAttachment } from "@/app/(home)/design-plan/one-off/interfaces";
+import { AttachmentBrief, BriefAttachment } from "@/app/(home)/design-plan/one-off/interfaces";
 import page from "@/app/(home)/error/page";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { ChatData } from "@/services/Chat";
@@ -238,7 +238,7 @@ export interface OrderDetailData {
 	resize_extras: ResizeExtraItem[];
 	order_edits: any[];
 	order_assignments: OrderAssignment[];
-	brief_attachments: any[];
+	brief_attachments: AttachmentBrief[];
 	pages: DesignPage[];
 	submissions: Submissions;
 	created_at: string;
@@ -247,6 +247,8 @@ export interface OrderDetailData {
 	total_revisions: number,
 	active_edit:any,
 	order_receipts:any[]
+	reviews?:any[]
+	receipts?:any[]
 }
 
 export interface RevisionCountObject {

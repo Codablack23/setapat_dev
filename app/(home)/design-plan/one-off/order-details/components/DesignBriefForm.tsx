@@ -73,14 +73,6 @@ export default function DesignBriefForm(props: Props) {
 	}, [text, designBrief]);
 
 	/**
-	 * Adds the current input text to the design brief.
-	 */
-	const addBrief = () => {
-		setDesignBrief(`${designBrief} ${text}`);
-		setText("");
-	};
-
-	/**
 	 * Updates recording timer every second while recording.
 	 * Cleans up on stop.
 	 */

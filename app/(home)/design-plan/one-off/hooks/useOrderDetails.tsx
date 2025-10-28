@@ -82,6 +82,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
               name: item.name,
               type: item.type.toLowerCase(),
               fileSize: item.file_size,
+              caption:item.caption,
               extension: item.extension,
               audio_length: item.audio_length,
               fileURL: item.file_url
@@ -135,6 +136,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
           name: attachment.name,
           type: attachment.type.toUpperCase(),
           file_size: attachment.fileSize,
+          caption:attachment.caption,
           extension: attachment.extension,
           audio_length: attachment.audioLength,
           file_url: attachment.fileURL
@@ -163,7 +165,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
 
 
     setSubmitting(true);
-    await OrdersService.addDesignBrief(orderDetail.id, payloadObj);
+    await OrdersService.updateDesignBrief(orderDetail.id, payloadObj);
     lastSavedPayload.current = payload;
     setSubmitting(false);
   }, [
@@ -178,7 +180,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   ]);
 
   // Memoized debounce function
-  const debouncedUpdate = useMemo(() => lodash.debounce(updateDesignBrief, 1000), [updateDesignBrief]);
+  const debouncedUpdate = useMemo(() => lodash.debounce(updateDesignBrief, 5000), [updateDesignBrief]);
 
 
   const baseOrderAmount = useMemo(() => {
@@ -286,6 +288,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
           name: attachment.name,
           type: attachment.type.toUpperCase(),
           file_size: attachment.fileSize,
+          caption:attachment.caption,
           extension: attachment.extension,
           audio_length: attachment.audioLength,
           file_url: attachment.fileURL

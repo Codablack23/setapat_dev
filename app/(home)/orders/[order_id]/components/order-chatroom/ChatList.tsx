@@ -50,7 +50,7 @@ export default function ChatList() {
 			{groupedChats.map(([, groupChat]) => {
 				return (
 					<div key={groupChat.date.toMillis()}>
-						<p className="my-6 text-sm text-center md:text-lg">{groupChat.date.toFormat("MMM dd yyyy")}</p>
+						<p className="my-6 text-sm text-center md:text-lg">{groupChat.date.toFormat("MMMM dd yyyy")}</p>
 						<div>
 							{groupChat.chats.map((chat) => {
 								if (chat.type == MessageType.SUBMISSION) {

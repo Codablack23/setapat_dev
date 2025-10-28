@@ -80,7 +80,7 @@ export const UploadItem = (props: UploadProps) => {
 			<div className="w-full">
 				<div className="relative w-full card">
 					<div className="h-[341px] lg:h-[438px] lg:max-w-[408px] lg:mx-auto rounded-md lg:rounded-none px-2 py-1 flex justify-center items-center ">
-						{props.format !== "pdf" ? (
+						{props.format?.toLowerCase() !== "pdf" ? (
 							<Image
 								height={"100%"}
 								width={"100%"}

@@ -88,7 +88,7 @@ export default function RateOrderForm() {
 		if (order) {
 			try {
 				setLoading(true);
-				const res = await OrdersService.rateOrder(order.order_id, formData);
+				const res = await OrdersService.rateOrder(order.id, formData);
 				if (res.status !== "success") {
 					notificationAPI.error({
 						message: "Could not add Review",
@@ -106,9 +106,9 @@ export default function RateOrderForm() {
 	// if(!order?.completed){
 	//     return null
 	// }
-	// if(order.orderReviews.length > 0){
-	//     return null;
-	// }
+	if(Boolean(order?.reviews?.length && order.reviews.length > 0)){
+	    return null;
+	}
 
 	return (
 		<>

@@ -5,6 +5,7 @@ import DropBoxIcon from "@/app/icons/dropbox";
 import GalleryIcon from "@/app/icons/gallary";
 import GoogleDriveIcon from "@/app/icons/googledrive";
 import useModal from "@/hooks/useModal";
+import { AttachmentTypes } from "@/services/Chat";
 import { message } from "antd";
 import {
 	ButtonHTMLAttributes,
@@ -16,7 +17,7 @@ import {
 interface PopupProps {
 	open: boolean;
 	closeModal: () => void;
-	onSelectFile: (files: FileList) => void;
+	onSelectFile: (files: FileList,attachmentType?:AttachmentTypes) => void;
 }
 interface SourcePopupProps {
 	open: boolean;
@@ -126,7 +127,7 @@ export function AttachmentPopup(props: PopupProps) {
 				closeModal={closeModal}
 			/>
 			<AttachmentSourcePopup
-				onSelectFile={props.onSelectFile}
+				onSelectFile={(files)=>props.onSelectFile(files,AttachmentTypes.DOCUMENT)}
 				open={documentOpen}
 				closeModal={closeDocumentModal}
 			/>

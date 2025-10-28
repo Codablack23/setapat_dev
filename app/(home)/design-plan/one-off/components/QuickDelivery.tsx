@@ -38,10 +38,10 @@ export function QuickDelivery(props: QuickDeliveryCostProps) {
 			<li
 				className={`flex text-sm md:text-base ${buttonStyle} ${
 					props.type === "fill" ? "bg-[#f0f0f0]" : ""
-				} justify-between font-medium h-6 md:h-[44px] items-center pl-[14px] ${
+				} justify-between px-[10px] lg:px-[28px] font-medium h-6 md:h-[44px] items-center ${
 					props.type === "outline"
-						? "lg:px-[28px] px-[14px]"
-						: "lg:pl-4 pr-3 lg:pr-4"
+						? ""
+						: ""
 				}  `}>
 				<p className="text-xs font-normal lg:text-lg lg:font-medium">
 					Quick Delivery ({props.pages})

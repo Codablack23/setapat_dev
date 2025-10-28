@@ -89,8 +89,19 @@ export interface BriefAttachment{
     audioLength?:number,
     type:BriefAttachmentType,
     extension?:string,
+    caption?:string,
     name:string,
     fileURL:string,
+}
+export interface AttachmentBrief{
+    file_size:number,
+    audio_length?:number,
+    type:BriefAttachmentType,
+    extension?:string,
+    caption?:string,
+    name:string,
+    file_url:string,
+    id:string,
 }
 export interface ContextProvider{
     children:ReactNode

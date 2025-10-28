@@ -19,7 +19,7 @@ import { scrollToTopInstantly } from "@/utils/helpers";
 
 export default function AddDesignBrief() {
 	const [extraSelectorShown, setExtraselectorShown] = useState(false);
-	const { designBrief, submitting, pageSetup } = useContext(OrderDetailsContext);
+	const { designBrief, submitting, pageSetup,briefAttachment } = useContext(OrderDetailsContext);
 	const openExtraSelector = () => setExtraselectorShown(true)
 	const closeExtraSelector = () => setExtraselectorShown(false)
 
@@ -32,7 +32,7 @@ export default function AddDesignBrief() {
 		}
 	}, [extraSelectorShown]);
 
-	const isValid = designBrief.trim().length > 1;
+	const isValid = designBrief.trim().length > 3 || briefAttachment.length > 0;
 
 	if (extraSelectorShown) {
 		return <SelectDesignExtra closeSelection={closeExtraSelector}/>

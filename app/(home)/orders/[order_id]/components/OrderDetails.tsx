@@ -32,6 +32,9 @@ export default function OrderDetails() {
 	const [confidentialpromptShown, setConfidentialPromptShown] = useState(false);
 	const { order: orderDetail, amount } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
+
+	console.log({order})
+
 	const pageSetup = order.pages[0];
 	const designAssets = useMemo(
 		() => ({
@@ -88,7 +91,15 @@ export default function OrderDetails() {
 								return (
 									<BriefAttachmentItem
 										key={item.id}
-										item={item}
+										item={{
+											fileSize:item.file_size,
+											fileURL:item.file_url,
+											extension:item.extension,
+											name:item.name,
+											type:item.type,
+											audioLength:item.audio_length,
+											caption:item.caption
+										}}
 										id={index}
 										hideClose
 									/>

@@ -10,14 +10,37 @@ import { AuthContext } from "@/app/contexts/AuthContext";
 
 
 export default function useChat() {
-    const { userDetail,user } = useContext(AuthContext)
+    const { userDetail, user } = useContext(AuthContext)
     const { order } = useContext(OrderDetailContext)
     const [asset, setAsset] = useState<Asset | null>(null);
     const [loadingChats, setLoadingChats] = useState(true);
     const [chats, setChats] = useState<ChatData[]>([]);
     const [message, setMessage] = useState("");
 
+    const updateMessages = useCallback(async () => {
+        const res = await ChatService.getMessages(order?.conversation?.id.toString() as string);
+        if (res.status === "success") {
+
+
+            if (res.data?.messages) {
+
+                const messages = res.data?.messages
+
+                const sortedMessage = [...messages].sort((a, b) => {
+                    const dateA = new Date(a.created_at as string) as any;
+                    const dateB = new Date(b.created_at as string) as any;
+                    return dateA - dateB;
+                })
+
+                setChats(sortedMessage.map(item => ({ ...item, sent: true })));
+            }
+        }
+    }, [order?.conversation?.id])
+
     const getChats = useCallback(async () => {
+
+        if (!order) return;
+
         setLoadingChats(true)
         try {
             const res = await ChatService.getMessages(order?.conversation?.id.toString() as string);
@@ -40,7 +63,7 @@ export default function useChat() {
         } finally {
             setLoadingChats(false)
         }
-    },[order])
+    }, [order])
 
     useEffect(() => {
         getChats();
@@ -48,16 +71,16 @@ export default function useChat() {
 
     useEffect(() => {
         SocketProvider.listenToMessage((data) => {
-            getChats();
+            updateMessages();
         })
         SocketProvider.eventListener("submission", (data) => {
-            getChats()
+            updateMessages()
         })
         SocketProvider.eventListener("commencement", (data) => {
-            getChats()
+            updateMessages()
         })
 
-    }, [getChats])
+    }, [updateMessages])
 
     const sendMessage = async (data: ChatPayload) => {
 
@@ -108,8 +131,6 @@ export default function useChat() {
             return chat
         }));
     }
-
-    console.log({hookChats:chats})
 
     return {
         message,

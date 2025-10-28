@@ -104,13 +104,11 @@ export default function CompletedOrderDetails() {
 	const [uploadOpen, setUploadOpen] = useState(false);
 	const [receiptOpen, setRecieptOpen] = useState(false);
 	const { order: orderDetail } = useContext(OrderDetailContext);
-	const uploadorder = orderDetail as OrderDetailData;
-
 
 	const turnAroundTime = useMemo(()=>{
 		if(!order) return DateTime.now().toFormat("dd LLL yyyy | hh:mma");
 		const dateAccepted = order.order_assignments.find((item)=>item.status == "ACCEPTED")
-		const date = new Date(dateAccepted?.createdAt ?? order.started_at)
+		const date = new Date(order?.commenced_at ?? dateAccepted?.createdAt ?? order.started_at)
 		return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma")
 	},[order])
 
@@ -118,10 +116,6 @@ export default function CompletedOrderDetails() {
 	if (!order) {
 		return null;
 	}
-
-
-
-
 	const closeModal = () => {
 		setRecieptOpen(false);
 	};
@@ -243,7 +237,7 @@ export default function CompletedOrderDetails() {
 							<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
 								<p className="text-[10px] lg:text-[22px] leading-3">
 									{order?.design_type} -{" "}
-									<span className="capitalize">{order?.design_package}</span>
+									<span className="capitalize">{order?.design_package.toLowerCase()}</span>
 								</p>
 								<Link href={`${pathname}/edit`}>
 									<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
@@ -375,16 +369,16 @@ export default function CompletedOrderDetails() {
 								</div>
 							</div>
 						</div>
-						{/* <ReceiptButton
-							isReceiptGenerated={order?.order_receipts?.length > 0}
+						<ReceiptButton
+							isReceiptGenerated={Boolean(order?.receipts?.length && order?.receipts?.length > 0)}
 							openReceiptPage={openModal}
-							orderId={order.order_id}
-						/> */}
-						{/* {(order?.order_reviews?.length as number) === 0 && (
+							orderId={order.id}
+						/>
+						{(order?.reviews?.length as number) === 0 && (
 							<div className="lg:mt-[28px] mt-[30px]">
 								<RateOrderForm />
 							</div>
-						)} */}
+						)}
 					</div>
 				</div>
 			</section>

@@ -167,8 +167,7 @@ import { convertByte } from "@/utils/helpers";
 import { useContext, useMemo } from "react";
 import { ImageHolder } from "./ImageHolder";
 import { RevisionPerPage } from "@/lib/interfaces";
-
-
+import BubbleTail from "@/app/icons/bubble-tail";
 
 interface SubmissionMap {
   [key: string]: {
@@ -193,8 +192,8 @@ const SubmissionCard = ({
   pageNumber: string | number;
   submissions: Record<string, MessageSubmission>;
   isResize?: boolean;
-  revisionCount?: number,
-  revisions?: number
+  revisionCount?: number;
+  revisions?: number;
   resizePageNumber?: string | number;
 }) => {
   const formats = Object.keys(submissions);
@@ -202,20 +201,26 @@ const SubmissionCard = ({
 
   return (
     <li className="relative flex justify-end my-2">
-      <div className="chat-angle-right"></div>
-      <div className="inline-block mr-1 md:w-[323px] rounded-lg">
+      <div className="absolute bottom-0 right-0">
+        <BubbleTail />
+      </div>
+      <div className="inline-block mr-3 md:w-[323px] rounded-t-md rounded-l-md">
         <div className="flex items-center flex-1 h-10 px-4 rounded-t-lg bg-primary gap-x-4">
           <div>
             <p className="text-xs font-medium text-setapat-black">
               EXPORT FORMATS | PAGE.{pageNumber}
-              {revisionCount > 0 &&<br />}
-              {isResize && resizePageNumber ? ` (RESIZE ${resizePageNumber})` : ""}
+              {revisionCount > 0 && <br />}
+              {isResize && resizePageNumber
+                ? ` (RESIZE ${resizePageNumber})`
+                : ""}
             </p>
             {/* <p className="text-xs font-medium text-setapat-black"> </p> */}
           </div>
-          {revisionCount > 0 &&
-            <p className="ml-auto text-xs text-setapat-black">Revisions {revisionCount}/{revisions}</p>
-          }
+          {revisionCount > 0 && (
+            <p className="ml-auto text-xs text-setapat-black">
+              Revisions {revisionCount}/{revisions}
+            </p>
+          )}
         </div>
         <div className="relative bg-[#000] p-2">
           <button className="absolute rotate-90 right-2 top-4">
@@ -233,8 +238,8 @@ const SubmissionCard = ({
                       size: parseFloat(fileInfo.file_size) ?? 0,
                       name: fileInfo.file_name,
                     }}
-                    next={() => { }}
-                    prev={() => { }}
+                    next={() => {}}
+                    prev={() => {}}
                     isPdf={fileInfo.export_format === "pdf"}
                   />
                 </div>
@@ -254,11 +259,15 @@ const SubmissionCard = ({
   );
 };
 
-export default function SubmissionMessage({ chatData }: SubmissionMessageProps) {
+export default function SubmissionMessage({
+  chatData,
+}: SubmissionMessageProps) {
   const { order } = useContext(OrderDetailContext);
 
   // Sort pages by page_number
-  const pages = (order?.pages ?? []).sort((a, b) => a.page_number - b.page_number)
+  const pages = (order?.pages ?? []).sort(
+    (a, b) => a.page_number - b.page_number
+  );
 
   // Build lookup map for submissions
   const submissionGroup = useMemo<SubmissionMap>(() => {
@@ -286,17 +295,16 @@ export default function SubmissionMessage({ chatData }: SubmissionMessageProps) 
     return submissionMap;
   }, [chatData]);
 
-
   return (
     <ul>
       {pages.map((page) => {
         const submission = submissionGroup[page.page_number];
         if (!submission) return null;
 
-        const pageRevision = chatData?.revisions?.[page.page_number.toString()]
+        const pageRevision = chatData?.revisions?.[page.page_number.toString()];
         const resizePageRevision = pageRevision?.resize;
 
-        console.log(submission.order_pages, submission)
+        console.log(submission.order_pages, submission);
         return (
           <div key={page.page_number}>
             {/* Order page submissions */}
@@ -330,4 +338,3 @@ export default function SubmissionMessage({ chatData }: SubmissionMessageProps) 
     </ul>
   );
 }
-

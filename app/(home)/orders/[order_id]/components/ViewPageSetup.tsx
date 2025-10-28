@@ -353,7 +353,7 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 					/>
 				)}
 
-				<div className="border-b border-[#333333] mt-[14px] mb-[14px] lg:mb-[7px]"></div>
+				<div className="border-b border-[#A8A8A8] mt-[14px] mb-[14px] lg:mb-[7px]"></div>
 
 				<QuickDelivery
 					type="fill"

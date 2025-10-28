@@ -22,7 +22,7 @@ class SocketService implements SocketServiceInterface{
 
     constructor(){
         this.socket = io(
-            process.env.NEXT_PUBLIC_API?process.env.NEXT_PUBLIC_API:"http://localhost:5506",
+            process.env.NEXT_PUBLIC_SOCKET_API?process.env.NEXT_PUBLIC_SOCKET_API:"http://localhost:5506",
             {autoConnect:true}
         ).connect()
     }
@@ -36,9 +36,9 @@ class SocketService implements SocketServiceInterface{
         }
     }
     listenToMessage(callback:SocketListenerFunction){
-        this.socket.on("message",callback)
+        this.socket.on("new-message",callback)
         return ()=>{
-            this.socket.off("message",callback)
+            this.socket.off("new-message",callback)
         }
     }
 

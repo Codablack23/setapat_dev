@@ -314,11 +314,13 @@ export default function DesignSubmissions({
 	const nextPage = () => {
 		if (currentIndex < allPages.length - 1) {
 			setCurrentIndex(prev => prev + 1);
+			setFormatIndex(0)
 		}
 	};
 	const prevPage = () => {
 		if (currentIndex > 0) {
 			setCurrentIndex(prev => prev - 1);
+			setFormatIndex(0)
 		}
 	};
 
@@ -365,9 +367,7 @@ export default function DesignSubmissions({
 				<div className="mx-auto lg:w-full">
 					{design && (
 						<UploadItem
-							src={orderFormat[currentIndex] !== "PNG"
-								? design.file_url
-								: "/icons/documents.svg"}
+							src={design.file_url}
 							index={orderFormat.length > 0 ? formatIndex + 1 : 0}
 							fileName={design.file_name}
 							total={orderFormat.length}

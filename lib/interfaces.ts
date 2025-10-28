@@ -242,13 +242,16 @@ export interface OrderDetailData {
 	pages: DesignPage[];
 	submissions: Submissions;
 	created_at: string;
+	last_submitted_at?: string;
 	updated_at: string;
 	revisions_per_page?: RevisionsPerPage,
 	total_revisions: number,
 	active_edit:any,
-	order_receipts:any[]
 	reviews?:any[]
-	receipts?:any[]
+	receipts?:{
+		created_at:string,
+		[key:string]:any
+	}[]
 }
 
 export interface RevisionCountObject {

@@ -107,8 +107,7 @@ export default function CompletedOrderDetails() {
 
 	const turnAroundTime = useMemo(()=>{
 		if(!order) return DateTime.now().toFormat("dd LLL yyyy | hh:mma");
-		const dateAccepted = order.order_assignments.find((item)=>item.status == "ACCEPTED")
-		const date = new Date(order?.commenced_at ?? dateAccepted?.createdAt ?? order.started_at)
+		const date = new Date(order?.last_submitted_at ?? order.completed_at ??  order.started_at)
 		return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma")
 	},[order])
 

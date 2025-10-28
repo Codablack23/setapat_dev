@@ -22,7 +22,7 @@ function DesignTypeOption(props: DesignTypeProps) {
 	const { designType } = props;
 
 	const goToDesignType: MouseEventHandler<HTMLElement> = (e) => {
-		if (props.origin == "page") return;
+		// if (props.origin == "page") return;
 		e.stopPropagation();
 		router.push(
 			`/design-plan/one-off/?design_type=${designType.name.toLowerCase()}`,

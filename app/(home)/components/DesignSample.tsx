@@ -76,7 +76,7 @@ export default function DesignSample(props: Favourite) {
 	return (
 		<>
 			<div className="min-h-[228px] p-[2px] gap-4 card rounded-b-md">
-				<Link href={`/samples/${props.id}?category=design-sample`}
+				<Link href={`/samples/${props.id}?category=design-sample&sample_type=${props.designPackage}`}
 					className="h-[150px] relative block cursor-pointer mx-auto sm:w-[250px] sm:h-[250px] rounded-md">
 					<Image
 						src={props.assetURL}

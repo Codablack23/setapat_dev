@@ -129,7 +129,7 @@ export function SampleContainer({
 
 	return (
         <>
-        <ShareModal url={`/samples/${sample.id}?category=top-designs`} open={shareOpen} closeModal={closeShare}/>
+        <ShareModal url={`${location?.origin}/samples/${sample.id}?category=top-designs`} open={shareOpen} closeModal={closeShare}/>
 		<div className="lg:max-w-[600px] flex items-center justify-center mx-auto mt-0 relative">
 			<button
 				disabled={isFirst}
@@ -190,7 +190,10 @@ export function SampleContainer({
 						<ShareIcon className="hidden lg:block" />
 					</button>
 					<DownloadButtton
-						url={"https:" + sample.assetURL}
+						onFail={(err)=>{
+							message.error((err as Error).message?.toString())
+						}}
+						url={sample.assetURL}
 						fileName={"design-" + sample.id}>
 						<DownloadIcon width={22} height={20} className="lg:hidden" />
 						<DownloadIcon className="hidden lg:block" />

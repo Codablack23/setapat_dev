@@ -3,7 +3,7 @@
 "use client";
 import Link from "next/link";
 import React, { useContext, useState } from "react";
-import { Image } from "antd";
+import { Image, Skeleton } from "antd";
 import { AuthContext } from "../contexts/AuthContext";
 import QuestionMarkIcon from "../icons/question-mark";
 import AvatarIcon from "../icons/avatar";
@@ -122,7 +122,7 @@ export default function Navbar() {
 						{/*  */}
 						<div
 							className={`flex flex-1 items-center ${
-								user ? "justify-center" : null
+								(user || loading) ? "justify-center" : null
 							} lg:justify-start`}>
 							<button
 								onClick={openSidebar}
@@ -152,7 +152,14 @@ export default function Navbar() {
 						<div className="max-w-[616px] w-full hidden lg:flex lg:flex-col items-center justify-center">
 							<SearchByDesignType togglePopUp={togglePopUp} />
 						</div>
-						<AuthUserNav isLoggedIn={getAuthStatus()} />
+						{loading 
+						?<div className="hidden md:flex gap-x-4 flex-1 justify-end items-center">
+							<Skeleton.Avatar active size={36}/>
+							<Skeleton.Avatar active size={36}/>
+							<Skeleton.Avatar active size={36}/>
+						</div>
+						:<AuthUserNav isLoggedIn={getAuthStatus()} />
+						}
 					</div>
 
 					<div className="hidden main-container">

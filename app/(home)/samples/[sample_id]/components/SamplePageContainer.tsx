@@ -31,7 +31,7 @@ export default function SamplePageContainer({ sample_id, samples, category }: Pr
 
   // 📌 Determine initial index from sample_id
   const initialIndex = useMemo(() => {
-    return samples.findIndex((s) => s.id === sample_id) || 0;
+    return samples.findIndex((s) => s.id == sample_id) || 0;
   }, [sample_id, samples]);
 
   const [sampleIndex, setSampleIndex] = useState(initialIndex);
@@ -43,7 +43,8 @@ export default function SamplePageContainer({ sample_id, samples, category }: Pr
   const updateUrl = useCallback(
     (newIndex: number) => {
       const newSample = samples[newIndex];
-      const url = `/samples/${newSample.id}${category ? `?category=${category}` : ""}`;
+
+      const url = `/samples/${(newSample ?? samples[0])?.id}${category ? `?category=${category}` : ""}`;
       window.history.replaceState(null, "", url);
     },
     [samples, category]

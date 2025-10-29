@@ -169,8 +169,6 @@ export function useOrderDetail() {
 
   const orderEditTotal = useMemo(() => {
 
-    console.log(order?.order_edits)
-
     if (order && order.order_edits?.length > 0) {
       return order.order_edits.reduce((acc, item) => (acc + item.amount), 0)
     }

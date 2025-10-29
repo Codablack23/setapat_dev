@@ -296,7 +296,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
                         </p>
                       </div>
                       {order.resize_extras
-                        .filter((extra) => extra.page == setup.page_number)
+                        .filter((extra) => extra.order_page.page_number == setup.page_number)
                         .map((extra, index) => {
                           return (
                             <div
@@ -317,71 +317,6 @@ export default function OrderReciept(props: OrderRecieptProps) {
                             </div>
                           );
                         })}
-                      {order.order_edits.map((edit, editIndex) => {
-                        return (
-                          edit.pages
-                            // .filter((editPage) => editPage == setup.pageNumber)
-                            .map(() => {
-                              // const revisionCount = edit.revisions[setup.pageNumber.toString()] ?? 1;
-
-                              return (
-                                <>
-                                  {/* <div
-																	key={v4()}
-																	className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
-																	<p className="text-xs font-medium leading-6 sm:text-lg">
-																		{setup.designType} Design (Edit{" "}
-																		{editIndex + 1})
-																		<span className="text-[10px] px-1 sm:text-lg font-light">
-																			- {revisionCount} (Revision
-																			{revisionCount > 1 && "s"})
-																		</span>
-																	</p>
-																	<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
-																		₦
-																		{(
-																			priceAsNumber *
-																			0.25 *
-																			edit.revisions[
-																				setup.pageNumber.toString()
-																			]
-																		).toLocaleString(undefined, {
-																			maximumFractionDigits: 2,
-																		})}
-																	</p>
-																</div> */}
-                                  {/* {edit.resizeExtras
-																	.filter(
-																		(extra) => extra.page == setup.pageNumber,
-																	)
-																	.map((extra) => {
-																		return (
-																			<>
-																				<div
-																					key={v4()}
-																					className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
-																					<p className="text-xs font-medium leading-6 sm:text-lg">
-																						Resize{" "}
-																						{order.designExtras.length +
-																							editIndex +
-																							1}{" "}
-																						-
-																						<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
-																							{extra.designType}
-																						</span>
-																					</p>
-																					<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
-																						₦{extra.price.toLocaleString()}
-																					</p>
-																				</div>
-																			</>
-																		);
-																	})} */}
-                                </>
-                              );
-                            })
-                        );
-                      })}
                     </>
                   );
                 })}

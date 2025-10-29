@@ -13,6 +13,7 @@ import CloseCircleIcon from "@/app/icons/closeicon";
 import Spinner from "@/app/(home)/components/Spinner";
 import { AttachmentPopup } from "@/app/(home)/orders/[order_id]/components/order-chatroom/AttachmentPopup";
 import useModal from "@/hooks/useModal";
+import DocumentIcon from "@/app/icons/document";
 
 export default function AddAttachmentBrief() {
   const [open, openPopup, closePopup] = useModal(false);
@@ -152,7 +153,7 @@ function AttachmentModal(
 
           {props.file &&
             (() => {
-              const type = getAttachmentType(props.file);
+              const type = props.attachmentType ?? getAttachmentType(props.file);
               if (type === "image") {
                 return (
                   <Image
@@ -165,24 +166,10 @@ function AttachmentModal(
                   />
                 );
               }
-              if (type === "video") {
-                return (
-                  <video
-                    controls
-                    className="w-full h-full object-contain"
-                    src={fileUrl ?? ""}
-                  />
-                );
-              }
-              if (type === "audio") {
-                return (
-                  <audio controls src={fileUrl ?? ""} className="w-full" />
-                );
-              }
+              
               return (
-                <div className="text-gray-600 text-sm text-center">
-                  <p className="font-medium">{props.file?.name}</p>
-                  <p>{props.file?.type || "Unknown file type"}</p>
+                <div className="">
+                 <DocumentIcon/>
                 </div>
               );
             })()}

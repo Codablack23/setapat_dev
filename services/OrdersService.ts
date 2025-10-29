@@ -222,7 +222,7 @@ class OrdersService {
   }
   async completeOrder(id: string) {
     try {
-      const res = await axios.post<APIResponse>(`${this.api}/orders/completed/${id}`, {}, getHeaderConfig())
+      const res = await axios.post<APIResponse>(`${this.api}/orders/${id}/complete`, {}, getHeaderConfig())
       return res.data
     }
     catch (err: any) {
@@ -247,7 +247,8 @@ class OrdersService {
   async rateOrder(id: string, formData: RateFormData) {
     try {
       const res = await axios.post<APIResponse>(`${this.api}/orders/${id}/review`, {
-        ...formData, comment: formData.message || undefined
+        comment: formData.message || undefined,
+        rating:formData.rating
       },
         getHeaderConfig()
       )

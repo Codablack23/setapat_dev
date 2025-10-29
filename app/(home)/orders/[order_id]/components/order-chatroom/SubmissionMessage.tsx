@@ -240,7 +240,7 @@ const SubmissionCard = ({
                     }}
                     next={() => {}}
                     prev={() => {}}
-                    isPdf={fileInfo.export_format === "pdf"}
+                    isPdf={fileInfo.export_format.toLowerCase() === "pdf"}
                   />
                 </div>
                 <div className="text-sm text-white">
@@ -304,7 +304,6 @@ export default function SubmissionMessage({
         const pageRevision = chatData?.revisions?.[page.page_number.toString()];
         const resizePageRevision = pageRevision?.resize;
 
-        console.log(submission.order_pages, submission);
         return (
           <div key={page.page_number}>
             {/* Order page submissions */}

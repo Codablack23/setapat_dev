@@ -207,6 +207,24 @@ export interface ResizeExtraItem {
 	width: number;
 	height: number;
 	order_page: Partial<DesignPage>,
+	edit_page?:OrderEditPage
+}
+
+export interface OrderEditPage{
+	id:string,
+	page:number,
+	revisions:number,
+	price:number,
+	created_at:number,
+}
+export interface OrderEditData{
+	id:string,
+	status:string,
+	delivery_time:number,
+	amount:number,
+	created_at:string
+	delivery_date:string,
+	pages:OrderEditPage[]
 }
 
 export interface OrderDetailData {
@@ -236,7 +254,7 @@ export interface OrderDetailData {
 	completed_at: string | null;
 	last_edited_at: string | null;
 	resize_extras: ResizeExtraItem[];
-	order_edits: any[];
+	order_edits: OrderEditData[];
 	order_assignments: OrderAssignment[];
 	brief_attachments: AttachmentBrief[];
 	pages: DesignPage[];
@@ -246,7 +264,7 @@ export interface OrderDetailData {
 	updated_at: string;
 	revisions_per_page?: RevisionsPerPage,
 	total_revisions: number,
-	active_edit:any,
+	active_edit:OrderEditData,
 	reviews?:any[]
 	receipts?:{
 		created_at:string,

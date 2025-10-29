@@ -32,8 +32,13 @@ export function OrderSubmissionNavigator({is_resize=false,...props}: OrderSubmis
 					<ArrowLeftIcon iconColor={props.hasPrevPage?undefined:"#a8a8a8"} className="hidden lg:block" width={20} height={20} />
 					<ArrowLeftIcon iconColor={props.hasPrevPage?undefined:"#a8a8a8"} className="lg:hidden" />
 				</div>
-				<div className="w-[68px] lg:w-[140px] text-center">
-					<p className="text-[10px] lg:text-[18px] text-black">Page {props.page}{is_resize && (".Resize")} {is_resize && props.resize_page && (props.resize_page)}</p>
+				<div className=" lg:w-[140px] text-center">
+					<p className="text-[10px] lg:text-[18px] text-black">
+						{is_resize && props.resize_page 
+						?(<span>Resize {props.resize_page}</span>)
+						:(<span>Page {props.page}</span>)
+					}
+					</p>
 				</div>
 				<div onClick={props.nextPage} className="flex items-center cursor-pointer capitalize text-[9px] sm:text-base">
 					<ArrowRightIcon iconColor={props.hasNextPage?undefined:"#a8a8a8"} className="hidden lg:block" width={20} height={20} />

@@ -34,8 +34,8 @@ export default function CompleteOrderButton(props: Props) {
 	const handleCompleteOrder = async () => {
 		try {
 			setLoading(true);
-			const res = await OrdersService.completeOrder(order?.order_id as string);
-			if (res.status == "failed") {
+			const res = await OrdersService.completeOrder(order?.id as string);
+			if (res.status !== "success") {
 				notificationAPI.error({
 					message: "Could not Complete Order",
 					description: res.message,

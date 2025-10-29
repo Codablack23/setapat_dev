@@ -6,26 +6,25 @@ import {
   DesignAssets,
   OrderDetailData,
   OrderEdit,
+  OrderEditData,
   UnitsType,
 } from "@/lib/interfaces";
 import ConfidentialButton from "./ConfidentialButton";
 import OrderNumber from "./OrderNumber";
-import OrderDateDetails, { EditedOrderDateDetails } from "./OrderDateDetails";
+import { EditedOrderDateDetails } from "./OrderDateDetails";
 import OrderChatRoom from "./OrderChatRoom";
-import { parseJSON } from "@/utils/helpers";
 import CompleteOrderButton from "./CompleteOrderButton";
 import ViewUploads, { UploadModal } from "./ViewUploads";
 import { useContext, useState } from "react";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 import ViewPageSetup from "./ViewPageSetup";
-import { Data } from "../interfaces";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import { useCopyAlert } from "@/app/contexts/CopyAlert";
 import BriefAttachmentItem from "@/app/(home)/design-plan/one-off/order-details/components/BriefAttachmentItem";
 
 interface Props {
-  currentEdit: OrderEdit;
+  currentEdit: OrderEditData;
 }
 
 export default function EditedOrderDetails({ currentEdit }: Props) {
@@ -34,7 +33,12 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
   const [open, setOpen] = useState(false);
   const [promptShown, setPromptShown] = useState(false);
   const [confidentialpromptShown, setConfidentialPromptShown] = useState(false);
-  const { order: orderDetail, orderEditTotal } = useContext(OrderDetailContext);
+  const {
+    order: orderDetail,
+    orderEditTotal,
+    amount,
+    quickDeliveryAmount,
+  } = useContext(OrderDetailContext);
   const order = orderDetail as OrderDetailData;
   const pageSetup = order.pages[0];
   const designAssets = {
@@ -129,7 +133,7 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
               total Cost
             </p>
             <p className="text-xs font-bold uppercase sm:text-lg">
-              ₦{(order.amount + orderEditTotal).toLocaleString()}
+              ₦{(amount + quickDeliveryAmount).toLocaleString()}
             </p>
           </div>
         </div>
@@ -151,10 +155,10 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
             <OrderNumber order={order} copyId={copyOrderId} />
           </div>
           <div className="h-[1px] sm:hidden bg-[#A8A8A8] my-2"></div>
-          {/* <EditedOrderDateDetails
-                        deliveryTime={parseInt(currentEdit.deliveryTime)}
-                        dateCreated={currentEdit.createdAt}
-                    /> */}
+          <EditedOrderDateDetails
+            deliveryTime={order.active_edit?.delivery_time ?? 4}
+            dateCreated={order.active_edit.created_at}
+          />
           <div className="hidden md:block">
             {order.confidential && (
               <ConfidentialButton

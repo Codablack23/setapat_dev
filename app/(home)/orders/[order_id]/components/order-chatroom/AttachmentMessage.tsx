@@ -57,10 +57,11 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 				<li
 					key={props.id}
 					className="relative flex justify-end my-2 pl-3 pr-[12px]">
-					 <div className="absolute bottom-0 right-0">
-							  <BubbleTail />
-							</div>
-					<div className={`bg-black items-center inline-block p-2 lg:min-h-[115px]  w-full lg:max-w-[300px] rounded-t-md rounded-l-md `}>
+					<div className="absolute bottom-0 right-0">
+						<BubbleTail />
+					</div>
+					<div
+						className={`bg-black items-center inline-block p-2 lg:min-h-[115px]  w-full lg:max-w-[300px] rounded-t-md rounded-l-md `}>
 						<div className="relative flex gap-3 mr-1">
 							<div className="lg:mt-1">
 								<ImageHolder
@@ -82,12 +83,16 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 							</div>
 							<div className="flex-[2]">
 								<div className="ml-auto pt-[2px] text-white">
-									<p className="lg:hidden text-xs">
-										{sliceString(attachment.name, 10)}
-									</p>
-									<p className="hidden text-base font-normal lg:block">
-										{sliceString(attachment.name, 15)}
-									</p>
+									<div className="lg:hidden">
+										<p className=" text-xs uppercase">
+											{sliceString(attachment.name, 23)}
+										</p>
+									</div>
+									<div className="hidden lg:block">
+										<p className=" text-base uppercase font-normal ">
+											{sliceString(attachment.name, 15)}
+										</p>
+									</div>
 
 									<div className="flex items-center gap-3 lg:gap-5">
 										<p className="text-xs leading-6 lg:text-sm font-light">
@@ -131,11 +136,13 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 								</button>
 							</div>
 						</div>
-						<div className="">
-							<p className="text-white font-light text-xs lg:text-sm leading-[14px] lg:leading-[18px] my-[7px]">
-								{props.content}
-							</p>
-						</div>
+						{props.content && (
+							<div className="">
+								<p className="text-white font-light text-xs lg:text-sm leading-[14px] lg:leading-[18px] my-[7px]">
+									{props.content}
+								</p>
+							</div>
+						)}
 					</div>
 				</li>
 			</>
@@ -153,8 +160,8 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 			)}
 			<li key={props.id} className="relative my-4">
 				<div className="absolute bottom-0 -rotate-90 left-0">
-						<BubbleTail />
-					  </div>
+					<BubbleTail />
+				</div>
 				<div
 					className={`bg-black relative items-center lg:inline-block p-2 py-2 lg:min-w-[300px] lg:min-h-[115px] ml-3 rounded-t-md rounded-br-md`}>
 					<div className="flex gap-5">

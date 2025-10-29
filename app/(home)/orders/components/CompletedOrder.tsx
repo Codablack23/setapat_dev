@@ -30,7 +30,6 @@ interface DesignSubmissionsDesignObject {
 }
 
 export default function CompletedOrder(props: Props) {
-
 	const [messageApi, contextProvider] = message.useMessage();
 	const { order } = props;
 
@@ -42,7 +41,7 @@ export default function CompletedOrder(props: Props) {
 	const uploads = useMemo(() => {
 		if (!order?.pages?.length) return [];
 
-		return order.pages.flatMap(page => {
+		return order.pages.flatMap((page) => {
 			const pageSubmission = order.submissions?.[page.page_number.toString()];
 			if (!pageSubmission) return [];
 
@@ -67,18 +66,19 @@ export default function CompletedOrder(props: Props) {
 		});
 	}, [order]);
 
+	const keys = Object.keys(props.order);
 
-	const keys = Object.keys(props.order)
+	const { handleDownloadFile } = useDownload({
+		url: "",
+	});
 
-	const {handleDownloadFile}  = useDownload({
-		url: ""
-	})
-
-	const downloadAll = useCallback(async()=>{
-		await Promise.all(uploads.map(url=>{
-			return handleDownloadFile({url})
-		}))
-	},[uploads,handleDownloadFile])
+	const downloadAll = useCallback(async () => {
+		await Promise.all(
+			uploads.map((url) => {
+				return handleDownloadFile({ url });
+			}),
+		);
+	}, [uploads, handleDownloadFile]);
 
 	return (
 		<div className="w-full lg:px-4">
@@ -90,7 +90,7 @@ export default function CompletedOrder(props: Props) {
 				<div className="flex p-3 gap-[14px] lg:gap-4 px-[14px] lg:px-[20px]">
 					<div className="lg:placeholder flex items-center lg:flex-[2]">
 						<Link href={`/orders/${order.id}`}>
-							<div className="relative lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[300px] lg:h-[300px]">
+							<div className="relative overflow-clip lg:mt-[10px] border rounded-md bg-white border-[#A8A8A8] h-[166px] w-[166px] lg:w-[300px] lg:h-[300px]">
 								<Image
 									className="object-contain max-w-full"
 									height={"100%"}
@@ -140,7 +140,9 @@ export default function CompletedOrder(props: Props) {
 								{order.design_brief.slice(0, 100)}...
 							</p>
 							<div className="flex items-center gap-3 lg:my-6">
-								<button onClick={downloadAll} className="w-6 h-6 sm:h-8 sm:w-8 mt-[3px] lg:mt-0">
+								<button
+									onClick={downloadAll}
+									className="w-6 h-6 sm:h-8 sm:w-8 mt-[3px] lg:mt-0">
 									<DownloadIcon className="sm:hidden" height={16} width={16} />
 									<DownloadIcon
 										className="hidden sm:inline-block"
@@ -149,11 +151,11 @@ export default function CompletedOrder(props: Props) {
 									/>
 								</button>
 								<button className="w-6 h-6 sm:h-8 sm:w-8">
-									<ShareIcon 
+									<ShareIcon
 										fillColor="#A8A8A8"
-										className="sm:hidden" 
-										height={17} 
-										width={17} 
+										className="sm:hidden"
+										height={17}
+										width={17}
 									/>
 									<ShareIcon
 										className="hidden sm:inline-block"
@@ -162,7 +164,9 @@ export default function CompletedOrder(props: Props) {
 										width={24}
 									/>
 								</button>
-								<Link href={`/orders/${order.id}/edit`} className="mt-2 lg:mt-0">
+								<Link
+									href={`/orders/${order.id}/edit`}
+									className="mt-2 lg:mt-0">
 									<button className="w-6 h-6 sm:h-8 sm:w-8">
 										<EditIcon className="sm:hidden" height={17} width={17} />
 										<EditIcon

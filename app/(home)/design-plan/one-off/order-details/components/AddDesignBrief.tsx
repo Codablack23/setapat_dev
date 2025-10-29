@@ -16,12 +16,12 @@ import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import StepHeader from "../[oid]/StepHeader";
 import { scrollToTopInstantly } from "@/utils/helpers";
 
-
 export default function AddDesignBrief() {
 	const [extraSelectorShown, setExtraselectorShown] = useState(false);
-	const { designBrief, submitting, pageSetup,briefAttachment } = useContext(OrderDetailsContext);
-	const openExtraSelector = () => setExtraselectorShown(true)
-	const closeExtraSelector = () => setExtraselectorShown(false)
+	const { designBrief, submitting, pageSetup, briefAttachment } =
+		useContext(OrderDetailsContext);
+	const openExtraSelector = () => setExtraselectorShown(true);
+	const closeExtraSelector = () => setExtraselectorShown(false);
 
 	useEffect(() => {
 		if (extraSelectorShown) {
@@ -35,7 +35,7 @@ export default function AddDesignBrief() {
 	const isValid = designBrief.trim().length > 3 || briefAttachment.length > 0;
 
 	if (extraSelectorShown) {
-		return <SelectDesignExtra closeSelection={closeExtraSelector}/>
+		return <SelectDesignExtra closeSelection={closeExtraSelector} />;
 	}
 
 	return (
@@ -47,26 +47,30 @@ export default function AddDesignBrief() {
 				{/* ===>===>===> DESIGN BRIEF DETAILS ===>===>===> */}
 				<div className="w-full lg:col-span-4">
 					<DesignBriefForm />
-					<PageSetupDetailCard 
-						width={pageSetup[0].width.toString()} 
-						height={pageSetup[0].height.toString()} 
-						paperType={pageSetup[0].design_type.toString()} 
-						orientation={pageSetup[0].width > pageSetup[0].height ?"landscape":"portrait"} 
-						unit={"px"} 
-						pages={pageSetup[0].page_number.toString()}  
+					<PageSetupDetailCard
+						width={pageSetup[0].width.toString()}
+						height={pageSetup[0].height.toString()}
+						paperType={pageSetup[0].design_type.toString()}
+						orientation={
+							pageSetup[0].width > pageSetup[0].height
+								? "landscape"
+								: "portrait"
+						}
+						unit={"px"}
+						pages={pageSetup[0].page_number.toString()}
 					/>
 					<DesignAssetPicker />
 					<div className="lg:hidden">
 						<ContinueButton isValid={isValid} />
 					</div>
-					<DesignExtraSelector openExtraSelector={openExtraSelector}/>
+					<DesignExtraSelector openExtraSelector={openExtraSelector} />
 				</div>
 
 				<div></div>
 
 				{/* ===>===>ORDER SUMMARY ON DESIGN BRIEF ===>===> */}
 				<div className="hidden my-20 lg:col-span-3 sm:block md:my-1">
-					<DesignOrderSummary  />
+					<DesignOrderSummary />
 				</div>
 			</div>
 		</section>

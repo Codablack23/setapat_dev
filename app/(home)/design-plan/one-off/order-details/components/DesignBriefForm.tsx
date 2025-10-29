@@ -108,9 +108,9 @@ export default function DesignBriefForm(props: Props) {
 				</div>
 			)}
 
-			<div className="bg-[#F0F0F0] rounded-t-md px-4">
+			<div className="bg-[#F0F0F0] rounded-t-md pl-4 lg:pl-4">
 				{/* Attachment preview (mobile first) */}
-				<div className="max-h-[300px] overflow-y-auto lg:hidden">
+				<div className="max-h-[300px]  overflow-y-auto lg:hidden">
 					{briefAttachment.map((attachment, id) => (
 						<BriefAttachmentItem
 							hideClose={readOnly}
@@ -122,7 +122,7 @@ export default function DesignBriefForm(props: Props) {
 				</div>
 
 				{/* Attachment preview (desktop) */}
-				<div className="max-h-[300px] overflow-y-auto hidden lg:block">
+				<div className="max-h-[300px] mx-auto overflow-y-auto hidden lg:block">
 					{briefAttachment.map((attachment, id) => (
 						<BriefAttachmentItem
 							hideClose={readOnly}

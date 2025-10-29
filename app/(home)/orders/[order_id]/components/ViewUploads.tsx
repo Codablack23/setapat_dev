@@ -78,7 +78,7 @@ const EmptyUpload = () => (
 				preview={false}
 			/>
 		</div>
-		<div className="bg-setapat-black card text-white h-[15px] sm:h-9 sm:w-14 w-[28px] items-center justify-center flex absolute bottom-4 rounded-[3px] lg:rounded-md left-3 text-[10px] sm:text-base">
+		<div className="bg-setapat-black  text-white h-[15px] sm:h-9 sm:w-14 w-[28px] items-center justify-center flex absolute bottom-4 rounded-[3px] lg:rounded-md left-3 text-[10px] sm:text-base">
 			0/0
 		</div>
 	</div>
@@ -110,7 +110,7 @@ const UploadItem = (props: UploadProps) => {
 						preview={false}
 					/>
 				</div>
-				<div className="bg-black card text-white h-[14px] sm:h-9 sm:w-14 w-[28px] items-center justify-center flex absolute bottom-4 rounded-[3px] lg:rounded-md left-3 text-[10px] sm:text-base">
+				<div className="bg-black text-white h-[14px] sm:h-9 sm:w-14 w-[28px] items-center justify-center flex absolute bottom-4 rounded-[3px] lg:rounded-md left-3 text-[10px] sm:text-base">
 					{props.index}/{props.total}
 				</div>
 			</div>

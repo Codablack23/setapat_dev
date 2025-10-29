@@ -15,20 +15,27 @@ export default function OrderCompleted() {
 			<StepHeader />
 			<div className="my-12">
 				<div className="max-w-sm mx-auto">
-					<div className="p-2 text-center text-white rounded-md min-h-[274px] bg-[#333333] px-12">
-						<p className="text-base sm:text-2xl py-2 border-b border-[#FFFCFC]">
-							{orderDetail?.order_id}
-						</p>
-						<p className="lg:my-4 my-[8px] text-sm sm:text-base">
-							Hi, your order has been confirmed and is been forwarded for
-							processing. Click on the button to view your order in the order
-							summary section of your cart.
-						</p>
+					<div className="p-2 text-center text-white rounded-md min-h-[274px] bg-[#333333] lg:px-12">
+						<div className="px-12 lg:px-0">
+							<p className="text-base sm:text-2xl py-2 border-b border-[#FFFCFC]">
+								{orderDetail?.order_id}
+							</p>
+						</div>
+						<div className="lg:my-4 my-[8px] px-4 text-sm sm:text-base">
+							<p className="px-[25px] text-center">
+								Hi, your order has been confirmed and is been forwarded for
+								processing.
+							</p>
+							<p className="text-sm sm:text-base">
+								Click on the button to view your order in the order summary
+								section of your cart.
+							</p>
+						</div>
 						<p className="my-4 mt-4 text-sm sm:text-base">
 							Thank you for choosing us!
 						</p>
 						<Link href={`/orders/${orderDetail?.id}`}>
-							<button className="w-full text-black bg-white rounded-md lg:my-4 h-[48px] text-base sm:text-lg">
+							<button className="lg:w-full w-[198px] text-black bg-white rounded-md lg:my-4 h-[48px] text-base sm:text-lg">
 								View Order
 							</button>
 						</Link>

@@ -511,8 +511,8 @@ export const getDesignTypeDetails =(designType:DesignType)=>{
     }
 }
 export const getDesignTypeDetailsByName =(design:string | null)=>{
-    const designType = designTypes.find(type => type.name.toLowerCase() === design?.toLowerCase())
-    if(!designType) return null
+    const designTypeQuery = designTypes.find(type => type.name.toLowerCase() === design?.toLowerCase())
+    const designType  = designTypeQuery ?? designTypes[0]
     const defaultDesign = designType
     const _name = defaultDesign.name
     const _class = defaultDesign.class

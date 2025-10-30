@@ -1,6 +1,6 @@
 /** @format */
 
-import { useContext, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { notification } from "antd";
 import Spinner from "@/app/(home)/components/Spinner";
@@ -100,25 +100,30 @@ export function PaymentContinueBtn() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [api, contextHolder] = notification.useNotification();
-  const { orderDetail, amount: total } = useContext(OrderDetailsContext);
+  const {
+    orderDetail,
+    amount: total,
+    voucher,
+  } = useContext(OrderDetailsContext);
   const { user } = useContext(AuthContext);
 
-  const onFlutterWave = async (res: FlutterWaveResponse) => {
-    if (res?.status === "error") {
-      setLoading(false);
-      api.error({
-        message: "An Error Occurred",
-        description:
-          "Sorry an error occured could not process your payment please try again later",
-      });
-      setLoading(false);
-      return;
-    }
+  const discountedAmount = useMemo(() => {
+
+    if (!voucher) return 0;
+    const discountValue = parseFloat(voucher.amount) - (voucher.used_discount_amount);
+
+    console.log({discountValue,amount:parseFloat(voucher.amount) })
+
+    return Math.min(total, discountValue);
+  }, [voucher, total]);
+
+  const finalAmount = Math.max(total - discountedAmount, 0);
+
+  const onPaystackSuccess = async () => {
     const response = await OrdersService.startOrder(orderDetail?.id ?? "");
     if (response.status !== "success") {
-      setLoading(false);
       api.error({
-        message: "An Error Occured",
+        message: "An Error Occurred",
         description: response.message,
       });
       return;
@@ -128,19 +133,31 @@ export function PaymentContinueBtn() {
 
   const makPayment = usePaystackPayment({
     reference: new Date().getTime().toString(),
-    amount: total * 100,
+    amount: finalAmount * 100,
     email: user?.email,
     publicKey: process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY ?? "",
   });
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     setLoading(true);
-    makPayment({
-      onSuccess: onFlutterWave,
-      onClose: () => {
-        setLoading(false);
-      },
-    });
+    try {
+      if (finalAmount <= 0.001) {
+        await onPaystackSuccess();
+      } else {
+        setLoading(true);
+        makPayment({
+          onSuccess: onPaystackSuccess,
+          onClose: () => setLoading(false),
+        });
+      }
+    } catch (error) {
+      api.error({
+        message: "An Error Occurred",
+        description: (error as Error).message ?? "An error occured could start order",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -148,20 +165,21 @@ export function PaymentContinueBtn() {
       {contextHolder}
       <button
         onClick={handleSubmit}
-        disabled={loading}
-        className={
-          " my-4 flex items-center justify-center w-full bg-[#FFCC00] disabled:cursor-not-allowed text-[16px] lg:text-xl h-[48px] lg:h-[51px] rounded-md"
-        }
+        disabled={loading || !orderDetail}
+        className="my-4 flex items-center justify-center w-full bg-[#FFCC00] disabled:cursor-not-allowed text-[16px] lg:text-xl h-[48px] lg:h-[51px] rounded-md"
       >
         {loading ? (
           <Spinner />
         ) : (
-          <span className="">
+          <>
             <span>Pay</span>
             <span className="pl-2 font-black">
-              ₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
+              ₦
+              {finalAmount.toLocaleString(undefined, {
+                maximumFractionDigits: 2,
+              })}
             </span>
-          </span>
+          </>
         )}
       </button>
     </>

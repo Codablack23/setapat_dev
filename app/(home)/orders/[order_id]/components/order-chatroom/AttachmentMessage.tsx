@@ -60,7 +60,7 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 					 <div className="absolute bottom-0 right-0">
 							  <BubbleTail />
 							</div>
-					<div className={`bg-black items-center inline-block p-2 lg:min-h-[115px]  w-full lg:max-w-[300px] rounded-t-md rounded-l-md `}>
+					<div className={`bg-black items-center inline-block p-2 lg:min-h-[115px]  w-full sm:max-w-[75%] lg:max-w-[300px] rounded-t-md rounded-l-md `}>
 						<div className="relative flex gap-3 mr-1">
 							<div className="lg:mt-1">
 								<ImageHolder

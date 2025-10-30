@@ -21,7 +21,10 @@ import FirebaseService from "@/services/Firebase";
 import OrdersService from "@/services/OrdersService";
 import { defaultValue } from "../../../contexts/one-off-order/context-default";
 import { PageSetUp } from "@/lib/interfaces";
-import { QuickDelivery } from "../../design-plan/one-off/components/QuickDelivery";
+import {
+  DiscountCard,
+  QuickDelivery,
+} from "../../design-plan/one-off/components/QuickDelivery";
 import { generateFullUnit } from "@/utils/helpers";
 
 const A4_WIDTH = 595.28; // in pt (≈ 210mm)
@@ -41,15 +44,11 @@ export default function OrderReciept(props: OrderRecieptProps) {
     image: "",
     pdf: "",
   });
-  const { order, quickDeliveryAmount, orderEditTotal } =
+  const { order, quickDeliveryAmount, orderEditTotal, amount } =
     useContext(OrderDetailContext);
   const [shareOpen, openShare, closeShare] = useModal();
   const [downloadModalOpen, openDownloadModal, closeDownloadModal] = useModal();
 
-  const getMeridian = (rawDate: string) => {
-    const time = DateTime.fromISO(rawDate);
-    return time.hour < 12 ? "am" : "pm";
-  };
   const orderTime = DateTime.fromJSDate(
     new Date(order?.started_at as string)
   ).toFormat("dd LLL yyyy | hh:mma");
@@ -296,7 +295,10 @@ export default function OrderReciept(props: OrderRecieptProps) {
                         </p>
                       </div>
                       {order.resize_extras
-                        .filter((extra) => extra.order_page.page_number == setup.page_number)
+                        .filter(
+                          (extra) =>
+                            extra.order_page.page_number == setup.page_number
+                        )
                         .map((extra, index) => {
                           return (
                             <div
@@ -339,6 +341,12 @@ export default function OrderReciept(props: OrderRecieptProps) {
                     quickDeliveryAmount={quickDeliveryAmount}
                     pages={order.pages.length}
                   />
+                  <DiscountCard
+                    type="outline"
+                    amount={order?.used_discount?.amount ?? 0}
+                    discountActive={!!order?.discount}
+                    discountType={order?.discount?.type ?? "FLAT"}
+                  />
                 </>
               )}
               {/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
@@ -349,7 +357,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
                 </p>
                 <p className="text-xs font-black leading-6 tracking-tighter sm:tracking-normal sm:text-lg">
                   ₦
-                  {(order?.amount + orderEditTotal).toLocaleString(undefined, {
+                  {(amount + orderEditTotal).toLocaleString(undefined, {
                     maximumFractionDigits: 2,
                   })}
                 </p>

@@ -1,5 +1,6 @@
 import { UnitsType } from "@/app/constants"
 import { DesignPage, OrderDetailData, ResizeExtra, ResizeExtraItem } from "@/lib/interfaces"
+import { Voucher } from "@/services/Voucher"
 import { ReactNode } from "react"
 
 export interface Data{
@@ -128,8 +129,8 @@ export interface OrderDetailsObject{
   baseOrderAmount:number,
   amount:number,
   loading:boolean,
-  voucher:Data| null,
-  setVoucher:(voucher:Data)=>void
+  voucher:Voucher| null,
+  setVoucher:(voucher:(Voucher | null))=>void
   orderDetail:OrderDetailData | null,
   designExtras:ResizeExtraItem[],
   designPreference:string[],

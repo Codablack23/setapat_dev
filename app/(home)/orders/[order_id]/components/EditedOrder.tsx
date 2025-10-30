@@ -37,7 +37,6 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
     order: orderDetail,
     orderEditTotal,
     amount,
-    quickDeliveryAmount,
   } = useContext(OrderDetailContext);
   const order = orderDetail as OrderDetailData;
   const pageSetup = order.pages[0];
@@ -133,7 +132,7 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
               total Cost
             </p>
             <p className="text-xs font-bold uppercase sm:text-lg">
-              ₦{(amount + quickDeliveryAmount).toLocaleString()}
+              ₦{(amount + orderEditTotal).toLocaleString()}
             </p>
           </div>
         </div>

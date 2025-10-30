@@ -42,7 +42,7 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 
 	const {voucher} = useContext(OrderDetailsContext)
 
-	const voucherPercentage = useMemo(()=>voucher?voucher.amount/100:0,[voucher])
+	const voucherPercentage = useMemo(()=>voucher?parseFloat(voucher.amount)/100:0,[voucher])
 
 	const getPrice = () => {
 		const designObjectType = designTypes.find(
@@ -55,6 +55,9 @@ function PageSummaryItem(props: PageSetupSummaryItemProps) {
 			return price - (price * voucherPercentage)
 		} 
 		const price = packagePrices[designObjectType.class]
+
+		if(voucher?.type == "FLAT") return price;
+
 		return price - (price * voucherPercentage)
 		
 	};

@@ -21,7 +21,10 @@ import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { generateFullUnit, parseJSON } from "@/utils/helpers";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
-import { QuickDelivery } from "@/app/(home)/design-plan/one-off/components/QuickDelivery";
+import {
+  DiscountCard,
+  QuickDelivery,
+} from "@/app/(home)/design-plan/one-off/components/QuickDelivery";
 import { EDIT_FEE } from "@/lib/constants";
 import { CssSyntaxError } from "postcss";
 import Link from "next/link";
@@ -46,11 +49,6 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 
   const { design_package: designPackage, design_type: orderDesignType } =
     order as OrderDetailData;
-
-  const voucherDecimal = useMemo(
-    () => (voucher ? voucher.amount / 100 : 0),
-    [voucher]
-  );
 
   const getPrice = () => {
     if (props.isEdit) {
@@ -82,12 +80,12 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
       const designPrice =
         packagePrices[designObjectType.class] *
         (props.isA1 ? (order?.pages.length as number) : 1);
-      return designPrice - voucherDecimal * designPrice;
+      return designPrice;
     }
 
     const designPrice =
       packagePrices.A * (props.isA1 ? (order?.pages.length as number) : 1);
-    return designPrice - voucherDecimal * designPrice;
+    return designPrice;
   };
 
   const themeColor = props.isEdit ? "bg-primary" : "lg:bg-[#f0f0f0]";
@@ -118,24 +116,14 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
     </li>
   );
 }
-function EditPageSummaryItem(props: PageSetupViewItemProps & {amount:number}) {
-
-  
+function EditPageSummaryItem(
+  props: PageSetupViewItemProps & { amount: number }
+) {
   const { order, voucher } = useContext(OrderDetailContext);
 
-  const { design_package: designPackage, design_type: orderDesignType } =
-    order as OrderDetailData;
+  const amount = props.amount * (props.revisions ?? 0);
 
-  const voucherDecimal = useMemo(
-    () => (voucher ? voucher.amount / 100 : 0),
-    [voucher]
-  );
-
-  const amount = props.amount * (props.revisions ?? 0)
-
- 
-
-  const themeColor = "bg-primary"
+  const themeColor = "bg-primary";
 
   return (
     <li
@@ -158,7 +146,7 @@ function EditPageSummaryItem(props: PageSetupViewItemProps & {amount:number}) {
         </p>
       </div>
       <p className="text-xs font-black lg:text-lg">
-        ₦{(amount).toLocaleString(undefined, { maximumFractionDigits: 4 })}
+        ₦{amount.toLocaleString(undefined, { maximumFractionDigits: 4 })}
       </p>
     </li>
   );
@@ -222,7 +210,9 @@ function PageSetupViewItem(props: PageSetupViewItemProps) {
     </div>
   );
 }
-function EditPageSetupViewItem(props: PageSetupViewItemProps & {amount:number}) {
+function EditPageSetupViewItem(
+  props: PageSetupViewItemProps & { amount: number }
+) {
   const { order } = useContext(OrderDetailContext);
 
   const resize = order?.resize_extras.filter(
@@ -237,7 +227,7 @@ function EditPageSetupViewItem(props: PageSetupViewItemProps & {amount:number}) 
         }
         <EditPageSummaryItem
           isA1={props.isA1}
-		  amount={props.amount}
+          amount={props.amount}
           editIndex={props.editIndex}
           isEdit={props.isEdit}
           pageNumber={props.pageNumber}
@@ -314,7 +304,7 @@ function DesignExtraItem({ extra, isEdit, resizeIndex }: ExtraItemProps) {
 }
 
 function Total() {
-  const { amount,quickDeliveryAmount } = useContext(OrderDetailContext);
+  const { amount,orderEditTotal } = useContext(OrderDetailContext);
 
   return (
     <div className="flex uppercase md:capitalize justify-between mt-2 mb-2 text-[#333333] bg-[#f0f0f0] text-sm sm:text-lg items-center h-6 lg:h-11  pl-[14px] pr-3 lg:px-4">
@@ -323,7 +313,7 @@ function Total() {
       </p>
       <p className="text-xs font-black sm:text-lg">
         ₦
-        {(amount + quickDeliveryAmount).toLocaleString(undefined, {
+        {(amount + orderEditTotal).toLocaleString(undefined, {
           maximumFractionDigits: 4,
         })}
       </p>
@@ -380,36 +370,33 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
             .sort((pageA, pageB) => pageA.page_number - pageB.page_number)
             .map((page, pageNumber) => (
               <>
-			  
                 <PageSetupViewItem
                   key={pageNumber}
                   pageNumber={page.page_number}
                   pageSetup={page}
                 />
-	
+
                 {order?.order_edits.map((edit, index) => {
                   return edit.pages
-				  .filter(editPage => editPage.page == page.page_number) 
-				  .map((editPage) => {
-
-					console.log({editPage})
-                    return (
-                      <>
-                        <EditPageSetupViewItem
-                          pageNumber={pageNumber + 1}
-                          isEdit
-						  amount={editPage.price}
-                          revisions={editPage.page}
-                          editIndex={index + 1}
-                          pageSetup={page}
-                          resizeExtras={editResizes.filter(
-                            (extra) =>
-                              extra.order_page.page_number == editPage.page
-                          )}
-                        />
-                      </>
-                    );
-                  });
+                    .filter((editPage) => editPage.page == page.page_number)
+                    .map((editPage) => {
+                      return (
+                        <>
+                          <EditPageSetupViewItem
+                            pageNumber={pageNumber + 1}
+                            isEdit
+                            amount={editPage.price}
+                            revisions={editPage.revisions}
+                            editIndex={index + 1}
+                            pageSetup={page}
+                            resizeExtras={editResizes.filter(
+                              (extra) =>
+                                extra.order_page.page_number == editPage.page
+                            )}
+                          />
+                        </>
+                      );
+                    });
                 })}
               </>
             ))
@@ -428,6 +415,12 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
           quickDelivery={quickDelivery}
           quickDeliveryAmount={quickDeliveryAmount}
           pages={pageSetup.length}
+        />
+        <DiscountCard
+          type="fill"
+          amount={order?.used_discount?.amount ?? 0}
+          discountActive={!!order?.discount}
+          discountType={order?.discount?.type ?? "FLAT"}
         />
         <div className="mt-7 lg:mt-10"></div>
         <Total />

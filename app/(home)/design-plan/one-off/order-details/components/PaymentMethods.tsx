@@ -32,6 +32,21 @@ function VoucherText({
   const month = DateTime.now().monthLong;
   const year = DateTime.now().year;
 
+  const availableBalance = parseFloat(voucher.amount) - voucher.used_discount_amount
+
+  if(voucher.type == "FLAT"){
+    return (
+      <div className="flex  items-center">
+      <p className="text-setapat-black leading-4 text-[10px] sm:leading-6 sm:text-base">
+        {availableBalance.toLocaleString()}/{parseFloat(voucher.amount).toLocaleString()} Left
+      </p>
+      <p className="ml-auto text-setapat-black leading-4 text-[10px] sm:leading-6 sm:text-base">
+        Amount
+      </p>
+    </div>
+    )
+  }
+
   return (
     <div className="flex  items-center">
       <p className="text-setapat-black leading-4 text-[10px] sm:leading-6 sm:text-base">
@@ -67,8 +82,8 @@ export default function PaymentMethods() {
           res?.message ?? "An error occured could not validate voucher"
         );
       }
-      if (res?.data?.voucher) {
-        setVoucher(res?.data?.voucher);
+      if (voucherDetails) {
+        setVoucher(voucherDetails);
       }
     } catch (error) {
       notification.error({
@@ -80,7 +95,7 @@ export default function PaymentMethods() {
     } finally {
       setLoading(false);
     }
-  }, [code, orderDetail, setVoucher]);
+  }, [code, orderDetail, setVoucher,voucherDetails]);
 
   const handleValidateVoucher = useCallback(async () => {
     setFetchingDiscount(true);
@@ -135,7 +150,7 @@ export default function PaymentMethods() {
               disabled={loading || code.trim().length == 0}
               className="w-full py-1 text-sm text-white h-[34px] lg:h-[51px] bg-[#333333] disabled:bg-[#A8A8A8] sm:text-lg rounded-r-md"
             >
-              {loading ? "Appying" : "Apply"}
+              {loading ? "Applying" : "Apply"}
             </button>
           </div>
         </div>

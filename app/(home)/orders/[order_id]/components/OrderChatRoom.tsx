@@ -21,7 +21,6 @@ function MessageBox() {
 	const { order } = useContext(OrderDetailContext);
 	const { chats, loadingChats } = useContext(ChatContext)
 
-	const emptyChat = []
 
 	useEffect(() => {
 		const scrollHeight = chatListRef.current?.scrollHeight as number;

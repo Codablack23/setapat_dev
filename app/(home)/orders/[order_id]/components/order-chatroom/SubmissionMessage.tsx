@@ -200,11 +200,11 @@ const SubmissionCard = ({
   if (formats.length === 0) return null;
 
   return (
-    <li className="relative flex justify-end my-2">
-      <div className="absolute bottom-0 right-0">
+    <li className="relative flex my-2">
+      <div className="absolute bottom-0 -rotate-90 left-0">
         <BubbleTail />
       </div>
-      <div className="inline-block mr-3 md:w-[323px] rounded-t-md rounded-l-md">
+      <div className="w-full md:inline-block ml-3 sm:max-w-[75%] lg:w-[323px] rounded-t-md rounded-r-md">
         <div className="flex items-center flex-1 h-10 px-4 rounded-t-lg bg-primary gap-x-4">
           <div>
             <p className="text-xs font-medium text-setapat-black">
@@ -222,7 +222,7 @@ const SubmissionCard = ({
             </p>
           )}
         </div>
-        <div className="relative bg-[#000] p-2">
+        <div className="relative bg-[#000] p-2 rounded-br-md">
           <button className="absolute rotate-90 right-2 top-4">
             <i className="bi bi-three-dots"></i>
           </button>

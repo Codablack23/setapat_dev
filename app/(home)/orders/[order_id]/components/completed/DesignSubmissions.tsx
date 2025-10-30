@@ -392,7 +392,7 @@ export default function DesignSubmissions({
            */}
         </div>
 
-        <div className="w-[81%] mx-auto">
+        <div className="lg:w-[81%] mx-auto">
           <div className="">
             <OrderSubmissionNavigator
               format={orderFormat[formatIndex] ?? "N/A"}

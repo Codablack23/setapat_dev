@@ -8,13 +8,16 @@ interface OrderSubmissionNavigatorProps {
 	page: string | number;
 	hasNextPage: boolean;
 	hasPrevPage: boolean;
-	is_resize?:boolean,
-	resize_page?:number,
-	nextPage:()=>void;
-    prevPage:()=>void;
+	is_resize?: boolean;
+	resize_page?: number;
+	nextPage: () => void;
+	prevPage: () => void;
 }
 
-export function OrderSubmissionNavigator({is_resize=false,...props}: OrderSubmissionNavigatorProps) {
+export function OrderSubmissionNavigator({
+	is_resize = false,
+	...props
+}: OrderSubmissionNavigatorProps) {
 	return (
 		<section
 			className={`px-2 h-6 sm:h-11 text-gray-400 bg-[#F0F0F0] flex items-center justify-between gap-[1px]`}>
@@ -27,22 +30,43 @@ export function OrderSubmissionNavigator({is_resize=false,...props}: OrderSubmis
 				</div>
 			</div>
 
-			<div className="flex items-center flex-[3] justify-between lg:pr-[10px]">
-				<div onClick={props.prevPage} className="flex items-end text-right cursor-pointer capitalize text-[9px] sm:text-base">
-					<ArrowLeftIcon iconColor={props.hasPrevPage?undefined:"#a8a8a8"} className="hidden lg:block" width={20} height={20} />
-					<ArrowLeftIcon iconColor={props.hasPrevPage?undefined:"#a8a8a8"} className="lg:hidden" />
+			<div className="flex items-center flex-[3] justify-between pl-1 lg:pr-[10px]">
+				<div
+					onClick={props.prevPage}
+					className="flex items-end text-right cursor-pointer capitalize text-[9px] sm:text-base">
+					<ArrowLeftIcon
+						iconColor={props.hasPrevPage ? undefined : "#a8a8a8"}
+						className="hidden lg:block"
+						width={20}
+						height={20}
+					/>
+					<ArrowLeftIcon
+						iconColor={props.hasPrevPage ? undefined : "#a8a8a8"}
+						className="lg:hidden"
+					/>
 				</div>
 				<div className=" lg:w-[140px] text-center">
 					<p className="text-[10px] lg:text-[18px] text-black">
-						{is_resize && props.resize_page 
-						?(<span>Resize {props.resize_page}</span>)
-						:(<span>Page {props.page}</span>)
-					}
+						{is_resize && props.resize_page ? (
+							<span>Resize {props.resize_page}</span>
+						) : (
+							<span>Page {props.page}</span>
+						)}
 					</p>
 				</div>
-				<div onClick={props.nextPage} className="flex items-center cursor-pointer capitalize text-[9px] sm:text-base">
-					<ArrowRightIcon iconColor={props.hasNextPage?undefined:"#a8a8a8"} className="hidden lg:block" width={20} height={20} />
-					<ArrowRightIcon iconColor={props.hasNextPage?undefined:"#a8a8a8"} className="lg:hidden" />
+				<div
+					onClick={props.nextPage}
+					className="flex items-center cursor-pointer capitalize text-[9px] sm:text-base">
+					<ArrowRightIcon
+						iconColor={props.hasNextPage ? undefined : "#a8a8a8"}
+						className="hidden lg:block"
+						width={20}
+						height={20}
+					/>
+					<ArrowRightIcon
+						iconColor={props.hasNextPage ? undefined : "#a8a8a8"}
+						className="lg:hidden"
+					/>
 				</div>
 			</div>
 		</section>

@@ -51,7 +51,7 @@ export default function ChatList() {
 				return (
 					<div key={groupChat.date.toMillis()}>
 						<p className="my-6 text-sm text-center md:text-lg">{groupChat.date.toFormat("MMMM dd yyyy")}</p>
-						<div>
+						<div className="space-y-2">
 							{groupChat.chats.map((chat) => {
 								if (chat.type == MessageType.SUBMISSION) {
 									return <SubmissionMessage key={chat.id} chatData={chat} />;

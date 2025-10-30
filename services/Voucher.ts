@@ -30,6 +30,7 @@ export interface Voucher {
   created_at: string; // ISO date string
   updated_at: string; // ISO date string
   used_discounts: UsedDiscount[];
+  used_discount_amount: number;
 }
 
 
@@ -52,7 +53,7 @@ class VoucherService {
     }
     async applyVoucher(code: string,orderId:string) {
         try {
-            const res = await axios.post<ApiResponse<{voucher:Data}>>(`${this.api}/${code}/apply`,{order_id:orderId},this.config())
+            const res = await axios.post<ApiResponse<{voucher:Voucher}>>(`${this.api}/${code}/apply`,{order_id:orderId},this.config())
             return res.data
         }
         catch (err: any) {
@@ -60,7 +61,7 @@ class VoucherService {
                 status:"failed",
                 message:"An error occurred could not apply voucher",
                 ...(err as AxiosError<ApiResponse>).response?.data
-            } as ApiResponse<{voucher:Data}>
+            } as ApiResponse<{voucher:Voucher}>
         }
     }
   

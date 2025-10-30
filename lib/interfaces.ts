@@ -5,6 +5,7 @@ import page from "@/app/(home)/error/page";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { ChatData } from "@/services/Chat";
 import { DesignSampleData } from "@/services/Designs";
+import { UsedDiscount, Voucher } from "@/services/Voucher";
 import { ChangeEventHandler } from "react";
 
 export interface IconProps {
@@ -238,7 +239,8 @@ export interface OrderDetailData {
 	design_assets: any[];
 	design_preferences: any[];
 	design_samples: any[];
-	discount:any,
+	discount:Voucher,
+	used_discount:UsedDiscount,
 	conversation: {
 		id: string,
 		[key: string]: any,

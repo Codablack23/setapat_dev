@@ -201,64 +201,64 @@ const SubmissionCard = ({
 	const formats = Object.keys(submissions);
 	if (formats.length === 0) return null;
 
-	return (
-		<li className="relative flex pl-3 lg:pl-0 lg:justify-end my-2">
-			<div className="absolute bottom-0 right-0">
-				<BubbleTail />
-			</div>
-			<div className="inline-block mr-3 bg-red-600 w-full md:w-[323px] rounded-t-md rounded-l-md">
-				<div className="flex items-center flex-1 h-6 lg:h-10 px-4 rounded-t-lg bg-primary gap-x-4">
-					<div>
-						<p className="text-[8px] lg:text-xs font-medium text-setapat-black">
-							EXPORT FORMATS | PAGE.{pageNumber}
-							{revisionCount > 0 && <br />}
-							{isResize && resizePageNumber
-								? ` (RESIZE ${resizePageNumber})`
-								: ""}
-						</p>
-						{/* <p className="text-xs font-medium text-setapat-black"> </p> */}
-					</div>
-					{revisionCount > 0 && (
-						<p className="ml-auto text-[8px] lg:text-[10px] text-setapat-black">
-							Revisions {revisionCount}/{revisions}
-						</p>
-					)}
-				</div>
-				<div className="relative bg-[#000] p-2">
-					<button className="absolute rotate-90 right-2 top-4">
-						<i className="bi bi-three-dots"></i>
-					</button>
-					{formats.map((format) => {
-						const fileInfo = submissions[format];
-						return (
-							<div key={fileInfo.id} className="flex gap-2 lg:gap-5 my-1 mr-2">
-								<div className="w-[90px] h-[90px]  overflow-clip cursor-pointer">
-									<ImageHolder
-										fileInfo={{
-											format,
-											url: fileInfo.file_url,
-											size: parseFloat(fileInfo.file_size) ?? 0,
-											name: fileInfo.file_name,
-										}}
-										next={() => {}}
-										prev={() => {}}
-										isPdf={fileInfo.export_format.toLowerCase() === "pdf"}
-									/>
-								</div>
-								<div className="text-sm text-white">
-									<p>{fileInfo.file_name.slice(0, 15) + "..."}</p>
-									<p className="text-xs">
-										{convertByte(parseFloat(fileInfo.file_size) ?? 0)}{" "}
-										{format.toUpperCase()}
-									</p>
-								</div>
-							</div>
-						);
-					})}
-				</div>
-			</div>
-		</li>
-	);
+  return (
+    <li className="relative flex my-2">
+      <div className="absolute bottom-0 -rotate-90 left-0">
+        <BubbleTail />
+      </div>
+      <div className="w-full md:inline-block ml-3 sm:max-w-[75%] lg:w-[323px] rounded-t-md rounded-r-md">
+        <div className="flex items-center flex-1 h-10 px-4 rounded-t-lg bg-primary gap-x-4">
+          <div>
+            <p className="text-xs font-medium text-setapat-black">
+              EXPORT FORMATS | PAGE.{pageNumber}
+              {revisionCount > 0 && <br />}
+              {isResize && resizePageNumber
+                ? ` (RESIZE ${resizePageNumber})`
+                : ""}
+            </p>
+            {/* <p className="text-xs font-medium text-setapat-black"> </p> */}
+          </div>
+          {revisionCount > 0 && (
+            <p className="ml-auto text-xs text-setapat-black">
+              Revisions {revisionCount}/{revisions}
+            </p>
+          )}
+        </div>
+        <div className="relative bg-[#000] p-2 rounded-br-md">
+          <button className="absolute rotate-90 right-2 top-4">
+            <i className="bi bi-three-dots"></i>
+          </button>
+          {formats.map((format) => {
+            const fileInfo = submissions[format];
+            return (
+              <div key={fileInfo.id} className="flex gap-5 my-1 mr-2">
+                <div className="w-[90px] h-[90px] overflow-clip cursor-pointer">
+                  <ImageHolder
+                    fileInfo={{
+                      format,
+                      url: fileInfo.file_url,
+                      size: parseFloat(fileInfo.file_size) ?? 0,
+                      name: fileInfo.file_name,
+                    }}
+                    next={() => {}}
+                    prev={() => {}}
+                    isPdf={fileInfo.export_format.toLowerCase() === "pdf"}
+                  />
+                </div>
+                <div className="text-sm text-white">
+                  <p>{fileInfo.file_name.slice(0, 15) + "..."}</p>
+                  <p className="text-xs">
+                    {convertByte(parseFloat(fileInfo.file_size) ?? 0)}{" "}
+                    {format.toUpperCase()}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </li>
+  );
 };
 
 export default function SubmissionMessage({

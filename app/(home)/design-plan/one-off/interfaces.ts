@@ -1,4 +1,4 @@
-/** @format */
+import { Voucher } from "@/services/Voucher"
 
 import { UnitsType } from "@/app/constants";
 import {
@@ -112,38 +112,38 @@ export interface AttachmentBrief {
 export interface ContextProvider {
 	children: ReactNode;
 }
-export type AddDesignBriefFunction = (onError: ErrorHandle) => Promise<any>;
-export type VoidSubmitFormFunction = (onError: ErrorHandle) => Promise<any>;
-export interface OrderDetailsObject {
-	nextStep: VoidFunction;
-	addDesignBrief: AddDesignBriefFunction;
-	submitDesignReview: VoidSubmitFormFunction;
-	submitting: boolean;
-	quickDeliveryAmount: number;
-	completedStep: number[];
-	goToStep: VoidFunctionWithParams<number>;
-	updateDesignExtras: VoidFunctionWithParams<ResizeExtraItem[]>;
-	updateDesignPreference: VoidFunctionWithParams<string[]>;
-	updateDesignUploads: VoidFunctionWithParams<string[]>;
-	designBrief: string;
-	setDesignBrief: VoidFunctionWithParams<string>;
-	updateDesignSamples: VoidFunctionWithParams<string[]>;
-	confidential: boolean;
-	setConfidential: VoidFunctionWithParams<boolean>;
-	step: number;
-	baseOrderAmount: number;
-	amount: number;
-	loading: boolean;
-	voucher: Data | null;
-	setVoucher: (voucher: Data) => void;
-	orderDetail: OrderDetailData | null;
-	designExtras: ResizeExtraItem[];
-	designPreference: string[];
-	designSamples: string[];
-	designUploads: string[];
-	pageSetup: DesignPage[];
-	briefAttachment: BriefAttachment[];
-	setBriefAttachment: (value: BriefAttachment[]) => void;
+export type AddDesignBriefFunction = (onError: ErrorHandle)=> Promise<any>
+export type VoidSubmitFormFunction = (onError: ErrorHandle)=> Promise<any>
+export interface OrderDetailsObject{
+  nextStep:VoidFunction,
+  addDesignBrief:AddDesignBriefFunction,
+  submitDesignReview:VoidSubmitFormFunction
+  submitting:boolean,
+  quickDeliveryAmount:number,
+  completedStep:number[]
+  goToStep:VoidFunctionWithParams<number>,
+  updateDesignExtras:VoidFunctionWithParams<ResizeExtraItem[]>,
+  updateDesignPreference:VoidFunctionWithParams<string[]>,
+  updateDesignUploads:VoidFunctionWithParams<string[]>,
+  designBrief:string,
+  setDesignBrief:VoidFunctionWithParams<string>,
+  updateDesignSamples:VoidFunctionWithParams<string[]>,
+  confidential:boolean,
+  setConfidential:VoidFunctionWithParams<boolean>,
+  step:number,
+  baseOrderAmount:number,
+  amount:number,
+  loading:boolean,
+  voucher:Voucher| null,
+  setVoucher:(voucher:(Voucher | null))=>void
+  orderDetail:OrderDetailData | null,
+  designExtras:ResizeExtraItem[],
+  designPreference:string[],
+  designSamples:string[],
+  designUploads:string[],
+  pageSetup:DesignPage[],
+  briefAttachment:BriefAttachment[],
+  setBriefAttachment:(value:BriefAttachment[])=>void
 }
 
 export interface DesignSample {

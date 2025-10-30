@@ -1,5 +1,5 @@
 import { designPlans, designTypes } from "@/app/constants"
-import { getDesignTypeDetails } from "@/app/constants/designTypes"
+import { getDesignTypeDetails, getDesignTypeDetailsByName } from "@/app/constants/designTypes"
 import { NewOrderData, NewOrderPageSetUp } from "@/lib/interfaces"
 import { QUICK_DELIVERY__TIME_PER_PAGE_IN_HRS, QUICK_DELIVERY__TIME_SINGLE_PAGE_IN_HRS } from "@/lib/constants"
 import { DesignPlanKeys } from "@/app/constants/design-plans"
@@ -132,12 +132,15 @@ export const transformOrderData = (newOrder: NewOrderData, pageSetup: NewOrderPa
         delivery_time: deliveryTime,
         design_package: newOrder.designPackage.toUpperCase(),
         pages: pageSetup.map((setup,index) => {
+
+            const {_class} = getDesignTypeDetailsByName(setup.designType)
+
             return {
                 design_type: setup.designType,
                 paper_size: setup.paperType,
                 paper_type: setup.paperType,
                 height:setup.height,
-                price:setup.price ?? designPlans.basic.price.A,
+                price:designPlans[newOrder.designPackage].price[_class] ?? designPlans.basic.price.A,
                 unit:setup.unit,
                 page_number:index + 1,
                 is_default: index == 0,

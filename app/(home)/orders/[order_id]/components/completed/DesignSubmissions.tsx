@@ -369,22 +369,10 @@ export default function DesignSubmissions({
   return (
     <>
       <div className={"relative"}>
-        <div className="">
-          <OrderSubmissionNavigator
-            format={orderFormat[formatIndex] ?? "N/A"}
-            page={allPages[currentIndex].page}
-            resize_page={allPages[currentIndex].resize_page}
-            is_resize={allPages[currentIndex].page_type == "RESIZE"}
-            hasNextPage={hasNextPage}
-            hasPrevPage={hasPrevPage}
-            nextPage={nextPage}
-            prevPage={prevPage}
-          />
-        </div>
         <div className="flex items-center justify-between ">
           <button
             onClick={prev}
-            className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-44 lg:top-56 left-0 lg:-left-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]"
+            className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-44 lg:top-56 left-0 bg-[#e0dcdca1] lg:bg-[#ffcc00]"
           >
             <ArrowLeftIcon
               iconColor={formatIndex > 0 ? "#000000" : "#A8A8A8"}
@@ -392,7 +380,7 @@ export default function DesignSubmissions({
           </button>
           <button
             onClick={next}
-            className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-44 z-[500] lg:top-56 right-0 lg:-right-12 bg-[#e0dcdca1] lg:bg-[#ffcc00]"
+            className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-44 z-[500] lg:top-56 right-0 lg:right-0 bg-[#e0dcdca1] lg:bg-[#ffcc00]"
           >
             <ArrowRightIcon
               iconColor={
@@ -403,18 +391,44 @@ export default function DesignSubmissions({
           {/*
            */}
         </div>
-        <div className="mx-auto lg:w-full">
-          {design && (
-            <UploadItem
-              src={design.file_url}
-              index={orderFormat.length > 0 ? formatIndex + 1 : 0}
-              fileName={design.file_name}
-              total={orderFormat.length}
-              format={orderFormat[formatIndex]}
-              pageSetup={currentPage}
-              uploads={uploads}
+
+        <div className="w-[81%] mx-auto">
+          <div className="">
+            <OrderSubmissionNavigator
+              format={orderFormat[formatIndex] ?? "N/A"}
+              page={allPages[currentIndex].page}
+              resize_page={allPages[currentIndex].resize_page}
+              is_resize={allPages[currentIndex].page_type == "RESIZE"}
+              hasNextPage={hasNextPage}
+              hasPrevPage={hasPrevPage}
+              nextPage={nextPage}
+              prevPage={prevPage}
             />
-          )}
+          </div>
+
+          <div className="mx-auto lg:w-full">
+            {design ? (
+              <UploadItem
+                src={design.file_url}
+                index={orderFormat.length > 0 ? formatIndex + 1 : 0}
+                fileName={design.file_name}
+                total={orderFormat.length}
+                format={orderFormat[formatIndex]}
+                pageSetup={currentPage}
+                uploads={uploads}
+              />
+            ) : (
+              <UploadItem
+                src={"/images/image-placholder.png"}
+                index={0}
+                fileName={"No Upload For this Page"}
+                total={0}
+                format={orderFormat[0]}
+                pageSetup={currentPage}
+                uploads={uploads}
+              />
+            )}
+          </div>
         </div>
       </div>
     </>

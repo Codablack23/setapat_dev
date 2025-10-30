@@ -46,14 +46,14 @@ export default function ChatMessage(props: ChatMessageProps) {
     );
   }
   return (
-    <li key={props.id} className="relative my-2">
+    <li key={props.id} className="relative pl-2">
       <div className="absolute bottom-0 -rotate-90 left-0">
         <BubbleTail />
       </div>
       <div
-        className={`bg-black items-center inline-block p-2 py-2 max-w-[400px] ml-3 rounded-t-md rounded-br-md `}
+        className={`bg-black items-center inline-block p-2 py-2 max-w-[400px] rounded-t-md rounded-br-md `}
       >
-        <p className="pr-8 mb-1 text-sm text-white">{props.content}</p>
+        <p className="pr-8 text-sm text-white">{props.content}</p>
         <div className="flex items-center justify-between">
           {props.sent && (
             <p className="text-[10px] lg:text-xs text-white font-light">

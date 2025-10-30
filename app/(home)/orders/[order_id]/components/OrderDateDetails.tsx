@@ -22,10 +22,8 @@ export default function OrderDateDetails(props: Props) {
 
 	const { order } = props;
 	const orderTime = DateTime.fromJSDate(new Date(order.started_at)).toFormat(
-		"dd LLL yyyy | hh:mm a",
+		"dd LLL yyyy | hh:mma",
 	);
-	const getReadyDate = (date: string) =>
-		DateTime.fromJSDate(new Date(date)).toFormat("dd LLL yyyy | hh:mm");
 
 	return (
 		<>
@@ -46,8 +44,8 @@ export default function OrderDateDetails(props: Props) {
 					</div>
 					<div className="flex items-center justify-between mb-1">
 						<p className="text-xs lg:font-medium sm:text-base">Order Time</p>
-						<p className="text-[10px] leading-3 sm:text-base">
-							{orderTime}{getMeridian(order.started_at)}
+						<p className="text-[10px] capitalize leading-3 sm:text-base">
+							{orderTime.toLowerCase()}
 						</p>
 					</div>
 				</div>
@@ -75,8 +73,7 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 	const orderTime = DateTime.fromJSDate(new Date(props.dateCreated)).toFormat(
 		"dd LLL yyyy | hh:mma",
 	);
-	const getReadyDate = (date: string) =>
-		DateTime.fromJSDate(new Date(date)).toFormat("dd LLL yyyy | hh:mm");
+
 
 	return (
 		<>

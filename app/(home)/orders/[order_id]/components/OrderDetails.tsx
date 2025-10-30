@@ -12,7 +12,6 @@ import ConfidentialButton from "./ConfidentialButton";
 import OrderNumber from "./OrderNumber";
 import OrderDateDetails from "./OrderDateDetails";
 import OrderChatRoom from "./OrderChatRoom";
-import { parseJSON } from "@/utils/helpers";
 import CompleteOrderButton from "./CompleteOrderButton";
 import ViewUploads, { UploadModal } from "./ViewUploads";
 import { useContext, useMemo, useState } from "react";
@@ -33,8 +32,6 @@ export default function OrderDetails() {
 	const [confidentialpromptShown, setConfidentialPromptShown] = useState(false);
 	const { order: orderDetail, amount } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
-
-	console.log({ order });
 
 	const pageSetup = order.pages[0];
 	const designAssets = useMemo(

@@ -13,7 +13,7 @@ interface UploadsContainerProps {
 }
 
 export default function UploadContainer(props: UploadsContainerProps) {
-	const { order: orderDetail, orderEditTotal } = useContext(OrderDetailContext);
+	const { order: orderDetail, orderEditTotal,amount } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
 	const designAssets = {
 		images: order.design_assets,
@@ -36,7 +36,7 @@ export default function UploadContainer(props: UploadsContainerProps) {
 						total Cost
 					</p>
 					<p className="text-xs font-bold uppercase sm:text-lg">
-						₦{(order.amount + orderEditTotal).toLocaleString()}
+						₦{(amount + orderEditTotal).toLocaleString()}
 					</p>
 				</div>
 			</div>

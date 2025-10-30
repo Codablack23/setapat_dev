@@ -16,6 +16,7 @@ import { getDesignTypeDetails } from "@/app/constants/designTypes";
 import { DesignPackage } from "@/app/contexts/one-off-order/interface";
 import { DesignPage, OrderDetailData, ResizeExtra, ResizeExtraItem } from "@/lib/interfaces";
 import { notification } from "antd";
+import { Voucher } from "@/services/Voucher";
 
 export const useOrderDetails: UseOrderDetailFunction = () => {
   // ─── Routing & Params ─────────────────────────────────────────────
@@ -31,7 +32,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
   const [completedStep, setCompletedStep] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [voucher, setVoucher] = useState<Record<string, any> | null>(null)
+  const [voucher, setVoucher] = useState<Voucher | null>(null)
   const [designBrief, setDesignBrief] = useState("");
   const [orderDetail, setOrderDetail] = useState<OrderDetailData | null>(null);
   const [designExtras, setDesignExtras] = useState<ResizeExtraItem[]>([]);
@@ -69,10 +70,6 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
 
         if (res.status === "success" && res.data?.order) {
           const order = res.data?.order;
-
-          if (order?.discount) {
-            setVoucher(order.discount)
-          }
 
           setOrderDetail(order ?? null)
 
@@ -194,17 +191,21 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
           const { _class } = getDesignTypeDetails(designType)
           const designPrice = designPlans[order.design_package.toLowerCase() as DesignPackage].price[_class]
 
-
+          if(voucher?.type == "FLAT") return total + designPrice;
           return total + designPrice - (voucher ? ((parseFloat(voucher.amount) / 100) * designPrice) : 0)
 
         }
 
         const designPrice = designPlans[order.design_package as DesignPackage].price.A
 
+        if(voucher?.type == "FLAT") return total + designPrice;
+
         return total + designPrice - (voucher ? ((parseFloat(voucher.amount) / 100) * designPrice) : 0)
 
       }, 0)
     }
+
+    if(voucher?.type == "FLAT") return 5000
 
     return 5000 - (5000 - (voucher ? ((parseFloat(voucher.amount) / 100) * 5000) : 0));
   }, [orderDetail, voucher])

@@ -99,11 +99,10 @@ export default function CompletedOrderDetails() {
 	const { openCopyAlert } = useCopyAlert();
 	const { openAlert } = useAlert();
 
-	const { order, orderEditTotal } = useContext(OrderDetailContext);
+	const { order, orderEditTotal,amount } = useContext(OrderDetailContext);
 	const [promptShown, setPromptShown] = useState(false);
 	const [uploadOpen, setUploadOpen] = useState(false);
 	const [receiptOpen, setRecieptOpen] = useState(false);
-	const { order: orderDetail } = useContext(OrderDetailContext);
 
 	const turnAroundTime = useMemo(() => {
 		if (!order) return DateTime.now().toFormat("dd LLL yyyy | hh:mma");
@@ -287,7 +286,7 @@ export default function CompletedOrderDetails() {
 									total Cost
 								</p>
 								<p className="text-xs font-bold uppercase sm:text-lg">
-									₦{(order.amount + orderEditTotal).toLocaleString()}
+									₦{(amount + orderEditTotal).toLocaleString()}
 								</p>
 							</div>
 
@@ -341,7 +340,7 @@ export default function CompletedOrderDetails() {
 								</p>
 								<p className="text-xs font-black leading-3 sm:text-lg">
 									₦
-									{(order?.amount + orderEditTotal).toLocaleString(undefined, {
+									{(amount + orderEditTotal).toLocaleString(undefined, {
 										maximumFractionDigits: 2,
 									})}
 								</p>

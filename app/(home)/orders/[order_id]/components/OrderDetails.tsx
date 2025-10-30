@@ -23,6 +23,7 @@ import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import { useCopyAlert } from "@/app/contexts/CopyAlert";
 import BriefAttachmentItem from "@/app/(home)/design-plan/one-off/order-details/components/BriefAttachmentItem";
+import { CopyAlertType } from "@/app/contexts/CopyAlert/CopyContext";
 
 export default function OrderDetails() {
 	const { openCopyAlert } = useCopyAlert();
@@ -33,7 +34,7 @@ export default function OrderDetails() {
 	const { order: orderDetail, amount } = useContext(OrderDetailContext);
 	const order = orderDetail as OrderDetailData;
 
-	console.log({order})
+	console.log({ order });
 
 	const pageSetup = order.pages[0];
 	const designAssets = useMemo(
@@ -47,7 +48,9 @@ export default function OrderDetails() {
 
 	async function copyOrderId() {
 		await navigator.clipboard.writeText(order.order_id);
-		openCopyAlert();
+		openCopyAlert({
+			type: CopyAlertType.COPY,
+		});
 	}
 
 	if (open) {
@@ -92,13 +95,13 @@ export default function OrderDetails() {
 									<BriefAttachmentItem
 										key={item.id}
 										item={{
-											fileSize:item.file_size,
-											fileURL:item.file_url,
-											extension:item.extension,
-											name:item.name,
-											type:item.type,
-											audioLength:item.audio_length,
-											caption:item.caption
+											fileSize: item.file_size,
+											fileURL: item.file_url,
+											extension: item.extension,
+											name: item.name,
+											type: item.type,
+											audioLength: item.audio_length,
+											caption: item.caption,
 										}}
 										id={index}
 										hideClose

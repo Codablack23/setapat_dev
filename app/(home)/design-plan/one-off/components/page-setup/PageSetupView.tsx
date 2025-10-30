@@ -117,7 +117,7 @@ export default function PageSetupViewModal(props: PageSetupViewModalProps) {
 							pageNumber={pageIndex + 1}
 						/>
 					))}
-					<section className="lg:pt-20 pt-[28px]">
+					<section className="lg:pt-20 pt-[10px]">
 						<PageSetupSummary />
 					</section>
 				</section>

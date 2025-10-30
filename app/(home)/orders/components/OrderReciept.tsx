@@ -7,8 +7,8 @@ import { DateTime } from "luxon";
 import { useContext, useMemo, useRef, useState } from "react";
 import { v4 } from "uuid";
 import {
-  getPagePrice,
-  getPagePriceAsNumber,
+	getPagePrice,
+	getPagePriceAsNumber,
 } from "../../design-plan/one-off/lib/utils";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import useModal from "@/hooks/useModal";
@@ -32,7 +32,7 @@ const A4_HEIGHT = 841.89; // in pt (≈ 297mm)
 const SCALE = 2; // for high DPI canvas
 
 interface OrderRecieptProps {
-  closeModal: () => void;
+	closeModal: () => void;
 }
 
 export default function OrderReciept(props: OrderRecieptProps) {
@@ -53,204 +53,203 @@ export default function OrderReciept(props: OrderRecieptProps) {
     new Date(order?.started_at as string)
   ).toFormat("dd LLL yyyy | hh:mma");
 
-  async function generateReceiptAssets(
-    callback: () => void,
-    startLoading: () => void,
-    stopLoading: () => void
-  ) {
-    if (!order?.receipts || order?.receipts.length === 0) {
-      openAlert({
-        alertType: "error",
-        message: "No receipt has been generated yet",
-      });
-      return;
-    }
+	async function generateReceiptAssets(
+		callback: () => void,
+		startLoading: () => void,
+		stopLoading: () => void,
+	) {
+		if (!order?.receipts || order?.receipts.length === 0) {
+			openAlert({
+				alertType: "error",
+				message: "No receipt has been generated yet",
+			});
+			return;
+		}
 
-    const defaultReceipt = order.receipts[0];
-    if (!receiptRef.current) return;
+		const defaultReceipt = order.receipts[0];
+		if (!receiptRef.current) return;
 
-    startLoading();
-    try {
-      let imageUrl: string | null = null;
-      let pdfUrl: string | null = null;
+		startLoading();
+		try {
+			let imageUrl: string | null = null;
+			let pdfUrl: string | null = null;
 
-      const SCALE = 2;
-      const A4_WIDTH_PT = 595.28;
-      const A4_HEIGHT_PT = 841.89;
+			const SCALE = 2;
+			const A4_WIDTH_PT = 595.28;
+			const A4_HEIGHT_PT = 841.89;
 
-      // Render receipt into canvas
-      const receiptCanvas = await html2canvas(receiptRef.current, {
-        scale: SCALE,
-        useCORS: true,
-        backgroundColor: null,
-      });
+			// Render receipt into canvas
+			const receiptCanvas = await html2canvas(receiptRef.current, {
+				scale: SCALE,
+				useCORS: true,
+				backgroundColor: null,
+			});
 
-      const receiptWidth = receiptCanvas.width;
-      const receiptHeight = receiptCanvas.height;
+			const receiptWidth = receiptCanvas.width;
+			const receiptHeight = receiptCanvas.height;
 
-      // Create A4-sized white canvas
-      const A4_WIDTH_PX = A4_WIDTH_PT * SCALE;
-      const A4_HEIGHT_PX = A4_HEIGHT_PT * SCALE;
+			// Create A4-sized white canvas
+			const A4_WIDTH_PX = A4_WIDTH_PT * SCALE;
+			const A4_HEIGHT_PX = A4_HEIGHT_PT * SCALE;
 
-      const a4Canvas = document.createElement("canvas");
-      a4Canvas.width = A4_WIDTH_PX;
-      a4Canvas.height = A4_HEIGHT_PX;
+			const a4Canvas = document.createElement("canvas");
+			a4Canvas.width = A4_WIDTH_PX;
+			a4Canvas.height = A4_HEIGHT_PX;
 
-      const ctx = a4Canvas.getContext("2d");
-      if (!ctx) throw new Error("Could not create canvas context");
+			const ctx = a4Canvas.getContext("2d");
+			if (!ctx) throw new Error("Could not create canvas context");
 
-      // Fill with white
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, A4_WIDTH_PX, A4_HEIGHT_PX);
+			// Fill with white
+			ctx.fillStyle = "#ffffff";
+			ctx.fillRect(0, 0, A4_WIDTH_PX, A4_HEIGHT_PX);
 
-      // Compute scaled size to fit inside A4
-      const scaleRatio = Math.min(
-        A4_WIDTH_PX / receiptWidth,
-        A4_HEIGHT_PX / receiptHeight
-      );
-      const targetWidth = receiptWidth * scaleRatio;
-      const targetHeight = receiptHeight * scaleRatio;
-      const xOffset = (A4_WIDTH_PX - targetWidth) / 2;
-      const yOffset = (A4_HEIGHT_PX - targetHeight) / 2;
+			// Compute scaled size to fit inside A4
+			const scaleRatio = Math.min(
+				A4_WIDTH_PX / receiptWidth,
+				A4_HEIGHT_PX / receiptHeight,
+			);
+			const targetWidth = receiptWidth * scaleRatio;
+			const targetHeight = receiptHeight * scaleRatio;
+			const xOffset = (A4_WIDTH_PX - targetWidth) / 2;
+			const yOffset = (A4_HEIGHT_PX - targetHeight) / 2;
 
-      ctx.drawImage(
-        receiptCanvas,
-        0,
-        0,
-        receiptWidth,
-        receiptHeight,
-        xOffset,
-        yOffset,
-        targetWidth,
-        targetHeight
-      );
+			ctx.drawImage(
+				receiptCanvas,
+				0,
+				0,
+				receiptWidth,
+				receiptHeight,
+				xOffset,
+				yOffset,
+				targetWidth,
+				targetHeight,
+			);
 
-      // ⬇️ 1. Create PNG blob for upload
-      const imageBlob = await new Promise<Blob | null>((resolve) => {
-        a4Canvas.toBlob((blob) => resolve(blob), "image/png");
-      });
-      if (!imageBlob) throw new Error("Could not create image blob");
+			// ⬇️ 1. Create PNG blob for upload
+			const imageBlob = await new Promise<Blob | null>((resolve) => {
+				a4Canvas.toBlob((blob) => resolve(blob), "image/png");
+			});
+			if (!imageBlob) throw new Error("Could not create image blob");
 
-      // ⬇️ 2. Upload full PNG
-      imageUrl = await FirebaseService.uploadFiles(imageBlob);
-      if (!imageUrl) throw new Error("Could not upload receipt image");
+			// ⬇️ 2. Upload full PNG
+			imageUrl = await FirebaseService.uploadFiles(imageBlob);
+			if (!imageUrl) throw new Error("Could not upload receipt image");
 
-      // ⬇️ 3. Generate single-page A4 PDF
-      const pdf = new jsPDF({
-        orientation: "portrait",
-        unit: "pt",
-        format: [A4_WIDTH_PT, A4_HEIGHT_PT],
-      });
+			// ⬇️ 3. Generate single-page A4 PDF
+			const pdf = new jsPDF({
+				orientation: "portrait",
+				unit: "pt",
+				format: [A4_WIDTH_PT, A4_HEIGHT_PT],
+			});
 
-      const pageDataUrl = a4Canvas.toDataURL("image/png");
-      pdf.addImage(pageDataUrl, "PNG", 0, 0, A4_WIDTH_PT, A4_HEIGHT_PT);
+			const pageDataUrl = a4Canvas.toDataURL("image/png");
+			pdf.addImage(pageDataUrl, "PNG", 0, 0, A4_WIDTH_PT, A4_HEIGHT_PT);
 
-      const pdfBlob = pdf.output("blob");
+			const pdfBlob = pdf.output("blob");
 
-      // ⬇️ 4. Upload PDF
-      pdfUrl = await FirebaseService.uploadFiles(pdfBlob);
-      if (!pdfUrl) throw new Error("Could not upload receipt PDF");
+			// ⬇️ 4. Upload PDF
+			pdfUrl = await FirebaseService.uploadFiles(pdfBlob);
+			if (!pdfUrl) throw new Error("Could not upload receipt PDF");
 
-      // ⬇️ 5. Save URLs in DB
-      const res = await OrdersService.generateReceiptFiles(
-        defaultReceipt.id ?? "",
-        {
-          pdfUrl,
-          imageUrl,
-        }
-      );
-      if (res.status === "failed") {
-        throw new Error(res.message ?? "Could not generate receipt files");
-      }
+			// ⬇️ 5. Save URLs in DB
+			const res = await OrdersService.generateReceiptFiles(
+				defaultReceipt.id ?? "",
+				{
+					pdfUrl,
+					imageUrl,
+				},
+			);
+			if (res.status === "failed") {
+				throw new Error(res.message ?? "Could not generate receipt files");
+			}
 
-      // ⬇️ 6. Save to local state
-      setReceiptFiles({
-        image: imageUrl,
-        pdf: pdfUrl,
-      });
+			// ⬇️ 6. Save to local state
+			setReceiptFiles({
+				image: imageUrl,
+				pdf: pdfUrl,
+			});
 
-      callback();
-    } catch (error) {
-      const message =
-        (error as Error).message ??
-        "Could not generate receipt, please try again later";
-      openAlert({ alertType: "error", message });
-    } finally {
-      stopLoading();
-    }
-  }
+			callback();
+		} catch (error) {
+			const message =
+				(error as Error).message ??
+				"Could not generate receipt, please try again later";
+			openAlert({ alertType: "error", message });
+		} finally {
+			stopLoading();
+		}
+	}
 
-  const handleAction = (
-    callback: () => void,
-    startLoading = startGeneration,
-    stopLoading = stopGeneration
-  ) => {
-    return async () =>
-      await generateReceiptAssets(callback, startLoading, stopLoading);
-  };
+	const handleAction = (
+		callback: () => void,
+		startLoading = startGeneration,
+		stopLoading = stopGeneration,
+	) => {
+		return async () =>
+			await generateReceiptAssets(callback, startLoading, stopLoading);
+	};
 
-  const turnAroundTime = useMemo(() => {
-    if (!order) return DateTime.now().toFormat("dd LLL yyyy | hh:mma");
-    const date = new Date(
-      order?.last_submitted_at ?? order.completed_at ?? order.started_at
-    );
-    return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma");
-  }, [order]);
+	const turnAroundTime = useMemo(() => {
+		if (!order) return DateTime.now().toFormat("dd LLL yyyy | hh:mma");
+		const date = new Date(
+			order?.last_submitted_at ?? order.completed_at ?? order.started_at,
+		);
+		return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma");
+	}, [order]);
 
-  if (!order) return null;
+	if (!order) return null;
 
-  const receipt = order.receipts?.[0];
-  const receiptTime = DateTime.fromJSDate(
-    new Date(receipt?.created_at as string)
-  ).toFormat("dd LLL yyyy | hh:mma");
+	const receipt = order.receipts?.[0];
+	const receiptTime = DateTime.fromJSDate(
+		new Date(receipt?.created_at as string),
+	).toFormat("dd LLL yyyy | hh:mma");
 
-  return (
-    <>
-      <section className=""></section>
-      <div className="">
-        <div className="px-[7px] lg:px-0">
-          <BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
-          <div
-            ref={receiptRef}
-            className="lg:max-w-[615px] py-[18px] mx-auto lg:pt-[32px]"
-          >
-            <header className="flex justify-between mb-4">
-              <p className="text-xs font-black leading-6 sm:text-base">
-                Design Order Reciept
-              </p>
-              <SetatpatLogoFull />
-            </header>
-            <header className="h-6 sm:h-[45px] px-[15px] lg:px-[25px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
-              <p className="text-xs sm:text-lg">ONE - OFF PLAN</p>
-              <p className="text-[10px] capitalize sm:text-lg leading-5">
-                {receiptTime.toLowerCase()}
-              </p>
-            </header>
-            <div className="pb-4 pt-[14px] px-[15px] lg:pl-[22px] lg:pr-[25px] border-0 border-[#E3E3E3] sm:border">
-              <div className="flex items-center justify-between">
-                <p className="text-xs font-bold leading-6 sm:text-lg">
-                  Order Number:
-                </p>
-                <p className="leading-6 text-[10px] sm:text-lg sm:font-bold">
-                  {order?.order_id}
-                </p>
-              </div>
-              <div className="flex items-center pb-[8px] border-b sm:my-5 justify-between">
-                <p className="text-xs font-bold leading-6 lg:text-lg">
-                  Design Type/Package:
-                </p>
-                <p className="leading-6 text-[10px] lg:text-lg font-normal tracking-tighter lg:tracking-normal capitalize">
-                  {order?.design_type} Design /
-                  {order?.design_package.toLowerCase()}
-                </p>
-              </div>
+	return (
+		<>
+			<section className=""></section>
+			<div className="">
+				<div className="px-[7px] lg:px-0">
+					<BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
+					<div
+						ref={receiptRef}
+						className="lg:max-w-[615px] py-[18px] mx-auto lg:pt-[32px]">
+						<header className="flex justify-between mb-4">
+							<p className="text-xs font-black leading-6 sm:text-base">
+								Design Order Reciept
+							</p>
+							<SetatpatLogoFull />
+						</header>
+						<header className="h-6 sm:h-[45px] px-[15px] lg:px-[25px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
+							<p className="text-xs sm:text-lg">ONE - OFF PLAN</p>
+							<p className="text-[10px] capitalize sm:text-lg leading-5">
+								{receiptTime.toLowerCase()}
+							</p>
+						</header>
+						<div className="pb-4 pt-[14px] px-[15px] lg:pl-[22px] lg:pr-[25px] border-0 border-[#E3E3E3] sm:border">
+							<div className="flex items-center justify-between">
+								<p className="text-xs font-bold leading-6 sm:text-lg">
+									Order Number:
+								</p>
+								<p className="leading-6 text-[10px] sm:text-lg sm:font-bold">
+									{order?.order_id}
+								</p>
+							</div>
+							<div className="flex items-center pb-[8px] border-b sm:my-5 justify-between">
+								<p className="text-xs font-bold leading-6 lg:text-lg">
+									Design Type/Package:
+								</p>
+								<p className="leading-6 text-[10px] lg:text-lg font-normal tracking-tighter lg:tracking-normal capitalize">
+									{order?.design_type} Design /
+									{order?.design_package.toLowerCase()}
+								</p>
+							</div>
 
-              <div className="flex items-center justify-between">
-                <p className="text-xs sm:leading-4 sm:text-lg">Delivery Time</p>
-                <p className="leading-3 text-[10px]  sm:leading-4 sm:text-lg sm:tracking-normal tracking-tighter">
-                  {order?.delivery_time}hrs or Less
-                </p>
-              </div>
+							<div className="flex items-center justify-between">
+								<p className="text-xs sm:leading-4 sm:text-lg">Delivery Time</p>
+								<p className="leading-3 text-[10px]  sm:leading-4 sm:text-lg sm:tracking-normal tracking-tighter">
+									{order?.delivery_time}hrs or Less
+								</p>
+							</div>
 
               <div className="flex items-center sm:my-5 justify-between">
                 <p className="text-xs sm:leading-4 sm:text-lg">Order Time</p>

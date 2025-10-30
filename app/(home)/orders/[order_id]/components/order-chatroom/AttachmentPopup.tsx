@@ -17,7 +17,7 @@ import {
 interface PopupProps {
 	open: boolean;
 	closeModal: () => void;
-	onSelectFile: (files: FileList,attachmentType?:AttachmentTypes) => void;
+	onSelectFile: (files: FileList, attachmentType?: AttachmentTypes) => void;
 }
 interface SourcePopupProps {
 	open: boolean;
@@ -127,7 +127,9 @@ export function AttachmentPopup(props: PopupProps) {
 				closeModal={closeModal}
 			/>
 			<AttachmentSourcePopup
-				onSelectFile={(files)=>props.onSelectFile(files,AttachmentTypes.DOCUMENT)}
+				onSelectFile={(files) =>
+					props.onSelectFile(files, AttachmentTypes.DOCUMENT)
+				}
 				open={documentOpen}
 				closeModal={closeDocumentModal}
 			/>

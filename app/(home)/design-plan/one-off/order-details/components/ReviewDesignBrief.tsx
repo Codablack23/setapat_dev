@@ -26,13 +26,18 @@ export default function ReviewDesignBrief() {
 			<div className="grid my-2 lg:grid-cols-8 sm:my-8">
 				<div className="lg:col-span-4">
 					<DesignBriefForm readOnly />
-					<PageSetupDetailCard 
+					<PageSetupDetailCard
 						width={pageSetup[0].width.toString()}
 						height={pageSetup[0].height.toString()}
 						paperType={pageSetup[0].height.toString()}
-						orientation={pageSetup[0].width > pageSetup[0].height ? "landscape" : "portrait"}
+						orientation={
+							pageSetup[0].width > pageSetup[0].height
+								? "landscape"
+								: "portrait"
+						}
 						unit={pageSetup[0].unit.toLowerCase() as UnitsType}
-						pages={"1"} />
+						pages={"1"}
+					/>
 					<div className="my-3">
 						<DesignAssetPicker readonly />
 					</div>

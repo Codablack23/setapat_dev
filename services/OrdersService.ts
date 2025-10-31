@@ -232,9 +232,11 @@ class OrdersService {
       return this.defaultResponse
     }
   }
-  async completeOrderEdit(id: string) {
+  async completeOrderEdit(id: string,editId:string) {
     try {
-      const res = await axios.post<APIResponse>(`${this.api}/orders/order-edit/completed/${id}`, {}, getHeaderConfig())
+      const res = await axios.post<APIResponse>(`${this.api}/orders/${id}/edit/complete`, {
+        edit_id:editId
+      }, getHeaderConfig())
       return res.data
     }
     catch (err: any) {

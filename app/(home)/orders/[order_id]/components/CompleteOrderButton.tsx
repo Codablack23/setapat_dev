@@ -54,7 +54,7 @@ export default function CompleteOrderButton(props: Props) {
 		console.log(order?.active_edit)
 		try {
 			setLoading(true);
-			const res = await OrdersService.completeOrderEdit(order?.active_edit.id as string);
+			const res = await OrdersService.completeOrderEdit(order.id,order?.active_edit.id);
 			console.log(res)
 			if (res.status !== "success") {
 				openAlert({

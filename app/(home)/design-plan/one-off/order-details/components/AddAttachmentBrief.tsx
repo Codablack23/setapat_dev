@@ -1,7 +1,7 @@
 /** @format */
 "use client";
 import AttachmentPin from "@/app/icons/file-attachment";
-import { useContext, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { UploadAttachmentBrief } from "./UploadFiles";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { AttachmentTypes } from "@/services/Chat";
@@ -70,6 +70,10 @@ function AttachmentModal(
 		[props.file],
 	);
 
+	const [text, setText] = useState("");
+	const inputRef = useRef<HTMLTextAreaElement>(null);
+	const ref = useRef<HTMLDivElement>(null);
+
 	const [caption, setCaption] = useState("");
 	const [uploading, setUploading] = useState(false);
 
@@ -122,10 +126,25 @@ function AttachmentModal(
 		}
 	};
 
+	useEffect(() => {
+		if (inputRef.current) {
+			inputRef.current.style.height = "auto";
+			const scrollHeight = inputRef.current.scrollHeight;
+			inputRef.current.style.height = `${scrollHeight}px`;
+
+			// Adjust container layout based on textarea height
+			if (scrollHeight > 40) {
+				ref.current?.classList.remove("flex");
+			} else {
+				ref.current?.classList.add("flex");
+			}
+		}
+	}, [text, caption]);
+
 	return (
 		<div className="bg-[rgba(0,0,0,0.3)] z-[1000000] flex items-center px-4 justify-center fixed top-0 left-0 w-full h-full">
-			<div className="flex-1 lg:max-w-[450px] lg:max-h-[450px] py-3 lg:py-4 bg-white card rounded-md">
-				<header className="flex items-center justify-between px-3">
+			<div className="flex-1 lg:max-w-[425px] py-3 lg:py-4 bg-white card rounded-md">
+				<header className="flex items-center justify-between pl-3">
 					<p className="text-sm lg:text-lg font-normal">Send Attachment</p>
 					<button
 						disabled={uploading}
@@ -141,7 +160,7 @@ function AttachmentModal(
 				</header>
 
 				{/* Preview section */}
-				<div className="mx-auto lg:w-full px-3 h-[198px] lg:h-[250px] flex items-center justify-center relative my-3 lg:my-4">
+				<div className="mx-auto lg:mx-none lg:w-full h-[300px] px-3 lg:h-[425px] flex items-center justify-center relative my-3 lg:my-4">
 					{uploading && (
 						<div className="absolute h-full w-full bg-[rgba(250,250,250,0.4)] backdrop-blur-[2px] top-0 z-[10] flex items-center justify-center">
 							<Spinner />
@@ -154,14 +173,16 @@ function AttachmentModal(
 								props.attachmentType ?? getAttachmentType(props.file);
 							if (type === "image") {
 								return (
-									<Image
-										src={fileUrl ?? ""}
-										preview={false}
-										height={"100%"}
-										width={"100%"}
-										className="w-full object-contain"
-										alt={props.file?.name}
-									/>
+									<div className=" flex items-center justify-center w-full h-[300px] lg:h-[425px]">
+										<Image
+											src={fileUrl ?? ""}
+											preview={false}
+											height={"100%"}
+											width={"100%"}
+											className="w-full  object-contain"
+											alt={props.file?.name}
+										/>
+									</div>
 								);
 							}
 
@@ -174,15 +195,20 @@ function AttachmentModal(
 				</div>
 
 				{/* Caption + Send */}
-				<div className="flex gap-3 lg:gap-4 items-center justify-between px-3 my-2">
-					<div className="lg:max-w-[280px] w-[230px]">
-						<input
+				<div className="flex gap-3 lg:gap-4 items-center justify-between px-3 my-1">
+					<div ref={ref} className="lg:max-w-[280px] w-[230px] lg:pt-5">
+						<textarea
+							ref={inputRef}
 							onChange={(e) => setCaption(e.target.value)}
 							value={caption}
-							style={{ outline: "none" }}
-							type="text"
+							rows={1}
+							style={{
+								outline: "none",
+								wordBreak: "break-word",
+								textWrap: "wrap",
+							}}
 							placeholder="Add Caption"
-							className="w-full h-[24px] text-sm lg:h-[48px] px-2 flex-1 lg:text-base border-b border-gray-300"
+							className="w-full h-[24px] text-sm lg:h-[20px] px-2 flex-1 lg:text-base resize-none border-b border-gray-300"
 						/>
 					</div>
 					<div className="flex items-center justify-between px-6 font-bold bg-setapat-black rounded-lg text-white flex-1 w-[41px] h-[24px] lg:w-[181px] lg:h-[48px]">

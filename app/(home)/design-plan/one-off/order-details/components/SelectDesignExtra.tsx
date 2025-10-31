@@ -47,10 +47,12 @@ export function ResizeOptionCard({
 				<li
 					className={`flex items-center text-sm sm:text-base bg-[#E3E3E3] pl-[15px] pr-[12px] lg:px-[14px] lg:py-[10px] justify-between font-medium h-[24px] lg:h-[44px] ${"border-y sm:border border-gray-200"}`}>
 					<div className="flex items-center gap-1 ">
-						<p className="font-medium">Resize {resizeIndex} - </p>
-						<p className="text-xs font-light lg:text-base">
+						<p className="text-xs lg:text-lg font-medium">
+							Resize {resizeIndex}
+						</p>
+						<p className="text-[10px] font-light lg:text-base">
 							{" "}
-							{extra.design_type}{" "}
+							- {extra.design_type}
 							<span>
 								({extra.width}x{extra.height}
 								{generateFullUnit(extra.unit)})
@@ -77,7 +79,7 @@ export function ResizeOptionCard({
 					width={extra.width}
 					height={extra.height}
 					paperType={extra.design_type}
-					orientation={extra.width > extra.height ? "portrait" :"landscape"}
+					orientation={extra.width > extra.height ? "portrait" : "landscape"}
 					unit={extra.unit as UnitsType}
 					pages={extra.page}
 				/>
@@ -91,10 +93,10 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 
 	const { designExtras, updateDesignExtras } = useContext(OrderDetailsContext);
 
-	const [resizeExtras, setResizeExtras] = useState<ResizeExtraItem[]>(designExtras);
-	const [currentDesignExtra, setCurrentDesignExtra] = useState<ResizeExtraItem | null>(
-		null,
-	);
+	const [resizeExtras, setResizeExtras] =
+		useState<ResizeExtraItem[]>(designExtras);
+	const [currentDesignExtra, setCurrentDesignExtra] =
+		useState<ResizeExtraItem | null>(null);
 
 	const handleSelect = (extraDetails: ResizeExtraItem) => {
 		const id = v4();
@@ -117,7 +119,7 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 	const handleUpdateCurrentDesignExtra = (designExtra: ResizeExtraItem) => {
 		setCurrentDesignExtra(designExtra);
 
-		console.log({designExtra})
+		console.log({ designExtra });
 
 		setResizeExtras((prev) => {
 			return prev.map((item) => {
@@ -125,7 +127,7 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 					return {
 						...item,
 						...designExtra,
-						price:1000,
+						price: 1000,
 					};
 				}
 				return item;

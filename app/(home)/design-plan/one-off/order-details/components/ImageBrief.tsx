@@ -12,7 +12,7 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 	return (
 		<div className="p-2 my-[7px] rounded-md max-w-full bg-black">
 			<div className="gap-2 lg:gap-4 flex">
-				<div className="min-h-[60px]  cursor-pointer w-[60px] lg:w-[90px] rounded-md">
+				<div className="min-h-[60px] lg:h-[90px] cursor-pointer w-[60px] lg:w-[90px] rounded-md">
 					<ImageHolder
 						visible
 						fileInfo={{
@@ -28,7 +28,7 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 				<div className="text-white">
 					<div className="lg:hidden w-[175px]">
 						<p
-							className="text-sm font-normal uppercase  md:text-base"
+							className="text-sm font-normal uppercase md:text-base"
 							style={{ wordBreak: "break-word" }}>
 							{item.name.length > 19
 								? item.name.slice(0, 19) + "..."
@@ -55,9 +55,13 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 				)}
 			</div>
 			{props.item.caption && (
-				<p className="font-light text-white leading-6 lg:h-[34px] lg:py-[5px] text-xs md:text-base">
-					{props.item.caption}
-				</p>
+				<div className="max-w-full">
+					<p
+						style={{ wordBreak: "break-word" }}
+						className="font-light text-white lg:leading-6 lg:py-[5px] leading-[12ppx] text-xs md:text-base">
+						{props.item.caption}
+					</p>
+				</div>
 			)}
 		</div>
 	);

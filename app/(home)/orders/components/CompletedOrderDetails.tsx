@@ -104,12 +104,13 @@ export default function CompletedOrderDetails() {
 	const [uploadOpen, setUploadOpen] = useState(false);
 	const [receiptOpen, setRecieptOpen] = useState(false);
 
-	const turnAroundTime = useMemo(()=>{
-		if(!order) return DateTime.now().toFormat("dd LLL yyyy | hh:mma");
-		const date = new Date(order?.last_submitted_at ?? order.completed_at ??  order.started_at)
-		return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma")
-	},[order])
-
+	const turnAroundTime = useMemo(() => {
+		if (!order) return DateTime.now().toFormat("dd LLL yyyy | hh:mma");
+		const date = new Date(
+			order?.last_submitted_at ?? order.completed_at ?? order.started_at,
+		);
+		return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma");
+	}, [order]);
 
 	if (!order) {
 		return null;
@@ -147,7 +148,7 @@ export default function CompletedOrderDetails() {
 				designAssets={{
 					images: order.design_assets ?? [],
 					preferences: order.design_preferences ?? [],
-					designSamples: order.design_samples ?? []
+					designSamples: order.design_samples ?? [],
 				}}
 				onClose={() => {
 					setUploadOpen(false);
@@ -175,7 +176,7 @@ export default function CompletedOrderDetails() {
 			<BackHeader2 title="Design Summary" />
 			<section className="">
 				<header className="max-w-[800px] mx-auto">
-					<OrdersTabHeader setActiveTab={() => { }} activeTab="order history" />
+					<OrdersTabHeader setActiveTab={() => {}} activeTab="order history" />
 				</header>
 
 				{/* ===>> ====>> MOBILE VIEW ONLY ===>> ===>> */}
@@ -235,7 +236,9 @@ export default function CompletedOrderDetails() {
 							<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
 								<p className="text-[10px] lg:text-[22px] leading-3">
 									{order?.design_type} -{" "}
-									<span className="capitalize">{order?.design_package.toLowerCase()}</span>
+									<span className="capitalize">
+										{order?.design_package.toLowerCase()}
+									</span>
 								</p>
 								<Link href={`${pathname}/edit`}>
 									<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
@@ -275,7 +278,7 @@ export default function CompletedOrderDetails() {
 								designAssets={{
 									images: order.design_assets ?? [],
 									preferences: order.design_preferences ?? [],
-									designSamples: order.design_samples ?? []
+									designSamples: order.design_samples ?? [],
 								}}
 							/>
 							<div className="mt-[7px] sm:mt-4 lg:my-4 px-[14px] bg-[#E3E3E3] h-6 sm:h-11 flex items-center justify-between">
@@ -287,17 +290,18 @@ export default function CompletedOrderDetails() {
 								</p>
 							</div>
 
-							<div>
+							<div className="pt-[10px]">
 								<CustomButton
 									href="https://wa.me/message/L42RAH5BAFGJA1"
 									newTab={true}>
 									Print Here
 								</CustomButton>
 							</div>
-
+							<div className="border-b w-full pt-2 border-[#838383]" />
 							{order.confidential && (
 								<ConfidentialButton confidential={order.confidential} />
 							)}
+							<div className="border-b w-full border-[#838383]" />
 						</div>
 						{/* ===>> ===>> DESKTOP VIEW ONLY ===>> ===>> */}
 						<div className="mt-[7px] hidden lg:block bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">
@@ -326,7 +330,9 @@ export default function CompletedOrderDetails() {
 						{/* ===>>===>> */}
 						<div className="mt-[7px] lg:mt-[14px]">
 							<header className="h-6 lg:h-[44px] px-[15px] bg-black text-white flex items-center rounded-t-[7px]">
-								<p className="text-xs sm:text-lg uppercase">Order Delivery Schedule</p>
+								<p className="text-xs sm:text-lg uppercase">
+									Order Delivery Schedule
+								</p>
 							</header>
 							<header className="h-6 lg:h-11 px-[15px] bg-[#E3E3E3] lg:hidden text-setapat-black hidden items-center justify-between">
 								<p className="text-[10px] leading-3 lg:text-lg font-normal">
@@ -368,7 +374,9 @@ export default function CompletedOrderDetails() {
 							</div>
 						</div>
 						<ReceiptButton
-							isReceiptGenerated={Boolean(order?.receipts?.length && order?.receipts?.length > 0)}
+							isReceiptGenerated={Boolean(
+								order?.receipts?.length && order?.receipts?.length > 0,
+							)}
 							openReceiptPage={openModal}
 							orderId={order.id}
 						/>

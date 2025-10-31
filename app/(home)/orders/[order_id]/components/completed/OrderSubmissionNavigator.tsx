@@ -34,7 +34,7 @@ export function OrderSubmissionNavigator({
       <div className="flex items-center flex-[3] justify-between lg:pr-[10px]">
         <div
           onClick={props.prevPage}
-          className="flex items-end text-right cursor-pointer capitalize text-[9px] sm:text-base"
+          className="flex items-end text-right cursor-pointer pl-1 capitalize text-[9px] sm:text-base"
         >
           <ArrowLeftIcon
             iconColor={props.hasPrevPage ? undefined : "#a8a8a8"}

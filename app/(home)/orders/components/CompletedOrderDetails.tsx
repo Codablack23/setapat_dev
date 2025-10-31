@@ -99,7 +99,7 @@ export default function CompletedOrderDetails() {
 	const { openCopyAlert } = useCopyAlert();
 	const { openAlert } = useAlert();
 
-	const { order, orderEditTotal,amount } = useContext(OrderDetailContext);
+	const { order, orderEditTotal, amount } = useContext(OrderDetailContext);
 	const [promptShown, setPromptShown] = useState(false);
 	const [uploadOpen, setUploadOpen] = useState(false);
 	const [receiptOpen, setRecieptOpen] = useState(false);
@@ -359,7 +359,7 @@ export default function CompletedOrderDetails() {
 										Order Time
 									</p>
 									<p className="text-[10px] leading-3 sm:text-lg">
-										{getReadyDate(order?.started_at as string)}{" "}
+										{getReadyDate(order?.started_at as string)}
 										{getMeridian(order?.started_at as string)}
 									</p>
 								</div>

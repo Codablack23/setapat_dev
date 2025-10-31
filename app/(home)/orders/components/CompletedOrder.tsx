@@ -12,6 +12,8 @@ import { parseJSON } from "@/utils/helpers";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useDownload } from "@/app/setapat-components/DownloadBtn";
+import { useAlert } from "@/app/contexts/Alert";
+import { useCopyAlert } from "@/app/contexts/CopyAlert";
 
 interface Props {
 	order: OrderDetailData;
@@ -32,10 +34,25 @@ interface DesignSubmissionsDesignObject {
 export default function CompletedOrder(props: Props) {
 	const [messageApi, contextProvider] = message.useMessage();
 	const { order } = props;
+	const { openCopyAlert } = useCopyAlert();
+	const { openAlert } = useAlert();
 
 	const copyOrderID = () => {
 		navigator.clipboard.writeText(order.order_id);
-		messageApi.success("order number copied to your clipboard");
+	};
+
+	const copyOrderNumber = async (orderNumber: string) => {
+		try {
+			await navigator.clipboard.writeText(orderNumber);
+			openCopyAlert();
+		} catch (error) {
+			openAlert({
+				alertType: "error",
+				message:
+					(error as Error).message ??
+					"An Error occured could not copy order number",
+			});
+		}
 	};
 
 	const uploads = useMemo(() => {
@@ -121,7 +138,9 @@ export default function CompletedOrder(props: Props) {
 										{order.order_id}
 									</p>
 								</div>
-								<button onClick={copyOrderID} className="ml-[23px] h-6 w-6">
+								<button
+									onClick={() => copyOrderNumber(order.order_id)}
+									className="ml-[23px] h-6 w-6">
 									<Image
 										preview={false}
 										height={"100%"}

@@ -6,6 +6,8 @@ import { OrderDetailData } from "@/lib/interfaces";
 import DownloadIcon from "@/app/icons/download";
 import EditIcon from "@/app/icons/edit";
 import ShareIcon from "@/app/icons/share";
+import { useCopyAlert } from "@/app/contexts/CopyAlert";
+import { useAlert } from "@/app/contexts/Alert";
 
 interface Props {
 	order: OrderDetailData;
@@ -14,10 +16,26 @@ interface Props {
 export default function ProgressOrder(props: Props) {
 	const { order } = props;
 	const [messageApi, contextProvider] = message.useMessage();
+	const { openCopyAlert } = useCopyAlert();
+	const { openAlert } = useAlert();
 
 	const copyOrderID = () => {
 		navigator.clipboard.writeText(order.order_id);
 		messageApi.success("order number copied to your clipboard");
+	};
+
+	const copyOrderNumber = async (orderNumber: string) => {
+		try {
+			await navigator.clipboard.writeText(orderNumber);
+			openCopyAlert();
+		} catch (error) {
+			openAlert({
+				alertType: "error",
+				message:
+					(error as Error).message ??
+					"An Error occured could not copy order number",
+			});
+		}
 	};
 	return (
 		<div className="w-full lg:px-4">
@@ -56,7 +74,9 @@ export default function ProgressOrder(props: Props) {
 										{order.order_id}
 									</p>
 								</div>
-								<button onClick={copyOrderID} className="ml-[23px] h-6 w-6">
+								<button
+									onClick={() => copyOrderNumber(order.order_id)}
+									className="ml-[23px] h-6 w-6">
 									<Image
 										preview={false}
 										height={"100%"}

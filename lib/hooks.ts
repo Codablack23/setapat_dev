@@ -82,31 +82,10 @@ export function useOrderDetail() {
     if (orderDetail) {
       const order = orderDetail as OrderDetailData;
       const orderTotal = order.pages.reduce((total, page) => {
-        const designType = designTypes.find(
-          (dType) => dType.name.toLowerCase() == page.design_type.toLowerCase()
-        );
-
-        if (designType) {
-          const { _class } = getDesignTypeDetails(designType);
-          const designPrice =
-            designPlans[order.design_package.toLowerCase() as DesignPackage]
-              ?.price[_class];
-
-          const voucherAmount =
-            order.discount?.type == "FLAT"
-              ? 0
-              : voucher
-              ? (voucher.amount / 100) * designPrice
-              : 0;
-
-          return total + (designPrice - voucherAmount);
-        }
-
-        const designPrice =
-          designPlans[order.design_package as DesignPackage].price.A;
-
+       
+        const designPrice = page.price;
         const voucherAmount =
-          order.discount.type == "FLAT"
+          order.discount?.type == "FLAT"
             ? 0
             : voucher
             ? (voucher.amount / 100) * designPrice
@@ -126,23 +105,7 @@ export function useOrderDetail() {
     if (orderDetail) {
       const order = orderDetail as OrderDetailData;
       return order.pages.reduce((total, page) => {
-        const designType = designTypes.find(
-          (dType) => dType.name.toLowerCase() == page.design_type.toLowerCase()
-        );
-
-        if (designType) {
-          const { _class } = getDesignTypeDetails(designType);
-          const designPrice =
-            designPlans[order.design_package.toLowerCase() as DesignPackage]
-              ?.price[_class];
-
-          return total + designPrice;
-        }
-
-        const designPrice =
-          designPlans[order.design_package as DesignPackage].price.A;
-
-        return total + designPrice;
+        return total + page.price
       }, 0);
     }
 

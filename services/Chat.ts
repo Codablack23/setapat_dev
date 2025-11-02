@@ -44,7 +44,11 @@ export interface ChatData{
         [key:string]:any
 
     },
-    revisions?:RevisionPerPage
+    revisions?:RevisionPerPage,
+    order_edit?:{
+      id:string,
+      [key:string]:any
+    }
 
 }
 

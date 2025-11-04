@@ -5,6 +5,7 @@ import { Image, Space, Input, notification } from "antd";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { DateTime } from "luxon";
+import Spinner from "@/app/(home)/components/Spinner";
 
 interface VoucherTextProps {
   loading: boolean;
@@ -61,7 +62,7 @@ function VoucherText({
 }
 
 export default function PaymentMethods() {
-  const { setVoucher, orderDetail } = useContext(OrderDetailsContext);
+  const { voucher,setVoucher, orderDetail } = useContext(OrderDetailsContext);
   const [loading, setLoading] = useState(false);
   const [code, setCode] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -125,6 +126,10 @@ export default function PaymentMethods() {
     }
   }, [code]);
 
+  const removeDiscount=()=>{
+    setVoucher(null)
+  }
+
   useEffect(() => {
     if (!code) return;
     const timeout = setTimeout(() => handleValidateVoucher(), 400);
@@ -145,13 +150,28 @@ export default function PaymentMethods() {
             />
           </div>
           <div className="flex-1 max-w-[71px] sm:max-w-[185px]">
-            <button
+           {voucher ?(
+             <button
+              onClick={removeDiscount}
+              disabled={loading || code.trim().length == 0}
+              className="w-full py-1 text-sm text-white h-[34px] flex items-center justify-center lg:h-[51px] bg-[#333333] disabled:bg-[#A8A8A8] sm:text-lg rounded-r-md"
+            >
+              {loading 
+              ? <Spinner/>
+              : <span>Cancel</span>}
+            </button>
+           )
+           :(
+             <button
               onClick={handleValidateCode}
               disabled={loading || code.trim().length == 0}
-              className="w-full py-1 text-sm text-white h-[34px] lg:h-[51px] bg-[#333333] disabled:bg-[#A8A8A8] sm:text-lg rounded-r-md"
+              className="w-full py-1 text-sm text-white h-[34px] flex items-center justify-center lg:h-[51px] bg-[#333333] disabled:bg-[#A8A8A8] sm:text-lg rounded-r-md"
             >
-              {loading ? "Applying" : "Apply"}
+              {loading 
+              ? <Spinner/>
+              : <span>Apply</span>}
             </button>
+           )}
           </div>
         </div>
         {code && (

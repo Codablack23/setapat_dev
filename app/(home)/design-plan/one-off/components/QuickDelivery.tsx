@@ -10,6 +10,7 @@ interface QuickDeliveryCostProps {
 interface DiscountCardProps {
   discountActive: boolean;
   amount: number | string;
+  percentage?:number,
   discountType: "FLAT" | "PERCENTAGE";
   isFill?: boolean;
   type?: "outline" | "fill";
@@ -88,7 +89,7 @@ export function DiscountCard(props: DiscountCardProps) {
         <p className="text-xs font-normal lg:text-lg lg:font-medium">
           Discount{" "}
           {props.discountType == "PERCENTAGE" && (
-            <>({props.amount.toLocaleString() + "%"})</>
+            <>({props.percentage?.toLocaleString() + "%"})</>
           )}
         </p>
         <p className="text-xs font-black sm:text-lg">

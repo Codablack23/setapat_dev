@@ -100,7 +100,7 @@ function DesignExtraItem({
 }
 
 export default function DesignExtraSelector(props: DesignExtraSelectorProps) {
-	const { designExtras, updateDesignExtras, designBrief } = useContext(OrderDetailsContext);
+	const { designExtras, updateDesignExtras, briefAttachment,designBrief } = useContext(OrderDetailsContext);
 
 	const [currentId, setCurrentId] = useState<string | null>(null)
 
@@ -116,6 +116,8 @@ export default function DesignExtraSelector(props: DesignExtraSelectorProps) {
 		openConfirmation()
 		setCurrentId(id)
 	}
+
+	const isResizeActive = designBrief.trim().length > 0 || briefAttachment.length > 0
 
 	return (
 		<>
@@ -137,7 +139,7 @@ export default function DesignExtraSelector(props: DesignExtraSelectorProps) {
 				</p>
 				<div className="my-2">
 					<PageDesignExtraSelector
-						disabled={designBrief.trim().length < 1}
+						disabled={!isResizeActive}
 						openSelector={props.openExtraSelector}
 					/>
 				</div>
@@ -154,7 +156,10 @@ export default function DesignExtraSelector(props: DesignExtraSelectorProps) {
 							/>
 						))}
 				{designExtras.length > 0 && (
-					<ContinueButton isValid={designBrief.trim().length > 1} />
+					<>
+					<ContinueButton isValid={isResizeActive} />
+					
+					</>
 				)}
 			</div>
 		</>

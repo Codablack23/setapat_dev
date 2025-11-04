@@ -118,7 +118,7 @@ function PageSummaryItem(props: PageSetupViewItemProps) {
 function EditPageSummaryItem(
 	props: PageSetupViewItemProps & { amount: number },
 ) {
-	const { order, voucher } = useContext(OrderDetailContext);
+	const { order } = useContext(OrderDetailContext);
 
 	const amount = props.amount * (props.revisions ?? 0);
 
@@ -305,7 +305,6 @@ function DesignExtraItem({ extra, isEdit, resizeIndex }: ExtraItemProps) {
 
 function Total() {
 	const { amount, orderEditTotal } = useContext(OrderDetailContext);
-
 	return (
 		<div className="flex uppercase md:capitalize justify-between mt-2 mb-2 text-[#333333] bg-[#f0f0f0] text-sm sm:text-lg items-center h-6 lg:h-11  pl-[14px] pr-3 lg:px-4">
 			<p className="uppercase leading-tight text-[10px] lg:text-lg">
@@ -361,6 +360,15 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 	useEffect(() => {
 		window.scrollBy(0, 0);
 	}, [props]);
+
+	const discountAmount = useMemo(()=>{
+		if(!order?.discount) return 0;
+		if(order?.discount?.type == "PERCENTAGE"){
+			const totalPrice =  order?.pages.reduce((total,b)=>total + b.price,0)
+			totalPrice - (totalPrice * (parseFloat(order.discount.amount)/100))			
+		}
+		return order?.used_discount.amount
+	},[order])
 
 	return (
 		<SetapatModal {...modalProps}>
@@ -418,7 +426,8 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 				/>
 				<DiscountCard
 					type="fill"
-					amount={order?.used_discount?.amount ?? 0}
+					amount={discountAmount ?? 0}
+					percentage={parseFloat(order?.discount?.amount ?? "0")}
 					discountActive={!!order?.discount}
 					discountType={order?.discount?.type ?? "FLAT"}
 				/>

@@ -73,8 +73,11 @@ export function Design(props: TDprops) {
 
 	const handleNativeShare = async () => {
 		try {
+
+			const origin = location.origin
+
 			await shareDataNative({
-				url: `/samples/${props.design.id}?category=top-designs`,
+				url: `${origin}/samples/${props.design.id}?category=top-designs`,
 				title: "Share Setapat Top Design",
 				text: "Share your favourite design type to your family and loved ones",
 			});
@@ -151,10 +154,17 @@ export function Design(props: TDprops) {
 		setIsFavourite(props.design.isFavourite);
 	}, [props.design]);
 
+	const shareUrl = useMemo(()=>{
+		if(location){
+			return `${location.origin}/samples/${props.design.id}?category=top-designs`
+		}
+		return `https://app.setapat.com/samples/${props.design.id}?category=top-designs`
+	},[props])
+
 	return (
 		<>
 			<ShareModal
-				url={`/samples/${props.design.id}?category=top-designs`}
+				url={shareUrl}
 				open={shareOpen}
 				closeModal={closeShare}
 			/>

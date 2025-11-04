@@ -36,11 +36,8 @@ export default function AddDesignBrief() {
 		}
 	}, [extraSelectorShown]);
 
-	const isValid = designBrief.trim().length > 3 || briefAttachment.length > 0;
-	// if (!isValid) {
-	// 	openCopyAlert();
-	// }
-
+	const isValid = designBrief.trim().length > 0 || briefAttachment.length > 0;
+	
 	if (extraSelectorShown) {
 		return <SelectDesignExtra closeSelection={closeExtraSelector} />;
 	}

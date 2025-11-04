@@ -302,11 +302,13 @@ export default function CompletedOrderDetails() {
 									Print Here
 								</CustomButton>
 							</div>
-							<div className="border-b w-full pt-2 border-[#838383]" />
 							{order.confidential && (
-								<ConfidentialButton confidential={order.confidential} />
+								<>
+									<div className="border-b w-full pt-2 border-[#838383]" />
+									<ConfidentialButton confidential={order.confidential} />
+									<div className="border-b w-full border-[#838383]" />
+								</>
 							)}
-							<div className="border-b w-full border-[#838383]" />
 						</div>
 						{/* ===>> ===>> DESKTOP VIEW ONLY ===>> ===>> */}
 						<div className="mt-[7px] hidden lg:block bg-[#F0F0F0] rounded-md p-[14px] py-[29px] sm:py-8">

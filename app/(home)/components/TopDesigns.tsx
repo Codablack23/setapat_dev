@@ -1,5 +1,4 @@
 /** @format */
-
 "use client";
 import Image from "next/image";
 import React, {
@@ -25,8 +24,7 @@ import { AlertContext } from "@/app/contexts/Alert/AlertContext";
 import { ShareModal } from "@/app/setapat-components/ShareModal";
 import useModal from "@/hooks/useModal";
 import { shareDataNative, validateDeviceType } from "@/utils/helpers";
-import { getDownloadFile } from "@/app/setapat-components/DownloadBtn";
-import { usePathname } from "next/navigation";
+
 
 interface Props {
 	dataList: DesignSampleData[];
@@ -70,14 +68,20 @@ export function Design(props: TDprops) {
 	const [liked, setLiked] = useState(props.design.isLiked);
 	const [likes, setLikes] = useState(props.design.likes);
 	const [isFavourite, setIsFavourite] = useState(props.design.isFavourite);
+	const [shareUrl,setShareUrl] = useState(`https://app.setapat.com/samples/${props.design.id}?category=top-designs`)
+
+	
+	useEffect(()=>{
+		if(window){
+			setShareUrl(`${window.location.origin}/samples/${props.design.id}?category=top-designs`)
+		}
+		setShareUrl(`https://app.setapat.com/samples/${props.design.id}?category=top-designs`)
+	},[props.design.id])
 
 	const handleNativeShare = async () => {
 		try {
-
-			const origin = location.origin
-
 			await shareDataNative({
-				url: `${origin}/samples/${props.design.id}?category=top-designs`,
+				url: shareUrl,
 				title: "Share Setapat Top Design",
 				text: "Share your favourite design type to your family and loved ones",
 			});
@@ -154,12 +158,7 @@ export function Design(props: TDprops) {
 		setIsFavourite(props.design.isFavourite);
 	}, [props.design]);
 
-	const shareUrl = useMemo(()=>{
-		if(location){
-			return `${location.origin}/samples/${props.design.id}?category=top-designs`
-		}
-		return `https://app.setapat.com/samples/${props.design.id}?category=top-designs`
-	},[props])
+	
 
 	return (
 		<>

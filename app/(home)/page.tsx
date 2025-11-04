@@ -24,8 +24,6 @@ export default async function Home() {
 			.filter((design: any) => design.category === "top-designs")
 			.sort((a: any, b: any) => a.order - b.order);
 
-		console.log({ designCollection, topDesign });
-
 		return (
 			<>
 				<section className="text-[#333333] lg:px-4">

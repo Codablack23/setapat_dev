@@ -85,7 +85,7 @@ const SubmissionCard = ({
 									<p>{fileInfo.file_name.slice(0, 15) + "..."}</p>
 									<p className="text-xs uppercase">
 										{convertByte(parseFloat(fileInfo.file_size) ?? 0)}{" "}
-										{format.toUpperCase()}
+										<span className="pl-2">{format.toUpperCase()}</span>
 									</p>
 								</div>
 							</div>

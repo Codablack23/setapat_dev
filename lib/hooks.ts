@@ -123,8 +123,8 @@ export function useOrderDetail() {
   );
 
   const quickDeliveryAmount = useMemo(() => {
-    return baseOrderAmountWithoutDiscount * 0.25;
-  }, [baseOrderAmountWithoutDiscount]);
+    return order?.quick_delivery?baseOrderAmountWithoutDiscount * 0.25:0;
+  }, [baseOrderAmountWithoutDiscount,order]);
 
   const amount = useMemo(
     () =>

@@ -2,7 +2,7 @@
 
 import Spinner from "@/app/(home)/components/Spinner";
 import { AuthContext } from "@/app/contexts/AuthContext";
-import BubbleTail from "@/app/icons/bubble-tail";
+import BubbleTail, { BubbleTailLeft } from "@/app/icons/bubble-tail";
 import MessageErrorIcon from "@/app/icons/error";
 import { ChatMessageProps } from "@/lib/interfaces";
 import { getFormattedTimeStamp } from "@/utils/helpers";
@@ -46,22 +46,20 @@ export default function ChatMessage(props: ChatMessageProps) {
     );
   }
   return (
-    <li key={props.id} className="relative pl-2">
-      <div className="absolute bottom-0 -rotate-90 left-0">
-        <BubbleTail />
-      </div>
-      <div
-        className={`bg-black items-center inline-block p-2 py-2 max-w-[400px] rounded-t-md rounded-br-md `}
-      >
-        <p className="pr-8 text-sm text-white">{props.content}</p>
-        <div className="flex items-center justify-between">
+
+    <div className="relative pl-2">
+        
+        <div  className="absolute left-0 bottom-0">
+          <BubbleTailLeft/>
+        </div>
+        <div className="bg-black p-2  text-sm text-white rounded-t-lg rounded-br-lg inline-block lg:max-w-[400px]">
+          {props.content}
           {props.sent && (
-            <p className="text-[10px] lg:text-xs text-white font-light">
+            <p className="text-[10px] pt-0.5 lg:text-xs text-white font-light">
               {messageTime}
             </p>
           )}
         </div>
-      </div>
-    </li>
+    </div>
   );
 }

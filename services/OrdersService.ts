@@ -184,9 +184,11 @@ class OrdersService {
     }
   }
 
-  async startOrder(id: string) {
+  async startOrder(id: string,discountApplied:boolean = false) {
     try {
-      const res = await axios.post<APIResponse>(`${this.api}/orders/${id}/payment/complete`, {}, getHeaderConfig())
+      const res = await axios.post<APIResponse>(`${this.api}/orders/${id}/payment/complete`, {
+        discount_applied:discountApplied,
+      }, getHeaderConfig())
       return res.data
     }
     catch (err: any) {

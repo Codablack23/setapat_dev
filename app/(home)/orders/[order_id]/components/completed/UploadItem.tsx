@@ -85,7 +85,7 @@ export const UploadItem = (props: UploadProps) => {
 			</div>
 			<div className="w-full">
 				<div className="relative w-full card">
-					<div className="h-[341px] w-full lg:h-[438px] lg:max-w-[408px] lg:mx-auto rounded-md lg:rounded-none px-2 py-1 flex justify-center items-center ">
+					<div className="h-[341px] w-full lg:h-[450px] lg:max-w-[450px] lg:mx-auto rounded-md lg:rounded-none px-2 py-1 flex justify-center items-center ">
 						{props.format?.toLowerCase() != "pdf" ? (
 							<Image
 								height={"100%"}
@@ -105,7 +105,7 @@ export const UploadItem = (props: UploadProps) => {
 								</div>
 							</>
 						)}
-						<div className="bg-setapat-black card flex items-center justify-center w-[28px] h-[15px] lg:w-[53px] lg:h-9  text-white absolute bottom-3 rounded-[4px] sm:rounded-md left-2 text-[10px] leading-3 sm:text-lg">
+						<div className="bg-setapat-black card flex items-center justify-center w-[28px] h-[15px] lg:w-[53px] lg:h-9  text-white absolute bottom-6 lg:bottom-7 rounded-[4px] sm:rounded-md left-4 lg:left-5 text-[10px] leading-3 sm:text-lg">
 							{props.index}/{props.total}
 						</div>
 					</div>

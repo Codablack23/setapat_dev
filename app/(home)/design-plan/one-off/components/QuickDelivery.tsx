@@ -11,11 +11,12 @@ interface QuickDeliveryCostProps {
 	className?: ReactNode;
 }
 interface DiscountCardProps {
-	discountActive: boolean;
-	amount: number | string;
-	discountType: "FLAT" | "PERCENTAGE";
-	isFill?: boolean;
-	type?: "outline" | "fill";
+  discountActive: boolean;
+  amount: number | string;
+  percentage?:number,
+  discountType: "FLAT" | "PERCENTAGE";
+  isFill?: boolean;
+  type?: "outline" | "fill";
 }
 
 export function QuickDeliveryCost(props: QuickDeliveryCostProps) {
@@ -79,30 +80,31 @@ export function DiscountCard(props: DiscountCardProps) {
 		return "bg-[#f0f0f0]";
 	};
 
-	const buttonStyle = getButtonStyle;
-	return (
-		<div className="">
-			<li
-				className={`flex text-sm md:text-base ${buttonStyle} ${
-					props.type === "fill"
-						? "bg-[#f0f0f0] px-[10px] lg:px-[14px]"
-						: "px-[10px] lg:px-[28px]"
-				} justify-between font-medium h-6 md:h-[44px] items-center ${
-					props.type === "outline" ? "" : ""
-				}  `}>
-				<p className="text-xs font-normal lg:text-lg lg:font-medium">
-					Discount{" "}
-					{props.discountType == "PERCENTAGE" && (
-						<>({props.amount.toLocaleString() + "%"})</>
-					)}
-				</p>
-				<p className="text-xs font-black sm:text-lg">
-					₦
-					{props.amount.toLocaleString(undefined, {
-						maximumFractionDigits: 2,
-					})}
-				</p>
-			</li>
-		</div>
-	);
+  const buttonStyle = getButtonStyle;
+  return (
+    <div className="">
+      <li
+        className={`flex text-sm md:text-base ${buttonStyle} ${
+          props.type === "fill"
+            ? "bg-[#f0f0f0] px-[10px] lg:px-[14px]"
+            : "px-[10px] lg:px-[28px]"
+        } justify-between font-medium h-6 md:h-[44px] items-center ${
+          props.type === "outline" ? "" : ""
+        }  `}
+      >
+        <p className="text-xs font-normal lg:text-lg lg:font-medium">
+          Discount{" "}
+          {props.discountType == "PERCENTAGE" && (
+            <>({props.percentage?.toLocaleString() + "%"})</>
+          )}
+        </p>
+        <p className="text-xs font-black sm:text-lg">
+          ₦
+          {props.amount.toLocaleString(undefined, {
+            maximumFractionDigits: 2,
+          })}
+        </p>
+      </li>
+    </div>
+  );
 }

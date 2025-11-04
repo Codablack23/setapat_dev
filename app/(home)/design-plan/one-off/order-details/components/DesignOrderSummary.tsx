@@ -19,6 +19,7 @@ export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 		orderDetail: orderDetails,
 		designExtras,
 		designBrief,
+		briefAttachment,
 		amount,
 		pageSetup,
 		quickDeliveryAmount,
@@ -30,6 +31,8 @@ export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 	const designClass = designType?.class as string;
 	const designPlan = orderDetails?.design_package.toLowerCase() as DesignPlanKeys;
 	const price = designPlans[designPlan].price[designClass];
+
+	const isValid  = briefAttachment.length > 0 || designBrief.trim().length > 0
 
 	// const designExtrasTotal = designExtras.length * 1000;
 	const total = amount;
@@ -70,7 +73,7 @@ export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 					₦{total.toLocaleString(undefined, { maximumFractionDigits: 4 })}
 				</p>
 			</div>
-			<ContinueButton isValid={designBrief.trim().length > 1} />
+			<ContinueButton isValid={isValid} />
 		</div>
 	);
 }

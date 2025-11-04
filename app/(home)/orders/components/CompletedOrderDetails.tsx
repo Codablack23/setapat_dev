@@ -105,11 +105,16 @@ export default function CompletedOrderDetails() {
 	const [receiptOpen, setRecieptOpen] = useState(false);
 
 	const turnAroundTime = useMemo(() => {
-		if (!order) return DateTime.now().toFormat("dd LLL yyyy | hh:mma");
+		if (!order)
+			return DateTime.now()
+				.toFormat("dd LLL yyyy | hh:mma")
+				.replace(/AM|PM/, (m) => m.toLowerCase());
 		const date = new Date(
 			order?.last_submitted_at ?? order.completed_at ?? order.started_at,
 		);
-		return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma");
+		return DateTime.fromJSDate(date)
+			.toFormat("dd LLL yyyy | hh:mma")
+			.replace(/AM|PM/, (m) => m.toLowerCase());
 	}, [order]);
 
 	if (!order) {

@@ -246,7 +246,7 @@ export function ReceiptActionModal({ actionType = "download", ...props }: Receip
       </div>
 
       {options.map(({ modalProps }, idx) => (
-        <ModalComponent key={idx} {...modalProps} />
+        <ModalComponent key={idx} fileName={modalProps.filename} {...modalProps} />
       ))}
     </>
   );

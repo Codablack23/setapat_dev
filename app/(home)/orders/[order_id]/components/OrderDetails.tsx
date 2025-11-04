@@ -137,13 +137,17 @@ export default function OrderDetails() {
 
 				<div className="col-span-5">
 					<div className="md:hidden">
-						<div className="border-b w-full pt-2 border-[#838383]" />
 						{order.confidential && (
+							<>
+							<div className="border-b w-full pt-2 border-[#838383]" />
+
 							<ConfidentialButton
 								confidential={order.confidential}
 								promptShown={confidentialpromptShown}
 								togglePrompt={() => setConfidentialPromptShown((prev) => !prev)}
 							/>
+							
+							</>
 						)}
 					</div>
 					{/* ====>====>====> VIEW ORDER FOR LARGE SCREEN ====>====>====> */}

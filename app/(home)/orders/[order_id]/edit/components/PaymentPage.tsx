@@ -55,9 +55,9 @@ export default function Payment({
 
 			if (!designType) return EDIT_FEE;
 			const pricing =
-				designPlans[(order.design_package?.toLowerCase() as DesignPlanKeys) ?? "basic"].price[
-				designType._class
-				] ?? designPlans.basic.price.A;
+				designPlans[
+					(order.design_package?.toLowerCase() as DesignPlanKeys) ?? "basic"
+				].price[designType._class] ?? designPlans.basic.price.A;
 			return pricing * 0.25;
 		},
 		[order],
@@ -68,7 +68,7 @@ export default function Payment({
 			{submitting && <SetapatLoader />}
 			<section className="lg:max-w-[1126px] min-h-[100vh] mx-auto px-4">
 				<BackHeader2 action={closePaymentPage} title="ONE - TIME PLAN" />
-				<div className="mt-[86px] lg:pl-8 grid gap-32 lg:grid-cols-8">
+				<div className="mt-[66px] lg:mt-[86px] lg:pl-8 grid lg:gap-32 lg:grid-cols-8">
 					<div className="lg:col-span-4">
 						<div className="max-w-[242px] md:max-w-[600px] lg:max-w-full mx-auto">
 							<p className="text-xs md:text-xl">Use A Voucher</p>
@@ -86,7 +86,7 @@ export default function Payment({
 							</form>
 						</div>
 
-						<div className="hidden mx-auto mt-6 lg:mt-12 lg:block">
+						<div className="hidden mx-auto lg:mt-12 lg:block">
 							<div className="flex items-center w-full gap-4 mx-auto my-4">
 								<div className="h-16 rounded-md flex items-center justify-center gap-[15px] mx-auto">
 									<p className="text-[#A8A8A8] italic ml-auto text-base">
@@ -130,13 +130,17 @@ export default function Payment({
 											}
 										/>
 										{editExtras
-											.filter((extra) => extra.order_page.page_number === page.page_number)
+											.filter(
+												(extra) =>
+													extra.order_page.page_number === page.page_number,
+											)
 											.map((extra, index) => (
 												<PaymentResizeSummaryItem
 													key={extra.id}
 													resizeIndex={index + 1}
-													title={`${extra.design_type} (${extra.height}x${extra.width
-														}${generateFullUnit(extra.unit)})`}
+													title={`${extra.design_type} (${extra.height}x${
+														extra.width
+													}${generateFullUnit(extra.unit)})`}
 													amount={extra.price}
 												/>
 											))}

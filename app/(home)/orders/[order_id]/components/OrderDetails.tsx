@@ -139,14 +139,14 @@ export default function OrderDetails() {
 					<div className="md:hidden">
 						{order.confidential && (
 							<>
-							<div className="border-b w-full pt-2 border-[#838383]" />
-
-							<ConfidentialButton
-								confidential={order.confidential}
-								promptShown={confidentialpromptShown}
-								togglePrompt={() => setConfidentialPromptShown((prev) => !prev)}
-							/>
-							
+								<div className="h-[1px] lg:hidden bg-[#A8A8A8] mt-2"></div>
+								<ConfidentialButton
+									confidential={order.confidential}
+									promptShown={confidentialpromptShown}
+									togglePrompt={() =>
+										setConfidentialPromptShown((prev) => !prev)
+									}
+								/>
 							</>
 						)}
 					</div>

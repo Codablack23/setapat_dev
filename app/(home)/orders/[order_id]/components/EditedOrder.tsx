@@ -141,11 +141,16 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
 				<div className="col-span-3">
 					<div className="md:hidden">
 						{order.confidential && (
-							<ConfidentialButton
-								confidential={order.confidential}
-								promptShown={confidentialpromptShown}
-								togglePrompt={() => setConfidentialPromptShown((prev) => !prev)}
-							/>
+							<>
+								<div className="h-[1px] lg:hidden bg-[#A8A8A8] mt-2"></div>
+								<ConfidentialButton
+									confidential={order.confidential}
+									promptShown={confidentialpromptShown}
+									togglePrompt={() =>
+										setConfidentialPromptShown((prev) => !prev)
+									}
+								/>
+							</>
 						)}
 					</div>
 					{/* ====>====>====> VIEW ORDER FOR LARGE SCREEN ====>====>====> */}

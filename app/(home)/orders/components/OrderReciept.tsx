@@ -22,8 +22,8 @@ import OrdersService from "@/services/OrdersService";
 import { defaultValue } from "../../../contexts/one-off-order/context-default";
 import { PageSetUp } from "@/lib/interfaces";
 import {
-  DiscountCard,
-  QuickDelivery,
+	DiscountCard,
+	QuickDelivery,
 } from "../../design-plan/one-off/components/QuickDelivery";
 import { generateFullUnit } from "@/utils/helpers";
 
@@ -36,22 +36,22 @@ interface OrderRecieptProps {
 }
 
 export default function OrderReciept(props: OrderRecieptProps) {
-  const { openAlert } = useAlert();
-  const receiptRef = useRef<HTMLDivElement>(null);
-  const [generatingReceipt, startGeneration, stopGeneration] = useModal();
-  const [sharingReceipt, startSharing, stopSharing] = useModal();
-  const [receiptFiles, setReceiptFiles] = useState({
-    image: "",
-    pdf: "",
-  });
-  const { order, quickDeliveryAmount, orderEditTotal, amount } =
-    useContext(OrderDetailContext);
-  const [shareOpen, openShare, closeShare] = useModal();
-  const [downloadModalOpen, openDownloadModal, closeDownloadModal] = useModal();
+	const { openAlert } = useAlert();
+	const receiptRef = useRef<HTMLDivElement>(null);
+	const [generatingReceipt, startGeneration, stopGeneration] = useModal();
+	const [sharingReceipt, startSharing, stopSharing] = useModal();
+	const [receiptFiles, setReceiptFiles] = useState({
+		image: "",
+		pdf: "",
+	});
+	const { order, quickDeliveryAmount, orderEditTotal, amount } =
+		useContext(OrderDetailContext);
+	const [shareOpen, openShare, closeShare] = useModal();
+	const [downloadModalOpen, openDownloadModal, closeDownloadModal] = useModal();
 
-  const orderTime = DateTime.fromJSDate(
-    new Date(order?.started_at as string)
-  ).toFormat("dd LLL yyyy | hh:mma");
+	const orderTime = DateTime.fromJSDate(
+		new Date(order?.started_at as string),
+	).toFormat("dd LLL yyyy | hh:mma");
 
 	async function generateReceiptAssets(
 		callback: () => void,
@@ -251,182 +251,179 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								</p>
 							</div>
 
-              <div className="flex items-center sm:my-5 justify-between">
-                <p className="text-xs sm:leading-4 sm:text-lg">Order Time</p>
-                <p className="leading-3 text-[10px] capitalize tracking-tighter sm:tracking-normal sm:leading-4 sm:text-lg">
-                  {orderTime.toLowerCase()}
-                </p>
-              </div>
-              <div className="flex items-center sm:my-5 justify-between">
-                <p className="text-xs sm:leading-4 sm:text-lg">
-                  Turnaround Time
-                </p>
-                <p className="leading-3 text-[10px] capitalize tracking-tighter sm:tracking-normal sm:leading-4 sm:text-lg">
-                  {turnAroundTime.toLowerCase()}
-                </p>
-              </div>
-            </div>
-            <div className="mb-[7px]">
-              {[...order?.pages]
-                .sort((pageA, pageB) => pageA.page_number - pageB.page_number)
-                .map((setup, i) => {
-                  const priceAsNumber = getPagePriceAsNumber(
-                    setup.design_type,
-                    order.design_package.toLowerCase() as DesignPlanKeys
-                  );
-                  const price = priceAsNumber.toLocaleString(undefined, {
-                    maximumFractionDigits: 2,
-                  });
-                  return (
-                    <>
-                      <div
-                        key={v4()}
-                        className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11"
-                      >
-                        <p className="text-xs font-medium leading-6 sm:text-lg">
-                          {setup.page_number}.{setup.design_type}{" "}
-                          <span className="text-[10px] px-1 sm:text-lg font-light capitalize">
-                            - {order.design_package.toLowerCase()}
-                          </span>
-                        </p>
-                        <p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
-                          ₦{price}
-                        </p>
-                      </div>
-                      {order.resize_extras
-                        .filter(
-                          (extra) =>
-                            extra.order_page.page_number == setup.page_number
-                        )
-                        .map((extra, index) => {
-                          return (
-                            <div
-                              key={v4()}
-                              className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11"
-                            >
-                              <p className="text-xs font-medium leading-6 sm:text-lg">
-                                Resize {index + 1} {""}
-                                <span className="text-[10px] px-1 sm:text-lg font-light capitalize">
-                                  - {extra.design_type} ({extra.width}x
-                                  {extra.height}
-                                  {generateFullUnit(extra.unit)})
-                                </span>
-                              </p>
-                              <p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
-                                ₦{extra.price.toLocaleString()}
-                              </p>
-                            </div>
-                          );
-                        })}
-                    </>
-                  );
-                })}
-              {order.quick_delivery && (
-                <>
-                  {/* <div
-									key={v4()}
-									className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
-									<p className="text-xs font-medium leading-6 sm:text-lg">
-										Quick Delivery
-									</p>
-									<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
-										₦{quickDeliveryAmount.toLocaleString()}
-									</p>
-								</div> */}
+							<div className="flex items-center sm:my-5 justify-between">
+								<p className="text-xs sm:leading-4 sm:text-lg">Order Time</p>
+								<p className="leading-3 text-[10px] capitalize tracking-tighter sm:tracking-normal sm:leading-4 sm:text-lg">
+									{orderTime.toLowerCase()}
+								</p>
+							</div>
+							<div className="flex items-center sm:my-5 justify-between">
+								<p className="text-xs sm:leading-4 sm:text-lg">
+									Turnaround Time
+								</p>
+								<p className="leading-3 text-[10px] capitalize tracking-tighter sm:tracking-normal sm:leading-4 sm:text-lg">
+									{turnAroundTime.toLowerCase()}
+								</p>
+							</div>
+						</div>
+						<div className="mb-[7px]">
+							{[...order?.pages]
+								.sort((pageA, pageB) => pageA.page_number - pageB.page_number)
+								.map((setup, i) => {
+									const priceAsNumber = getPagePriceAsNumber(
+										setup.design_type,
+										order.design_package.toLowerCase() as DesignPlanKeys,
+									);
+									const price = priceAsNumber.toLocaleString(undefined, {
+										maximumFractionDigits: 2,
+									});
+									return (
+										<>
+											<div
+												key={v4()}
+												className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+												<p className="text-xs font-medium leading-6 sm:text-lg">
+													{setup.page_number}.{setup.design_type}{" "}
+													<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
+														- {order.design_package.toLowerCase()}
+													</span>
+												</p>
+												<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+													₦{price}
+												</p>
+											</div>
+											{order.resize_extras
+												.filter(
+													(extra) =>
+														extra.order_page.page_number == setup.page_number,
+												)
+												.map((extra, index) => {
+													return (
+														<div
+															key={v4()}
+															className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+															<p className="text-xs font-medium leading-6 sm:text-lg">
+																Resize {index + 1} {""}
+																<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
+																	- {extra.design_type} ({extra.width}x
+																	{extra.height}
+																	{generateFullUnit(extra.unit)})
+																</span>
+															</p>
+															<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+																₦{extra.price.toLocaleString()}
+															</p>
+														</div>
+													);
+												})}
+										</>
+									);
+								})}
+							{order.quick_delivery && (
+								<>
+									{/* <div
+										key={v4()}
+										className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+										<p className="text-xs font-medium leading-6 sm:text-lg">
+											Quick Delivery ()
+										</p>
+										<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+											₦{quickDeliveryAmount.toLocaleString()}
+										</p>
+									</div> */}
 
-                  <QuickDelivery
-                    type="outline"
-                    quickDelivery
-                    quickDeliveryAmount={quickDeliveryAmount}
-                    pages={order.pages.length}
-                  />
-                  <DiscountCard
-                    type="outline"
-                    amount={order?.used_discount?.amount ?? 0}
-                    discountActive={!!order?.discount}
-                    discountType={order?.discount?.type ?? "FLAT"}
-                  />
-                </>
-              )}
-              {/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
+									<QuickDelivery
+										type="outline"
+										quickDelivery
+										quickDeliveryAmount={quickDeliveryAmount}
+										pages={order.pages.length}
+										className={`pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px]`}
+									/>
+									<DiscountCard
+										type="outline"
+										amount={order?.used_discount?.amount ?? 0}
+										discountActive={!!order?.discount}
+										discountType={order?.discount?.type ?? "FLAT"}
+									/>
+								</>
+							)}
+							{/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
 							<div className="border-y sm:border md:border-y-0 border-[#e3e3e3] h-6 sm:h-11"></div> */}
-              <div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[15px] lg:pl-[22px] lg:pr-[25px]">
-                <p className="leading-3 text-[10px] tracking-tighter sm:tracking-normal sm:text-lg">
-                  TOTAL COST
-                </p>
-                <p className="text-xs font-black leading-6 tracking-tighter sm:tracking-normal sm:text-lg">
-                  ₦
-                  {(amount + orderEditTotal).toLocaleString(undefined, {
-                    maximumFractionDigits: 2,
-                  })}
-                </p>
-              </div>
-            </div>
-            <div className="bg-primary text-black px-[15px] lg:px-[28px] lg:pb-[28px] pb-[14px] rounded-b-[7px] sm:pt-3">
-              <header className="flex items-center justify-between">
-                <p className="text-xs font-bold leading-6 sm:text-lg">
-                  Disclaimer:
-                </p>
-                {/* <p className="hidden text-xs leading-6 sm:block sm:text-lg">{order?.designType} Design - <span className="capitalize">{order?.designPackage}</span></p> */}
-              </header>
-              <p className="text-[10px] leading-3 md:leading-2 w-[287px] lg:w-full sm:text-lg tracking-[0]">
-                This is a reminder that any design order you place with us are
-                subject to our terms and conditions, please do ready our terms
-                and conditions for more information. If you have any questions
-                or concerns about your order, please contact us immediately.
-                <br />
-                Thank you for choosing our design services.
-              </p>
-            </div>
-          </div>
-          <div className="lg:mt-7 max-w-[635px] mx-auto px-4 mt-[49px] flex gap-[14px]">
-            <button
-              disabled={generatingReceipt || sharingReceipt}
-              onClick={handleAction(openDownloadModal)}
-              className="bg-setapat-black flex items-center justify-center text-sm sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-white flex-1"
-            >
-              {generatingReceipt ? (
-                <>
-                  <Spinner clasName="lg:hidden" width={18} height={18} />
-                  <Spinner clasName="hidden lg:inline-block" />
-                </>
-              ) : (
-                <span>Download</span>
-              )}
-            </button>
-            <button
-              disabled={generatingReceipt || sharingReceipt}
-              onClick={handleAction(openShare, startSharing, stopSharing)}
-              className="bg-primary text-sm flex items-center justify-center sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-setapat-black flex-1"
-            >
-              {sharingReceipt ? (
-                <>
-                  <Spinner clasName="lg:hidden" width={18} height={19} />
-                  <Spinner clasName="hidden lg:inline-block" />
-                </>
-              ) : (
-                <span>Share</span>
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
-      <ReceiptActionModal
-        open={downloadModalOpen}
-        actionType="download"
-        closeModal={closeDownloadModal}
-        pdfUrl={receiptFiles.pdf}
-        fileName={`${order.order_id}_RECEIPT`}
-        imageUrl={receiptFiles.image}
-      />
-      <ReceiptActionModal
-        open={shareOpen}
-        actionType="share"
-        closeModal={closeShare}
-        fileName={`${order.order_id}_RECEIPT`}
-        pdfUrl={receiptFiles.pdf}
-        imageUrl={receiptFiles.image}
-      />
-    </>
-  );
+							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[15px] lg:pl-[22px] lg:pr-[25px]">
+								<p className="leading-3 text-[10px] tracking-tighter sm:tracking-normal sm:text-lg">
+									TOTAL COST
+								</p>
+								<p className="text-xs font-black leading-6 tracking-tighter sm:tracking-normal sm:text-lg">
+									₦
+									{(amount + orderEditTotal).toLocaleString(undefined, {
+										maximumFractionDigits: 2,
+									})}
+								</p>
+							</div>
+						</div>
+						<div className="bg-primary text-black px-[15px] lg:px-[28px] lg:pb-[28px] pb-[14px] rounded-b-[7px] sm:pt-3">
+							<header className="flex items-center justify-between">
+								<p className="text-xs font-bold leading-6 sm:text-lg">
+									Disclaimer:
+								</p>
+								{/* <p className="hidden text-xs leading-6 sm:block sm:text-lg">{order?.designType} Design - <span className="capitalize">{order?.designPackage}</span></p> */}
+							</header>
+							<p className="text-[10px] leading-3 md:leading-2 w-[287px] lg:w-full sm:text-lg tracking-[0]">
+								This is a reminder that any design order you place with us are
+								subject to our terms and conditions, please do ready our terms
+								and conditions for more information. If you have any questions
+								or concerns about your order, please contact us immediately.
+								<br />
+								Thank you for choosing our design services.
+							</p>
+						</div>
+					</div>
+					<div className="lg:mt-7 max-w-[635px] mx-auto px-4 mt-[19px] flex gap-[14px]">
+						<button
+							disabled={generatingReceipt || sharingReceipt}
+							onClick={handleAction(openDownloadModal)}
+							className="bg-setapat-black flex items-center justify-center text-sm sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-white flex-1">
+							{generatingReceipt ? (
+								<>
+									<Spinner clasName="lg:hidden" width={18} height={18} />
+									<Spinner clasName="hidden lg:inline-block" />
+								</>
+							) : (
+								<span>Download</span>
+							)}
+						</button>
+						<button
+							disabled={generatingReceipt || sharingReceipt}
+							onClick={handleAction(openShare, startSharing, stopSharing)}
+							className="bg-primary text-sm flex items-center justify-center sm:text-lg lg:text-xl h-6 sm:h-[51px] rounded-[7px] text-setapat-black flex-1">
+							{sharingReceipt ? (
+								<>
+									<Spinner clasName="lg:hidden" width={18} height={19} />
+									<Spinner clasName="hidden lg:inline-block" />
+								</>
+							) : (
+								<span>Share</span>
+							)}
+						</button>
+					</div>
+				</div>
+			</div>
+			<ReceiptActionModal
+				open={downloadModalOpen}
+				actionType="download"
+				closeModal={closeDownloadModal}
+				pdfUrl={receiptFiles.pdf}
+				fileName={`${order.order_id}_RECEIPT`}
+				imageUrl={receiptFiles.image}
+			/>
+			<ReceiptActionModal
+				open={shareOpen}
+				actionType="share"
+				closeModal={closeShare}
+				fileName={`${order.order_id}_RECEIPT`}
+				pdfUrl={receiptFiles.pdf}
+				imageUrl={receiptFiles.image}
+			/>
+		</>
+	);
 }

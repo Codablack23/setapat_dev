@@ -160,7 +160,7 @@ function AttachmentModal(
 				</header>
 
 				{/* Preview section */}
-				<div className="mx-auto lg:mx-none lg:w-full h-[300px] px-3 lg:h-[425px] flex items-center justify-center relative my-3 lg:my-4">
+				<div className="mx-auto lg:mx-none lg:w-full h-[300px] px-3 lg:h-[385px] flex items-center justify-center relative my-3 lg:my-4">
 					{uploading && (
 						<div className="absolute h-full w-full bg-[rgba(250,250,250,0.4)] backdrop-blur-[2px] top-0 z-[10] flex items-center justify-center">
 							<Spinner />
@@ -173,7 +173,7 @@ function AttachmentModal(
 								props.attachmentType ?? getAttachmentType(props.file);
 							if (type === "image") {
 								return (
-									<div className=" flex items-center justify-center w-full h-[300px] lg:h-[425px]">
+									<div className=" flex items-center justify-center w-full h-[300px] lg:h-[400px]">
 										<Image
 											src={fileUrl ?? ""}
 											preview={false}
@@ -195,7 +195,7 @@ function AttachmentModal(
 				</div>
 
 				{/* Caption + Send */}
-				<div className="flex gap-3 lg:gap-4 items-center justify-between px-3 my-1">
+				<div className="flex gap-3 lg:gap-4 items-center justify-between px-3 lg:pt-3">
 					<div ref={ref} className="lg:max-w-[280px] w-[230px] lg:pt-5">
 						<textarea
 							ref={inputRef}

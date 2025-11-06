@@ -53,8 +53,16 @@ export function SetapatDropDown(props: DropDownProps) {
 						className={`${
 							open && "rotate-180"
 						} h-6 w-6 sm:h-9 sm:w-9 flex items-center justify-center`}>
-						<ChevronDown fillColor="#a8a8a8" height={7} width={12} className="sm:hidden" />
-						<ChevronDown fillColor="#a8a8a8" className="hidden sm:inline-block" />
+						<ChevronDown
+							fillColor="#a8a8a8"
+							height={7}
+							width={12}
+							className="sm:hidden"
+						/>
+						<ChevronDown
+							fillColor="#a8a8a8"
+							className="hidden sm:inline-block"
+						/>
 					</button>
 				</header>
 			);
@@ -62,7 +70,7 @@ export function SetapatDropDown(props: DropDownProps) {
 			<>
 				<header
 					onClick={toggleDropDown}
-					className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[14px] min-h-[36px] lg:min-h-[51px] items-center border-black`}>
+					className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full lg:px-[14px] min-h-[36px] lg:min-h-[51px] items-center border-black`}>
 					<p className="text-sm font-normal lg:font-bold lg:text-base">
 						{currentOption ? currentOption.label : "Select Options"}
 					</p>

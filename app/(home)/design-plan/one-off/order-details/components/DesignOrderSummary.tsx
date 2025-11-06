@@ -46,18 +46,6 @@ export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 				<PagesOrderSummary />
 				{orderDetails?.quick_delivery && (
 					<>
-						{/* <div className="flex text-xs lg:text-lg justify-between border-b sm:border border-gray-200  py-3 px-3 lg:px-[28px]">
-						<p className="font-normal lg:font-medium">
-							Quick Delivery {pageSetup.length > 1 && <span>({pageSetup.length})</span>}
-						</p>
-						<p className="font-bold">
-							₦
-							{quickDeliveryAmount.toLocaleString(undefined, {
-								maximumFractionDigits: 4,
-							})}
-						</p>
-					</div> */}
-
 						<QuickDelivery
 							type="outline"
 							quickDelivery

@@ -150,6 +150,7 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
 										setConfidentialPromptShown((prev) => !prev)
 									}
 								/>
+								<div className="h-[1px] sm:hidden bg-[#A8A8A8] my-2"></div>
 							</>
 						)}
 					</div>
@@ -157,7 +158,7 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
 					<div className="hidden md:block">
 						<OrderNumber order={order} copyId={copyOrderId} />
 					</div>
-					<div className="h-[1px] sm:hidden bg-[#A8A8A8] my-2"></div>
+
 					<EditedOrderDateDetails
 						deliveryTime={order.active_edit?.delivery_time ?? 4}
 						dateCreated={order.active_edit.created_at}

@@ -29,10 +29,11 @@ export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 		(design) => design.name === orderDetails?.design_type,
 	);
 	const designClass = designType?.class as string;
-	const designPlan = orderDetails?.design_package.toLowerCase() as DesignPlanKeys;
+	const designPlan =
+		orderDetails?.design_package.toLowerCase() as DesignPlanKeys;
 	const price = designPlans[designPlan].price[designClass];
 
-	const isValid  = briefAttachment.length > 0 || designBrief.trim().length > 0
+	const isValid = briefAttachment.length > 0 || designBrief.trim().length > 0;
 
 	// const designExtrasTotal = designExtras.length * 1000;
 	const total = amount;

@@ -197,6 +197,15 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma");
 	}, [order]);
 
+		const discountAmount = useMemo(()=>{
+		if(!order?.discount) return 0;
+		if(order?.discount?.type == "PERCENTAGE"){
+			const totalPrice =  order?.pages.reduce((total,b)=>total + b.price,0)
+			totalPrice - (totalPrice * (parseFloat(order.discount.amount)/100))			
+		}
+		return order?.used_discount.amount
+	},[order])
+
 	if (!order) return null;
 
 	const receipt = order.receipts?.[0];
@@ -339,12 +348,15 @@ export default function OrderReciept(props: OrderRecieptProps) {
 										pages={order.pages.length}
 										className={`pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px]`}
 									/>
-									<DiscountCard
+									{order.discount &&  (
+										<DiscountCard
 										type="outline"
-										amount={order?.used_discount?.amount ?? 0}
+										percentage={parseFloat(order.discount?.amount ?? "0")}
+										amount={discountAmount}
 										discountActive={!!order?.discount}
 										discountType={order?.discount?.type ?? "FLAT"}
 									/>
+									)}
 								</>
 							)}
 							{/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>

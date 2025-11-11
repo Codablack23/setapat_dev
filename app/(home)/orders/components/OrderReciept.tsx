@@ -221,7 +221,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 					<BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
 					<div
 						ref={receiptRef}
-						className="lg:max-w-[615px] py-[18px] mx-auto lg:pt-[32px]">
+						className="lg:max-w-[615px] pt-[18px] lg:py-[18px] mx-auto lg:pt-[32px]">
 						<header className="flex justify-between mb-4">
 							<p className="text-xs font-black leading-6 sm:text-base">
 								Design Order Reciept
@@ -390,7 +390,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							</p>
 						</div>
 					</div>
-					<div className="lg:mt-7 max-w-[635px] mx-auto px-4 mt-[19px] flex gap-[14px]">
+					<div className="lg:mt-7 mt-[7px] max-w-full lg:max-w-[635px] mx-auto lg:px-4 flex gap-[14px]">
 						<button
 							disabled={generatingReceipt || sharingReceipt}
 							onClick={handleAction(openDownloadModal)}

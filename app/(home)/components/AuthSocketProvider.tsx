@@ -7,6 +7,7 @@ import useNotification, {
 } from "@/hooks/useNotification";
 import { ConfigProvider } from "antd";
 import { MessageType } from "@/services/Chat";
+import useUserNotifications from "@/hooks/useUserNotifications";
 
 interface Props {
   children: ReactNode;
@@ -14,6 +15,7 @@ interface Props {
 
 export default function AuthSocketProvider(props: Props) {
   const { user } = useContext(AuthContext);
+  const {refetch} = useUserNotifications()
   const { context, getMessageNotication, getNotification } = useNotification();
 
   const notifyUsers = useCallback(getNotification, [getNotification]);
@@ -26,6 +28,9 @@ export default function AuthSocketProvider(props: Props) {
       SocketProvider.connectUser(user.email, user.id ?? user.id);
       SocketProvider.eventListener("connected", (data) => {
         console.log(data);
+      }); 
+      SocketProvider.eventListener("notifications", (data) => {
+        refetch()
       });
       const unsubscribeFromNotification = SocketProvider.eventListener(
         "notify-user",
@@ -43,7 +48,7 @@ export default function AuthSocketProvider(props: Props) {
         unsubscribeFromMessageNotification();
       };
     }
-  }, [notifyUsers, listenforMessage, user]);
+  }, [notifyUsers, listenforMessage, user,refetch]);
 
   return (
     <>

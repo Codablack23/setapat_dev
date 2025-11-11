@@ -107,7 +107,7 @@ function ProfilePicture() {
 
 export default function ProfileDetails() {
 
-	const { setUser, logOutUser } = useContext(AuthContext)
+	const { logOutUser } = useContext(AuthContext)
 
 	const [loggingOut, setLogginOut] = useState(false)
 
@@ -118,6 +118,8 @@ export default function ProfileDetails() {
 		setLogginOut(true)
 		try {
 			await Accounts.logout();
+			localStorage.removeItem("SETAPAT_AUTH_TOKEN")
+			
 			logOutUser()
 			return window.location.assign("/accounts/login?next=/profile");
 		} catch (error) {

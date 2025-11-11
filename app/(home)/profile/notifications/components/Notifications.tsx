@@ -1,6 +1,5 @@
 /** @format */
 
-import NotificationBellICon from "@/app/icons/notification-bell";
 import EmptyNotication from "./EmptyNotifications";
 import Loader from "./Loader";
 import SetapatLogo from "@/app/icons/logo";

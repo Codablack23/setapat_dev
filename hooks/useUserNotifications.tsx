@@ -1,81 +1,90 @@
-"use client"
+"use client";
 
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { NotificationData, NotificationType } from "@/lib/interfaces";
 import Notifications from "@/services/Notifications";
 import SocketProvider from "@/services/Socket";
-import { useState, useEffect, useContext, useCallback } from "react";
+import { useState, useEffect, useContext, useCallback, useMemo } from "react";
 
 export default function useUserNotifications() {
-    const { user } = useContext(AuthContext);
+  const { user } = useContext(AuthContext);
 
-    const [loading, setLoading] = useState(true);
-    const [notifications, setNotifications] = useState<NotificationData[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [notifications, setNotifications] = useState<NotificationData[]>([]);
 
+  const getNotificationsData = useCallback(async () => {
+    try {
+      const res = await Notifications.getNotifications();
+      if (res.status === "success" && res.data.notifications) {
+        setNotifications(res.data.notifications);
+      }
+    } catch (error) {
+      console.error("Failed to fetch notifications", error);
+      setNotifications([]);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
+  // Fetch initial notifications
+  useEffect(() => {
+    getNotificationsData();
+  }, [getNotificationsData]);
 
-    const getNotificationsData = useCallback(async () => {
-        try {
-            const res = await Notifications.getNotifications();
-            if (res.status === "success" && res.data.notifications) {
-                setNotifications(res.data.notifications);
-            }
-        } catch (error) {
-            console.error("Failed to fetch notifications", error);
-            setNotifications([]); // Optional: Set empty notifications in case of an error.
-        } finally {
-            setLoading(false);
-        }
-    }, []);
+  interface NewNotificationData {
+    notification: NotificationData;
+  }
 
-    useEffect(() => {
-        getNotificationsData();
-    }, [getNotificationsData]);
+  // Subscribe to socket notifications
+  useEffect(() => {
+    if (!user) return;
 
-    const profileNotifications = notifications.filter(({ type }) => type === NotificationType.PROFILE);
-    const disputeNotifications = notifications.filter(({ type }) => type === NotificationType.DISPUTE);
-    const orderNotifications = notifications.filter(({ type }) => type === NotificationType.ORDER);
-    const othersNotification = notifications.filter(({ type }) => type === NotificationType.OTHERS);
+    const unsubscribe = SocketProvider.eventListener(
+      "notifications",
+      (data: any) => {
+        console.log({ data });
+        const notification = (data as NewNotificationData).notification;
+        console.log("New Notification Event");
 
-    useEffect(() => {
-        if (user) {
-            const connectUser = async () => {
-                try {
-                    await SocketProvider.connectUser(user.email, user.id);
-                    SocketProvider.eventListener("connected user", (data) => {
-                        // Handle connection response if needed
-                    });
+        setNotifications((prev) => [...prev, notification]);
+      }
+    );
 
-                    const unsubscribeFromNotification = SocketProvider.eventListener("notify-user", () => {
-                        getNotificationsData();
-                    });
+    return () => unsubscribe();
+  }, [user]); // ✅ removed getNotificationsData
 
-                    const unsubscribeFromMessageNotification = SocketProvider.eventListener("message", () => {
-                        getNotificationsData();
-                    });
+  const profileNotifications = notifications.filter(
+    ({ type }) => type === NotificationType.PROFILE
+  );
+  const disputeNotifications = notifications.filter(
+    ({ type }) => type === NotificationType.DISPUTE
+  );
+  const orderNotifications = notifications.filter(
+    ({ type }) => type === NotificationType.ORDER
+  );
+  const othersNotification = notifications.filter(
+    ({ type }) => type === NotificationType.OTHERS
+  );
 
-                    return () => {
-                        unsubscribeFromNotification();
-                        unsubscribeFromMessageNotification();
-                    };
-                } catch (error) {
-                    console.error("Socket connection error", error);
-                }
-            };
-
-            connectUser();
-        }
-    }, [user, getNotificationsData]);
-
+  const notificationData = useMemo(() => {
     return {
-        notifications: {
-            profile: profileNotifications,
-            dispute: disputeNotifications,
-            order: orderNotifications,
-            all: notifications,
-            others: othersNotification,
-        },
-        loading,
-        refetch: getNotificationsData, // Optionally expose refetch function
+      profile: profileNotifications,
+      dispute: disputeNotifications,
+      order: orderNotifications,
+      all: notifications,
+      others: othersNotification,
     };
+  }, [
+    disputeNotifications,
+    notifications,
+    orderNotifications,
+    othersNotification,
+    profileNotifications,
+  ]);
+
+  return {
+    notifications: notificationData,
+    loading,
+    refetch: getNotificationsData,
+  };
 }

@@ -143,7 +143,9 @@ export interface OrderDetailsObject{
   designUploads:string[],
   pageSetup:DesignPage[],
   briefAttachment:BriefAttachment[],
-  setBriefAttachment:(value:BriefAttachment[])=>void
+  setBriefAttachment:(value:BriefAttachment[])=>void,
+  newOrderId:string | null,
+  setNewOrderId:(value:string | null) => void,
 }
 
 export interface DesignSample {

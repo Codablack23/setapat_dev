@@ -1,17 +1,12 @@
 /** @format */
-
-import { generateFullUnit } from "@/utils/helpers";
 import { useContext } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
-import { designPlans, designTypes } from "@/app/constants";
-import { DesignPlanKeys } from "@/app/constants/design-plans";
 import PagesOrderSummary from "./PagesOrderSummary";
 import { QuickDelivery } from "../../components/QuickDelivery";
 
 export default function OrderSummary() {
 	const {
 		orderDetail: orderDetails,
-		designExtras,
 		amount,
 		quickDeliveryAmount,
 		pageSetup,
@@ -22,14 +17,6 @@ export default function OrderSummary() {
 		return null;
 	}
 
-	const designType = designTypes.find(
-		(design) => design.name === orderDetails?.design_type,
-	);
-	const designClass = designType?.class as string;
-	const designPlan = orderDetails?.design_package.toLowerCase() as DesignPlanKeys;
-	const price = designPlans[designPlan].price[designClass];
-
-	const designExtrasTotal = designExtras.length * 1000;
 	const total = amount;
 
 	return (

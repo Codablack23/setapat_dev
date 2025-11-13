@@ -31,27 +31,7 @@ export default function useUserNotifications() {
     getNotificationsData();
   }, [getNotificationsData]);
 
-  interface NewNotificationData {
-    notification: NotificationData;
-  }
 
-  // Subscribe to socket notifications
-  useEffect(() => {
-    if (!user) return;
-
-    const unsubscribe = SocketProvider.eventListener(
-      "notifications",
-      (data: any) => {
-        console.log({ data });
-        const notification = (data as NewNotificationData).notification;
-        console.log("New Notification Event");
-
-        setNotifications((prev) => [...prev, notification]);
-      }
-    );
-
-    return () => unsubscribe();
-  }, [user]); // ✅ removed getNotificationsData
 
   const profileNotifications = notifications.filter(
     ({ type }) => type === NotificationType.PROFILE
@@ -86,5 +66,6 @@ export default function useUserNotifications() {
     notifications: notificationData,
     loading,
     refetch: getNotificationsData,
+    setNotifications,
   };
 }

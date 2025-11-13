@@ -6,6 +6,8 @@ import { useOrderDetails } from "../hooks/useOrderDetails";
 
 const defaultContext:OrderDetailsObject  = {
     nextStep:()=>{},
+    setNewOrderId(value) {},
+    newOrderId:null,
     submitting:false,
     pageSetup:[],
     completedStep:[],

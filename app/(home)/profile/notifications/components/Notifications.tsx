@@ -12,6 +12,7 @@ import useModal from "@/hooks/useModal";
 import SetapatConfirmationModal from "@/app/setapat-components/SetapatConfirmation";
 import { useAlert } from "@/app/contexts/Alert";
 import NotificationHeader from "./NotificationHeader";
+import { useEffect } from "react";
 
 interface Props {
 	notifications: NotificationData[];
@@ -110,6 +111,10 @@ function NotificationCard(props: NotificationProps) {
 
 export default function Notifications(props: Props) {
 	const { notifications, loading, refetch } = props;
+
+	useEffect(()=>{
+		refetch()
+	},[refetch])
 
 	if (loading) return <Loader />;
 	if (notifications.length == 0) return <EmptyNotication />;

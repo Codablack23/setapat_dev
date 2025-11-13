@@ -113,6 +113,7 @@ export function PaymentContinueBtn() {
     orderDetail,
     amount: total,
     voucher,
+    setNewOrderId,
   } = useContext(OrderDetailsContext);
   const { user } = useContext(AuthContext);
 
@@ -141,6 +142,7 @@ export function PaymentContinueBtn() {
       if (response.status !== "success") {
         throw new Error(response?.message ?? "An error occured");
       }
+      setNewOrderId(response?.data?.order.order_id)
       router.push(
         `/design-plan/one-off/order-details/${orderDetail?.id}?step=4`
       );

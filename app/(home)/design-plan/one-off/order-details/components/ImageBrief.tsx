@@ -2,7 +2,7 @@
 
 import { Image } from "antd";
 import { convertByte } from "@/utils/helpers";
-import { BriefAttachmentItemProps } from "../../interfaces";
+import { BriefAttachmentItemProps, BriefAttachmentTypes } from "../../interfaces";
 import DeleteAttachmentButton from "./DeleteAttachment";
 import { ImageHolder } from "@/app/(home)/orders/[order_id]/components/order-chatroom/ImageHolder";
 
@@ -21,6 +21,7 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 							format: item.extension ?? "",
 							size: item.fileSize,
 						}}
+						isPdf={item.type === BriefAttachmentTypes.DOCUMENT || item.extension === "pdf"}
 						next={() => {}}
 						prev={() => {}}
 					/>

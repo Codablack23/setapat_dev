@@ -197,14 +197,14 @@ export default function OrderReciept(props: OrderRecieptProps) {
 		return DateTime.fromJSDate(date).toFormat("dd LLL yyyy | hh:mma");
 	}, [order]);
 
-		const discountAmount = useMemo(()=>{
-		if(!order?.discount) return 0;
-		if(order?.discount?.type == "PERCENTAGE"){
-			const totalPrice =  order?.pages.reduce((total,b)=>total + b.price,0)
-			totalPrice - (totalPrice * (parseFloat(order.discount.amount)/100))			
+	const discountAmount = useMemo(() => {
+		if (!order?.discount) return 0;
+		if (order?.discount?.type == "PERCENTAGE") {
+			const totalPrice = order?.pages.reduce((total, b) => total + b.price, 0);
+			totalPrice - totalPrice * (parseFloat(order.discount.amount) / 100);
 		}
-		return order?.used_discount.amount
-	},[order])
+		return order?.used_discount.amount;
+	}, [order]);
 
 	if (!order) return null;
 
@@ -218,7 +218,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 			<section className=""></section>
 			<div className="">
 				<div className="px-[7px] lg:px-0">
-					<BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
+					<BackHeader2 title="DESIGN RECEIPT" action={props.closeModal} />
 					<div
 						ref={receiptRef}
 						className="lg:max-w-[615px] pt-[18px] lg:py-[18px] mx-auto lg:pt-[32px]">
@@ -252,8 +252,8 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									{order?.design_package.toLowerCase()}
 								</p>
 							</div>
-
-							<div className="flex items-center justify-between">
+							{/* <div className="border-b w-full pb-2 border-[#E3E3E3]" /> */}
+							<div className="flex pt-2 lg:pt-0 items-center justify-between">
 								<p className="text-xs sm:leading-4 sm:text-lg">Delivery Time</p>
 								<p className="leading-3 text-[10px]  sm:leading-4 sm:text-lg sm:tracking-normal tracking-tighter">
 									{order?.delivery_time}hrs or Less
@@ -348,14 +348,14 @@ export default function OrderReciept(props: OrderRecieptProps) {
 										pages={order.pages.length}
 										className={`pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px]`}
 									/>
-									{order.discount &&  (
+									{order.discount && (
 										<DiscountCard
-										type="outline"
-										percentage={parseFloat(order.discount?.amount ?? "0")}
-										amount={discountAmount}
-										discountActive={!!order?.discount}
-										discountType={order?.discount?.type ?? "FLAT"}
-									/>
+											type="outline"
+											percentage={parseFloat(order.discount?.amount ?? "0")}
+											amount={discountAmount}
+											discountActive={!!order?.discount}
+											discountType={order?.discount?.type ?? "FLAT"}
+										/>
 									)}
 								</>
 							)}

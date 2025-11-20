@@ -90,10 +90,16 @@ export interface OrderDetail {
 	[key: string]: any;
 }
 export type BriefAttachmentType = "image" | "audio" | "video" | "document";
+export enum BriefAttachmentTypes {
+	IMAGE = "IMAGE",
+	AUDIO = "AUDIO",
+	VIDEO = "VIDEO",
+	DOCUMENT = "DOCUMENT",
+}
 export interface BriefAttachment {
 	fileSize: number;
 	audioLength?: number;
-	type: BriefAttachmentType;
+	type: BriefAttachmentType | BriefAttachmentTypes;
 	extension?: string;
 	caption?: string;
 	name: string;

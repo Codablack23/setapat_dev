@@ -361,14 +361,14 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
 		window.scrollBy(0, 0);
 	}, [props]);
 
-	const discountAmount = useMemo(()=>{
-		if(!order?.discount) return 0;
-		if(order?.discount?.type == "PERCENTAGE"){
-			const totalPrice =  order?.pages.reduce((total,b)=>total + b.price,0)
-			totalPrice - (totalPrice * (parseFloat(order.discount.amount)/100))			
+	const discountAmount = useMemo(() => {
+		if (!order?.discount) return 0;
+		if (order?.discount?.type == "PERCENTAGE") {
+			const totalPrice = order?.pages.reduce((total, b) => total + b.price, 0);
+			totalPrice - totalPrice * (parseFloat(order.discount.amount) / 100);
 		}
-		return order?.used_discount.amount
-	},[order])
+		return order?.used_discount.amount;
+	}, [order]);
 
 	return (
 		<SetapatModal {...modalProps}>
@@ -487,7 +487,9 @@ export default function ViewPageSetup() {
 				</button>
 				<div className="text-[10px] leading-3 sm:text-sm">
 					<p>Added</p>
-					<p>({pages.length} items)</p>
+					<p>
+						({pages.length} {pages.length > 1 ? "items" : "item"})
+					</p>
 				</div>
 			</div>
 		</>

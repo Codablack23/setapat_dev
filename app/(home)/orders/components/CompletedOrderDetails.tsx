@@ -189,8 +189,10 @@ export default function CompletedOrderDetails() {
 					<header className="flex justify-between lg:hidden mt-[36px] ">
 						<header className="items-center justify-between sm:flex sm:font-light lg:mb-10">
 							<p className="text-[10px] lg:text-[22px] leading-3">
-								{order?.design_type} -{" "}
-								<span className="capitalize">{order?.design_package}</span>
+								{order?.design_type} Design -{" "}
+								<span className="inline-block lowercase first-letter:uppercase">
+									{order?.design_package}
+								</span>
 							</p>
 							<Link href={`${pathname}/edit`}>
 								<button className="text-[10px] lg:text-base inline-flex items-center leading-6">
@@ -305,7 +307,11 @@ export default function CompletedOrderDetails() {
 							{order.confidential && (
 								<>
 									<div className="border-b w-full pt-2 border-[#838383]" />
-									<ConfidentialButton confidential={order.confidential} />
+									<ConfidentialButton
+										confidential={order.confidential}
+										promptShown={promptShown}
+										togglePrompt={() => setPromptShown((prev) => !prev)}
+									/>
 									<div className="border-b w-full border-[#838383]" />
 								</>
 							)}

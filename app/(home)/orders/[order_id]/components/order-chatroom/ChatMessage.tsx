@@ -46,7 +46,6 @@ export default function ChatMessage(props: ChatMessageProps) {
     );
   }
   return (
-
     <div className="relative pl-2">
         
         <div  className="absolute left-0 bottom-0">

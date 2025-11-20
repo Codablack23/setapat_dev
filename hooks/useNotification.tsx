@@ -48,6 +48,10 @@ export default function useNotification() {
 		});
 	};
 
+	// useEffect(() => {
+	// 	getNotification()
+	// }, [])
+
 	const getMessageNotication = (data?: MessageNotificationData) => {
 		const url = window?.location?.href;
 

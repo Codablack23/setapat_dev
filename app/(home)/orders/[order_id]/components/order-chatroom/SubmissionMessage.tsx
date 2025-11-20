@@ -1,11 +1,12 @@
 /** @format */
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { ChatData, MessageSubmission } from "@/services/Chat";
-import { convertByte } from "@/utils/helpers";
+import { convertByte, getFormattedTimeStamp } from "@/utils/helpers";
 import { useContext, useMemo } from "react";
 import { ImageHolder } from "./ImageHolder";
 import { RevisionPerPage } from "@/lib/interfaces";
 import BubbleTail from "@/app/icons/bubble-tail";
+import ThreeDotsHorizontalIcon from "@/app/icons/three-dots";
 
 interface SubmissionMap {
 	[key: string]: {
@@ -26,6 +27,7 @@ const SubmissionCard = ({
 	revisionCount = 0,
 	revisions = 2,
 	resizePageNumber,
+	created_at,
 }: {
 	pageNumber: string | number;
 	submissions: Record<string, MessageSubmission>;
@@ -33,8 +35,10 @@ const SubmissionCard = ({
 	revisionCount?: number;
 	revisions?: number;
 	resizePageNumber?: string | number;
+	created_at?: string;
 }) => {
 	const formats = Object.keys(submissions);
+	const messageTime = getFormattedTimeStamp(created_at ?? "");
 	if (formats.length === 0) return null;
 
 	return (
@@ -45,14 +49,19 @@ const SubmissionCard = ({
 			<div className="w-full md:inline-block ml-3 sm:max-w-[75%] lg:w-[323px] rounded-t-md rounded-r-md">
 				<div className="flex items-center flex-1 h-6 lg:h-10 px-4 rounded-t-lg bg-primary gap-x-4">
 					<div>
-						<p className="text-[8px] leading-[8px] lg:leading-3 lg:text-xs font-normal lg:font-medium text-setapat-black">
+						<p className="text-[8px] leading-[8px] hidden md:block lg:leading-3 lg:text-xs font-normal lg:font-medium text-setapat-black">
 							EXPORT FORMATS | PAGE {""} {pageNumber}
 							{revisionCount > 0 && <br />}
 							{isResize && resizePageNumber
 								? ` (RESIZE ${resizePageNumber})`
 								: ""}
 						</p>
-						{/* <p className="text-xs font-medium text-setapat-black"> </p> */}
+						<p className="text-[8px] md:hidden leading-[8px] lg:leading-3 lg:text-xs font-normal lg:font-medium text-setapat-black">
+							EXPORT FORMATS | PAGE {""} {pageNumber}
+							{isResize && resizePageNumber
+								? ` (RESIZE ${resizePageNumber})`
+								: ""}
+						</p>
 					</div>
 					{revisionCount > 0 && (
 						<p className="ml-auto text-[8px] lg:text-xs text-setapat-black">
@@ -61,34 +70,58 @@ const SubmissionCard = ({
 					)}
 				</div>
 				<div className="relative bg-[#000] p-2 rounded-br-md">
-					<button className="absolute rotate-90 right-2 top-4">
-						<i className="bi bi-three-dots"></i>
+					<button className="absolute rotate-90 right-4 top-4">
+						<ThreeDotsHorizontalIcon
+							className="md:hidden"
+							width={18}
+							height={18}
+							fillColor="white"
+						/>
+						<ThreeDotsHorizontalIcon
+							className="hidden md:inline-block"
+							width={20}
+							fillColor="white"
+						/>
 					</button>
 					{formats.map((format) => {
 						const fileInfo = submissions[format];
 						return (
-							<div key={fileInfo.id} className="flex gap-5 my-1 mr-2">
-								<div className="w-[90px] h-[90px] overflow-clip cursor-pointer">
-									<ImageHolder
-										fileInfo={{
-											format,
-											url: fileInfo.file_url,
-											size: parseFloat(fileInfo.file_size) ?? 0,
-											name: fileInfo.file_name,
-										}}
-										next={() => {}}
-										prev={() => {}}
-										isPdf={fileInfo.export_format.toLowerCase() === "pdf"}
-									/>
+							<>
+								<div
+									key={fileInfo.id}
+									className="flex gap-2 md:gap-5 my-1 mr-2">
+									<div className="w-[90px] h-[90px] bg-red-200 overflow-clip cursor-pointer">
+										<ImageHolder
+											className="w-[90px] h-[90px]"
+											fileInfo={{
+												format,
+												url: fileInfo.file_url,
+												size: parseFloat(fileInfo.file_size) ?? 0,
+												name: fileInfo.file_name,
+											}}
+											next={() => {}}
+											prev={() => {}}
+											isPdf={fileInfo.export_format.toLowerCase() === "pdf"}
+										/>
+									</div>
+									<div className="text-sm uppercase text-white">
+										<p>{fileInfo.file_name.slice(0, 15) + "..."}</p>
+										<p className="text-xs uppercase">
+											{convertByte(parseFloat(fileInfo.file_size) ?? 0)}{" "}
+											<span className="pl-2">{format.toUpperCase()}</span>
+										</p>
+									</div>
+									{/* <div className="flex items-center justify-end pt-6 lg:mt-2">
+										<div className="absolute w-full bottom-0 h-6 lg:h-3">
+											<div className="flex w-full px-0 items-end justify-end">
+												<p className="text-[10px] lg:text-xs text-white font-light lg:font-light">
+													{messageTime}
+												</p>
+											</div>
+										</div>
+									</div> */}
 								</div>
-								<div className="text-sm uppercase text-white">
-									<p>{fileInfo.file_name.slice(0, 15) + "..."}</p>
-									<p className="text-xs uppercase">
-										{convertByte(parseFloat(fileInfo.file_size) ?? 0)}{" "}
-										<span className="pl-2">{format.toUpperCase()}</span>
-									</p>
-								</div>
-							</div>
+							</>
 						);
 					})}
 				</div>

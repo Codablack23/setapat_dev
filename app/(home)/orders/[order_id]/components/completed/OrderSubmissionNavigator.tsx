@@ -65,7 +65,7 @@ export function OrderSubmissionNavigator({
 							height={20}
 						/>
 					</button>
-					<button className="h-6 w-6 flex justify-center items-center">
+					<button className="h-6 w-6 flex pr-3 justify-center items-center">
 						<ArrowRightIcon
 							iconColor={props.hasNextPage ? undefined : "#a8a8a8"}
 							className="lg:hidden"

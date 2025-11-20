@@ -1,7 +1,5 @@
 /** @format */
 
-import { useState } from "react";
-
 const tablist = [
 	{ id: 1, type: "pending" },
 	{ id: 2, type: "billing" },
@@ -10,12 +8,18 @@ const tablist = [
 
 interface OrdersTabHeaderProps {
 	activeTab: string;
+	source?:"page" | "order_details",
 	setActiveTab: (active: string) => void;
 }
 
-export default function OrdersTabHeader(props: OrdersTabHeaderProps) {
+export default function OrdersTabHeader({source = "page",...props}: OrdersTabHeaderProps) {
 	const { activeTab, setActiveTab } = props;
 	const selectTab = (activeTab: string) => {
+
+		if(activeTab == "order history" && source == "order_details"){
+			return ()=>{}
+		}
+
 		return () => setActiveTab(activeTab);
 	};
 	return (
@@ -43,7 +47,7 @@ export default function OrdersTabHeader(props: OrdersTabHeaderProps) {
 				) : (
 					<li
 						onClick={selectTab(tab.type)}
-						className={`flex-1 h-12 sm:h-20 flex items-center justify-center text-center border-b-[4px] sm:border-b-8 transition-all ${
+						className={`flex-1 h-12 sm:h-20 flex cursor-pointer items-center justify-center text-center border-b-[4px] sm:border-b-8 transition-all ${
 							activeTab == tab.type.toLowerCase()
 								? "border-yellow-400"
 								: "border-gray-500 opacity-50"

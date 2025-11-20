@@ -24,7 +24,7 @@ export default function ChatMessage(props: ChatMessageProps) {
         <div
           className={`bg-black items-center inline-block p-2 py-2 max-w-[250px] lg:max-w-[400px] rounded-t-md rounded-l-md `}
         >
-          <p className="pr-8 mb-1 text-sm  text-white">{props.content}</p>
+          <pre className="font-roboto">{props.content?.trim()}</pre>
           <div className="flex justify-between items-right">
             {props.sent && (
               <p className="text-[10px] lg:text-xs text-right text-white font-light">
@@ -53,7 +53,7 @@ export default function ChatMessage(props: ChatMessageProps) {
           <BubbleTailLeft/>
         </div>
         <div className="bg-black p-2  text-sm text-white rounded-t-lg rounded-br-lg inline-block lg:max-w-[400px]">
-          {props.content}
+          <pre className="font-roboto">{props.content?.trim()}</pre>
           {props.sent && (
             <p className="text-[10px] pt-0.5 lg:text-xs text-white font-light">
               {messageTime}

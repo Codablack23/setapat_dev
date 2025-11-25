@@ -132,20 +132,23 @@ export const OrientationField = (props: OrientationFieldProps) => (
 );
 
 export const PagesField = (props: PagesFieldProps) => (
-	<div className="flex text-xs  lg:text-lg gap-2  lg:gap-[16px] items-center lg:min-h-[65px] min-h-[42px] pt-[14px]">
-		<div className="">
-			<p className="font-normal lg:font-medium lg:w-full">Number of Pages</p>
+	<>
+		
+		<div className="flex text-xs  lg:text-lg gap-2  lg:gap-[16px] items-center lg:min-h-[65px] min-h-[42px] lg:pt-[14px]">
+			<div className="">
+				<p className="font-normal lg:font-medium lg:w-full">Number of Pages</p>
+			</div>
+			<div className="flex-1 flex border pr-[14px] max-w-[123px] lg:max-w-[155px] lg:min-h-[51px] min-h-[36px] border-setapat-black rounded-md items-center font-normal lg:font-bold">
+				<p className="w-full pl-[14px] text-[12px] lg:text-[18px]">
+					{props.pages}
+				</p>
+				<button
+					onClick={props.addPage}
+					className="flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
+					<PlusIcon className="hidden sm:inline-block" height={48} width={48} />
+					<PlusIcon className="sm:hidden" height={24} width={24} />
+				</button>
+			</div>
 		</div>
-		<div className="flex-1 flex border pr-[14px] max-w-[123px] lg:max-w-[155px] lg:min-h-[51px] min-h-[36px] border-setapat-black rounded-md items-center font-normal lg:font-bold">
-			<p className="w-full pl-[14px] text-[12px] lg:text-[18px]">
-				{props.pages}
-			</p>
-			<button
-				onClick={props.addPage}
-				className="flex items-center justify-center h-6 w-6 sm:h-9 sm:w-9">
-				<PlusIcon className="hidden sm:inline-block" height={48} width={48} />
-				<PlusIcon className="sm:hidden" height={24} width={24} />
-			</button>
-		</div>
-	</div>
+	</>
 );

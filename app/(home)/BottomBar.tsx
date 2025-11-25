@@ -128,6 +128,7 @@ function BottomBarButton(props: BottomBarButtonProps) {
 								alt={user.firstname}
 								className="rounded-full"
 								src={user.avatar}
+								preview={false}
 							/>
 						) : (
 							<link.Icon />

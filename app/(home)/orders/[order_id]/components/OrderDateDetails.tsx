@@ -20,15 +20,12 @@ export default function OrderDateDetails(props: Props) {
 		return time.hour < 12 ? "am" : "pm";
 	};
 
-
 	const { order } = props;
-	const startedDate = DateTime.fromJSDate(new Date(order?.started_at))
+	const startedDate = DateTime.fromJSDate(new Date(order?.started_at));
 
-	const orderTime = startedDate.toFormat(
-		"dd LLL yyyy | hh:mma",
-	);
+	const orderTime = startedDate.toFormat("dd LLL yyyy | hh:mma");
 
-	const delivery_date = startedDate.plus({hours:order.delivery_time})
+	const delivery_date = startedDate.plus({ hours: order.delivery_time });
 
 	return (
 		<>
@@ -40,9 +37,7 @@ export default function OrderDateDetails(props: Props) {
 				</header>
 				<div className="mt-[7px] lg:mt-[15px] px-4 lg:px-0">
 					<div className="flex items-center justify-between mb-1">
-						<p className="text-xs lg:font-medium sm:text-base">
-							Delivery Time
-						</p>
+						<p className="text-xs lg:font-medium sm:text-base">Delivery Time</p>
 						<p className="text-[10px] leading-3 sm:text-base">
 							{order.delivery_time}hrs or Less
 						</p>
@@ -79,7 +74,6 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 		"dd LLL yyyy | hh:mma",
 	);
 
-
 	return (
 		<>
 			<div className="my-[6px] sm:mb-8">
@@ -90,9 +84,7 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 				</header>
 				<div className="mt-[7px] lg:mt-[15px] px-4 lg:px-0">
 					<div className="flex items-center justify-between mb-1">
-						<p className="text-xs lg:font-medium sm:text-base">
-							Delivery Time
-						</p>
+						<p className="text-xs lg:font-medium sm:text-base">Delivery Time</p>
 						<p className="text-[10px] leading-3 sm:text-base">
 							{props.deliveryTime}hrs or Less
 						</p>

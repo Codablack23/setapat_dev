@@ -85,7 +85,9 @@ const SubmissionCard = ({
 					{formats.map((format) => {
 						const fileInfo = submissions[format];
 						return (
-							<div key={fileInfo.id} className="flex gap-3 lg:gap-5 my-1 mr-2">
+							<div
+								key={fileInfo.id}
+								className="flex gap-3 lg:gap-5 mb-3 lg:mb-0 lg:my-1 mr-2">
 								<div className="lg:w-[90px] lg:h-[90px] overflow-clip cursor-pointer">
 									<ImageHolder
 										fileInfo={{

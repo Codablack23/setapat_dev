@@ -64,7 +64,7 @@ export default function MessageBar() {
 								value={message}
 								onChange={(e) => setMessage(e.target.value)}
 								type="text"
-								className="text-sm bg-transparent w-full outline-0 placeholder:text-[#A8A8A8] sm:text-base"
+								className="bg-transparent w-full outline-0 placeholder:text-[#A8A8A8] text-base"
 								placeholder="Type your message here"
 							/>
 						</div>

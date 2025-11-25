@@ -6,9 +6,10 @@ import DesignTypesIcon from "@/app/icons/designtypes2";
 import PlansPricingIcon from "@/app/icons/plans-pricing";
 import RightExpandIcon from "@/app/icons/rightexpand";
 import Link from "next/link";
-import React from "react";
+import React, { useContext } from "react";
 import { useRouter } from "next/navigation";
 import ItemLink from "./shared/ItemLink";
+import { AuthContext } from "@/app/contexts/AuthContext";
 
 type VoidSuccessFunction = (value: string[]) => void;
 type HandleFileChange = (selectedFiles: FileList | null) => Promise<void>;
@@ -43,6 +44,7 @@ const helpLinks = [
 ];
 
 export function SideBar(props: UploadProps) {
+	const { user } = useContext(AuthContext);
 	const router = useRouter();
 
 	function goTo(url: string) {
@@ -78,15 +80,19 @@ export function SideBar(props: UploadProps) {
 							))}
 						</ul>
 					</div>
-					<div className="md:mt-20 gap-[14px] md:flex-col flex mt-36 ">
-						<button className="w-[50%] text-base h-12 bg-white border border-setapat-black rounded-md text-black cursor-pointer hover:shadow-md">
-							Sign in
-						</button>
+					{!user ? (
+						<div className="md:mt-20 gap-[14px] md:flex-col flex mt-36 ">
+							<button className="w-[50%] text-base h-12 bg-white border border-setapat-black rounded-md text-black cursor-pointer hover:shadow-md">
+								Sign in
+							</button>
 
-						<button className="w-[50%] text-base h-12 bg-setapat-black p-2 rounded-md text-white cursor-pointer hover:shadow-md">
-							Register
-						</button>
-					</div>
+							<button className="w-[50%] text-base h-12 bg-setapat-black p-2 rounded-md text-white cursor-pointer hover:shadow-md">
+								Register
+							</button>
+						</div>
+					) : (
+						<div> </div>
+					)}
 				</div>
 			</div>
 			<div

@@ -313,7 +313,7 @@ export function ImageHolder({
 		}
 
 		return (
-			<div className="h-[60px] lg:h-[90px] lg:w-[90px] rounded-md overflow-clip text-center w-[60px] relative">
+			<div className="h-[90px] lg:h-[90px] lg:w-[90px] rounded-md overflow-clip text-center w-[90px] relative">
 				<div className="absolute w-full h-full overflow-clip flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
 					<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
 						<DownloadIcon height={24} width={24} fillColor="#ffffff" />
@@ -323,7 +323,7 @@ export function ImageHolder({
 					<Image
 						className="object-contain  w-full h-[60px]"
 						src={fileInfo.url}
-						height={"60px"}
+						height={"90px"}
 						alt={fileInfo.name}
 					/>
 				</div>
@@ -395,13 +395,13 @@ export function ImageHolder({
 						openFullscreenImage();
 					}
 				}}
-				className={`w-[60px] h-[60px] lg:w-[90px] lg:h-[90px] overflow-clip rounded-md flex items-center justify-center cursor-pointer relative ${className}`}>
+				className={`w-[90px] h-[90px] lg:w-[90px] lg:h-[90px] overflow-clip rounded-md flex items-center justify-center cursor-pointer relative ${className}`}>
 				<Image
 					className={`object-contain lg:hidden  flex items-center justify-center w-full h-full`}
 					src={fileInfo.url}
 					alt={fileInfo.name}
 					preview={false}
-					height={"60px"}
+					height={"90px"}
 				/>
 				<Image
 					className={`object-contain hidden  lg:flex items-center justify-center w-full h-full`}

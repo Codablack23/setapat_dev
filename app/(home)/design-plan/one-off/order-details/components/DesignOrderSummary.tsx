@@ -29,10 +29,11 @@ export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 		(design) => design.name === orderDetails?.design_type,
 	);
 	const designClass = designType?.class as string;
-	const designPlan = orderDetails?.design_package.toLowerCase() as DesignPlanKeys;
+	const designPlan =
+		orderDetails?.design_package.toLowerCase() as DesignPlanKeys;
 	const price = designPlans[designPlan].price[designClass];
 
-	const isValid  = briefAttachment.length > 0 || designBrief.trim().length > 0
+	const isValid = briefAttachment.length > 0 || designBrief.trim().length > 0;
 
 	// const designExtrasTotal = designExtras.length * 1000;
 	const total = amount;
@@ -45,18 +46,6 @@ export default function DesignOrderSummary(props: QuickDeliveryCostProps) {
 				<PagesOrderSummary />
 				{orderDetails?.quick_delivery && (
 					<>
-						{/* <div className="flex text-xs lg:text-lg justify-between border-b sm:border border-gray-200  py-3 px-3 lg:px-[28px]">
-						<p className="font-normal lg:font-medium">
-							Quick Delivery {pageSetup.length > 1 && <span>({pageSetup.length})</span>}
-						</p>
-						<p className="font-bold">
-							₦
-							{quickDeliveryAmount.toLocaleString(undefined, {
-								maximumFractionDigits: 4,
-							})}
-						</p>
-					</div> */}
-
 						<QuickDelivery
 							type="outline"
 							quickDelivery

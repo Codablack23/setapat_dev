@@ -75,7 +75,8 @@ export default function PageSetupModal(props: Props) {
 						<PageSetupForm pageIndex={0} pageNumber={1} />
 					)}
 
-					<div className="lg:max-w-[625px] mx-auto border-t border-[#A8A8A8] my-[7px] lg:my-[14px]">
+					<div className="lg:max-w-[625px] mx-auto  my-[10px] lg:my-[14px]">
+						<div className="h-[1px] lg:ml-2 bg-[#A8A8A8] mt-2 mb-1"></div>
 						<div className="flex items-center gap-4 pl-2 text-sm font-bold lg:justify-between lg:gap-2 sm:text-base lg:pl-4">
 							<div className="flex-[4] w-full lg:flex-[2]">
 								<PagesField pages={pageSetup.length} addPage={addExtraPage} />
@@ -96,8 +97,6 @@ export default function PageSetupModal(props: Props) {
 								seePreview={() => setPreviewOpen(true)}
 							/>
 						</div>
-
-						
 					</div>
 				</div>
 				<Footer />

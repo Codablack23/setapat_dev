@@ -113,8 +113,8 @@ function PageSetupFormDesignType(props: PageSetupFormDesignTypeProps) {
 }
 
 export default function PageSetupForm(props: Props) {
-	const { newOrder } = useContext(OneOffOrderContext)
-	const [pricingShown,openPricing,closePricing] = useModal(false)
+	const { newOrder } = useContext(OneOffOrderContext);
+	const [pricingShown, openPricing, closePricing] = useModal(false);
 	const { pageNumber, pageIndex } = props;
 	const {
 		width,
@@ -149,7 +149,7 @@ export default function PageSetupForm(props: Props) {
 		<>
 			{pricingShown && (
 				<div className="fixed pt-[80px] lg:pt-[100px] top-0 left-0 w-full h-full overflow-auto bg-white z-[10000000]">
-					<PlansAndPricingPage onClose={closePricing}/>
+					<PlansAndPricingPage onClose={closePricing} />
 				</div>
 			)}
 			{designClassConfirmation && (
@@ -157,8 +157,14 @@ export default function PageSetupForm(props: Props) {
 					title="Different Design Class"
 					description={
 						<>
-							<p className="text-sm lg:text-lg">This design type falls under a different class, pricing & all extra charges apply.</p>
-							<button onClick={openPricing} className="text-sm lg:text-lg">See our <span className="text-primary">Plans & Pricing</span> For Details</button>
+							<p className="text-sm lg:text-lg">
+								This design type falls under a different class, pricing & all
+								extra charges apply.
+							</p>
+							<button onClick={openPricing} className="text-sm lg:text-lg">
+								See our <span className="text-primary">Plans & Pricing</span>{" "}
+								For Details
+							</button>
 						</>
 					}
 					onCancel={closeConfirmation}
@@ -186,7 +192,7 @@ export default function PageSetupForm(props: Props) {
 				<div className="pb-4 lg:py-[30px] lg:ml-2">
 					<SetapatDropDown
 						value={paperType}
-						containerClass="text-sm lg:text-xl"
+						className="px-2"
 						onSelect={updatePaperType}
 						options={[
 							...data?._paperSizesOptions,
@@ -215,6 +221,7 @@ export default function PageSetupForm(props: Props) {
 							<SetapatDropDown
 								value={unit}
 								containerClass="text-[12px] lg:text-[18px]"
+								className="px-2"
 								onSelect={(value, option) => {
 									if (option?.disabled) return false;
 									updateUnit(value);

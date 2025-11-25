@@ -93,7 +93,7 @@ export const UploadItem = (props: UploadProps) => {
 								className="object-contain rounded-md h-[341px] md:h-full"
 								src={props.total > 0 ? props.src : "/images/image-holder.png"}
 								alt="empty-upload"
-								preview={false}
+								preview={true}
 							/>
 						) : (
 							<>

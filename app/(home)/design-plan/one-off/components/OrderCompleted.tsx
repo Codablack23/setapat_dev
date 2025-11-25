@@ -7,7 +7,7 @@ import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import StepHeader from "../order-details/[oid]/StepHeader";
 
 export default function OrderCompleted() {
-	const { orderDetail } = useContext(OrderDetailsContext);
+	const { orderDetail,newOrderId } = useContext(OrderDetailsContext);
 
 	return (
 		<section className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">
@@ -18,7 +18,7 @@ export default function OrderCompleted() {
 					<div className="p-2 text-center text-white rounded-md min-h-[274px] bg-[#333333] lg:px-12">
 						<div className="px-12 lg:px-0">
 							<p className="text-base sm:text-2xl py-2 border-b border-[#FFFCFC]">
-								{orderDetail?.order_id}
+								{newOrderId ?? orderDetail?.order_id}
 							</p>
 						</div>
 						<div className="lg:my-4 my-[8px] px-4 text-sm sm:text-base">

@@ -52,16 +52,16 @@ export default function AddDesignBrief() {
 				<div className="w-full lg:col-span-4">
 					<DesignBriefForm />
 					<PageSetupDetailCard
-						width={pageSetup[0].width.toString()}
-						height={pageSetup[0].height.toString()}
-						paperType={pageSetup[0].design_type.toString()}
+						width={pageSetup[0]?.width.toString()}
+						height={pageSetup[0]?.height.toString()}
+						paperType={pageSetup[0]?.design_type.toString()}
 						orientation={
-							pageSetup[0].width > pageSetup[0].height
+							pageSetup[0]?.width > pageSetup[0]?.height
 								? "landscape"
 								: "portrait"
 						}
 						unit={"px"}
-						pages={pageSetup[0].page_number.toString()}
+						pages={pageSetup[0]?.page_number.toString()}
 					/>
 					<DesignAssetPicker />
 					<div className="lg:hidden">

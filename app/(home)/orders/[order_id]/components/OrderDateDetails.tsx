@@ -20,10 +20,15 @@ export default function OrderDateDetails(props: Props) {
 		return time.hour < 12 ? "am" : "pm";
 	};
 
+
 	const { order } = props;
-	const orderTime = DateTime.fromJSDate(new Date(order.started_at)).toFormat(
+	const startedDate = DateTime.fromJSDate(new Date(order?.started_at))
+
+	const orderTime = startedDate.toFormat(
 		"dd LLL yyyy | hh:mma",
 	);
+
+	const delivery_date = startedDate.plus({hours:order.delivery_time})
 
 	return (
 		<>
@@ -51,7 +56,7 @@ export default function OrderDateDetails(props: Props) {
 				</div>
 			</div>
 			<div className="sm:my-4 sm:mb-8">
-				<OrderCountDown deliveryDate={order.delivery_date} />
+				<OrderCountDown deliveryDate={delivery_date.toString()} />
 			</div>
 		</>
 	);

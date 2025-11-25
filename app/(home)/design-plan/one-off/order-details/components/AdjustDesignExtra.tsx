@@ -97,7 +97,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 									value={unit}
 									onSelect={handleSelect}
 									options={
-										props.designExtra.design_type !== "custom"
+										props.designExtra.design_type.toLowerCase() !== "custom"
 											? unitOptions
 											: customUnitOptions
 									}

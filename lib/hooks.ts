@@ -15,9 +15,6 @@ import { fileFormats } from "./constants";
 import { useParams } from "next/navigation";
 import { ChatContext } from "@/app/contexts/ChatContext";
 import { useRouter } from "next/navigation";
-import { designTypes, designPlans } from "@/app/constants";
-import { getDesignTypeDetails } from "@/app/constants/designTypes";
-import { DesignPackage } from "@/app/contexts/one-off-order/interface";
 
 interface ReactionParams {
   likes: number;

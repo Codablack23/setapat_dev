@@ -29,6 +29,7 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
 
   // ─── State ────────────────────────────────────────────────────────
   const [step, setStep] = useState(1);
+  const [newOrderId, setNewOrderId] = useState<string|null>(null);
   const [completedStep, setCompletedStep] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -366,6 +367,8 @@ export const useOrderDetails: UseOrderDetailFunction = () => {
     setBriefAttachment,
     voucher,
     setVoucher,
+    newOrderId,
+    setNewOrderId,
     addDesignBrief,
     submitDesignReview,
     baseOrderAmount,

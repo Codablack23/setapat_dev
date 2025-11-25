@@ -110,16 +110,17 @@ export function DesignReviewContinueBtn() {
 	);
 }
 export function PaymentContinueBtn() {
-	const router = useRouter();
-	const [paymentSuccess, setPaymentSuccess] = useState(false);
-	const [loading, setLoading] = useState(false);
-	const [api, contextHolder] = notification.useNotification();
-	const {
-		orderDetail,
-		amount: total,
-		voucher,
-	} = useContext(OrderDetailsContext);
-	const { user } = useContext(AuthContext);
+  const router = useRouter();
+  const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [api, contextHolder] = notification.useNotification();
+  const {
+    orderDetail,
+    amount: total,
+    voucher,
+    setNewOrderId,
+  } = useContext(OrderDetailsContext);
+  const { user } = useContext(AuthContext);
 
 	const discountedAmount = useMemo(() => {
 		if (!voucher) return 0;
@@ -135,30 +136,31 @@ export function PaymentContinueBtn() {
 		return total;
 	}, [voucher, total, discountedAmount]);
 
-	const onPaystackSuccess = async () => {
-		setPaymentSuccess(true);
-		setLoading(true);
-		try {
-			const response = await OrdersService.startOrder(
-				orderDetail?.id ?? "",
-				Boolean(!!voucher),
-			);
-			if (response.status !== "success") {
-				throw new Error(response?.message ?? "An error occured");
-			}
-			router.push(
-				`/design-plan/one-off/order-details/${orderDetail?.id}?step=4`,
-			);
-		} catch (error) {
-			const errorMessage = (error as Error)?.message ?? "An error occured";
-			api.error({
-				message: "An Error Occurred",
-				description: errorMessage,
-			});
-		} finally {
-			setLoading(false);
-		}
-	};
+  const onPaystackSuccess = async () => {
+    setPaymentSuccess(true);
+    setLoading(true);
+    try {
+      const response = await OrdersService.startOrder(
+        orderDetail?.id ?? "",
+        Boolean(!!voucher)
+      );
+      if (response.status !== "success") {
+        throw new Error(response?.message ?? "An error occured");
+      }
+      setNewOrderId(response?.data?.order.order_id)
+      router.push(
+        `/design-plan/one-off/order-details/${orderDetail?.id}?step=4`
+      );
+    } catch (error) {
+      const errorMessage = (error as Error)?.message ?? "An error occured";
+      api.error({
+        message: "An Error Occurred",
+        description: errorMessage,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
 
 	const makPayment = usePaystackPayment({
 		reference: new Date().getTime().toString(),

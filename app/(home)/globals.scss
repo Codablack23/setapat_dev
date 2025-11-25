@@ -32,6 +32,13 @@ body {
 	text-wrap: wrap;
 	// scroll-behavior: smooth;
 }
+.font-roboto,
+.font-roboto * {
+	font-family: "Roboto", sans-serif;
+	word-wrap: break-word;
+	text-wrap: wrap;
+	// scroll-behavior: smooth;
+}
 .smooth-scroll,
 .smooth-scroll > * {
 	scroll-behavior: smooth;

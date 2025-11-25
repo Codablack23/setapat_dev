@@ -28,6 +28,7 @@ import { useAlert } from "@/app/contexts/Alert";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import CustomButton from "../../components/CustomButton";
+import { useRouter } from "next/navigation";
 
 interface ReceiptButtonProps {
 	isReceiptGenerated: boolean;
@@ -98,6 +99,8 @@ export default function CompletedOrderDetails() {
 	const pathname = usePathname();
 	const { openCopyAlert } = useCopyAlert();
 	const { openAlert } = useAlert();
+
+	const router = useRouter()
 
 	const { order, orderEditTotal, amount } = useContext(OrderDetailContext);
 	const [promptShown, setPromptShown] = useState(false);
@@ -171,7 +174,7 @@ export default function CompletedOrderDetails() {
 				alertType: "error",
 				message:
 					(error as Error).message ??
-					"An Error occured could not copy order number",
+					"An Error occurred could not copy order number",
 			});
 		}
 	};
@@ -181,7 +184,9 @@ export default function CompletedOrderDetails() {
 			<BackHeader2 title="Design Summary" />
 			<section className="">
 				<header className="max-w-[800px] mx-auto">
-					<OrdersTabHeader setActiveTab={() => {}} activeTab="order history" />
+					<OrdersTabHeader source="order_details" setActiveTab={(tab) => {
+						router.push("/orders")
+					}} activeTab="order history" />
 				</header>
 
 				{/* ===>> ====>> MOBILE VIEW ONLY ===>> ===>> */}

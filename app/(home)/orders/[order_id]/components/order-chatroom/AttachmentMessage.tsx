@@ -138,7 +138,9 @@ export default function AttachmentMessage(props: ChatMessageProps) {
 						</div>
 						{props.content && (
 							<div className="">
-								<p className="text-white font-light text-xs lg:text-sm leading-[14px] lg:leading-[18px] my-[7px]">
+								<p
+									style={{ wordBreak: "break-word" }}
+									className="text-white font-light text-xs lg:text-sm leading-[14px] lg:leading-[18px] my-[7px]">
 									{props.content}
 								</p>
 							</div>

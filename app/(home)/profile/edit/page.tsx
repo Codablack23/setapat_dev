@@ -115,7 +115,7 @@ export default function Page() {
 						) : (
 							<button
 								onClick={() => setIsEditing((prev) => !prev)}
-								className="w-full py-2 my-5 text-base font-normal text-black border border-gray-600 rounded-md lg:font-semibold lg:text-lg">
+								className="w-full py-2 text-base font-normal text-black border border-gray-600 rounded-md lg:font-semibold lg:text-lg">
 								Edit Profile
 							</button>
 						)}

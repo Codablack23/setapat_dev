@@ -7,7 +7,7 @@ import { fileFormats } from "@/lib/constants";
 import { AttachmentModalProps } from "@/lib/interfaces";
 import Firebase from "@/services/Firebase";
 import { Image, message } from "antd";
-import { useContext, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AttachmentPopup } from "./AttachmentPopup";
 import useModal from "@/hooks/useModal";
 import { AttachmentTypes } from "@/services/Chat";
@@ -17,12 +17,14 @@ export function AttachmentButton() {
 	const [file, setFile] = useState<File | null>(null);
 	const [open, openPopup, closePopup] = useModal(false);
 	const [previewOpen, openPreview, closePreview] = useModal(false);
-	const [attachmentType,setAttachmentType] = useState<AttachmentTypes|null>(null)
+	const [attachmentType, setAttachmentType] = useState<AttachmentTypes | null>(
+		null,
+	);
 
-	function handleSelectFile(files: FileList,type?:AttachmentTypes) {
+	function handleSelectFile(files: FileList, type?: AttachmentTypes) {
 		setFile(files.item(0));
-		if(type){
-			setAttachmentType(type)
+		if (type) {
+			setAttachmentType(type);
 		}
 		openPreview();
 	}
@@ -61,8 +63,7 @@ export function AttachmentModal(
 	props: AttachmentModalProps & {
 		file: File | null;
 		onSuccess: () => void;
-		attachmentType?:AttachmentTypes | null,
-		
+		attachmentType?: AttachmentTypes | null;
 	},
 ) {
 	const { sendMessage } = useContext(ChatContext);
@@ -74,6 +75,10 @@ export function AttachmentModal(
 
 	const [caption, setCaption] = useState("");
 	const [uploading, setUploading] = useState(false);
+
+	const [text, setText] = useState("");
+	const inputRef = useRef<HTMLTextAreaElement>(null);
+	const ref = useRef<HTMLDivElement>(null);
 
 	// detect type (kept inside the component)
 	const getAttachmentType = (file: File): AttachmentTypes => {
@@ -123,9 +128,24 @@ export function AttachmentModal(
 		}
 	};
 
+	useEffect(() => {
+		if (inputRef.current) {
+			inputRef.current.style.height = "auto";
+			const scrollHeight = inputRef.current.scrollHeight;
+			inputRef.current.style.height = `${scrollHeight}px`;
+
+			// Adjust container layout based on textarea height
+			if (scrollHeight > 40) {
+				ref.current?.classList.remove("flex");
+			} else {
+				ref.current?.classList.add("flex");
+			}
+		}
+	}, [text, caption]);
+
 	return (
 		<div className="bg-[rgba(0,0,0,0.3)] z-[1000000] flex items-center px-4 justify-center fixed top-0 left-0 w-full h-full">
-			<div className="flex-1 lg:max-w-[450px] lg:max-h-[450px] py-3 lg:py-4 bg-white card rounded-md">
+			<div className="flex-1 lg:max-w-[450px] py-3 lg:py-4 bg-white card rounded-md">
 				<header className="flex items-center justify-between px-3">
 					<p className="text-sm lg:text-lg font-normal">Send Attachment</p>
 					<button
@@ -189,17 +209,22 @@ export function AttachmentModal(
 
 				{/* Caption + Send */}
 				<div className="flex gap-3 lg:gap-4 items-center justify-between px-3 my-2">
-					<div className="lg:max-w-[280px] w-[230px]">
-						<input
+					<div ref={ref} className="lg:max-w-[280px] w-[230px] lg:pt-5">
+						<textarea
+							ref={inputRef}
 							onChange={(e) => setCaption(e.target.value)}
 							value={caption}
-							style={{ outline: "none" }}
-							type="text"
+							rows={1}
+							style={{
+								outline: "none",
+								wordBreak: "break-word",
+								textWrap: "wrap",
+							}}
 							placeholder="Add Caption"
-							className="w-full h-[24px] text-sm lg:h-[48px] px-2 flex-1 lg:text-base border-b border-gray-300"
+							className="w-full h-[24px] overflow-hidden text-sm lg:h-[20px] px-2 flex-1 lg:text-base resize-none border-b border-gray-300"
 						/>
 					</div>
-					<div className="flex items-center justify-between px-6 font-bold bg-setapat-black rounded-lg text-white flex-1 w-[41px] h-[24px] lg:w-[181px] lg:h-[48px]">
+					<div className="flex items-center justify-between px-6 font-bold bg-dark rounded-lg text-white w-[71px] h-[24px] lg:w-[181px] lg:h-[51px]">
 						<button
 							disabled={uploading}
 							onClick={handleAddAttachment}

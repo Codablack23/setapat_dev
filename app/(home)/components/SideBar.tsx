@@ -4,8 +4,6 @@ import AboutIcon from "@/app/icons/about";
 import CircleCloseIcon from "@/app/icons/close-circle";
 import DesignTypesIcon from "@/app/icons/designtypes2";
 import PlansPricingIcon from "@/app/icons/plans-pricing";
-import RightExpandIcon from "@/app/icons/rightexpand";
-import Link from "next/link";
 import React, { useContext } from "react";
 import { useRouter } from "next/navigation";
 import ItemLink from "./shared/ItemLink";
@@ -28,13 +26,13 @@ interface UploadProps {
 }
 
 const helpLinks = [
-	{ id: 1, href: "/about", title: "About Setapat", Icon: AboutIcon },
 	{
-		id: 2,
+		id: 1,
 		href: "/design-types",
 		title: "Design Types & Category",
 		Icon: DesignTypesIcon,
 	},
+	{ id: 2, href: "/about", title: "About Setapat", Icon: AboutIcon },
 	{
 		id: 3,
 		href: "/plans-pricing",

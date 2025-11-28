@@ -38,7 +38,6 @@ export default function Page() {
 					setTelegramHandle(userDetail?.telegram_handle);
 				}
 			}
-
 		}
 	}, [loading, userDetail]);
 	const [api, contextHolder] = notification.useNotification();
@@ -59,7 +58,7 @@ export default function Page() {
 			phone_number: phoneNumber,
 			firstname: firstName,
 			telegram_handle: telegramHandle,
-			reason
+			reason,
 		});
 		setIsLoading(false);
 		if (res.status === "success") {
@@ -70,14 +69,13 @@ export default function Page() {
 				phone_number: phoneNumber,
 				firstname: firstName,
 				telegram_handle: telegramHandle,
-				reason
-			})
+				reason,
+			});
 			setIsEditing(false);
 		} else {
 			openNotification("Error", res.message);
 		}
 	};
-
 
 	return (
 		<section className="max-w-[1126px] mx-auto px-4">
@@ -102,7 +100,11 @@ export default function Page() {
 							setEmail={setEmail}
 							setTelegramHandle={setTelegramHandle}
 						/>
-						<Reason value={reason} setValue={setReason} isEditing={isEditing} />
+						<Reason
+							value={!reason ? "Select Options" : reason}
+							setValue={setReason}
+							isEditing={isEditing}
+						/>
 						{isEditing ? (
 							<button
 								onClick={handleSave}
@@ -113,7 +115,7 @@ export default function Page() {
 						) : (
 							<button
 								onClick={() => setIsEditing((prev) => !prev)}
-								className="w-full py-2 my-5 text-base font-normal text-black border border-gray-600 rounded-md lg:font-semibold lg:text-lg">
+								className="w-full py-2 text-base font-normal text-black border border-gray-600 rounded-md lg:font-semibold lg:text-lg">
 								Edit Profile
 							</button>
 						)}

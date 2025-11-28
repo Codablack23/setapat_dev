@@ -5,6 +5,8 @@ import { useContext } from "react";
 import { designPlans, designTypes } from "@/app/constants";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import Link from "next/link";
+import useModal from "@/hooks/useModal";
+import PlansAndPricingPage from "@/app/(home)/plans-pricing/components/PlansAndPricingPage";
 
 interface Props {
 	pages: number;
@@ -15,6 +17,7 @@ interface Props {
 export default function PageSetupTerms(props: Props) {
 	const { newOrder, pageSetup } = useContext(OneOffOrderContext);
 	const { pages, applySetup, seePreview } = props;
+	const [pricingShown, openPricing, closePricing] = useModal(false);
 
 	const getPrice = () => {
 		const designObjectType = designTypes.find(
@@ -76,6 +79,11 @@ export default function PageSetupTerms(props: Props) {
 	}
 	return (
 		<div className="">
+			{pricingShown && (
+				<div className="fixed pt-[80px] lg:pt-[100px] top-0 left-0 w-full h-full overflow-auto bg-white z-[10000000]">
+					<PlansAndPricingPage onClose={closePricing} />
+				</div>
+			)}
 			<button
 				onClick={applySetup}
 				className="bg-setapat-black flex items-center mt-[14px] lg:mt-6 justify-center w-full rounded-md text-base lg:text-[18px]  h-12 lg:h-[51px] text-white">
@@ -109,7 +117,7 @@ export default function PageSetupTerms(props: Props) {
 				<p className="font-light lg:text-[18px] text-sm text-[#707070]">
 					See{" "}
 					<span className="font-bold">
-						<Link href={"/plans-pricing"}>Plans & Pricing </Link>
+						<button onClick={openPricing}>Plans & Pricing</button>
 					</span>{" "}
 					{""}
 					Here

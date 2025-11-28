@@ -14,8 +14,7 @@ interface Props {
 }
 
 export default function ItemLink(link: Props) {
-
-	const { notifications } = useNotificationContext()
+	const { notifications } = useNotificationContext();
 
 	return (
 		<li className="flex px-[14px]  gap-[7px] lg:gap-3 h-9 lg:h-[51px] mb-[7px] hover:bg-[#333333] hover:text-white transition-all text-sm md:text-lg items-center bg-[#F0F0F0] font-bold">

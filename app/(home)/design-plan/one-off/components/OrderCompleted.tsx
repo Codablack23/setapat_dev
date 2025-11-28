@@ -7,7 +7,7 @@ import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import StepHeader from "../order-details/[oid]/StepHeader";
 
 export default function OrderCompleted() {
-	const { orderDetail,newOrderId } = useContext(OrderDetailsContext);
+	const { orderDetail, newOrderId } = useContext(OrderDetailsContext);
 
 	return (
 		<section className="mx-auto sm:max-w-[600px] md:max-w-[1126px] px-4">

@@ -10,6 +10,13 @@ module.exports = {
         pathname: '/**',
         search: '',
       },
+      {
+        protocol: 'https',
+        hostname: 'server.setapat.com',
+        port: '',
+        pathname: '/**',
+        search: '',
+      },
     ],
   },
 }

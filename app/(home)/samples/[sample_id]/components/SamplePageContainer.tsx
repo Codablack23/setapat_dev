@@ -3,12 +3,12 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { SampleContainer } from "./SampleContainer";
-import { DesignSampleData } from "@/services/Designs";
+import { DesignSampleData, SampleData } from "@/services/Designs";
 import { DesignSampleCategory, useDesignSamplesMetadata } from "../../useDesignSample";
 
 type Props = {
   sample_id: string;
-  samples: DesignSampleData[];
+  samples: SampleData[];
   category?: string;
 };
 
@@ -23,8 +23,8 @@ export default function SamplePageContainer({ sample_id, samples, category }: Pr
       const metadata = designMetaData?.[item.id];
       return {
         ...item,
-        isLiked: metadata?.isLiked ?? item.isLiked,
-        isFavourite: metadata?.isFavourite ?? item.isFavourite,
+        is_liked: metadata?.is_liked ?? item.is_liked,
+        is_favourite: metadata?.is_favourite ?? item.is_favourite,
       };
     });
   }, [samples, designMetaData]);
@@ -102,8 +102,8 @@ export default function SamplePageContainer({ sample_id, samples, category }: Pr
     const nextSample = samples[sampleIndex + 1];
     const prevSample = samples[sampleIndex - 1];
 
-    preloadImage(nextSample?.assetURL);
-    preloadImage(prevSample?.assetURL);
+    preloadImage(nextSample?.url);
+    preloadImage(prevSample?.url);
   }, [sampleIndex, samples]);
 
   return (

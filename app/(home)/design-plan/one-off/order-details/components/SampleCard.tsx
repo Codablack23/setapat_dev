@@ -9,31 +9,32 @@ import ShareIcon from "@/app/icons/share"
 import StarIcon from "@/app/icons/star"
 import useReaction from "@/lib/hooks"
 import { Favourite } from "@/lib/interfaces";
-import StarIconOutlined from "@/app/icons/star-outline"
+import { SampleData } from "@/services/Designs"
+
 
 interface SampleCardProps{
-    sample:Data
+    sample:SampleData
 }
 
 export function SampleCard({sample}:SampleCardProps){
     const {liked,likes,handleReaction} = useReaction({
-        likes:sample.design_likes.length,
-        likedUsers:sample.design_likes,
-        sampleId:sample.sampleId,
+        likes:sample.likes,
+        likedUsers:[],
+        sampleId:sample.id,
       })
     const {removeFavourite,favourites,addFavourite} = useContext(FavouriteContext)
     const favouritesIds = favourites.map(fav=>fav.sampleId)
-    const isFavourite = favouritesIds.includes(sample.sampleId)
+    const isFavourite = sample.is_favourite
 
     const onSuccess = (successMessage?:string)=>{}
     const onError = (error_message?:string)=>{}
 
-    const toggleAddFavourite = async()=>{
-        if(isFavourite) return await removeFavourite(sample.sampleId,onSuccess,onError)
-        await addFavourite(sample as Favourite,onSuccess,onError)
-    }
+    // const toggleAddFavourite = async()=>{
+    //     if(isFavourite) return await removeFavourite(sample.sampleId,onSuccess,onError)
+    //     await addFavourite(sample as Favourite,onSuccess,onError)
+    // }
     const {designSamples:selectedDesignSamples,updateDesignSamples} = useContext(OrderDetailsContext)
-    const isDesignSelected = selectedDesignSamples.includes(sample.assetURL)
+    const isDesignSelected = selectedDesignSamples.includes(sample.url)
     const addDesignSample = (sample:string) => {
         if(!selectedDesignSamples.includes(sample)){
             updateDesignSamples([...selectedDesignSamples,sample])
@@ -56,41 +57,41 @@ export function SampleCard({sample}:SampleCardProps){
                     <
                         SetapatCheckBox
                         checked={isDesignSelected}
-                        onClick={toggleSelectSample(sample.assetURL,isDesignSelected)}
+                        onClick={toggleSelectSample(sample.url,isDesignSelected)}
                     />
                 </div>
                 <div className="hidden md:block">
                     <Image
-                    src={sample.assetURL}
+                    src={sample.url}
                     height={280}
                     width={"100%"}
-                    alt={sample.designType}
+                    alt={sample.url}
                     className="object-contain md:block z-[8]"
                     preview={false}
                     />
                 </div>
                 <div className="md:hidden">
                     <Image
-                    src={sample.assetURL}
+                    src={sample.url}
                     height={146}
                     width={"100%"}
-                    alt={sample.designType}
+                    alt={sample.design_type}
                     className="object-contain md:block z-[8]"
                     preview={false}
                     />
                 </div>
             </div>
             <div className="px-[7px] py-[2px]">
-          <p className="text-xs capitalize sm:text-lg sm:font-bold">{sample.designType}</p>
+          <p className="text-xs capitalize sm:text-lg sm:font-bold">{sample.design_type}</p>
           {/* <p className="text-xs capitalize sm:text-lg sm:font-bold">({props.designPackage})</p> */}
           <div className="flex items-center gap-3 my-2">
             <div className="flex items-center">
-                <LikeButton handleClick={handleReaction} liked={liked}/>
+                <LikeButton handleClick={handleReaction} liked={sample.is_liked}/>
                 <div className="text-sm h-6 lg:h-12 flex items-center justify-center sm:text-base sm:ml-[7px]">
                     <p>{likes}</p>
                 </div>
             </div>
-            <button onClick={toggleAddFavourite} className="flex items-center justify-center w-6 h-6 ml-auto sm:h-12 sm:w-12 sm:ml-0">
+            <button className="flex items-center justify-center w-6 h-6 ml-auto sm:h-12 sm:w-12 sm:ml-0">
                 <StarIcon className="md:hidden" height={16} width={16} fillColor={ isFavourite ?"#ffcc00" :"#333333"}/>
                 <StarIcon className="hidden md:inline-block" height={24} width={24} fillColor={ isFavourite ?"#ffcc00" :"#333333"}/>
             </button>

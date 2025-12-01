@@ -4,7 +4,7 @@ import { AttachmentBrief, BriefAttachment } from "@/app/(home)/design-plan/one-o
 import page from "@/app/(home)/error/page";
 import { DesignPlanKeys } from "@/app/constants/design-plans";
 import { ChatData } from "@/services/Chat";
-import { DesignSampleData } from "@/services/Designs";
+import { DesignSampleData, SampleData } from "@/services/Designs";
 import { UsedDiscount, Voucher } from "@/services/Voucher";
 import { ChangeEventHandler } from "react";
 
@@ -642,7 +642,7 @@ export interface PageSetUp {
 }
 
 export interface TDprops {
-	design: DesignSampleData;
+	design: SampleData;
 	openModal?: () => void;
 	isLoadingMetadata?: boolean;
 }

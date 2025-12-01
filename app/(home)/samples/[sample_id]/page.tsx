@@ -1,5 +1,5 @@
 /** @format */
-import Designs, { DesignSampleData } from "@/services/Designs";
+import Designs, { DesignSampleData, SampleData } from "@/services/Designs";
 import { BackHeader2 } from "../../components/shared/BackHeader";
 import SamplePageContainer from "./components/SamplePageContainer";
 import { Suspense } from "react";
@@ -43,13 +43,13 @@ export default async function Page({ params, searchParams }: PageProps) {
 			: "Top Designs";
 
 	const res = await Designs.getDesignSamples({ category });
-	const sampleRes = res?.data?.designSamples ?? [];
+	const sampleRes = res?.data?.samples ?? [];
 	const samples =
 		category == "design-samples" || category == "design-sample"
-			? (sampleRes as DesignSampleData[])
-					.filter((item: DesignSampleData) =>
+			? (sampleRes as SampleData[])
+					.filter((item) =>
 						sample_type
-							? item.designPackage == sample_type?.toLowerCase()
+							? item.package.toLowerCase() == sample_type?.toLowerCase()
 							: true,
 					)
 					.sort((a, b) => a.order - b.order)

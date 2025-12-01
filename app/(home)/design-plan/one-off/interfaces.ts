@@ -8,6 +8,7 @@ import {
 	ResizeExtraItem,
 } from "@/lib/interfaces";
 import { ReactNode } from "react";
+import { SampleData } from "@/services/Designs";
 
 export interface Data {
 	[key: string]: any;
@@ -222,9 +223,9 @@ export interface FavouriteContextData {
 }
 
 export interface DesignSamples {
-	basic: Data[];
-	standard: Data[];
-	premium: Data[];
+	basic: SampleData[];
+	standard: SampleData[];
+	premium: SampleData[];
 }
 
 export interface DesignSamplesPickerProps {

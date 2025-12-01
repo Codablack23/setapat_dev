@@ -6,6 +6,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
+import Link from "next/link";
 
 interface DCObject {
 	[key: string]: any;
@@ -21,28 +22,32 @@ function DesignCollection({ collection }: DCprops) {
 	return (
 		<>
 			<div className="lg:mb-[23px] mx-1 lg:mx-0 card p-1 lg:p-0 h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
+				<Link href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}`}>
 				<div className="h-[115px] w-[115px] block lg:hidden">
 					<Image
 						width={115}
 						height={115}
 						className="object-contain"
-						src={collection.assetURL}
-						alt={collection.designType}
+						src={collection.url}
+						alt={collection.design_type}
 						loading="lazy"
 					/>
 				</div>
+				</Link>
 				<div className="h-[227px] w-[227px] hidden lg:block">
+					<Link href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}`}>
 					<Image
 						width={227}
 						height={227}
 						className="object-contain"
-						src={collection.assetURL}
-						alt={collection.designType}
+						src={collection.url}
+						alt={collection.design_type}
 					/>
+					</Link>
 				</div>
 				<div className="lg:pl-[28px] lg:flex lg:flex-col lg:gap-[8px] pl-[9px] lg:pb-[24px] pb-[7px] lg:pt-[19px] pt-[3px] capitalize font-normal">
-					<p className="text-xs lg:text-[18px]">{collection.designType}</p>
-					<p className="text-xs lg:text-[18px]">({collection.designPackage})</p>
+					<p className="text-xs lg:text-[18px]">{collection.design_type}</p>
+					<p className="text-xs lg:text-[18px]">({collection.package.toLowerCase()})</p>
 				</div>
 			</div>
 		</>

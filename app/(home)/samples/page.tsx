@@ -8,48 +8,15 @@ import { BackHeader2 } from "../components/shared/BackHeader";
 import { Image } from "antd";
 
 export default async function Page() {
-	const order = {
-		designCollections: [4, 8, 3, 11, 1, 0, 2, 9, 7, 5, 10, 6],
-		topDesigns: [13, 6, 7, 2, 13, 5, 7, 0, 14, 3, 15, 1, 16, 10, 9, 11],
-		designSamples: {
-			basic: [],
-			standard: [],
-			premium: [],
-		},
-	};
 
 	const res = await Designs.getDesignSamples();
 
-	const designCollections = res?.data?.designSamples.filter(
-		(sample: DesignSampleData) => sample.category === "design-collection",
-	) as DesignSampleData[];
-
-	const sortedDesignCollection = designCollections
-		.map((design, index) => {
-			return {
-				...design,
-				order: order.designCollections[index],
-			};
-		})
-		.sort((a, b) => a.order - b.order);
-
-	console.log({ sortedDesignCollection });
-
-	const topDesigns = res?.data?.designSamples.filter(
-		(sample: DesignSampleData) => sample.category === "top-designs",
-	) as DesignSampleData[];
-	const designSamples = res?.data?.designSamples.filter(
-		(sample: DesignSampleData) => sample.category === "design-sample",
-	) as DesignSampleData[];
-	const basicSamples = designSamples.filter(
-		(sample) => sample.designPackage === "basic",
-	);
-	const standardSamples = designSamples.filter(
-		(sample) => sample.designPackage === "standard",
-	);
-	const premimium = designSamples.filter(
-		(sample) => sample.designPackage === "premium",
-	);
+	const [collectionsRes, designSamples, topDesigns] = await Promise.all([
+		Designs.getDesignSamples({ category: "design-collections" }),
+		Designs.getDesignSamples({ category: "design-samples" }),
+		Designs.getDesignSamples({ category: "top-designs" }),
+	  ]);
+	  const designCollection = collectionsRes?.data?.samples ?? [];
 
 	return (
 		<>
@@ -58,14 +25,14 @@ export default async function Page() {
 				<Suspense fallback={<SampleLoader />}>
 					<p className="my-8">Design Collection</p>
 					<div className="grid grid-cols-4 gap-4">
-						{sortedDesignCollection.map((sample: DesignSampleData) => {
+						{designCollection.map((sample) => {
 							return (
 								<div key={sample.id} className="p-2 text-center shadow-lg">
 									<div className="h-[200px] flex items-center justify-center">
 										<Image
-											src={sample.assetURL}
+											src={sample.url}
 											className="max-h-[200px] w-full object-contain"
-											alt={sample.assetURL}
+											alt={sample.url}
 										/>
 									</div>
 									<p>{sample.category}</p>
@@ -75,7 +42,7 @@ export default async function Page() {
 					</div>
 					<p className="my-8">Top Designs</p>
 					<div className="grid grid-cols-4 gap-4">
-						{topDesigns.map((sample: DesignSampleData) => {
+						{/* {topDesigns.map((sample: DesignSampleData) => {
 							return (
 								<div key={sample.id} className="p-2 text-center shadow-lg">
 									<div className="h-[200px] flex items-center justify-center">
@@ -88,10 +55,10 @@ export default async function Page() {
 									<p>{sample.category}</p>
 								</div>
 							);
-						})}
+						})} */}
 					</div>
 					<p className="my-8">Design Samples</p>
-					<div className="grid grid-cols-4 gap-4">
+					{/* <div className="grid grid-cols-4 gap-4">
 						{designSamples.map((sample: DesignSampleData) => {
 							return (
 								<div key={sample.id} className="p-2 text-center shadow-lg">
@@ -106,7 +73,7 @@ export default async function Page() {
 								</div>
 							);
 						})}
-					</div>
+					</div> */}
 				</Suspense>
 			</main>
 			<BottomBar />

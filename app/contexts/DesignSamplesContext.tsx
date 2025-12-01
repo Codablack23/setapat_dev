@@ -1,5 +1,5 @@
 "use client";
-import Designs from "@/services/Designs";
+import Designs, { SampleData } from "@/services/Designs";
 import { createContext, ReactNode, useEffect, useState } from "react"
 
 interface ContextProvider{
@@ -19,9 +19,9 @@ interface DesignSample{
 
 
 interface ContextObject{
-   basic:DesignSample[],
-   premium:DesignSample[],
-   standard:DesignSample[],
+   basic:SampleData[],
+   premium:SampleData[],
+   standard:SampleData[],
 }
 export const DesignSamplesContext = createContext<ContextObject>({
    basic:[],
@@ -30,9 +30,9 @@ export const DesignSamplesContext = createContext<ContextObject>({
 })
 
 export default function DesignSamplesContextProvider(props:ContextProvider){
-    const [basic,setBasic] = useState<DesignSample[]>([])
-    const [premium,setPremium] = useState<DesignSample[]>([])
-    const [standard,setStandard] = useState<DesignSample[]>([])
+    const [basic,setBasic] = useState<SampleData[]>([])
+    const [premium,setPremium] = useState<SampleData[]>([])
+    const [standard,setStandard] = useState<SampleData[]>([])
 
     useEffect(()=>{
         async function getDesignSamples(){
@@ -41,10 +41,10 @@ export default function DesignSamplesContextProvider(props:ContextProvider){
             if(res?.status !== "success"){
                 return;
             }
-            if(!res?.data?.designSamples) return null;
-            const basicDesigns = res?.data?.designSamples.filter((design:any)=>design.designPackage === "basic")
-            const standardDesigns = res?.data?.designSamples.filter((design:any)=>design.designPackage === "standard")
-            const premiumDesigns = res?.data?.designSamples.filter((design:any)=>design.designPackage === "premium")
+            if(!res?.data?.samples) return null;
+            const basicDesigns = res?.data?.samples.filter((design:any)=>design.designPackage === "basic")
+            const standardDesigns = res?.data?.samples.filter((design:any)=>design.designPackage === "standard")
+            const premiumDesigns = res?.data?.samples.filter((design:any)=>design.designPackage === "premium")
             setBasic(basicDesigns)
             setStandard(standardDesigns)
             setPremium(premiumDesigns)

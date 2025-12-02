@@ -218,13 +218,13 @@ export default function OrderReciept(props: OrderRecieptProps) {
 			<section className=""></section>
 			<div className="">
 				<div className="px-[7px] lg:px-0">
-					<BackHeader2 title="DESIGN RECEIPT" action={props.closeModal} />
+					<BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
 					<div
 						ref={receiptRef}
 						className="lg:max-w-[615px] pt-[18px] lg:py-[18px] mx-auto lg:pt-[32px]">
 						<header className="flex justify-between mb-4">
 							<p className="text-xs font-black leading-6 sm:text-base">
-								Design Order Reciept
+								Order Reciept
 							</p>
 							<SetatpatLogoFull />
 						</header>
@@ -243,7 +243,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									{order?.order_id}
 								</p>
 							</div>
-							<div className="flex items-center pb-[8px] border-b sm:my-5 justify-between">
+							<div className="flex items-center pb-[8px] border-b sm:mt-5 justify-between">
 								<p className="text-xs font-bold leading-6 lg:text-lg">
 									Design Type/Package:
 								</p>

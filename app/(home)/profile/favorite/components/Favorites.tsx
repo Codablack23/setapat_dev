@@ -14,10 +14,11 @@ import { Favourite, UserFavourite } from "@/lib/interfaces";
 import useFavourites from "@/hooks/useFavourite";
 import useSampleReaction from "@/hooks/useReaction";
 import { useRouter } from "next/navigation";
+import { SampleData } from "@/services/Designs";
 
 interface FavouriteProps {
 	showFavourite: () => void;
-	favourite: UserFavourite;
+	favourite: SampleData;
 	handleRemoveFavourite: () => void;
 }
 
@@ -26,9 +27,9 @@ function Favorite({
 	showFavourite,
 	handleRemoveFavourite,
 }: FavouriteProps) {
-	const [liked, setLiked] = useState(favourite.design_samples.isLiked);
-	const [likes, setLikes] = useState(favourite.design_samples.likes);
-	const { reactToDesign } = useSampleReaction(favourite.design_sample_id);
+	const [liked, setLiked] = useState(favourite.is_liked);
+	const [likes, setLikes] = useState(favourite.likes);
+	const { reactToDesign } = useSampleReaction(favourite.id);
 
 	const toggleLikes = () => {
 		if (liked) {
@@ -55,21 +56,21 @@ function Favorite({
 					onClick={showFavourite}
 					className="h-[150px] cursor-pointer sm:h-[250px] rounded-md">
 					<Image
-						src={favourite.design_samples.assetURL}
+						src={favourite.url}
 						width={"100%"}
 						height={"100%"}
 						className="object-contain z-10"
 						preview={false}
-						alt={`${favourite.design_samples.designType} - ${favourite.design_samples.designPackage}`}
+						alt={`${favourite.design_type} - ${favourite.package}`}
 					/>
 				</div>
 				<div className="py-[2px]">
 					<div className="px-[8px] lg:px-[16px]">
 						<p className="text-xs sm:text-lg sm:font-bold capitalize">
-							{favourite.design_samples.designType}
+							{favourite.design_type}
 						</p>
 						<p className="text-xs sm:text-lg sm:font-bold capitalize">
-							({favourite.design_samples.designPackage})
+							({favourite.package.toLowerCase()})
 						</p>
 					</div>
 
@@ -108,14 +109,14 @@ function Favorite({
 }
 
 export default function Favorites() {
-	const [curentIndex, setCurentIndex] = useState(0);
+	const [currentIndex, setCurrentIndex] = useState(0);
 	const [open, setOpen] = useState(false);
 	const { favourites, loading, removeFromFavourites } = useFavourites();
 
 	const router = useRouter();
 
 	const openModal = (index: number) => {
-		setCurentIndex(index);
+		setCurrentIndex(index);
 		setOpen(true);
 	};
 
@@ -134,7 +135,7 @@ export default function Favorites() {
 			<section className="">
 				<div className="grid grid-cols-2 md:grid-cols-4 gap-6 gap-y-5">
 					{favourites
-						.filter((fav) => fav.design_samples.designType.toLowerCase())
+						.filter((fav) => fav.design_type.toLowerCase())
 						.map((fav) => (
 							<Favorite
 								key={fav.id}

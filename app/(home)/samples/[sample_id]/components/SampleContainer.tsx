@@ -5,7 +5,7 @@
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import { message, Image } from "antd";
-import { DesignSampleData } from "@/services/Designs";
+import { DesignSampleData, SampleData } from "@/services/Designs";
 import DownloadButtton from "@/app/setapat-components/DownloadBtn";
 import DownloadIcon from "@/app/icons/download";
 import LikeIcon from "@/app/icons/like";
@@ -21,7 +21,7 @@ import { useAlert } from "@/app/contexts/Alert";
 
 interface SampleContainerProps {
 	loading: boolean;
-	sample: DesignSampleData | null;
+	sample: SampleData | null;
 	onNext: () => void;
 	onPrev: () => void;
 	isLast: boolean;
@@ -40,7 +40,7 @@ export function SampleContainer({
 	const { user } = useContext(AuthContext);
 	const [isLiked, setIsLiked] = useState(false);
 	const [likes, setLikes] = useState(0);
-	const [isFavourite, setIsFavourite] = useState(sample?.isFavourite ?? false);
+	const [isFavourite, setIsFavourite] = useState(sample?.is_favourite ?? false);
 
 	const { openAlert } = useAlert();
 
@@ -118,8 +118,8 @@ export function SampleContainer({
 	useEffect(() => {
 		if (sample) {
 			setLikes(sample.likes);
-			setIsLiked(sample.isLiked);
-			setIsFavourite(sample.isFavourite);
+			setIsLiked(sample.is_liked);
+			setIsFavourite(sample.is_favourite);
 		}
 		return () => {
 			setLikes(0);
@@ -146,18 +146,18 @@ export function SampleContainer({
 					<div className="w-full relative h-[350px]">
 						<Image
 							preview={false}
-							src={sample.assetURL}
-							alt={sample.designPackage}
+							src={sample.url}
+							alt={sample.package}
 							height={"100%"}
 							className="w-full h-[350px] object-contain"
 						/>
 					</div>
 					<div className="text-center lg:mt-3">
 						<p className="text-sm lg:text-xl font-regular lg:font-bold">
-							{sample.designType}
+							{sample.design_type}
 						</p>
 						<p className="text-sm capitalize lg:text-xl">
-							({sample.designPackage})
+							({sample.package.toLowerCase()})
 						</p>
 					</div>
 					<div className="flex items-center justify-center pb-3 mt-6 gap-x-4 lg:pb-4">
@@ -198,7 +198,7 @@ export function SampleContainer({
 							onFail={(err) => {
 								message.error((err as Error).message?.toString());
 							}}
-							url={sample.assetURL}
+							url={sample.url}
 							fileName={"design-" + sample.id}>
 							<DownloadIcon width={22} height={20} className="lg:hidden" />
 							<DownloadIcon className="hidden lg:block" />

@@ -212,7 +212,7 @@ export function AttachmentSourcePopup(props: SourcePopupProps) {
 			<input
 				onChange={handleSelectFile}
 				type="file"
-				className="max-w-0"
+				className="hidden"
 				id="pick_from_gallery"
 			/>
 		</>

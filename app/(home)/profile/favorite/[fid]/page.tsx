@@ -5,7 +5,7 @@
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import { Image, message, Skeleton } from "antd";
-import { DesignSampleData } from "@/services/Designs";
+import { DesignSampleData, SampleData } from "@/services/Designs";
 import DownloadButtton from "@/app/setapat-components/DownloadBtn";
 import DownloadIcon from "@/app/icons/download";
 import LikeIcon from "@/app/icons/like";
@@ -20,7 +20,7 @@ import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import { UserFavourite } from "@/lib/interfaces";
 
 interface SampleContainerProps {
-	favourite: UserFavourite | null | undefined;
+	favourite?: SampleData;
 	loading: boolean;
 	onNext: () => void;
 	onPrev: () => void;
@@ -75,7 +75,7 @@ function FavouriteContainer({
 	useEffect(() => {
 		if (favourite) {
 			setLikes(favourite.likes);
-			setIsLiked(favourite.isLiked);
+			setIsLiked(favourite.is_liked);
 		}
 		return () => {
 			setLikes(0);
@@ -112,8 +112,8 @@ function FavouriteContainer({
 			<div className="max-w-[350px] p-[9px] mx-auto card min-h-[415px]">
 				<div className="w-full h-[350px] object-contain">
 					<Image
-						src={favourite.design_samples.assetURL}
-						alt={favourite.design_samples.designPackage}
+						src={favourite.url}
+						alt={favourite.package.toLowerCase()}
 						width={"100%"}
 						height={"100%"}
 						className="object-contain"
@@ -122,10 +122,10 @@ function FavouriteContainer({
 				</div>
 				<div className="mt-1 lg:mt-3 text-center">
 					<p className="text-base lg:text-xl font-normal lg:font-bold">
-						{favourite.design_samples.designType}
+						{favourite.design_type}
 					</p>
 					<p className="text-base lg:text-xl font-normal capitalize">
-						({favourite.design_samples.designPackage})
+						({favourite.package.toLowerCase()})
 					</p>
 				</div>
 				<div className="flex items-center mt-4 gap-x-4 justify-center pb-3 lg:pb-5">
@@ -142,8 +142,8 @@ function FavouriteContainer({
 						<ShareIcon />
 					</button>
 					<DownloadButtton
-						url={"https:" + favourite.design_samples.assetURL}
-						fileName={"design-" + favourite.design_samples.id}>
+						url={"https:" + favourite.url}
+						fileName={"design-" + favourite.id}>
 						<DownloadIcon />
 					</DownloadButtton>
 				</div>
@@ -204,7 +204,7 @@ export default function Page() {
 	};
 
 	return (
-		<main>
+		<main className="lg:max-w-[1126px] px-4 mx-auto">
 			<BackHeader2 title={"Favourite"} />
 			<FavouriteContainer
 				loading={loadingSample}

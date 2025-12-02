@@ -1,16 +1,10 @@
-import { Favourite } from "@/lib/interfaces";
-import { getDesignAssets } from "@/services/Contentful";
-import Designs from "@/services/Designs";
+import Designs, { SampleData } from "@/services/Designs";
 import {useCallback, useEffect, useState} from "react";
 
-interface Data{
-    [key:string]:any
-}
-
 interface DesignSamples{
-    basic:Favourite[],
-    standard:Favourite[],
-    premium:Favourite[]
+    basic:SampleData[],
+    standard:SampleData[],
+    premium:SampleData[]
 }
 
 export default function useDesignSamples(){
@@ -23,12 +17,15 @@ export default function useDesignSamples(){
 
     const getDesignSamples = useCallback(async function(){
         const res = await Designs.getDesignSamples({
-            category: "design-sample",
+            category: "design-samples",
         })
+
+        const allSamples = res?.data?.samples ?? []
+
         if(res?.status === "success"){
-            const basic:Favourite[] = [...res?.data?.designSamples].filter((sample:Favourite)=>sample.designPackage === "basic").sort((a,b)=>a.order-b.order)
-            const standard:Favourite[] = [...res?.data?.designSamples].filter((sample:Favourite)=>sample.designPackage === "standard").sort((a,b)=>a.order - b.order)
-            const premium:Favourite[] = [...res?.data?.designSamples].filter((sample:Favourite)=>sample.designPackage === "premium").sort((a,b)=>a.order - b.order)
+            const basic = allSamples.filter((sample)=>sample.package === "BASIC").sort((a,b)=>a.order-b.order)
+            const standard = allSamples.filter((sample)=>sample.package === "STANDARD").sort((a,b)=>a.order - b.order)
+            const premium = allSamples.filter((sample)=>sample.package === "PREMIUM").sort((a,b)=>a.order - b.order)
             setDesignSamples({basic,premium,standard})
             setLoading(false);
         }

@@ -70,7 +70,7 @@ export function SetapatDropDown(props: DropDownProps) {
 			<>
 				<header
 					onClick={toggleDropDown}
-					className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full lg:px-[14px] min-h-[36px] lg:min-h-[51px] items-center border-black`}>
+					className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[7px] lg:px-[14px] min-h-[36px] lg:min-h-[51px] items-center border-black`}>
 					<p className="text-sm font-normal lg:font-bold lg:text-base">
 						{currentOption ? currentOption.label : "Select Options"}
 					</p>

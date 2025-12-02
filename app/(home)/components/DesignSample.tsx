@@ -10,15 +10,16 @@ import {AlertContext} from "@/app/contexts/Alert";
 import useSampleReaction from "@/hooks/useReaction";
 import Link from "next/link";
 import { Image } from "antd";
+import { SampleData } from "@/services/Designs";
 
-export default function DesignSample(props: Favourite) {
+export default function DesignSample(props: SampleData) {
 	const [loadingReaction,setLoadingReaction] = useState(false);
 	const [loadingFav,setLoadingFav] = useState(false);
 	const {user} = useContext(AuthContext)
 	const {openAlert} = useContext(AlertContext)
-	const [liked,setLiked] = useState(props.isLiked)
+	const [liked,setLiked] = useState(props.is_liked)
 	const [likes,setLikes] = useState(props.likes)
-	const [isFavourite,setIsFavourite] = useState(props.isFavourite)
+	const [isFavourite,setIsFavourite] = useState(props.is_favourite)
 
 
 	const { toggleFavourite,reactToDesign } = useSampleReaction(props.id);
@@ -67,8 +68,8 @@ export default function DesignSample(props: Favourite) {
 	};
 
 	useEffect(()=>{
-		setLiked(props.isLiked)
-		setIsFavourite(props.isFavourite)
+		setLiked(props.is_liked)
+		setIsFavourite(props.is_favourite)
 
 	},[props])
 
@@ -76,22 +77,22 @@ export default function DesignSample(props: Favourite) {
 	return (
 		<>
 			<div className="min-h-[228px] p-[2px] gap-4 card rounded-b-md">
-				<Link href={`/samples/${props.id}?category=design-sample&sample_type=${props.designPackage}`}
+				<Link href={`/samples/${props.id}?category=design-samples&sample_type=${props.package.toLowerCase()}`}
 					className="h-[150px] relative block cursor-pointer mx-auto sm:w-[250px] sm:h-[250px] rounded-md">
 					<Image
-						src={props.assetURL}
+						src={props.url}
 						height={"100%"}
 						preview={false}
 						className="z-10 object-contain"
-						alt={`${props.designType} - ${props.designPackage}`}
+						alt={`${props.design_type} - ${props.package}`}
 					/>
 				</Link>
 				<div className="px-[7px] py-[2px]">
 					<p className="text-xs capitalize sm:text-base sm:font-bold">
-						{props.designType}
+						{props.design_type}
 					</p>
 					<p className="text-xs capitalize sm:text-base sm:font-bold">
-						({props.designPackage})
+						({props.package.toLowerCase()})
 					</p>
 					<div className="flex items-center gap-4 my-2">
 						<div className="flex lg:min-w-[90px] items-center gap-2">

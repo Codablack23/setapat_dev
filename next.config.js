@@ -5,6 +5,11 @@ const nextConfig = {
             protocol:"https",
             hostname:"setapat-cdn.vercel.app",
             pathname:"/**"
+        },
+        {
+            protocol:"https",
+            hostname:"server.setapat.com",
+            pathname:"/**"
         }],
     }
 }

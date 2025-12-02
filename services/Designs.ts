@@ -23,10 +23,21 @@ export interface DesignSampleData{
 	isLiked: boolean;
 	isFavourite: boolean;
 }
+export interface SampleData{
+	id: string;
+	design_type: string;
+	package: string;
+	likes: number;
+	order: number;
+	url: string;
+	category: string;
+	is_liked: boolean;
+	is_favourite: boolean;
+}
 export interface DesignSampleMetadata{
 	[key: string]: {
-		isLiked:boolean,
-		isFavourite:boolean,
+		is_liked:boolean,
+		is_favourite:boolean,
 	};
 }
 
@@ -34,10 +45,10 @@ export interface DesignSampleResponseData {
 	designSample:DesignSampleData
 }
 export interface DesignSamplesResponseData {
-	designSamples:DesignSampleData[]
+	samples:SampleData[]
 }
 export interface DesignSampleMetadataResponseData {
-	designSamplesMetaData:DesignSampleMetadata
+	samples_metadata:DesignSampleMetadata
 }
 
 interface APIResponse<T=OrderData> {
@@ -74,7 +85,7 @@ class Query{
 }
 
 class DesignService {
-	private api: string = BASE_API_V1 as string;
+	private api: string = api as string;
 	async getDesignSamples(params?:Params) {
 		const query = Query.buildQuery(params)
 
@@ -83,10 +94,10 @@ class DesignService {
 				`${this.api}/design-samples${query?query:""}`,
 				getHeaderConfig(),
 			);
-			return res.data;
+			return res.data as APIResponse<DesignSamplesResponseData>;
 		} catch (err: any) {
 			console.log({err});
-			return (err as AxiosError<APIResponse>).response?.data;
+			return (err as AxiosError<APIResponse>).response?.data as APIResponse<DesignSamplesResponseData>;
 		}
 	}
 	async getDesignSampleMetadata(params?:Params) {
@@ -109,7 +120,6 @@ class DesignService {
 				getHeaderConfig(),
 			);
 			return res.data;
-			
 		} catch (err: any) {
 			console.log({err});
 			return (err as AxiosError<APIResponse>).response?.data;
@@ -119,7 +129,7 @@ class DesignService {
 		try {
 			const res = await axios
 				.post<ApiResponseData>(
-					`${this.api}/design-samples/reaction/${id}`,
+					`${this.api}/design-samples/${id}/react`,
 					{},
 					getHeaderConfig(),
 				)

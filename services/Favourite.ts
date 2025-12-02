@@ -23,7 +23,7 @@ class FavouriteService{
         }
         try {
             const res = await axios
-            .get(`${this.api}/accounts/favourites`,this.config())
+            .get(`${this.api}/users/favourites`,this.config())
             .then((res)=>res.data)
             .catch((err)=>err.response.data)
             response.status = res.status ? res.status : "failed"

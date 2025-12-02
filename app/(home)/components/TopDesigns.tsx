@@ -18,7 +18,7 @@ import { TDprops } from "@/lib/interfaces";
 import Link from "next/link";
 import { useDesignSamplesMetadata } from "../samples/useDesignSample";
 import useSampleReaction from "@/hooks/useReaction";
-import { DesignSampleData } from "@/services/Designs";
+import { DesignSampleData, SampleData } from "@/services/Designs";
 import { AuthContext } from "@/app/contexts/AuthContext";
 import { AlertContext } from "@/app/contexts/Alert/AlertContext";
 import { ShareModal } from "@/app/setapat-components/ShareModal";
@@ -27,7 +27,7 @@ import { shareDataNative, validateDeviceType } from "@/utils/helpers";
 
 
 interface Props {
-	dataList: DesignSampleData[];
+	dataList: SampleData[];
 	currentLength?: number;
 }
 
@@ -65,9 +65,9 @@ export function Design(props: TDprops) {
 	const { user } = useContext(AuthContext);
 	const { openAlert } = useContext(AlertContext);
 	const { design, isLoadingMetadata } = props;
-	const [liked, setLiked] = useState(props.design.isLiked);
+	const [liked, setLiked] = useState(props.design.is_liked);
 	const [likes, setLikes] = useState(props.design.likes);
-	const [isFavourite, setIsFavourite] = useState(props.design.isFavourite);
+	const [isFavourite, setIsFavourite] = useState(props.design.is_favourite);
 	const [shareUrl,setShareUrl] = useState(`https://app.setapat.com/samples/${props.design.id}?category=top-designs`)
 
 	
@@ -154,8 +154,8 @@ export function Design(props: TDprops) {
 	};
 
 	useEffect(() => {
-		setLiked(props.design.isLiked);
-		setIsFavourite(props.design.isFavourite);
+		setLiked(props.design.is_liked);
+		setIsFavourite(props.design.is_favourite);
 	}, [props.design]);
 
 	
@@ -174,8 +174,8 @@ export function Design(props: TDprops) {
 							width={140}
 							height={146}
 							className="object-contain cursor-pointer"
-							src={props.design.assetURL}
-							alt={props.design.designType}
+							src={props.design.url}
+							alt={props.design.design_type}
 						/>
 					</Link>
 				</div>
@@ -185,17 +185,17 @@ export function Design(props: TDprops) {
 							width={260}
 							height={260}
 							className="flex-1 object-contain cursor-pointer"
-							src={props.design.assetURL}
-							alt={props.design.designType}
+							src={props.design.url}
+							alt={props.design.design_type}
 						/>
 					</Link>
 				</div>
 				<div className="p-2 mt-1 sm:mt-4">
 					<p className="text-xs lg:text-base sm:text-base lg:font-bold">
-						{props.design.designType}
+						{props.design.design_type}
 					</p>
 					<p className="text-xs capitalize lg:text-base sm:text-base lg:font-bold">
-						({props.design.designPackage})
+						({props.design.package.toLowerCase()})
 					</p>
 					{/* ===>>===>>=== ACTION BUTTONS */}
 					<div className="flex items-center my-1 gap-9 lg:my-4">
@@ -236,7 +236,6 @@ export function Design(props: TDprops) {
 
 export default function TopDesigns(props: Props) {
 	const { designMetaData, loading } = useDesignSamplesMetadata("top-designs");
-
 	const [scrollLeft, setScrollLeft] = useState(0);
 	const [maxScroll, setMaxScroll] = useState(0);
 
@@ -287,8 +286,8 @@ export default function TopDesigns(props: Props) {
 			const metadata = designMetaData?.[sample.id];
 			return {
 				...sample,
-				isLiked: metadata?.isLiked ?? sample.isLiked,
-				isFavourite: metadata?.isFavourite ?? sample.isFavourite,
+				is_liked: metadata?.is_liked ?? sample.is_liked,
+				is_favourite: metadata?.is_favourite ?? sample.is_favourite,
 			};
 		});
 	}, [props.dataList, designMetaData]);

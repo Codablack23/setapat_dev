@@ -1,13 +1,14 @@
 import { UserFavourite, RemoveFavourite, AddFavourite } from "@/lib/interfaces";
 import { useState, useCallback, useEffect } from "react";
 import FavouriteService from '@/services/Favourite';
+import { SampleData } from "@/services/Designs";
 
 type ErrCallback = (error?: string) => void;
 
 export default function useFavourites(fav_id?: string,) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    const [favourites, setFavourites] = useState<UserFavourite[]>([]);
+    const [favourites, setFavourites] = useState<SampleData[]>([]);
 
     const getFavourites = useCallback(async () => {
 

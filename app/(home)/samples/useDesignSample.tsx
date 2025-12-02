@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import DesignService, {
 	DesignSampleData,
 	DesignSampleMetadata,
+	SampleData,
 } from "@/services/Designs";
 import { useParams, useSearchParams } from "next/navigation";
 
@@ -54,7 +55,7 @@ export function useDesignSamples(category?: DesignSampleCategory) {
 	const params = useSearchParams();
 
 	const [loading, setLoading] = useState(true);
-	const [samples, setSamples] = useState<DesignSampleData[]>([]);
+	const [samples, setSamples] = useState<SampleData[]>([]);
 	const [error, setError] = useState<string | null>(null);
 
 	const getSamples = useCallback(async () => {
@@ -65,8 +66,8 @@ export function useDesignSamples(category?: DesignSampleCategory) {
 			category: params.get("category") ?? category,
 		});
 
-		if (res?.status === "success" && res.data?.designSamples) {
-			setSamples(res.data.designSamples);
+		if (res?.status === "success" && res.data?.samples) {
+			setSamples(res.data.samples);
 		} else {
 			setError(res?.error_message || "Failed to fetch design sample");
 		}
@@ -101,8 +102,8 @@ export function useDesignSamplesMetadata(category?: DesignSampleCategory) {
 			category,
 		});
 
-		if (res?.status === "success" && res.data?.designSamplesMetaData) {
-			setDesignMetadata(res.data.designSamplesMetaData);
+		if (res?.status === "success" && res.data?.samples_metadata) {
+			setDesignMetadata(res.data.samples_metadata);
 		} else {
 			setError(res?.error_message || "Failed to fetch design sample");
 		}

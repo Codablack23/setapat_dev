@@ -325,6 +325,30 @@ export default function OrderReciept(props: OrderRecieptProps) {
 														</div>
 													);
 												})}
+											{order.order_edits.filter((item, index) => {
+												return item.pages
+													.filter(
+														(editPage) => editPage.page == setup.page_number,
+													)
+													.map((editPage) => {
+														return (
+															<div
+																key={v4()}
+																className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+																<p className="text-xs font-medium leading-6 sm:text-lg">
+																	{setup.page_number}.{setup.design_type}(Edit{" "}
+																	{index}){" "}
+																	<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
+																		- {order.design_package.toLowerCase()}
+																	</span>
+																</p>
+																<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+																	₦{editPage.price.toLocaleString()}
+																</p>
+															</div>
+														);
+													});
+											})}
 										</>
 									);
 								})}

@@ -14,93 +14,72 @@ import CustomButton from "./components/CustomButton";
 export const revalidate = 60;
 
 export default async function Home() {
-	const res = await Designs.getDesignSamples();
+  const [collectionsRes, designSamples, topDesigns] = await Promise.all([
+    Designs.getDesignSamples({ category: "design-collections" }),
+    Designs.getDesignSamples({ category: "design-samples" }),
+    Designs.getDesignSamples({ category: "top-designs" }),
+  ]);
+  const designCollection = collectionsRes?.data?.samples ?? [];
+  const topDesign = topDesigns?.data?.samples ?? [];
 
-	if (res?.status === "success" && res.data && res.data.designSamples) {
-		const designCollection = res.data.designSamples
-			.filter((design: any) => design.category === "design-collection")
-			.sort((a: any, b: any) => a.order - b.order);
-		const topDesign = res.data.designSamples
-			.filter((design: any) => design.category === "top-designs")
-			.sort((a: any, b: any) => a.order - b.order);
 
-		return (
-			<>
-				<section className="text-[#333333] lg:px-4">
-					<div className="px-[17px]">
-						<Searchbar />
-						<SelectDesignPlan />
-					</div>
+  return (
+    <>
+      <section className="text-[#333333] lg:px-4">
+        <div className="px-[17px]">
+          <Searchbar />
+          <SelectDesignPlan />
+        </div>
 
-					<div className="">
-						<Suspense
-							fallback={<DesignCollectionLoader title="Design Collection" />}>
-							<DesignCollections collections={designCollection} />
-						</Suspense>
-						<div className="hidden lg:block pr-[30px] max-w-[1126px] mx-auto">
-							<div className="border-b border-gray-300" />
-						</div>
-					</div>
+        <div className="">
+          <Suspense
+            fallback={<DesignCollectionLoader title="Design Collection" />}
+          >
+            {designCollection.length ?<DesignCollections collections={designCollection} />:<DesignCollectionLoader title="Design Collection" />}
+          </Suspense>
+          <div className="hidden lg:block pr-[30px] max-w-[1126px] mx-auto">
+            <div className="border-b border-gray-300" />
+          </div>
+        </div>
 
-					<Suspense fallback={<DesignCollectionLoader title="Top Designs" />}>
-						<TopDesigns dataList={topDesign} />
-					</Suspense>
+        <Suspense fallback={<DesignCollectionLoader title="Top Designs" />}>
+          {designCollection.length ? <TopDesigns dataList={topDesign} />:<DesignCollectionLoader title="Top Designs" />}
+        </Suspense>
 
-					<div className="px-[17px] lg:px-0">
-						<div className="mb-2 lg:block lg:pr-[30px] max-w-full lg:max-w-[1126px] mx-auto">
-							<div className="border-b border-gray-300" />
-						</div>
+        <div className="px-[17px] lg:px-0">
+          <div className="mb-2 lg:block lg:pr-[30px] max-w-full lg:max-w-[1126px] mx-auto">
+            <div className="border-b border-gray-300" />
+          </div>
 
-						<div className="lg:max-w-[539px] w-full lg:mx-auto lg:flex lg:items-center lg:justify-center">
-							<CustomButton
-								href="https://wa.me/message/L42RAH5BAFGJA1"
-								newTab={true}
-								className="w-full rounded-md">
-								Print Here
-							</CustomButton>
-						</div>
+          <div className="lg:max-w-[539px] w-full lg:mx-auto lg:flex lg:items-center lg:justify-center">
+            <CustomButton
+              href="https://wa.me/message/L42RAH5BAFGJA1"
+              newTab={true}
+              className="w-full rounded-md"
+            >
+              Print Here
+            </CustomButton>
+          </div>
 
-						<div className="my-2 lg:pt-4  lg:block lg:pr-[30px] max-w-full lg:max-w-[1126px] mx-auto">
-							<div className="border-b border-gray-300" />
-						</div>
-						<Testimonial />
-						<div className="my-2 hidden lg:block pr-[30px] max-w-[1126px] mx-auto">
-							<div className="border-b border-gray-300" />
-						</div>
-						<div className="lg:mt-[56px] mt-37px">
-							<Sponsors />
-						</div>
-						<br />
-						<br />
-						<br className="hidden md:block" />
-						<br className="hidden md:block" />
-						<br className="hidden md:block" />
+          <div className="my-2 lg:pt-4  lg:block lg:pr-[30px] max-w-full lg:max-w-[1126px] mx-auto">
+            <div className="border-b border-gray-300" />
+          </div>
+          <Testimonial />
+          <div className="my-2 hidden lg:block pr-[30px] max-w-[1126px] mx-auto">
+            <div className="border-b border-gray-300" />
+          </div>
+          <div className="lg:mt-[56px] mt-37px">
+            <Sponsors />
+          </div>
+          <br />
+          <br />
+          <br className="hidden md:block" />
+          <br className="hidden md:block" />
+          <br className="hidden md:block" />
 
-						<BottomBar currentTab="home" />
-					</div>
-				</section>
-			</>
-		);
-	}
-	return (
-		<section className="px-[17px]">
-			<Searchbar />
-			<SelectDesignPlan />
-			<hr />
-			<DesignCollectionLoader title="Design Collection" />
-			<div className="hidden my-4 sm:block">
-				<hr />
-			</div>
-			<DesignCollectionLoader title="Top Designs" />
-			<hr />
-			<Testimonial />
-			<hr />
-			<Sponsors />
-			<br />
-			<br />
-			<br />
-			<hr />
-			<BottomBar currentTab="home" />
-		</section>
-	);
+          <BottomBar currentTab="home" />
+        </div>
+      </section>
+    </>
+  );
 }

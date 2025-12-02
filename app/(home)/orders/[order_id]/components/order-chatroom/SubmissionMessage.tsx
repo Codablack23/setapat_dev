@@ -42,7 +42,7 @@ const SubmissionCard = ({
 	if (formats.length === 0) return null;
 
 	const timeStampJs = new Date(createdAt);
-	const timeStamp = DateTime.fromJSDate(timeStampJs).toFormat("mm:hha");
+	const timeStamp = DateTime.fromJSDate(timeStampJs).toFormat("hh:mma");
 
 	return (
 		<li className="relative flex my-2">

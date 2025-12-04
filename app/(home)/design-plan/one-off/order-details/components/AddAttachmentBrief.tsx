@@ -18,15 +18,23 @@ export default function AddAttachmentBrief() {
 	const [open, openPopup, closePopup] = useModal(false);
 	const [file, setFile] = useState<File | null>(null);
 	const [previewOpen, openPreview, closePreview] = useModal(false);
+	const [attachmentType, setAttachmentType] = useState<BriefAttachmentType | null>(
+			null,
+		);
 
-	function handleSelectFile(files: FileList) {
+	function handleSelectFile(files: FileList, type?: AttachmentTypes) {
 		setFile(files.item(0));
 		openPreview();
+		
+		if (type) {
+			setAttachmentType(type.toString() as BriefAttachmentType);
+		}
 	}
 
 	return (
 		<>
 			<AttachmentPopup
+
 				onSelectFile={handleSelectFile}
 				open={open}
 				closeModal={closePopup}
@@ -45,6 +53,7 @@ export default function AddAttachmentBrief() {
 					}}
 					file={file}
 					closeModal={closePreview}
+					attachmentType={attachmentType? attachmentType : undefined}
 				/>
 			)}
 		</>

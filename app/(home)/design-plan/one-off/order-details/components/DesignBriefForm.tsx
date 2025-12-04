@@ -108,9 +108,9 @@ export default function DesignBriefForm(props: Props) {
 				</div>
 			)}
 
-			<div className="bg-[#F0F0F0] rounded-t-md pl-3 lg:pl-4">
+			<div className="bg-[#F0F0F0] rounded-t-md pl-3 lg:pl-4 lg:pr-4">
 				{/* Attachment preview (mobile first) */}
-				<div className="max-h-[300px] pr-3 overflow-y-auto lg:hidden">
+				<div className="max-h-[300px] lg:py-0 pr-3  overflow-y-auto lg:hidden">
 					{briefAttachment.map((attachment, id) => (
 						<BriefAttachmentItem
 							hideClose={readOnly}
@@ -157,7 +157,7 @@ export default function DesignBriefForm(props: Props) {
 							rows={1}
 							value={designBrief}
 							placeholder="Add Text..."
-							className="placeholder:text-gray-500 text-base text-black font-normal sm:text-base bg-[#F0F0F0] rounded-md pt-2 resize-none w-full"
+							className="placeholder:text-gray-500 text-xs text-black font-normal md:text-base bg-[#F0F0F0] rounded-md pt-2 resize-none w-full"
 						/>
 						<div className="flex items-center">
 							{isRecording && (

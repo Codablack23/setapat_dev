@@ -45,7 +45,7 @@ export function OrderSubmissionNavigator({
 						className="lg:hidden"
 					/>
 				</div>
-				<div className=" lg:w-[140px] w-[120px] flex items-center justify-center lg:justify-end pl-6 lg:pl-0 lg:pr-9 mx-auto text-center">
+				<div className=" lg:w-[140px] w-[120px] flex items-center justify-center lg:justify-end  lg:pl-0 lg:pr-9 mx-auto text-center">
 					<p className="text-[10px] lg:text-[18px] text-right lg:text-center text-black">
 						{is_resize && props.resize_page ? (
 							<span>Resize {props.resize_page}</span>

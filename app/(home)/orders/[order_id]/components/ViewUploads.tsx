@@ -209,7 +209,9 @@ export default function ViewUploads(props: Props) {
 			</button>
 			<div className="text-[10px] leading-3 sm:text-sm">
 				<p>Uploaded</p>
-				<p>({totalUploads} items)</p>
+				<p>
+					({totalUploads} {totalUploads == 1 ? "Item" : "Items"})
+				</p>
 			</div>
 		</div>
 	);

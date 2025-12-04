@@ -488,7 +488,7 @@ export default function ViewPageSetup() {
 				<div className="text-[10px] leading-3 sm:text-sm">
 					<p>Added</p>
 					<p>
-						({pages.length} {pages.length > 1 ? "items" : "item"})
+						({pages.length} {pages.length > 1 ? "Items" : "Item"})
 					</p>
 				</div>
 			</div>

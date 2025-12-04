@@ -293,7 +293,7 @@ export function ImageHolder({
 	if (!downloadedFiles.includes(fileInfo.url)) {
 		if (isPdf) {
 			return (
-				<div className="h-[60px] lg:h-[90px] rounded-md  flex bg-[rgba(59,59,59,0.99)] items-center justify-center overflow-clip text-center w-[60px] lg:w-[90px] relative">
+				<div className="h-[90px] lg:h-[90px] rounded-md  flex bg-[rgba(59,59,59,0.99)] items-center justify-center overflow-clip text-center w-[90px] lg:w-[90px] relative">
 					<div className="absolute w-full h-full overflow-clip flex items-center justify-center z-[10] rounded-md bg-[rgba(0,0,0,0.3)] backdrop-blur-[2px]">
 						<DownloadButtton fileName={fileInfo.name} url={fileInfo.url}>
 							<DownloadIcon height={24} width={24} fillColor="#ffffff" />

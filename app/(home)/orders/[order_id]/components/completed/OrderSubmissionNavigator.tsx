@@ -56,8 +56,8 @@ export function OrderSubmissionNavigator({
 				</div>
 				<div
 					onClick={props.nextPage}
-					className="flex items-center cursor-pointer capitalize text-[9px] sm:text-base">
-					<button className="h-6 w-6 flex justify-center items-center">
+					className="flex  items-center cursor-pointer capitalize text-[9px] sm:text-base">
+					<button className="h-6 w-6 hidden lg:flex justify-center items-center">
 						<ArrowRightIcon
 							iconColor={props.hasNextPage ? undefined : "#a8a8a8"}
 							className="hidden lg:block"
@@ -65,10 +65,10 @@ export function OrderSubmissionNavigator({
 							height={20}
 						/>
 					</button>
-					<button className="h-6 w-6 flex pr-3 justify-center items-center">
+					<button className="flex lg:hidden justify-center items-center">
 						<ArrowRightIcon
 							iconColor={props.hasNextPage ? undefined : "#a8a8a8"}
-							className="lg:hidden"
+							className="lg:hidden "
 						/>
 					</button>
 				</div>

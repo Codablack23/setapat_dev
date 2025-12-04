@@ -100,7 +100,7 @@ export default function CompletedOrderDetails() {
 	const { openCopyAlert } = useCopyAlert();
 	const { openAlert } = useAlert();
 
-	const router = useRouter()
+	const router = useRouter();
 
 	const { order, orderEditTotal, amount } = useContext(OrderDetailContext);
 	const [promptShown, setPromptShown] = useState(false);
@@ -181,12 +181,16 @@ export default function CompletedOrderDetails() {
 
 	return (
 		<>
-			<BackHeader2 title="Design Summary" />
+			<BackHeader2 title="Order Summary" />
 			<section className="">
 				<header className="max-w-[800px] mx-auto">
-					<OrdersTabHeader source="order_details" setActiveTab={(tab) => {
-						router.push("/orders")
-					}} activeTab="order history" />
+					<OrdersTabHeader
+						source="order_details"
+						setActiveTab={(tab) => {
+							router.push("/orders");
+						}}
+						activeTab="order history"
+					/>
 				</header>
 
 				{/* ===>> ====>> MOBILE VIEW ONLY ===>> ===>> */}

@@ -42,7 +42,7 @@ const SubmissionCard = ({
 	if (formats.length === 0) return null;
 
 	const timeStampJs = new Date(createdAt);
-	const timeStamp = DateTime.fromJSDate(timeStampJs).toFormat("mm:hha");
+	const timeStamp = DateTime.fromJSDate(timeStampJs).toFormat("hh:mma");
 
 	return (
 		<li className="relative flex my-2">
@@ -51,10 +51,12 @@ const SubmissionCard = ({
 			</div>
 			<div className="w-full md:inline-block ml-3 sm:max-w-[75%] lg:max-w-[350px] rounded-t-md rounded-r-md">
 				<div className="flex items-center flex-1 h-6 lg:h-10 px-4 rounded-t-lg bg-primary gap-x-4">
-					<div>
+					<div className="flex lg:flex-col ">
 						<p className="text-[8px] leading-[8px] lg:leading-3 lg:text-xs font-normal lg:font-medium text-setapat-black">
 							EXPORT FORMATS | PAGE {""} {pageNumber}
-							{revisionCount > 0 && <br />}
+						</p>
+						<p className="hidden text-[8px] leading-[8px] lg:leading-3 lg:text-xs font-normal lg:font-medium lg:block">
+							{/* {revisionCount > 0 && <br />} */}
 							{isResize && resizePageNumber
 								? ` (RESIZE ${resizePageNumber})`
 								: ""}

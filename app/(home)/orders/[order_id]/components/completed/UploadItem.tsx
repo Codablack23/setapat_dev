@@ -84,7 +84,7 @@ export const UploadItem = (props: UploadProps) => {
 				{/* <ShareOrder open={open} closeModal={closeModal} /> */}
 			</div>
 			<div className="w-full">
-				<div className="relative w-full card">
+				<div className="relative w-full rounded-b-md lg:rounded-b-none card">
 					<div className="h-[341px] w-full lg:h-[450px] lg:max-w-[450px] lg:mx-auto rounded-md lg:rounded-none px-2 py-1 flex justify-center items-center ">
 						{(props.format?.toLowerCase() != "pdf" || props.format?.toLowerCase() != "ai")? (
 							<Image

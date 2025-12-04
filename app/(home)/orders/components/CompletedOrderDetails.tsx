@@ -184,8 +184,8 @@ export default function CompletedOrderDetails() {
 			<BackHeader2 title="Design Summary" />
 			<section className="">
 				<header className="max-w-[800px] mx-auto">
-					<OrdersTabHeader source="order_details" setActiveTab={(tab) => {
-						router.push("/orders")
+					<OrdersTabHeader source="page" setActiveTab={(tab) => {
+						router.push(`/orders?tab=${tab}`)
 					}} activeTab="order history" />
 				</header>
 

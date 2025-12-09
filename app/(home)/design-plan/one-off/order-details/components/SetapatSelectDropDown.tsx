@@ -1,12 +1,12 @@
 /** @format */
 
 import ChevronDown from "@/app/icons/chevron-down";
-import { ReactNode, useRef } from "react";
+import { ReactNode, useRef, useState } from "react";
 import { Data } from "../../interfaces";
 
 export interface SetapatDropdownOptions {
 	value: string;
-	label: string;
+	label: ReactNode;
 	render?: (options?: Data) => ReactNode;
 	disabled?:boolean
 }
@@ -15,11 +15,15 @@ interface DropDownProps {
 	options: SetapatDropdownOptions[];
 	disabled?: boolean;
 	placeHolder?: string;
+	addSpace?:boolean,
 	value: string;
 	selectOption: (value: string, record?: Data) => void;
 }
 
 export function SetapatSelectDropdown(props: DropDownProps) {
+
+	const [isOpen,setOpen] = useState(false)
+
 	const dropdownRef = useRef<HTMLUListElement>(null);
 	const btnRef = useRef<HTMLButtonElement>(null);
 	const { options, value, selectOption, placeHolder, disabled } = props;
@@ -32,6 +36,7 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 		dropdownRef.current?.classList.toggle("overflow-auto");
 		btnRef.current?.classList.toggle("rotate-180");
 		btnRef.current?.classList.toggle("rotate-0");
+		setOpen(prev=>!prev)
 	};
 
 	function handleSelect(option: SetapatDropdownOptions) {
@@ -41,7 +46,7 @@ export function SetapatSelectDropdown(props: DropDownProps) {
 		};
 	}
 	return (
-		<div className={`relative`}>
+		<div className={`relative ${isOpen && props.addSpace?"pb-[400px]":""}`}>
 			<header
 				onClick={disabled ? undefined : toggleDropdown}
 				className={`gap-2 rounded-lg flex text-[14px] lg:text-[18px] items-center justify-between border ${

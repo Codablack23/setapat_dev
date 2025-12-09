@@ -1,5 +1,5 @@
 import axios, { AxiosError, AxiosResponse } from "axios"
-import { api, getHeaderConfig } from "./repo"
+import { api, buildQueryUrl, getHeaderConfig } from "./repo"
 import { Data, OrderDetailData, ResizeExtraItem, RevisionCountObject } from "@/lib/interfaces"
 import { ApiResponse } from "./type"
 
@@ -47,9 +47,12 @@ class OrdersService {
     status: "failed",
     message: "could connect to server please check your internet and try again"
   }
-  async getOrders() {
+  async getOrders(queryObject?:Record<string,any>) {
+  
+    const url = buildQueryUrl(`${this.api}/orders`,queryObject ?? {})
+
     try {
-      const res = await axios.get<APIResponse>(`${this.api}/orders`, getHeaderConfig())
+      const res = await axios.get<APIResponse>(url, getHeaderConfig())
       return res.data
     }
     catch (err: any) {

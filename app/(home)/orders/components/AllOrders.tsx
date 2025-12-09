@@ -1,46 +1,58 @@
 /** @format */
-
+"use client";
 import EmptyOrders from "./Empty";
 import { Order } from "./order";
 import { OrderDetailData } from "@/lib/interfaces";
 import OrderTotal from "./OrderTotal";
+import { MutableRefObject, useCallback, useEffect, useRef, useState } from "react";
+import OrdersLoader from "./OrdersLoader";
 interface Props {
-	orders: OrderDetailData[];
-	refetch: () => void;
+  orders: OrderDetailData[];
+  refetch: () => void;
+  loadingMore?: boolean;
+  totalOrders?: number;
+  lastOrderRef:MutableRefObject<HTMLDivElement | null>
 }
 
 export default function AllOrders(props: Props) {
-	if (props.orders.length === 0) {
-		return (
-			<section className="lg:px-4">
-				<EmptyOrders />
-			</section>
-		);
-	}
-	const totalPrice = props.orders
-		.map((item) => item.amount)
-		.reduce((a: number, b: number) => a + b, 0);
+  if (props.orders.length === 0) {
+    return (
+      <section className="lg:px-4">
+        <EmptyOrders />
+      </section>
+    );
+  }
+  const totalPrice = props.orders
+    .map((item) => item.amount)
+    .reduce((a: number, b: number) => a + b, 0);
 
-	return (
-		<section>
-			<div className="">
-				{props.orders
-					.sort((a, b) => {
-						const dateA = new Date(a.created_at).getTime();
-						const dateB = new Date(b.created_at).getTime();
+  return (
+    <section>
+      <div>
+        {props.orders
+          .sort((a, b) => {
+            const dateA = new Date(
+              a.last_edited_at ?? a.started_at ?? a.created_at
+            ).getTime();
+            const dateB = new Date(
+              b.last_edited_at ?? b.started_at ?? b.created_at
+            ).getTime();
 
-						return dateB - dateA;
-					})
-					.map((order: OrderDetailData) => (
-						<Order refetch={props.refetch} key={order.order_id} order={order} />
-					))}
+            return dateB - dateA;
+          })
+          .map((order: OrderDetailData,index) => (
+            <div key={order.id} ref={index === props.orders.length - 1 ? props.lastOrderRef : null}>
+				<Order refetch={props.refetch} key={order.order_id} order={order} />
 			</div>
-			<OrderTotal
-				totalPrice={totalPrice.toLocaleString(undefined, {
-					maximumFractionDigits: 2,
-				})}
-				totalOrders={props.orders.length}
-			/>
-		</section>
-	);
+          ))}
+        {props.loadingMore && <OrdersLoader />}
+      </div>
+      <OrderTotal
+        totalPrice={totalPrice.toLocaleString(undefined, {
+          maximumFractionDigits: 2,
+        })}
+        totalOrders={props.totalOrders ?? props.orders.length}
+      />
+    </section>
+  );
 }

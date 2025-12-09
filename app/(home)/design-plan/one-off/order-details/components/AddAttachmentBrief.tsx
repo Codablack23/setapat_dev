@@ -217,7 +217,7 @@ function AttachmentModal(
 								textWrap: "wrap",
 							}}
 							placeholder="Add Caption"
-							className="w-full h-[24px] text-sm lg:h-[20px] px-2 flex-1 lg:text-base resize-none border-b border-gray-300"
+							className="w-full h-[24px] text-base lg:h-[20px] px-2 flex-1 lg:text-base resize-none border-b border-gray-300"
 						/>
 					</div>
 					<div className="flex items-center justify-between px-6 font-bold bg-setapat-black rounded-lg text-white flex-1 w-[41px] h-[24px] lg:w-[181px] lg:h-[48px]">

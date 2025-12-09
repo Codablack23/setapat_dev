@@ -41,6 +41,8 @@ const SubmissionCard = ({
 	const formats = Object.keys(submissions);
 	if (formats.length === 0) return null;
 
+	const priority = ["png", "jpeg", "pdf", "ai", "svg"];
+
 	const timeStampJs = new Date(createdAt);
 	const timeStamp = DateTime.fromJSDate(timeStampJs).toFormat("hh:mma");
 
@@ -84,7 +86,11 @@ const SubmissionCard = ({
 							fillColor="white"
 						/>
 					</button>
-					{formats.map((format) => {
+					{formats
+					.sort((itemA,itemB)=>{
+						return (priority.indexOf(itemA) - priority.indexOf(itemB))
+					})
+					.map((format) => {
 						const fileInfo = submissions[format];
 						return (
 							<div

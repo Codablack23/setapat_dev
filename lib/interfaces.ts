@@ -217,6 +217,7 @@ export interface OrderEditPage{
 	revisions:number,
 	price:number,
 	created_at:number,
+	order_edit:OrderEdit
 }
 export interface OrderEditData{
 	id:string,

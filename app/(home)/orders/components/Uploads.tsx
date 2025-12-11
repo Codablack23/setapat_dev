@@ -26,9 +26,9 @@ export default function UploadContainer(props: UploadsContainerProps) {
 	};
 
 	return (
-		<div className="relative">
+		<div className="relative lg:max-w-[574px]">
 			<DesignSubmissions submission={order.submissions} />
-			<div className="hidden mx-auto w-[80%] lg:block">
+			<div className="hidden mx-auto w-[100%] lg:block">
 				<div className="h-[1px] bg-[#A8A8A8] my-2" />
 				<ViewPageSetup />
 				<ViewUploads

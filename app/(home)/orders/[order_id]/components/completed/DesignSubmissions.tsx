@@ -1,4 +1,3 @@
-
 /** @format */
 
 import { OrderSubmissionNavigator } from "./OrderSubmissionNavigator";
@@ -195,14 +194,14 @@ export default function DesignSubmissions({
 				<div className="flex items-center justify-between ">
 					<button
 						onClick={prev}
-						className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-44 lg:top-56 left-0 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
+						className="flex items-center justify-center absolute w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full z-[500] top-44 lg:top-80 left-0 lg:-left-11 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
 						<ArrowLeftIcon
 							iconColor={formatIndex > 0 ? "#000000" : "#A8A8A8"}
 						/>
 					</button>
 					<button
 						onClick={next}
-						className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-44 z-[500] lg:top-56 right-0 lg:right-0 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
+						className="flex items-center absolute justify-center w-[36px] h-[48px] lg:h-10 lg:w-10 rounded-full top-44 z-[500] lg:top-80 right-0 lg:-right-11 bg-[#e0dcdca1] lg:bg-[#ffcc00]">
 						<ArrowRightIcon
 							iconColor={
 								formatIndex < orderFormat.length - 1 ? "#000000" : "#A8A8A8"
@@ -213,7 +212,7 @@ export default function DesignSubmissions({
 					 */}
 				</div>
 
-				<div className="lg:w-[81%] mx-auto">
+				<div className="lg:w-[100%] mx-auto">
 					<div className="">
 						<OrderSubmissionNavigator
 							format={orderFormat[formatIndex] ?? "N/A"}

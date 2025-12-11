@@ -365,7 +365,9 @@ export default function OrderReciept(props: OrderRecieptProps) {
                     pages={order.pages.length}
                     className={`pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px]`}
                   />
-                  {order.discount && (
+                </>
+              )}
+               {order.discount && (
                     <DiscountCard
                       type="outline"
                       percentage={parseFloat(order.discount?.amount ?? "0")}
@@ -374,8 +376,6 @@ export default function OrderReciept(props: OrderRecieptProps) {
                       discountType={order?.discount?.type ?? "FLAT"}
                     />
                   )}
-                </>
-              )}
               {/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
 							<div className="border-y sm:border md:border-y-0 border-[#e3e3e3] h-6 sm:h-11"></div> */}
               <div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[15px] lg:pl-[22px] lg:pr-[25px]">

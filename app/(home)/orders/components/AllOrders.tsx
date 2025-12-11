@@ -10,6 +10,7 @@ interface Props {
   orders: OrderDetailData[];
   refetch: () => void;
   loadingMore?: boolean;
+  totalOrderAmount:number,
   totalOrders?: number;
   lastOrderRef:MutableRefObject<HTMLDivElement | null>
 }
@@ -48,7 +49,7 @@ export default function AllOrders(props: Props) {
         {props.loadingMore && <OrdersLoader />}
       </div>
       <OrderTotal
-        totalPrice={totalPrice.toLocaleString(undefined, {
+        totalPrice={props.totalOrderAmount?.toLocaleString() ?? totalPrice.toLocaleString(undefined, {
           maximumFractionDigits: 2,
         })}
         totalOrders={props.totalOrders ?? props.orders.length}

@@ -21,6 +21,7 @@ export default function useGetOrders() {
   const loadingMoreRef = useRef(false);
   const loadedPagesRef = useRef<Set<number>>(new Set());
   const lastOrderRef = useRef<HTMLDivElement | null>(null)
+  const [totalOrderAmount,setTotalOrderAmount] = useState(0)
 
   useEffect(() => {
   const limit = query.limit ?? 10;
@@ -48,6 +49,9 @@ export default function useGetOrders() {
       if (res.data?.orders) {
         setOrders(res.data.orders);
         setTotalOrders(res.data.pagination?.total ?? res.data.orders.length);
+      }
+      if(res?.data?.orders_total){
+        setTotalOrderAmount(res?.data?.orders_total)
       }
 
       const firstPage = query.page ?? 1;
@@ -131,6 +135,7 @@ export default function useGetOrders() {
     loading,
     loadingMore,
     hasMore,
+    totalOrderAmount,
     setQuery,
     lastOrderRef,
   };

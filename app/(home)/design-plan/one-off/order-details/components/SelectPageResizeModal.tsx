@@ -1,6 +1,4 @@
 /** @format */
-
-import CustomModal from "@/app/(home)/components/shared/Modal";
 import { useCallback, useContext } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
@@ -15,9 +13,7 @@ import {
 } from "@/lib/interfaces";
 import { DESIGN_EXTRAS_OPTIONS } from "@/lib/constants";
 import { SetapatSelectDropdown } from "./SetapatSelectDropDown";
-import { Data } from "../../interfaces";
 import CircleCloseIcon from "@/app/icons/close-circle";
-import PagePreviewDetailCard from "@/app/(home)/components/shared/PagePreviewDetailCard";
 import { ResizeOptionCard } from "./SelectDesignExtra";
 import { v4 } from "uuid";
 import { DesignPackage } from "@/app/contexts/one-off-order/interface";
@@ -114,6 +110,7 @@ function PageResizePreviewItem(props: PageResizePreviewItemProps) {
 			/>
 			<SetapatSelectDropdown
 				value=""
+				addSpace
 				options={DESIGN_EXTRAS_OPTIONS.map((option) => {
 					return {
 						...option,

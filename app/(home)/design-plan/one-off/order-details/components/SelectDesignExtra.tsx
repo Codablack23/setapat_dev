@@ -5,14 +5,13 @@ import AdjustDesignExtra from "./AdjustDesignExtra";
 import SelectPageResizeModal from "./SelectPageResizeModal";
 import { useState, useContext } from "react";
 import { OrderDetailsContext } from "../../context/OrderDetailsContext";
-import { Data, Orientation } from "../../interfaces";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import CircleCloseIcon from "@/app/icons/close-circle";
 import { PageSetupDetailCard } from "@/app/(home)/components/PageSetupDetailCard";
 import ConfirmationModal from "../../components/PackageModal";
 import { generateFullUnit } from "@/utils/helpers";
-import { ResizeExtra, ResizeExtraItem, UnitsType } from "@/lib/interfaces";
-import { UnitType } from "dayjs";
+import { ResizeExtraItem, UnitsType } from "@/lib/interfaces";
+
 
 interface SelectDesignExtraProps {
 	closeSelection: () => void;
@@ -54,7 +53,7 @@ export function ResizeOptionCard({
 							{" "}
 							- {extra.design_type}
 							<span>
-								({extra.width}x{extra.height}
+								({extra.width} x {extra.height}
 								{generateFullUnit(extra.unit)})
 							</span>
 						</p>

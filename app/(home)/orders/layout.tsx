@@ -5,6 +5,7 @@ export const metadata = {
 }
 import AuthCheck from '../components/AuthCheck';
 import BottomBar from '../BottomBar';
+import { Suspense } from 'react';
 
 
 
@@ -18,7 +19,9 @@ export default function Layout({
   return (
    <main>
     <AuthCheck>
-        {children}
+        <Suspense>
+          {children}
+        </Suspense>
     </AuthCheck>
     <BottomBar currentTab="orders"/>
    </main>

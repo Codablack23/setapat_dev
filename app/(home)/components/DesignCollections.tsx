@@ -22,7 +22,7 @@ function DesignCollection({ collection }: DCprops) {
 	return (
 		<>
 			<div className="lg:mb-[23px] mx-1 lg:mx-0 card p-1 lg:p-0 h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
-				<Link href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}`}>
+				<Link href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}>
 				<div className="h-[115px] w-[115px] block lg:hidden">
 					<Image
 						width={115}
@@ -35,7 +35,7 @@ function DesignCollection({ collection }: DCprops) {
 				</div>
 				</Link>
 				<div className="h-[227px] w-[227px] hidden lg:block">
-					<Link href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}`}>
+					<Link href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}>
 					<Image
 						width={227}
 						height={227}

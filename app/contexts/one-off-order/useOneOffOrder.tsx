@@ -13,6 +13,7 @@ export default function useOneOffOrder(){
     const searchParams = useSearchParams()
 
     const design_type = searchParams.get("design_type")
+    const design_package = searchParams.get("package") as DesignPackage
 
     const designTypeFromParams = getDesignTypeDetailsByName(design_type)
     const defaultDesignType = getDefaultDesignType()
@@ -39,7 +40,7 @@ export default function useOneOffOrder(){
 
     const [newOrder,setNewOrder] = useState<NewOrderData>({
         designType:_name,
-        designPackage:"basic",
+        designPackage:design_package ?? "basic",
         class:_class,
         confidential:false,
         deliveryTime:designPlans.basic.deliveryTime,

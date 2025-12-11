@@ -320,8 +320,8 @@ export const designTypes: DesignType[] = [
     defaultUnit: "ft",
     subtypes: [],
     defaultSize: {
-      label: "Flex Banner",
-      slug: "flex-banner",
+      label: "Custom",
+      slug: "custom",
       dimensions: {
         ft: [6, 4],
       },

@@ -220,8 +220,8 @@ function EditPageSetupViewItem(
   const resize = order?.resize_extras.filter(
     (extra) =>
 	  Boolean(extra.edit_page) &&
-      extra.page === props.pageNumber &&
-      extra.edit_page?.order_edit?.id == props.editId
+      extra.order_page.page_number === props.pageNumber
+      && extra.edit_page?.order_edit?.id == props.editId
   );
 
   

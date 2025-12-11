@@ -12,8 +12,16 @@ import useGetOrders from "@/hooks/useGetOrders";
 import { useRouter, useSearchParams } from "next/navigation";
 
 export default function Page() {
-  const { orders, loading, refetch, setQuery,lastOrderRef, totalOrders, loadingMore } =
-    useGetOrders();
+  const {
+    orders,
+    loading,
+    totalOrderAmount,
+    refetch,
+    setQuery,
+    lastOrderRef,
+    totalOrders,
+    loadingMore,
+  } = useGetOrders();
 
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -82,8 +90,9 @@ export default function Page() {
           <OrdersLoader />
         ) : (
           <AllOrders
-		    lastOrderRef={lastOrderRef}
+            lastOrderRef={lastOrderRef}
             refetch={refetch}
+            totalOrderAmount={totalOrderAmount}
             orders={orders}
             loadingMore={loadingMore}
             totalOrders={totalOrders}

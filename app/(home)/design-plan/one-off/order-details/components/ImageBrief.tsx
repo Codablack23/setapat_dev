@@ -42,6 +42,7 @@ export default function ImageBrief(props: BriefAttachmentItemProps) {
 								: item.name}
 						</p>
 					</div>
+					
 					<div className="hidden lg:block">
 						<p
 							className="text-sm font-normal uppercase  md:text-base"

@@ -108,9 +108,9 @@ export default function DesignBriefForm(props: Props) {
 				</div>
 			)}
 
-			<div className="bg-[#F0F0F0] rounded-t-md pl-3 lg:pl-4 lg:pr-4">
+			<div className="bg-[#F0F0F0] rounded-t-md pl-3 lg:pl-4 lg:pr-0">
 				{/* Attachment preview (mobile first) */}
-				<div className="max-h-[300px] lg:py-0 pr-3  overflow-y-auto lg:hidden">
+				<div className="max-h-[300px] lg:py-0 space-y-2 overflow-y-auto lg:hidden">
 					{briefAttachment.map((attachment, id) => (
 						<BriefAttachmentItem
 							hideClose={readOnly}

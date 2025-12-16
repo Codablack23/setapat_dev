@@ -243,7 +243,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									{order?.order_id}
 								</p>
 							</div>
-							<div className="flex items-center pb-[4px] border-b sm:mt-5 justify-between">
+							<div className="flex items-center pb-[4px] lg:pb-4 border-b sm:mt-5 justify-between">
 								<p className="text-xs font-bold leading-6 lg:text-lg">
 									Design Type/Package:
 								</p>
@@ -253,7 +253,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								</p>
 							</div>
 							{/* <div className="border-b w-full pb-2 border-[#E3E3E3]" /> */}
-							<div className="flex pt-1 lg:pt-0 items-center justify-between">
+							<div className="flex pt-1 lg:pt-[14px] items-center justify-between">
 								<p className="text-xs sm:leading-4 sm:text-lg">Delivery Time</p>
 								<p className="leading-3 text-[10px]  sm:leading-4 sm:text-lg sm:tracking-normal tracking-tighter">
 									{order?.delivery_time}hrs or Less

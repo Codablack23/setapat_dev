@@ -306,7 +306,7 @@ export default function TopDesigns(props: Props) {
 				</header>
 
 				<div
-					className="flex design-collection-container pl-[17px] pr-[22px] lg:pr-0 lg:pl-0 gap-[5px] flex-nowrap overflow-x-auto md:overflow-x-hidden"
+					className="flex top-design-container pl-[17px] pr-[22px] lg:pr-0 lg:pl-0 gap-[5px] flex-nowrap overflow-x-auto md:overflow-x-hidden"
 					ref={designRef}>
 					<button
 						onClick={scroll("left")}

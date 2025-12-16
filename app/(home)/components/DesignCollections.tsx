@@ -21,33 +21,37 @@ interface Props {
 function DesignCollection({ collection }: DCprops) {
 	return (
 		<>
-			<div className="lg:mb-[23px] mx-1 lg:mx-0 card p-1 lg:p-0 h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
-				<Link href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}>
-				<div className="h-[115px] w-[115px] block lg:hidden">
-					<Image
-						width={115}
-						height={115}
-						className="object-contain"
-						src={collection.url}
-						alt={collection.design_type}
-						loading="lazy"
-					/>
-				</div>
+			<div className="lg:mb-[23px] mx-1 lg:mx-auto card p-1 lg:p-0 h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
+				<Link
+					href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}>
+					<div className="h-[115px] w-[115px] block lg:hidden">
+						<Image
+							width={115}
+							height={115}
+							className="object-contain"
+							src={collection.url}
+							alt={collection.design_type}
+							loading="lazy"
+						/>
+					</div>
 				</Link>
 				<div className="h-[227px] w-[227px] hidden lg:block">
-					<Link href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}>
-					<Image
-						width={227}
-						height={227}
-						className="object-contain"
-						src={collection.url}
-						alt={collection.design_type}
-					/>
+					<Link
+						href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}>
+						<Image
+							width={227}
+							height={227}
+							className="object-contain"
+							src={collection.url}
+							alt={collection.design_type}
+						/>
 					</Link>
 				</div>
 				<div className="lg:pl-[28px] lg:flex lg:flex-col lg:gap-[8px] pl-[9px] lg:pb-[24px] pb-[7px] lg:pt-[19px] pt-[3px] capitalize font-normal">
 					<p className="text-xs lg:text-[18px]">{collection.design_type}</p>
-					<p className="text-xs lg:text-[18px]">({collection.package.toLowerCase()})</p>
+					<p className="text-xs lg:text-[18px]">
+						({collection.package.toLowerCase()})
+					</p>
 				</div>
 			</div>
 		</>
@@ -92,7 +96,7 @@ export default function DesignCollections(props: Props) {
 	}, []);
 
 	return (
-		<div className="main-container w-full relative mt-[29px] lg:mt-[52px]">
+		<div className="main-container  w-full relative mt-[29px] lg:mt-[52px]">
 			<h3 className="lg:text-[24px] px-4 lg:px-0 text-[16px] text-base leading-4 sm:leading-normal pb-2 font-normal text-black tracking-[0.15px] lg:font-bold">
 				Design Collection
 			</h3>
@@ -110,7 +114,7 @@ export default function DesignCollections(props: Props) {
 				<button
 					onClick={scroll(2559 - 1096)}
 					disabled={isAtEnd}
-					className={`hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-40 right-[10px]`}>
+					className={`hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-40 -right-[0px]`}>
 					<ArrowRightIcon iconColor={isAtEnd ? "#A8A8A8" : "#000000"} />
 				</button>
 				{props.collections.map((design) => (

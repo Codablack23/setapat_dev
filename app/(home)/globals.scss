@@ -23,6 +23,12 @@ body {
 	margin-left: auto;
 	margin-right: auto;
 }
+
+.main-containr {
+	max-width: 1140px;
+	margin-left: auto;
+	margin-right: auto;
+}
 .main-transition {
 	transition: all ease 0.4s;
 }
@@ -68,7 +74,7 @@ body {
 	border-bottom: 15px solid transparent;
 }
 .design-collection-container {
-	max-width: 1096px;
+	max-width: 1103px;
 	padding-bottom: 18px;
 	// overflow: scroll;
 }
@@ -78,6 +84,10 @@ body {
 	.img-container {
 		height: 112px;
 	}
+}
+.top-design-container {
+	max-width: 1100px;
+	padding-bottom: 18px;
 }
 .top-design {
 	min-width: 250px;
@@ -251,9 +261,9 @@ body {
 	}
 }
 .clamped-html {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+	line-clamp: 1;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
 }

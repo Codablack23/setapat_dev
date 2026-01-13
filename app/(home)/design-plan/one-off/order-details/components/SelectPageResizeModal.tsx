@@ -159,7 +159,7 @@ export default function PageResizeModal(props: Props) {
 							(extra, index) => (
 								<ResizeOptionCard
 									key={extra.design_type + "-resize-" + index}
-									resizeIndex={extra.page}
+									resizeIndex={index + 1}
 									extra={extra}
 									handleDeleteExtra={() => props.handleDeleteExtra(extra.id)}
 								/>
@@ -187,7 +187,7 @@ export default function PageResizeModal(props: Props) {
 									(extra, index) => (
 										<ResizeOptionCard
 											key={page.design_type + "-resize-" + index}
-											resizeIndex={extra.page}
+											resizeIndex={index + 1}
 											extra={extra}
 											handleDeleteExtra={() => props.handleDeleteExtra(extra.id)}
 										/>

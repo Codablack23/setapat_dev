@@ -2,125 +2,192 @@
 
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import ArrowLeftIcon from "@/app/icons/arrow-left";
 import ArrowRightIcon from "@/app/icons/arrow-right";
 import Link from "next/link";
 
 interface DCObject {
-	[key: string]: any;
+  [key: string]: any;
 }
 interface DCprops {
-	collection: DCObject;
+  collection: DCObject;
 }
 interface Props {
-	collections: DCObject[];
+  collections: DCObject[];
 }
 
+// Number of cards to scroll at once (group navigation)
+const CARDS_PER_SCROLL = 4;
+
 function DesignCollection({ collection }: DCprops) {
-	return (
-		<>
-			<div className="lg:mb-[23px] mx-1 lg:mx-auto card p-1 lg:p-0 h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
-				<Link
-					href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}>
-					<div className="h-[115px] w-[115px] block lg:hidden">
-						<Image
-							width={115}
-							height={115}
-							className="object-contain"
-							src={collection.url}
-							alt={collection.design_type}
-							loading="lazy"
-						/>
-					</div>
-				</Link>
-				<div className="h-[227px] w-[227px] hidden lg:block">
-					<Link
-						href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}>
-						<Image
-							width={227}
-							height={227}
-							className="object-contain"
-							src={collection.url}
-							alt={collection.design_type}
-						/>
-					</Link>
-				</div>
-				<div className="lg:pl-[28px] lg:flex lg:flex-col lg:gap-[8px] pl-[9px] lg:pb-[24px] pb-[7px] lg:pt-[19px] pt-[3px] capitalize font-normal">
-					<p className="text-xs lg:text-[18px]">{collection.design_type}</p>
-					<p className="text-xs lg:text-[18px]">
-						({collection.package.toLowerCase()})
-					</p>
-				</div>
-			</div>
-		</>
-	);
+  return (
+    <>
+      <div className="design-card lg:mb-[23px] mx-1 lg:mx-auto card p-1 lg:p-0 h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
+        <Link
+          href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}
+        >
+          <div className="h-[115px] w-[115px] block lg:hidden">
+            <Image
+              width={115}
+              height={115}
+              className="object-contain"
+              src={collection.url}
+              alt={collection.design_type}
+              loading="lazy"
+            />
+          </div>
+        </Link>
+        <div className="h-[227px] w-[227px] hidden lg:block">
+          <Link
+            href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}
+          >
+            <Image
+              width={227}
+              height={227}
+              className="object-contain"
+              src={collection.url}
+              alt={collection.design_type}
+            />
+          </Link>
+        </div>
+        <div className="lg:pl-[28px] lg:flex lg:flex-col lg:gap-[8px] pl-[9px] lg:pb-[24px] pb-[7px] lg:pt-[19px] pt-[3px] capitalize font-normal">
+          <p className="text-xs lg:text-[18px]">{collection.design_type}</p>
+          <p className="text-xs lg:text-[18px]">
+            ({collection.package.toLowerCase()})
+          </p>
+        </div>
+      </div>
+    </>
+  );
 }
 
 export default function DesignCollections(props: Props) {
-	const collectionRef = useRef<HTMLDivElement>(null);
-	const [isAsStart, setIsAtStart] = useState(true);
-	const [isAtEnd, setIsAtEnd] = useState(false);
+  const collectionRef = useRef<HTMLDivElement>(null);
+  const [isAsStart, setIsAtStart] = useState(true);
+  const [isAtEnd, setIsAtEnd] = useState(false);
+  const [cardWidth, setCardWidth] = useState(0);
 
-	// let y = 0;
-	// function scroll(x: number) {
-	// 	return () => {
-	// 		collectionRef.current?.scrollBy(x, 0);
-	// 	};
-	// }
+  // Calculate card width dynamically on mount and when collections change
+  useEffect(() => {
+    const calculateCardWidth = () => {
+      const container = collectionRef.current;
+      if (container) {
+        const firstCard = container.querySelector(
+          ".design-card"
+        ) as HTMLElement;
+        if (firstCard) {
+          // Get computed style to include margins
+          const style = window.getComputedStyle(firstCard);
+          const marginLeft = parseFloat(style.marginLeft) || 0;
+          const marginRight = parseFloat(style.marginRight) || 0;
+          const width = firstCard.offsetWidth + marginLeft + marginRight;
+          setCardWidth(width);
+        }
+      }
+    };
 
-	const scroll = (x: number) => () => {
-		if (collectionRef.current) {
-			collectionRef.current.scrollBy({ left: x, behavior: "smooth" });
-		}
-	};
+    calculateCardWidth();
+    // Recalculate on window resize for responsiveness
+    window.addEventListener("resize", calculateCardWidth);
+    return () => window.removeEventListener("resize", calculateCardWidth);
+  }, [props.collections]);
 
-	// Function to update Inactive/Active state
-	const checkScrollPosition = () => {
-		if (collectionRef.current) {
-			const { scrollLeft, scrollWidth, clientWidth } = collectionRef.current;
-			setIsAtStart(scrollLeft === 0);
-			setIsAtEnd(scrollLeft + clientWidth >= scrollWidth - 1);
-		}
-	};
+  // Scroll by a group of cards (CARDS_PER_SCROLL)
+  const scrollByGroup = useCallback(
+    (direction: "next" | "prev") => () => {
+      if (collectionRef.current && cardWidth > 0) {
+        const scrollAmount = cardWidth * CARDS_PER_SCROLL;
+        collectionRef.current.scrollBy({
+          left: direction === "next" ? scrollAmount : -scrollAmount,
+          behavior: "smooth",
+        });
+      }
+    },
+    [cardWidth]
+  );
 
-	// EventListener to track scroll position
-	useEffect(() => {
-		const ref = collectionRef.current;
-		if (ref) {
-			ref.addEventListener("scroll", checkScrollPosition);
-			checkScrollPosition();
-		}
-		return () => ref?.removeEventListener("scroll", checkScrollPosition);
-	}, []);
+  // Drag-to-scroll state
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
 
-	return (
-		<div className="main-container  w-full relative mt-[29px] lg:mt-[52px]">
-			<h3 className="lg:text-[24px] px-4 lg:px-0 text-[16px] text-base leading-4 sm:leading-normal pb-2 font-normal text-black tracking-[0.15px] lg:font-bold">
-				Design Collection
-			</h3>
+  // Mouse drag handlers for click-and-drag scrolling
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!collectionRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX - collectionRef.current.offsetLeft);
+    setScrollLeft(collectionRef.current.scrollLeft);
+  };
 
-			<div
-				onDrag={scroll(450)}
-				className="flex lg:gap-[11px] gap-0 design-collection-container w-full px-[17px] lg:px-0 overflow-x-scroll lg:overflow-x-hidden "
-				ref={collectionRef}>
-				<button
-					onClick={scroll(-450)}
-					disabled={isAsStart}
-					className={`hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-[21px] bg-yellow-400 absolute top-40  `}>
-					<ArrowLeftIcon iconColor={isAsStart ? "#A8A8A8" : "#000000"} />
-				</button>
-				<button
-					onClick={scroll(2559 - 1096)}
-					disabled={isAtEnd}
-					className={`hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-40 -right-[0px]`}>
-					<ArrowRightIcon iconColor={isAtEnd ? "#A8A8A8" : "#000000"} />
-				</button>
-				{props.collections.map((design) => (
-					<DesignCollection key={design.id} collection={design} />
-				))}
-			</div>
-		</div>
-	);
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging || !collectionRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - collectionRef.current.offsetLeft;
+    const walk = (x - startX) * 1.5; // Multiplier for scroll speed
+    collectionRef.current.scrollLeft = scrollLeft - walk;
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const handleMouseLeave = () => {
+    setIsDragging(false);
+  };
+
+  // Function to update Inactive/Active state
+  const checkScrollPosition = () => {
+    if (collectionRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = collectionRef.current;
+      setIsAtStart(scrollLeft <= 1);
+      setIsAtEnd(scrollLeft + clientWidth >= scrollWidth - 1);
+    }
+  };
+
+  // EventListener to track scroll position
+  useEffect(() => {
+    const ref = collectionRef.current;
+    if (ref) {
+      ref.addEventListener("scroll", checkScrollPosition);
+      checkScrollPosition();
+    }
+    return () => ref?.removeEventListener("scroll", checkScrollPosition);
+  }, []);
+
+  return (
+    <div className="main-container  w-full relative mt-[29px] lg:mt-[52px]">
+      <h3 className="lg:text-[24px] px-4 lg:px-0 text-[16px] text-base leading-4 sm:leading-normal pb-2 font-normal text-black tracking-[0.15px] lg:font-bold">
+        Design Collection
+      </h3>
+
+      <div
+        className={`flex lg:gap-[11px] gap-0 design-collection-container w-full px-[17px] lg:px-0 overflow-x-scroll lg:overflow-x-hidden ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+        ref={collectionRef}
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseLeave}
+      >
+        <button
+          onClick={scrollByGroup('prev')}
+          disabled={isAsStart}
+          className={`hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-[21px] bg-yellow-400 absolute top-40  `}
+        >
+          <ArrowLeftIcon iconColor={isAsStart ? "#A8A8A8" : "#000000"} />
+        </button>
+        <button
+          onClick={scrollByGroup('next')}
+          disabled={isAtEnd}
+          className={`hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-40 -right-[0px]`}
+        >
+          <ArrowRightIcon iconColor={isAtEnd ? "#A8A8A8" : "#000000"} />
+        </button>
+        {props.collections.map((design) => (
+          <DesignCollection key={design.id} collection={design} />
+        ))}
+      </div>
+    </div>
+  );
 }

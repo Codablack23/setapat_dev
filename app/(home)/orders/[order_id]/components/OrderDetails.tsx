@@ -89,20 +89,22 @@ export default function OrderDetails() {
 							</p>
 							{order.brief_attachments.map((item, index) => {
 								return (
-									<BriefAttachmentItem
-										key={item.id}
-										item={{
-											fileSize: item.file_size,
-											fileURL: item.file_url,
-											extension: item.extension,
-											name: item.name,
-											type: item.type,
-											audioLength: item.audio_length,
-											caption: item.caption,
-										}}
-										id={index}
-										hideClose
-									/>
+									<div className="pb-2">
+										<BriefAttachmentItem
+											key={item.id}
+											item={{
+												fileSize: item.file_size,
+												fileURL: item.file_url,
+												extension: item.extension,
+												name: item.name,
+												type: item.type,
+												audioLength: item.audio_length,
+												caption: item.caption,
+											}}
+											id={index}
+											hideClose
+										/>
+									</div>
 								);
 							})}
 						</div>

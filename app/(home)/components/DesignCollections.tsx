@@ -68,44 +68,61 @@ export default function DesignCollections(props: Props) {
   const [isAsStart, setIsAtStart] = useState(true);
   const [isAtEnd, setIsAtEnd] = useState(false);
   const [cardWidth, setCardWidth] = useState(0);
+  const [currentGroup, setCurrentGroup] = useState(0);
 
-  // Calculate card width dynamically on mount and when collections change
+  // Calculate card width dynamically (including gap)
   useEffect(() => {
     const calculateCardWidth = () => {
       const container = collectionRef.current;
       if (container) {
-        const firstCard = container.querySelector(
-          ".design-card"
-        ) as HTMLElement;
-        if (firstCard) {
-          // Get computed style to include margins
+        const cards = container.querySelectorAll(".design-card");
+        if (cards.length >= 2) {
+          // Measure distance between first and second card to get exact card width + gap
+          const firstCard = cards[0] as HTMLElement;
+          const secondCard = cards[1] as HTMLElement;
+          const cardWidthWithGap = secondCard.offsetLeft - firstCard.offsetLeft;
+          setCardWidth(cardWidthWithGap);
+        } else if (cards.length === 1) {
+          const firstCard = cards[0] as HTMLElement;
           const style = window.getComputedStyle(firstCard);
           const marginLeft = parseFloat(style.marginLeft) || 0;
           const marginRight = parseFloat(style.marginRight) || 0;
-          const width = firstCard.offsetWidth + marginLeft + marginRight;
-          setCardWidth(width);
+          setCardWidth(firstCard.offsetWidth + marginLeft + marginRight);
         }
       }
     };
 
-    calculateCardWidth();
-    // Recalculate on window resize for responsiveness
+    // Small delay to ensure DOM is fully rendered
+    const timeoutId = setTimeout(calculateCardWidth, 100);
     window.addEventListener("resize", calculateCardWidth);
-    return () => window.removeEventListener("resize", calculateCardWidth);
+    return () => {
+      clearTimeout(timeoutId);
+      window.removeEventListener("resize", calculateCardWidth);
+    };
   }, [props.collections]);
 
-  // Scroll by a group of cards (CARDS_PER_SCROLL)
+  // Total number of groups (each group shows 4 cards, with peek of 5th)
+  const totalGroups = Math.ceil(props.collections.length / CARDS_PER_SCROLL);
+
+  // Scroll by a group of cards (CARDS_PER_SCROLL) - precise positioning
   const scrollByGroup = useCallback(
     (direction: "next" | "prev") => () => {
-      if (collectionRef.current && cardWidth > 0) {
-        const scrollAmount = cardWidth * CARDS_PER_SCROLL;
-        collectionRef.current.scrollBy({
-          left: direction === "next" ? scrollAmount : -scrollAmount,
-          behavior: "smooth",
-        });
-      }
+      if (!collectionRef.current || cardWidth <= 0) return;
+
+      const newGroup = direction === "next" 
+        ? Math.min(currentGroup + 1, totalGroups - 1)
+        : Math.max(currentGroup - 1, 0);
+      
+      const scrollPosition = newGroup * CARDS_PER_SCROLL * cardWidth;
+      
+      collectionRef.current.scrollTo({
+        left: scrollPosition,
+        behavior: "smooth",
+      });
+      
+      setCurrentGroup(newGroup);
     },
-    [cardWidth]
+    [cardWidth, currentGroup, totalGroups]
   );
 
   // Drag-to-scroll state

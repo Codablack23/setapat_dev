@@ -223,16 +223,28 @@ export function ViewUploadModal(props: UploadModalProps) {
 		const filteredUploads = designUploads.filter((_, index) => id != index);
 
 		const tab = activeTab as AssetsKeys;
+		
+		// Get the new length after deletion based on the active tab
+		let newLength = 0;
 		if (tab === "designSamples") {
+			newLength = filteredSamples.length;
 			updateDesignSamples(filteredSamples);
-			return closeSampleModal();
-		}
-		if (tab === "preferences") {
+		} else if (tab === "preferences") {
+			newLength = filteredPreferences.length;
 			updateDesignPreference(filteredPreferences);
-			return closePrefUpload();
+		} else {
+			newLength = filteredUploads.length;
+			updateDesignUploads(filteredUploads);
 		}
-		updateDesignUploads(filteredUploads);
-		return closeImageUpload();
+		
+		// Reset currentItem to prevent accessing invalid index
+		// If we deleted the last item, move to the new last item
+		// Otherwise stay at current position (which now shows the next item)
+		if (currentItem >= newLength && newLength > 0) {
+			setCurrentItem(newLength - 1);
+		} else if (newLength === 0) {
+			setCurrentItem(0);
+		}
 	};
 
 	if (!props.open) return null;
@@ -260,7 +272,7 @@ export function ViewUploadModal(props: UploadModalProps) {
 									}
 								/>
 							</button>
-							{uploads.length > 0 ? (
+							{uploads.length > 0 && currentItem < uploads.length && uploads[currentItem] ? (
 								<UploadItem
 									readonly={props.readonly}
 									src={uploads[currentItem]}

@@ -33,7 +33,7 @@ function DesignExtraItem({
     <div className="my-2 " key={`designExtra-${index}`}>
       <header className="bg-[#E3E3E3] flex justify-between items-center text-sm sm:text-base pl-[14px] pr-3 lg:pr-[20px] h-6 sm:h-12">
         <div className="flex items-center gap-1 ">
-          <p className="font-medium">Resize {extra.page} - </p>
+          <p className="font-medium">Resize {index + 1} - </p>
           <p className="text-xs font-light lg:text-base">
             {" "}
             {extra.design_type}{" "}

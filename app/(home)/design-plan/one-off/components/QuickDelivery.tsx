@@ -98,7 +98,7 @@ export function DiscountCard(props: DiscountCardProps) {
 					)}
 				</p>
 				<p className="text-xs font-black sm:text-lg">
-					-₦
+					₦
 					{props.amount.toLocaleString(undefined, {
 						maximumFractionDigits: 2,
 					})}

@@ -234,7 +234,9 @@ export default function OrderReciept(props: OrderRecieptProps) {
 								{receiptTime.toLowerCase()}
 							</p>
 						</header>
-						<div className="pb-4 pt-[14px] px-[15px] lg:pl-[22px] lg:pr-[25px] border-0 border-[#E3E3E3] sm:border">
+						<div className="pb-4 pt-[14px]">
+							<div className="px-[15px] lg:pl-[22px] lg:pr-[25px]">
+
 							<div className="flex items-center justify-between">
 								<p className="text-xs font-bold leading-6 sm:text-lg">
 									Order Number:
@@ -243,7 +245,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									{order?.order_id}
 								</p>
 							</div>
-							<div className="flex items-center pb-[4px] lg:pb-4 border-b sm:mt-5 justify-between">
+							<div className="flex items-center pb-[4px] lg:pb-6 sm:mt-5 justify-between">
 								<p className="text-xs font-bold leading-6 lg:text-lg">
 									Design Type/Package:
 								</p>
@@ -252,27 +254,30 @@ export default function OrderReciept(props: OrderRecieptProps) {
 									{order?.design_package.toLowerCase()}
 								</p>
 							</div>
-							{/* <div className="border-b w-full pb-2 border-[#E3E3E3]" /> */}
-							<div className="flex pt-1 lg:pt-[14px] items-center justify-between">
+							</div>
+							<div className="h-[1px] w-full  bg-[#E3E3E3]" />
+							<div className="px-[15px] lg:pl-[22px] lg:pr-[25px]">
+								<div className="flex pt-1 lg:pt-[14px] items-center justify-between">
 								<p className="text-xs sm:leading-4 sm:text-lg">Delivery Time</p>
 								<p className="leading-3 text-[10px]  sm:leading-4 sm:text-lg sm:tracking-normal tracking-tighter">
 									{order?.delivery_time}hrs or Less
 								</p>
 							</div>
 
-							<div className="flex items-center sm:my-5 justify-between">
+							<div className="flex items-center sm:my-1 justify-between">
 								<p className="text-xs sm:leading-4 sm:text-lg">Order Time</p>
 								<p className="leading-3 text-[10px] capitalize tracking-tighter sm:tracking-normal sm:leading-4 sm:text-lg">
 									{orderTime.toLowerCase()}
 								</p>
 							</div>
-							<div className="flex items-center sm:my-5 justify-between">
+							<div className="flex items-center justify-between">
 								<p className="text-xs sm:leading-4 sm:text-lg">
 									Turnaround Time
 								</p>
 								<p className="leading-3 text-[10px] capitalize tracking-tighter sm:tracking-normal sm:leading-4 sm:text-lg">
 									{turnAroundTime.toLowerCase()}
 								</p>
+							</div>
 							</div>
 						</div>
 						<div className="mb-[7px]">
@@ -301,10 +306,12 @@ export default function OrderReciept(props: OrderRecieptProps) {
 													₦{price}
 												</p>
 											</div>
+											{/* Original Resizes (non-edit) */}
 											{order.resize_extras
 												.filter(
 													(extra) =>
-														extra.order_page.page_number == setup.page_number,
+														extra.order_page.page_number == setup.page_number &&
+														!extra.edit_page,
 												)
 												.map((extra, index) => {
 													return (
@@ -325,26 +332,72 @@ export default function OrderReciept(props: OrderRecieptProps) {
 														</div>
 													);
 												})}
-											{order.order_edits.map((item, index) => {
+											{order.order_edits.map((item, editIdx) => {
 												const editsPerPage = item.pages.filter(
 													(editPage) => editPage.page == setup.page_number,
 												);
 
+												// Count resizes for this page that occurred before this edit
+												const pageOriginalResizesCount = order.resize_extras.filter(
+													(extra) =>
+														extra.order_page.page_number == setup.page_number &&
+														!extra.edit_page,
+												).length;
+
+												const previousEditsResizesCount = order.order_edits
+													.slice(0, editIdx)
+													.reduce((count, prevEdit) => {
+														const prevEditResizes = order.resize_extras.filter(
+															(extra) =>
+																extra.order_page.page_number === setup.page_number &&
+																extra.edit_page?.order_edit?.id === prevEdit.id,
+														);
+														return count + prevEditResizes.length;
+													}, 0);
+
+												const currentEditResizes = order.resize_extras.filter(
+													(extra) =>
+														extra.order_page.page_number === setup.page_number &&
+														extra.edit_page?.order_edit?.id === item.id,
+												);
+
+												const prevIndex =
+													pageOriginalResizesCount + previousEditsResizesCount;
+
 												return editsPerPage.map((editPage) => {
 													return (
-														<div
-															key={v4()}
-															className="flex items-center border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
-															<p className="text-xs font-medium leading-6 sm:text-lg">
-																{setup.page_number}.{setup.design_type}(Edit{" "}
-																{index + 1}){" "}
-																<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
-																	- {order.design_package.toLowerCase()}
-																</span>
-															</p>
-															<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
-																₦{editPage.price.toLocaleString()}
-															</p>
+														<div key={v4()}>
+															<div className="flex items-center bg-primary border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+																<p className="text-xs font-medium leading-6 sm:text-lg">
+																	{setup.page_number}.{setup.design_type}(Edit{" "}
+																	{editIdx + 1}){" "}
+																	<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
+																		- {order.design_package.toLowerCase()}
+																		{editPage.revisions &&
+																			` (${editPage.revisions} Revision${editPage.revisions > 1 ? "s" : ""})`}
+																	</span>
+																</p>
+																<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+																	₦{(editPage.price * (editPage.revisions ?? 1)).toLocaleString()}
+																</p>
+															</div>
+															{currentEditResizes.map((extra, resizeIdx) => (
+																<div
+																	key={v4()}
+																	className="flex items-center bg-primary border-y sm:border-x border-[#e3e3e3] justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px] sm:h-11">
+																	<p className="text-xs font-medium leading-6 sm:text-lg">
+																		Resize {prevIndex + resizeIdx + 1} {""}
+																		<span className="text-[10px] px-1 sm:text-lg font-light capitalize">
+																			- {extra.design_type} ({extra.width}x
+																			{extra.height}
+																			{generateFullUnit(extra.unit)})
+																		</span>
+																	</p>
+																	<p className="text-xs font-black leading-6 tracking-tighter sm:text-lg sm:tracking-normal">
+																		₦{extra.price.toLocaleString()}
+																	</p>
+																</div>
+															))}
 														</div>
 													);
 												});
@@ -375,7 +428,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
 							)}
 							{/* <div className="sm:border-x border-[#e3e3e3] h-6 sm:h-11"></div>
 							<div className="border-y sm:border md:border-y-0 border-[#e3e3e3] h-6 sm:h-11"></div> */}
-							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between px-[15px] lg:pl-[22px] lg:pr-[25px]">
+							<div className="bg-[#e3e3e3] sm:bg-setapat-black sm:text-white h-6 sm:h-11 flex items-center justify-between pl-[18px] pr-[15px] lg:pl-[26px] lg:pr-[25px]">
 								<p className="leading-3 text-[10px] tracking-tighter sm:tracking-normal sm:text-lg">
 									TOTAL COST
 								</p>

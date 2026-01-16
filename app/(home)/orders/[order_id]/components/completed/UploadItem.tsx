@@ -85,8 +85,8 @@ export const UploadItem = (props: UploadProps) => {
 			</div>
 			<div className="w-full">
 				<div className="relative w-full rounded-b-md lg:rounded-b-none card">
-					<div className="h-[341px] w-full lg:h-[603px] lg:max-w-[603px] lg:mx-auto rounded-md lg:rounded-none px-2 py-1 flex justify-center items-center ">
-						{props.format?.toLowerCase() != "pdf" ||
+					<div className="h-[341px] w-full min-w-full lg:h-[573px] lg:w-[573px] lg:mx-auto rounded-md lg:rounded-none px-2 py-1 flex justify-center items-center ">
+						{props.format?.toLowerCase() != "pdf" &&
 						props.format?.toLowerCase() != "ai" ? (
 							<Image
 								height={"100%"}
@@ -97,14 +97,14 @@ export const UploadItem = (props: UploadProps) => {
 								preview={true}
 							/>
 						) : (
-							<>
+							<div className="w-full h-full flex justify-center items-center">
 								<div className="lg:hidden">
 									<DocumentIcon height={24} width={24} />
 								</div>
 								<div className="hidden lg:block">
 									<DocumentIcon height={36} width={36} />
 								</div>
-							</>
+							</div>
 						)}
 						<div className="bg-setapat-black card flex items-center justify-center w-[28px] h-[15px] lg:w-[53px] lg:h-9  text-white absolute bottom-6 lg:bottom-7 rounded-[4px] sm:rounded-md left-4 lg:left-5 text-[10px] leading-3 sm:text-lg">
 							{props.index}/{props.total}

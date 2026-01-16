@@ -398,27 +398,45 @@ function PageSetupViewModal(props: PageSetupViewModalProps) {
                   pageSetup={page}
                 />
 
-                {order?.order_edits.map((edit, index) => {
+                {order?.order_edits.map((edit, editIdx) => {
+                  const pageOriginalResizesCount = nonEditResizes.filter(
+                    (extra) => extra.order_page.page_number === page.page_number
+                  ).length;
+
+                  const previousEditsResizesCount = order.order_edits
+                    .slice(0, editIdx)
+                    .reduce((count, prevEdit) => {
+                      const prevEditResizes = editResizes.filter(
+                        (extra) =>
+                          extra.order_page.page_number === page.page_number &&
+                          extra.edit_page?.order_edit?.id === prevEdit.id
+                      );
+                      return count + prevEditResizes.length;
+                    }, 0);
+
+                  const prevIndex =
+                    pageOriginalResizesCount + previousEditsResizesCount;
+
                   return edit.pages
                     .filter((editPage) => editPage.page == page.page_number)
                     .map((editPage) => {
                       return (
-                        <>
-                          <EditPageSetupViewItem
-                            editId={edit.id}
-                            pageNumber={pageNumber + 1}
-                            isEdit
-                            amount={editPage.price}
-                            revisions={editPage.revisions}
-                            editIndex={index + 1}
-                            pageSetup={page}
-							prevIndex={index + nonEditResizes.length}
-                            resizeExtras={editResizes.filter(
-                              (extra) =>
-                                extra.order_page.page_number == editPage.page
-                            )}
-                          />
-                        </>
+                        <EditPageSetupViewItem
+                          key={edit.id}
+                          editId={edit.id}
+                          pageNumber={page.page_number}
+                          isEdit
+                          amount={editPage.price}
+                          revisions={editPage.revisions}
+                          editIndex={editIdx + 1}
+                          pageSetup={page}
+                          prevIndex={prevIndex}
+                          resizeExtras={editResizes.filter(
+                            (extra) =>
+                              extra.order_page.page_number == editPage.page &&
+                              extra.edit_page?.order_edit?.id === edit.id
+                          )}
+                        />
                       );
                     });
                 })}

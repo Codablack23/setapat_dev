@@ -54,7 +54,7 @@ const SubmissionCard = ({
 			<div className="w-full md:inline-block ml-3 sm:max-w-[75%] lg:max-w-[350px] rounded-t-md rounded-r-md">
 				<div className="flex items-center flex-1 h-6 lg:h-10 px-4 rounded-t-lg bg-primary gap-x-4">
 					<div className="flex lg:flex-col ">
-						<p className="text-[8px] leading-[8px] lg:leading-3 lg:text-xs font-normal lg:font-medium text-setapat-black">
+						<p className="text-[8px] leading-[8px] lg:leading-3 lg:text-xs font-normal lg:font-medium text-black">
 							EXPORT FORMATS | PAGE {""} {pageNumber}
 						</p>
 						<p className="hidden text-[8px] leading-[8px] lg:leading-3 lg:text-xs font-normal lg:font-medium lg:block">
@@ -66,7 +66,7 @@ const SubmissionCard = ({
 						{/* <p className="text-xs font-medium text-setapat-black"> </p> */}
 					</div>
 					{revisionCount > 0 && (
-						<p className="ml-auto text-[8px] lg:text-xs text-setapat-black">
+						<p className="ml-auto text-[8px] lg:text-xs text-black">
 							Revisions {revisionCount}/{revisions}
 						</p>
 					)}
@@ -95,8 +95,8 @@ const SubmissionCard = ({
 						return (
 							<div
 								key={fileInfo.id}
-								className="flex gap-3 lg:gap-5 mb-3 lg:mb-0 lg:my-1 mr-2">
-								<div className="lg:w-[90px] lg:h-[90px] overflow-clip cursor-pointer">
+								className="flex gap-3 lg:gap-5 my-1 lg:mb-0 lg:my-1 mr-2">
+								<div className="lg:w-[90px] lg:h-[90px] rounded-md overflow-clip cursor-pointer">
 									<ImageHolder
 										fileInfo={{
 											format,
@@ -110,8 +110,12 @@ const SubmissionCard = ({
 									/>
 								</div>
 								<div className="text-xs lg:text-lg uppercase text-white">
-									<p>{fileInfo.file_name.slice(0, 15) + "..."}</p>
-									<p className="text-xs lg:text-sm font-light uppercase">
+									<p className="font-light">
+											{fileInfo.file_name.length > 18
+												? fileInfo.file_name.slice(0, 18) + "..."
+												: fileInfo.file_name}
+										</p>
+									<p className="text-xs leading-6 lg:text-sm font-extralight lg:font-light uppercase">
 										{convertByte(parseFloat(fileInfo.file_size) ?? 0)}{" "}
 										<span className="pl-2">{format.toUpperCase()}</span>
 									</p>
@@ -185,6 +189,9 @@ export default function SubmissionMessage({
 					(item) => item.page == page.page_number,
 				);
 
+				// Calculate per-page sequential numbers for resizes
+				let displayedResizeCount = 0;
+
 				return (
 					<div key={page.page_number}>
 						{/* Order page submissions */}
@@ -201,27 +208,32 @@ export default function SubmissionMessage({
 						/>
 
 						{/* Resize page submissions */}
-						{page.page_resizes?.map((resizeItem) => {
-							const resizeSubmission = submission.resize_pages[resizeItem.page];
-							if (!resizeSubmission) return null;
+						{Object.keys(submission.resize_pages)
+							.sort((a, b) => Number(a) - Number(b))
+							.map((resizeKey) => {
+								const resizeSubmission = submission.resize_pages[resizeKey];
+								if (!resizeSubmission) return null;
 
-							return (
-								<SubmissionCard
-									key={resizeItem.page}
-									pageNumber={page.page_number}
-									submissions={resizeSubmission}
-									isResize
-									resizePageNumber={resizeItem.page}
-									revisionCount={resizePageRevision?.[resizeItem.page].count}
-									revisions={
-										chatData.order_edit
-											? pageEdit?.revisions ?? order?.total_revisions
-											: order?.total_revisions
-									}
-									createdAt={chatData.created_at}
-								/>
-							);
-						})}
+								// Increment per-page counter for each displayed resize
+								displayedResizeCount++;
+
+								return (
+									<SubmissionCard
+										key={resizeKey}
+										pageNumber={page.page_number}
+										submissions={resizeSubmission}
+										isResize
+										resizePageNumber={displayedResizeCount}
+										revisionCount={resizePageRevision?.[resizeKey]?.count}
+										revisions={
+											chatData.order_edit
+												? pageEdit?.revisions ?? order?.total_revisions
+												: order?.total_revisions
+										}
+										createdAt={chatData.created_at}
+									/>
+								);
+							})}
 					</div>
 				);
 			})}

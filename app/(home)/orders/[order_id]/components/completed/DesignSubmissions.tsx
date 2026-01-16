@@ -8,7 +8,9 @@ import { OrderDetailData, UnitsType } from "@/lib/interfaces";
 import { useContext, useMemo, useState } from "react";
 import { designPackages, ORDER_FORMATS } from "@/lib/constants";
 import { OrderDetailContext } from "@/app/contexts/OrderContext";
+import { ChatContext } from "@/app/contexts/ChatContext";
 import { DesignExportFormats, Submissions, DesignPage } from "@/lib/interfaces";
+import { MessageSubmission } from "@/services/Chat";
 
 interface DesignSubmissionsProps {
 	submission: Submissions;
@@ -17,17 +19,55 @@ interface DesignSubmissionsProps {
 interface NavigationData {
 	page: number;
 	resize_page?: number;
+	resize_index?: number; // Per-page sequential number for display
 	page_type: "PAGE" | "RESIZE";
+}
+
+interface SubmissionMap {
+	[key: string]: {
+		order_pages: Record<string, MessageSubmission>;
+		resize_pages: Record<string, Record<string, MessageSubmission>>;
+	};
 }
 
 export default function DesignSubmissions({
 	submission,
 }: DesignSubmissionsProps) {
 	const { order } = useContext(OrderDetailContext);
+	const { chats } = useContext(ChatContext);
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [formatIndex, setFormatIndex] = useState(0);
 
-	console.log({ submission });
+	// Build submission lookup from chat order_submissions (same approach as SubmissionMessage)
+	const submissionGroup = useMemo<SubmissionMap>(() => {
+		const submissionMap: SubmissionMap = {};
+
+		// Iterate through all chats and collect order_submissions
+		chats.forEach((chat) => {
+			chat.order_submissions?.forEach((submission) => {
+				const pageKey = String(submission.page);
+				const formatKey = submission.export_format.toLowerCase();
+
+				if (!submissionMap[pageKey]) {
+					submissionMap[pageKey] = { order_pages: {}, resize_pages: {} };
+				}
+
+				if (submission.page_type === "PAGE") {
+					submissionMap[pageKey].order_pages[formatKey] = submission;
+				} else if (submission.page_type === "RESIZE" && submission.resize_page) {
+					const resizeKey = String(submission.resize_page);
+					if (!submissionMap[pageKey].resize_pages[resizeKey]) {
+						submissionMap[pageKey].resize_pages[resizeKey] = {};
+					}
+					submissionMap[pageKey].resize_pages[resizeKey][formatKey] = submission;
+				}
+			});
+		});
+
+		console.log("DEBUG submissionGroup:", submissionMap);
+		return submissionMap;
+	}, [chats]);
+
 
 	const allPages = useMemo(() => {
 		const navigationData: NavigationData[] = [];
@@ -41,17 +81,24 @@ export default function DesignSubmissions({
 				page: page.page_number,
 				page_type: "PAGE",
 			});
-			page.page_resizes.forEach((resizePage) => {
-				navigationData.push({
-					page: page.page_number,
-					page_type: "RESIZE",
-					resize_page: resizePage.page,
+			
+			// Build resize navigation from submissionGroup (has the actual submitted resizes)
+			const resizePages = submissionGroup[page.page_number.toString()]?.resize_pages;
+			if (resizePages) {
+				const resizeKeys = Object.keys(resizePages).sort((a, b) => Number(a) - Number(b));
+				resizeKeys.forEach((resizeKey, resizeIndex) => {
+					navigationData.push({
+						page: page.page_number,
+						page_type: "RESIZE",
+						resize_page: Number(resizeKey), // Global ID for data lookup
+						resize_index: resizeIndex + 1, // Sequential per-page number for display
+					});
 				});
-			});
+			}
 		});
 
 		return navigationData;
-	}, [order]);
+	}, [order, submissionGroup]);
 
 	const uploads = useMemo(() => {
 		if (!order?.submissions) return [];
@@ -82,24 +129,37 @@ export default function DesignSubmissions({
 
 	const orderFormat = useMemo(() => {
 		const page = allPages[currentIndex];
+		if (!page) return [];
+		
+		// Get formats from submissionGroup (built from chat order_submissions)
 		const submissionFormats =
 			page.page_type == "PAGE"
-				? Object.keys(order?.submissions[page.page.toString()].formats ?? {})
+				? Object.keys(submissionGroup[page.page.toString()]?.order_pages ?? {})
 				: Object.keys(
 						page.resize_page
-							? order?.submissions[page.page.toString()].resize?.[
+							? submissionGroup[page.page.toString()]?.resize_pages?.[
 									page.resize_page.toString()
-							  ].formats ?? {}
+							  ] ?? {}
 							: {},
 				  );
 
 		const allOrdersFormat = order
 			? ORDER_FORMATS[order.design_package.toLowerCase() as designPackages]
 			: ORDER_FORMATS["basic"];
+		
+		// Debug: Log the filtering
+		console.log("DEBUG Format Filter:", {
+			page_type: page.page_type,
+			page_number: page.page,
+			resize_page: page.resize_page,
+			submissionFormats,
+			allOrdersFormat
+		});
+		
 		return allOrdersFormat.filter((item) =>
-			submissionFormats.includes(item.toUpperCase()),
+			submissionFormats.includes(item),
 		);
-	}, [order, currentIndex, allPages]);
+	}, [order, currentIndex, allPages, submissionGroup]);
 
 	const design = useMemo(() => {
 		if (!order || !allPages.length) return null;
@@ -109,23 +169,21 @@ export default function DesignSubmissions({
 
 		if (!page || !selectedFormat) return null;
 
+		// Get file data from submissionGroup (built from chat order_submissions)
 		if (page.page_type === "PAGE") {
-			return order.submissions?.[page.page.toString()]?.formats?.[
-				selectedFormat.toUpperCase() as DesignExportFormats
-			];
+			return submissionGroup[page.page.toString()]?.order_pages?.[selectedFormat] ?? null;
 		}
 
 		if (page.page_type === "RESIZE" && page.resize_page) {
 			return (
-				order.submissions?.[page.page.toString()]?.resize?.[
+				submissionGroup[page.page.toString()]?.resize_pages?.[
 					page.resize_page.toString()
-				]?.formats?.[selectedFormat.toUpperCase() as DesignExportFormats] ??
-				null
+				]?.[selectedFormat] ?? null
 			);
 		}
 
 		return null;
-	}, [currentIndex, allPages, order, orderFormat, formatIndex]);
+	}, [currentIndex, allPages, order, orderFormat, formatIndex, submissionGroup]);
 
 	const currentPage = useMemo(() => {
 		const _order = order as OrderDetailData;
@@ -217,7 +275,7 @@ export default function DesignSubmissions({
 						<OrderSubmissionNavigator
 							format={orderFormat[formatIndex] ?? "N/A"}
 							page={allPages[currentIndex].page}
-							resize_page={allPages[currentIndex].resize_page}
+							resize_page={allPages[currentIndex].resize_index}
 							is_resize={allPages[currentIndex].page_type == "RESIZE"}
 							hasNextPage={hasNextPage}
 							hasPrevPage={hasPrevPage}

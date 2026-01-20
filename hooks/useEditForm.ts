@@ -142,6 +142,20 @@ export default function useEditForm() {
           }))
       }
     })
+
+    // Calculate delivery time: base time + (1 hour per resize)
+    // Base time: 6hrs for quick delivery OR package time (Basic=24, Standard=21, Premium=18)
+    const resizeCount = editExtras.length;
+    let baseDeliveryTime: number;
+    
+    if (order?.quick_delivery) {
+      baseDeliveryTime = 6; // Quick delivery base is 6 hours
+    } else {
+      // Get package delivery time based on design package
+      const packageKey = order?.design_package?.toLowerCase() as DesignPackage;
+      baseDeliveryTime = designPlans[packageKey]?.deliveryTime ?? 24; // Default to basic (24hrs)
+    }
+    
     return { pages }
   }, [selectedPage, revisions, editExtras, getEditFee])
 

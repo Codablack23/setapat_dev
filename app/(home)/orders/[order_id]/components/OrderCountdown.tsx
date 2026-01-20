@@ -17,9 +17,9 @@ export default function OrderCountDown(props: Props) {
 					{props.deliveryDate ? (
 						<Countdown
 							date={new Date(props.deliveryDate)}
-							renderer={({ hours, minutes, seconds }) => (
+							renderer={({ days, hours, minutes, seconds }) => (
 								<>
-									<p>{addZeroToDigit(hours)}</p>
+									<p>{addZeroToDigit(days * 24 + hours)}</p>
 									<p>:</p>
 									<p>{addZeroToDigit(minutes)}</p>
 									<p>:</p>

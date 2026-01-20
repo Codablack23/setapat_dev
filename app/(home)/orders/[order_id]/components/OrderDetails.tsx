@@ -89,9 +89,8 @@ export default function OrderDetails() {
 							</p>
 							{order.brief_attachments.map((item, index) => {
 								return (
-									<div className="pt-[10px]">
+									<div key={item.id} className="pt-[10px]">
 										<BriefAttachmentItem
-											key={item.id}
 											item={{
 												fileSize: item.file_size,
 												fileURL: item.file_url,

@@ -162,6 +162,8 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
 					<EditedOrderDateDetails
 						deliveryTime={order.active_edit?.delivery_time ?? 4}
 						dateCreated={order.active_edit.created_at}
+						order={order}
+						editId={order.active_edit.id}
 					/>
 					<div className="hidden md:block">
 						{order.confidential && (

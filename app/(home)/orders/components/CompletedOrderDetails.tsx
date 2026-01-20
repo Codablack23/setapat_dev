@@ -23,6 +23,7 @@ import ViewPageSetup from "../[order_id]/components/ViewPageSetup";
 import ViewUploads, { UploadModal } from "../[order_id]/components/ViewUploads";
 import { DesignAssets, OrderDetailData } from "@/lib/interfaces";
 import ConfidentialButton from "../[order_id]/components/ConfidentialButton";
+import { calculateDynamicDeliveryTime } from "../[order_id]/components/OrderDateDetails";
 import { useCopyAlert } from "@/app/contexts/CopyAlert";
 import { useAlert } from "@/app/contexts/Alert";
 import Link from "next/link";
@@ -108,10 +109,10 @@ export default function CompletedOrderDetails() {
 		const edits = [...(order?.order_edits ?? [])];
 
 		edits.sort((a, b) => {
-			const dateA = new Date();
-			const dateB = new Date();
+			const dateA = new Date(a.created_at);
+			const dateB = new Date(b.created_at);
 
-			return dateB.getTime() - dateB.getTime();
+			return dateB.getTime() - dateA.getTime();
 		});
 
 		return edits[0] ?? null;
@@ -387,7 +388,7 @@ export default function CompletedOrderDetails() {
 										Delivery Time
 									</p>
 									<p className="text-[10px] leading-3 sm:text-lg">
-										{latestEdit?.delivery_time ?? order.delivery_time}hrs or
+										{calculateDynamicDeliveryTime(order, !!latestEdit, latestEdit?.id)}hrs or
 										Less
 									</p>
 								</div>
@@ -396,8 +397,8 @@ export default function CompletedOrderDetails() {
 										Order Time
 									</p>
 									<p className="text-[10px] leading-3 sm:text-lg">
-										{getReadyDate(order?.started_at as string)}
-										{getMeridian(order?.started_at as string)}
+										{getReadyDate((latestEdit?.created_at ?? order.last_edited_at ?? order?.started_at) as string)}
+										{getMeridian((latestEdit?.created_at ?? order.last_edited_at ?? order?.started_at) as string)}
 									</p>
 								</div>
 								<div className="flex justify-between">

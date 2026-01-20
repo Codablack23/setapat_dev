@@ -1,8 +1,8 @@
-/** @format */
-
-import { OrderDetailData } from "@/lib/interfaces";
+import { OrderDetailData, ResizeExtraItem } from "@/lib/interfaces";
 import OrderCountDown from "./OrderCountdown";
 import { DateTime } from "luxon";
+import { designPlans } from "@/app/constants/design-plans";
+import { DesignPackage } from "@/app/contexts/one-off-order/interface";
 
 interface Props {
 	order: OrderDetailData;
@@ -11,21 +11,43 @@ interface Props {
 interface EditDateDetailsProps {
 	dateCreated: string;
 	deliveryTime: number;
+	order: OrderDetailData;
+	editId?: string;
 }
 
-export default function OrderDateDetails(props: Props) {
-	//getting date from server and output AM or PM using luxon
-	const getMeridian = (rawDate: string) => {
-		const time = DateTime.fromISO(rawDate);
-		return time.hour < 12 ? "am" : "pm";
-	};
+export const calculateDynamicDeliveryTime = (order: OrderDetailData, isEdit?: boolean, editId?: string) => {
+	// Base time: 6hrs for quick delivery OR package time (Basic=24, Standard=21, Premium=18)
+	let baseDeliveryTime: number;
 
+	if (order.quick_delivery) {
+		baseDeliveryTime = 6;
+	} else {
+		const packageKey = order.design_package.toLowerCase() as DesignPackage;
+		baseDeliveryTime = designPlans[packageKey]?.deliveryTime ?? 24;
+	}
+
+	// Calculate resizes
+	const resizeCount = order.resize_extras?.filter(extra => {
+		if (isEdit) {
+			// If we are looking for an edit's delivery time, we only count resizes linked to that specific edit
+			return !!extra.edit_page && (editId ? extra.edit_page.order_edit?.id === editId : true);
+		} else {
+			// If we are looking for the original order's delivery time, we count resizes that are NOT linked to any edit
+			return !extra.edit_page;
+		}
+	}).length ?? 0;
+	
+	return baseDeliveryTime + resizeCount;
+};
+
+export default function OrderDateDetails(props: Props) {
 	const { order } = props;
 	const startedDate = DateTime.fromJSDate(new Date(order?.started_at));
+	const orderTimeDate = DateTime.fromJSDate(new Date((order?.last_edited_at ?? order?.started_at) as string));
+	const orderTime = orderTimeDate.toFormat("dd LLL yyyy | hh:mma");
 
-	const orderTime = startedDate.toFormat("dd LLL yyyy | hh:mma");
-
-	const delivery_date = startedDate.plus({ hours: order.delivery_time });
+	const deliveryTime = calculateDynamicDeliveryTime(order);
+	const delivery_date = orderTimeDate.plus({ hours: deliveryTime });
 
 	return (
 		<>
@@ -39,7 +61,7 @@ export default function OrderDateDetails(props: Props) {
 					<div className="flex items-center justify-between mb-1">
 						<p className="text-xs lg:font-medium sm:text-base">Delivery Time</p>
 						<p className="text-[10px] leading-3 sm:text-base">
-							{order.delivery_time}hrs or Less
+							{deliveryTime}hrs or Less
 						</p>
 					</div>
 					<div className="flex items-center justify-between mb-1">
@@ -58,19 +80,14 @@ export default function OrderDateDetails(props: Props) {
 }
 
 export function EditedOrderDateDetails(props: EditDateDetailsProps) {
-	//getting date from server and output AM or PM using luxon
-	const getMeridian = (rawDate: string) => {
-		const time = DateTime.fromISO(rawDate);
-		return time.hour < 12 ? "am" : "pm";
-	};
-
-	const deliveryDate = DateTime.fromJSDate(new Date(props.dateCreated)).plus({
-		hours: props.deliveryTime,
+	const { order, dateCreated, editId } = props;
+	
+	const deliveryTime = calculateDynamicDeliveryTime(order, true, editId);
+	const deliveryDate = DateTime.fromJSDate(new Date(dateCreated)).plus({
+		hours: deliveryTime,
 	});
 
-	console.log({ deliveryDate: deliveryDate.toString() });
-
-	const orderTime = DateTime.fromJSDate(new Date(props.dateCreated)).toFormat(
+	const orderTime = DateTime.fromJSDate(new Date(dateCreated)).toFormat(
 		"dd LLL yyyy | hh:mma",
 	);
 
@@ -86,7 +103,7 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 					<div className="flex items-center justify-between mb-1">
 						<p className="text-xs lg:font-medium sm:text-base">Delivery Time</p>
 						<p className="text-[10px] leading-3 sm:text-base">
-							{props.deliveryTime}hrs or Less
+							{deliveryTime}hrs or Less
 						</p>
 					</div>
 					<div className="flex items-center justify-between mb-1">
@@ -103,3 +120,5 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 		</>
 	);
 }
+
+

@@ -105,6 +105,7 @@ export default function Page() {
 							setValue={setReason}
 							isEditing={isEditing}
 						/>
+						<div className="mt-3 lg:mt-0">
 						{isEditing ? (
 							<button
 								onClick={handleSave}
@@ -119,6 +120,8 @@ export default function Page() {
 								Edit Profile
 							</button>
 						)}
+
+						</div>
 					</div>
 				) : null}
 			</section>

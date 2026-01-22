@@ -15,7 +15,7 @@ interface EditDateDetailsProps {
 	editId?: string;
 }
 
-export const calculateDynamicDeliveryTime = (order: OrderDetailData, isEdit?: boolean, editId?: string) => {
+export const calculateDynamicDeliveryTime = (order: OrderDetailData, isEdit?: boolean, editId?: string, countAll?: boolean) => {
 	// Base time: 6hrs for quick delivery OR package time (Basic=24, Standard=21, Premium=18)
 	let baseDeliveryTime: number;
 
@@ -28,6 +28,10 @@ export const calculateDynamicDeliveryTime = (order: OrderDetailData, isEdit?: bo
 
 	// Calculate resizes
 	const resizeCount = order.resize_extras?.filter(extra => {
+		// If countAll is true, count all resizes (for receipts/completed orders)
+		if (countAll) {
+			return true;
+		}
 		if (isEdit) {
 			// If we are looking for an edit's delivery time, we only count resizes linked to that specific edit
 			return !!extra.edit_page && (editId ? extra.edit_page.order_edit?.id === editId : true);

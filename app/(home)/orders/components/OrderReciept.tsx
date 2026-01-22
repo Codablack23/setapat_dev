@@ -228,7 +228,12 @@ export default function OrderReciept(props: OrderRecieptProps) {
               <p className="text-xs font-black leading-6 sm:text-base">
                 Order Receipt
               </p>
-              <SetatpatLogoFull />
+              <SetatpatLogoFull
+                width={128}
+                height={39}
+                className="hidden lg:block w-[128px] h-[39px]"
+              />
+              <SetatpatLogoFull className="block lg:hidden" />
             </header>
             <header className="h-6 sm:h-[45px] px-[15px] lg:px-[25px] bg-setapat-black justify-between text-white flex items-center rounded-t-[7px]">
               <p className="text-xs sm:text-lg">ONE - OFF PLAN</p>
@@ -263,7 +268,13 @@ export default function OrderReciept(props: OrderRecieptProps) {
                     Delivery Time
                   </p>
                   <p className="leading-3 text-[10px]  sm:leading-4 sm:text-lg sm:tracking-normal tracking-tighter">
-                    {calculateDynamicDeliveryTime(order)}hrs or Less
+                    {calculateDynamicDeliveryTime(
+                      order,
+                      false,
+                      undefined,
+                      true,
+                    )}
+                    hrs or Less
                   </p>
                 </div>
 

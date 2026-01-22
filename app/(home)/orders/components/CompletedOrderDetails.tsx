@@ -388,7 +388,7 @@ export default function CompletedOrderDetails() {
 										Delivery Time
 									</p>
 									<p className="text-[10px] leading-3 sm:text-lg">
-										{calculateDynamicDeliveryTime(order, !!latestEdit, latestEdit?.id)}hrs or
+										{calculateDynamicDeliveryTime(order, false, undefined, true)}hrs or
 										Less
 									</p>
 								</div>

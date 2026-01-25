@@ -26,6 +26,10 @@ export const calculateDynamicDeliveryTime = (order: OrderDetailData, isEdit?: bo
 		baseDeliveryTime = designPlans[packageKey]?.deliveryTime ?? 24;
 	}
 
+	// Add extra page time (6hrs per extra page beyond the first)
+	const extraPages = Math.max(0, (order.pages?.length ?? 1) - 1);
+	const extraPageTime = extraPages * 6;
+
 	// Calculate resizes
 	const resizeCount = order.resize_extras?.filter(extra => {
 		// If countAll is true, count all resizes (for receipts/completed orders)
@@ -41,7 +45,7 @@ export const calculateDynamicDeliveryTime = (order: OrderDetailData, isEdit?: bo
 		}
 	}).length ?? 0;
 	
-	return baseDeliveryTime + resizeCount;
+	return baseDeliveryTime + extraPageTime + resizeCount;
 };
 
 export default function OrderDateDetails(props: Props) {

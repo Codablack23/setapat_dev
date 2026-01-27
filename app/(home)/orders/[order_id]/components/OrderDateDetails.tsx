@@ -19,12 +19,17 @@ export const calculateDynamicDeliveryTime = (order: OrderDetailData, isEdit?: bo
 	// Base time: 6hrs for quick delivery OR package time (Basic=24, Standard=21, Premium=18)
 	let baseDeliveryTime: number;
 
+	const packageKey = order.design_package.toLowerCase() as DesignPackage;
+
 	if (order.quick_delivery) {
 		baseDeliveryTime = 6;
 	} else {
-		const packageKey = order.design_package.toLowerCase() as DesignPackage;
 		baseDeliveryTime = designPlans[packageKey]?.deliveryTime ?? 24;
 	}
+
+	// Add extra page time (6hrs per extra page beyond the first)
+	const extraPages = Math.max(0, (order.pages?.length ?? 1) - 1);
+	const extraPageTime = extraPages * (designPlans[packageKey]?.extraPageDesignTime ?? 6);
 
 	// Calculate resizes
 	const resizeCount = order.resize_extras?.filter(extra => {
@@ -41,7 +46,7 @@ export const calculateDynamicDeliveryTime = (order: OrderDetailData, isEdit?: bo
 		}
 	}).length ?? 0;
 	
-	return baseDeliveryTime + resizeCount;
+	return baseDeliveryTime + extraPageTime + resizeCount;
 };
 
 export default function OrderDateDetails(props: Props) {

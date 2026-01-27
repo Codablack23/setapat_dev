@@ -167,7 +167,7 @@ export function Design(props: TDprops) {
 				open={shareOpen}
 				closeModal={closeShare}
 			/>
-			<div className="min-w-[150px] lg:mx-1 card sm:min-w-[260px] rounded-b-md">
+			<div className="min-w-[150px] card top-design-card sm:min-w-[260px] lg:min-w-0 lg:w-[calc((100%-15px)/4)] lg:flex-shrink-0 rounded-b-md">
 				<div className="p-[4px] sm:w-[146px]  h-[146px] sm:hidden">
 					<Link href={`/samples/${design.id}?category=top-designs`}>
 						<Image
@@ -238,17 +238,51 @@ export default function TopDesigns(props: Props) {
 	const { designMetaData, loading } = useDesignSamplesMetadata("top-designs");
 	const [scrollLeft, setScrollLeft] = useState(0);
 	const [maxScroll, setMaxScroll] = useState(0);
+	const [cardWidth, setCardWidth] = useState(0);
+	const [currentGroup, setCurrentGroup] = useState(0);
 
 	const designRef = useRef<HTMLDivElement>(null);
 
+	// Calculate card width dynamically (including gap)
+	useEffect(() => {
+		const calculateCardWidth = () => {
+			const container = designRef.current;
+			if (container) {
+				const cards = container.querySelectorAll(".top-design-card");
+				if (cards.length >= 2) {
+					const firstCard = cards[0] as HTMLElement;
+					const secondCard = cards[1] as HTMLElement;
+					const widthWithGap = secondCard.offsetLeft - firstCard.offsetLeft;
+					setCardWidth(widthWithGap);
+				} else if (cards.length === 1) {
+					const firstCard = cards[0] as HTMLElement;
+					setCardWidth(firstCard.offsetWidth + 5); // 5 is the gap
+				}
+			}
+		};
+
+		const timeoutId = setTimeout(calculateCardWidth, 100);
+		window.addEventListener("resize", calculateCardWidth);
+		return () => {
+			clearTimeout(timeoutId);
+			window.removeEventListener("resize", calculateCardWidth);
+		};
+	}, [props.dataList]);
+
 	// INACTIVE AND ACTIVE SCROLL FUNCTIONS
 	useEffect(() => {
-		if (designRef.current) {
-			setMaxScroll(
-				designRef.current.scrollWidth - designRef.current.clientWidth,
-			);
-		}
-	}, []);
+		const updateMaxScroll = () => {
+			if (designRef.current) {
+				setMaxScroll(
+					designRef.current.scrollWidth - designRef.current.clientWidth,
+				);
+			}
+		};
+
+		updateMaxScroll();
+		window.addEventListener("resize", updateMaxScroll);
+		return () => window.removeEventListener("resize", updateMaxScroll);
+	}, [props.dataList]);
 
 	const handleScroll = () => {
 		if (designRef.current) {
@@ -267,17 +301,21 @@ export default function TopDesigns(props: Props) {
 
 	function scroll(direction: "left" | "right") {
 		return () => {
-			console.log(designRef.current?.scrollWidth);
-			if (designRef.current) {
-				const cardWidth = designRef.current.scrollWidth / props.dataList.length;
-				const scrollAmount = cardWidth * 4;
-
-				const x = direction === "left" ? -scrollAmount : scrollAmount;
-				designRef.current.scrollBy({ left: x, behavior: "smooth" });
+			if (designRef.current && cardWidth > 0) {
+				const container = designRef.current;
+				const totalGroups = Math.ceil(props.dataList.length / 4);
+				
+				const newGroup = direction === "left" 
+					? Math.max(currentGroup - 1, 0)
+					: Math.min(currentGroup + 1, totalGroups - 1);
+				
+				const targetScroll = newGroup * 4 * cardWidth;
+				
+				container.scrollTo({ left: targetScroll, behavior: "smooth" });
+				setCurrentGroup(newGroup);
 
 				setTimeout(handleScroll, 300);
 			}
-			// designRef.current?.scrollBy(x, 0);
 		};
 	}
 
@@ -306,7 +344,7 @@ export default function TopDesigns(props: Props) {
 				</header>
 
 				<div
-					className="flex top-design-container pl-[17px] pr-[22px] lg:pr-0 lg:pl-0 gap-[5px] flex-nowrap overflow-x-auto md:overflow-x-hidden"
+					className="flex top-design-container pl-[17px] pr-[22px] lg:pr-0 lg:pl-0 gap-[5px] flex-nowrap overflow-x-auto lg:overflow-hidden"
 					ref={designRef}>
 					<button
 						onClick={scroll("left")}

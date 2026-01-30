@@ -1,7 +1,7 @@
 /** @format */
 
 import ChevronDown from "@/app/icons/chevron-down";
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 
 interface Data {
 	[key: string]: any;
@@ -16,6 +16,7 @@ export interface SetapatOption {
 interface DropDownProps {
 	value: string;
 	className?: string;
+	label?: ReactNode;
 	readonly?: boolean;
 	containerClass?: string;
 	optionsClassName?: string;
@@ -23,7 +24,7 @@ interface DropDownProps {
 	options: SetapatOption[];
 }
 export function SetapatDropDown(props: DropDownProps) {
-	const { options } = props;
+	const { options,label } = props;
 
 	const [open, setOpen] = useState(false);
 	const currentOption = options.find(
@@ -72,7 +73,7 @@ export function SetapatDropDown(props: DropDownProps) {
 					onClick={toggleDropDown}
 					className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[7px] lg:px-[14px] min-h-[36px] lg:min-h-[51px] items-center border-black`}>
 					<p className="text-sm font-normal lg:font-bold lg:text-base">
-						{currentOption ? currentOption.label : "Select Options"}
+						{currentOption ? currentOption.label : label ?? "Select Options"}
 					</p>
 					<button
 						type="button"

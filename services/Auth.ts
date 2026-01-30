@@ -136,6 +136,28 @@ class Auth {
 
         }
     }
+    async getAllowedSwitchAccounts() {
+        try {
+            const { data } = await axios.get<ApiResponse>(`${this.api}/account-switch`, this.config())
+            return data
+        }
+        catch (err) {
+            return (err as AxiosError<ApiResponse>).response?.data as ApiResponse;
+
+        }
+    }
+    async initiateAccountSwitch(target:string) {
+        try {
+            const { data } = await axios.post<ApiResponse>(`${this.api}/account-switch/initiate`,{target} ,this.config())
+            return data
+        }
+        catch (err) {
+            return (err as AxiosError<ApiResponse>).response?.data as ApiResponse;
+
+        }
+    }
+
+    
 }
 
 export default new Auth() as Auth

@@ -6,8 +6,8 @@ import link from "next/link";
 import { useNotificationContext } from "@/app/contexts/notifications";
 
 interface Props {
-	id: number;
-	href: string;
+	id?: number;
+	href?: string;
 	title: string;
 	Icon: (props: IconProps) => JSX.Element;
 	badge?: boolean;

@@ -17,6 +17,11 @@ interface UpdateDetails {
     [key: string]: any
 }
 
+export interface AuthResponseData{
+    token:string,
+    user:Record<string,any>
+}
+
 class Auth {
     private api: string = `${api}/auth`
     private config = ()=>getHeaderConfig()
@@ -157,7 +162,19 @@ class Auth {
         }
     }
 
-    
+      async verifySwitchToken(token:string) {
+           try {
+            const res = await axios.post<ApiResponse<AuthResponseData>>(`${this.api}/account-switch/exchange`, { token,target:"DESIGNER" }, this.config())
+            return res.data
+        } catch (err) {
+            return {
+                status:"failed",
+                message:"an error occurred could not reach server",
+                ...(err instanceof AxiosError && err.response?.data)
+            } as ApiResponse<AuthResponseData>
+        }
+    }
+
 }
 
 export default new Auth() as Auth

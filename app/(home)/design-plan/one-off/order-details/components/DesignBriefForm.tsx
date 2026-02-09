@@ -157,7 +157,7 @@ export default function DesignBriefForm(props: Props) {
 							rows={1}
 							value={designBrief}
 							placeholder="Add Text..."
-							className="placeholder:text-gray-500 text-xs text-black font-normal md:text-base bg-[#F0F0F0] rounded-md pt-2 resize-none w-full"
+							className="placeholder:text-gray-500 text-base text-black font-normal md:text-base bg-[#F0F0F0] rounded-md pt-2 resize-none w-full"
 						/>
 						<div className="flex items-center">
 							{isRecording && (

@@ -74,26 +74,7 @@ export default function OrderDateDetails(props: Props) {
     ? DateTime.fromISO(order.delay_time)
     : delivery_date.plus({ hours: 72 });
 
-  const handleAutoComplete = async () => {
-    try {
-      if (order.status === "COMPLETED") return;
-
-      const res = await OrdersService.completeOrder(order.id);
-      if (res.status === "success") {
-        completeOrder();
-        notificationAPI.success({
-          message: "Order Completed",
-          description:
-            "Order has been automatically completed due to delay expiry. Refreshing page...",
-        });
-        setTimeout(() => {
-          window.location.reload();
-        }, 2000);
-      }
-    } catch (error) {
-      console.error("Auto-complete failed", error);
-    }
-  };
+  // const handleAutoComplete = async () => { ... } // Removed as per user request
 
   return (
     <>
@@ -123,7 +104,6 @@ export default function OrderDateDetails(props: Props) {
         <OrderCountDown
           deliveryDate={delivery_date.toString()}
           delayDate={delay_date.toString()}
-          onDelayComplete={handleAutoComplete}
         />
       </div>
     </>

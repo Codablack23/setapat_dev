@@ -7,7 +7,6 @@ import { useState } from "react";
 interface Props {
   deliveryDate: string;
   delayDate: string;
-  onDelayComplete?: () => void;
 }
 
 const addZeroToDigit = (digit: number) => (digit > 9 ? digit : `0${digit}`);
@@ -20,11 +19,6 @@ export default function OrderCountDown(props: Props) {
   const handleComplete = () => {
     if (!isDelayMode) {
       setIsDelayMode(true);
-    } else {
-      // If we are already in delay mode and the timer finishes, it means delay has expired.
-      if (props.onDelayComplete) {
-        props.onDelayComplete();
-      }
     }
   };
 

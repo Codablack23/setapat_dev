@@ -3,6 +3,10 @@ import OrderCountDown from "./OrderCountdown";
 import { DateTime } from "luxon";
 import { designPlans } from "@/app/constants/design-plans";
 import { DesignPackage } from "@/app/contexts/one-off-order/interface";
+import { OrderDetailContext } from "@/app/contexts/OrderContext";
+import OrdersService from "@/services/OrdersService";
+import { notification } from "antd";
+import { useContext } from "react";
 
 interface Props {
   order: OrderDetailData;
@@ -21,7 +25,6 @@ export const calculateDynamicDeliveryTime = (
   editId?: string,
   countAll?: boolean,
 ) => {
-  // Base time: 6hrs for quick delivery OR package time (Basic=24, Standard=21, Premium=18)
   let baseDeliveryTime: number;
 
   const packageKey = order.design_package.toLowerCase() as DesignPackage;
@@ -32,12 +35,10 @@ export const calculateDynamicDeliveryTime = (
     baseDeliveryTime = designPlans[packageKey]?.deliveryTime ?? 24;
   }
 
-  // Add extra page time (6hrs per extra page beyond the first)
   const extraPages = Math.max(0, (order.pages?.length ?? 1) - 1);
   const extraPageTime =
     extraPages * (designPlans[packageKey]?.extraPageDesignTime ?? 6);
 
-  // Calculate resizes
   const resizeCount =
     order.resize_extras?.filter((extra) => {
       if (countAll) {
@@ -58,6 +59,9 @@ export const calculateDynamicDeliveryTime = (
 
 export default function OrderDateDetails(props: Props) {
   const { order } = props;
+  const { completeOrder, refetch } = useContext(OrderDetailContext);
+  const [notificationAPI, contextHolder] = notification.useNotification();
+
   const startedDate = DateTime.fromJSDate(new Date(order?.started_at));
   const orderTimeDate = DateTime.fromJSDate(
     new Date((order?.last_edited_at ?? order?.started_at) as string),
@@ -66,10 +70,15 @@ export default function OrderDateDetails(props: Props) {
 
   const deliveryTime = calculateDynamicDeliveryTime(order);
   const delivery_date = orderTimeDate.plus({ hours: deliveryTime });
-  const delay_date = delivery_date.plus({ hours: 72 });
+  const delay_date = order.delay_time
+    ? DateTime.fromISO(order.delay_time)
+    : delivery_date.plus({ hours: 72 });
+
+  // const handleAutoComplete = async () => { ... } // Removed as per user request
 
   return (
     <>
+      {contextHolder}
       <div className="my-[6px] sm:mb-8">
         <header className="bg-[#333333] h-6 sm:h-11 flex items-center rounded-t-md p-2 px-4 text-white uppercase">
           <p className="text-xs lg:font-medium sm:text-base">
@@ -103,12 +112,17 @@ export default function OrderDateDetails(props: Props) {
 
 export function EditedOrderDateDetails(props: EditDateDetailsProps) {
   const { order, dateCreated, editId } = props;
+  // We can add similar auto-complete logic here if needed,
+  // but sticking to the main requested scope primarily.
+  // Assuming Edited orders flow might be different or handled by the parent/main order status.
 
   const deliveryTime = calculateDynamicDeliveryTime(order, true, editId);
   const deliveryDate = DateTime.fromJSDate(new Date(dateCreated)).plus({
     hours: deliveryTime,
   });
-  const delayDate = deliveryDate.plus({ hours: 72 });
+  const delayDate = order.delay_time
+    ? DateTime.fromISO(order.delay_time)
+    : deliveryDate.plus({ hours: 72 });
 
   const orderTime = DateTime.fromJSDate(new Date(dateCreated)).toFormat(
     "dd LLL yyyy | hh:mma",
@@ -141,6 +155,7 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
         <OrderCountDown
           deliveryDate={deliveryDate.toString()}
           delayDate={delayDate.toString()}
+          // Passing undefined effectively means no auto-complete for edits specifically here unless wired up
         />
       </div>
     </>

@@ -3,10 +3,6 @@ import OrderCountDown from "./OrderCountdown";
 import { DateTime } from "luxon";
 import { designPlans } from "@/app/constants/design-plans";
 import { DesignPackage } from "@/app/contexts/one-off-order/interface";
-import { OrderDetailContext } from "@/app/contexts/OrderContext";
-import OrdersService from "@/services/OrdersService";
-import { notification } from "antd";
-import { useContext } from "react";
 
 interface Props {
   order: OrderDetailData;
@@ -59,8 +55,6 @@ export const calculateDynamicDeliveryTime = (
 
 export default function OrderDateDetails(props: Props) {
   const { order } = props;
-  const { completeOrder, refetch } = useContext(OrderDetailContext);
-  const [notificationAPI, contextHolder] = notification.useNotification();
 
   const startedDate = DateTime.fromJSDate(new Date(order?.started_at));
   const orderTimeDate = DateTime.fromJSDate(
@@ -74,11 +68,8 @@ export default function OrderDateDetails(props: Props) {
     ? DateTime.fromISO(order.delay_time)
     : delivery_date.plus({ hours: 72 });
 
-  // const handleAutoComplete = async () => { ... } // Removed as per user request
-
   return (
     <>
-      {contextHolder}
       <div className="my-[6px] sm:mb-8">
         <header className="bg-[#333333] h-6 sm:h-11 flex items-center rounded-t-md p-2 px-4 text-white uppercase">
           <p className="text-xs lg:font-medium sm:text-base">
@@ -112,9 +103,6 @@ export default function OrderDateDetails(props: Props) {
 
 export function EditedOrderDateDetails(props: EditDateDetailsProps) {
   const { order, dateCreated, editId } = props;
-  // We can add similar auto-complete logic here if needed,
-  // but sticking to the main requested scope primarily.
-  // Assuming Edited orders flow might be different or handled by the parent/main order status.
 
   const deliveryTime = calculateDynamicDeliveryTime(order, true, editId);
   const deliveryDate = DateTime.fromJSDate(new Date(dateCreated)).plus({
@@ -155,7 +143,6 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
         <OrderCountDown
           deliveryDate={deliveryDate.toString()}
           delayDate={delayDate.toString()}
-          // Passing undefined effectively means no auto-complete for edits specifically here unless wired up
         />
       </div>
     </>

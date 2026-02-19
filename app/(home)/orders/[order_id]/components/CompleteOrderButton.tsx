@@ -132,7 +132,7 @@ export default function CompleteOrderButton(props: Props) {
             Mark as Completed
           </p>
         )}
-        <button className="ml-auto" onClick={props.togglePrompt}>
+        <button className="ml-auto pr-[23px]" onClick={props.togglePrompt}>
           <ThreeDotsHorizontalIcon
             className="lg:hidden"
             width={16}
@@ -152,7 +152,7 @@ export default function CompleteOrderButton(props: Props) {
         />
       </div>
       <p className="font-bold text-[10px] leading-3 sm:text-base mt-[7px] px-[14px] lg:px-0">
-        Automatically completes order after time elapse
+        Automatically completes order after delay time elapse
       </p>
     </>
   );

@@ -5,129 +5,146 @@ import { designPlans } from "@/app/constants/design-plans";
 import { DesignPackage } from "@/app/contexts/one-off-order/interface";
 
 interface Props {
-	order: OrderDetailData;
+  order: OrderDetailData;
 }
 
 interface EditDateDetailsProps {
-	dateCreated: string;
-	deliveryTime: number;
-	order: OrderDetailData;
-	editId?: string;
+  dateCreated: string;
+  deliveryTime: number;
+  order: OrderDetailData;
+  editId?: string;
 }
 
-export const calculateDynamicDeliveryTime = (order: OrderDetailData, isEdit?: boolean, editId?: string, countAll?: boolean) => {
-	// Base time: 6hrs for quick delivery OR package time (Basic=24, Standard=21, Premium=18)
-	let baseDeliveryTime: number;
+export const calculateDynamicDeliveryTime = (
+  order: OrderDetailData,
+  isEdit?: boolean,
+  editId?: string,
+  countAll?: boolean,
+) => {
+  let baseDeliveryTime: number;
 
-	const packageKey = order.design_package.toLowerCase() as DesignPackage;
+  const packageKey = order.design_package.toLowerCase() as DesignPackage;
 
-	if (order.quick_delivery) {
-		baseDeliveryTime = 6;
-	} else {
-		baseDeliveryTime = designPlans[packageKey]?.deliveryTime ?? 24;
-	}
+  if (order.quick_delivery) {
+    baseDeliveryTime = 6;
+  } else {
+    baseDeliveryTime = designPlans[packageKey]?.deliveryTime ?? 24;
+  }
 
-	// Add extra page time (6hrs per extra page beyond the first)
-	const extraPages = Math.max(0, (order.pages?.length ?? 1) - 1);
-	const extraPageTime = extraPages * (designPlans[packageKey]?.extraPageDesignTime ?? 6);
+  const extraPages = Math.max(0, (order.pages?.length ?? 1) - 1);
+  const extraPageTime =
+    extraPages * (designPlans[packageKey]?.extraPageDesignTime ?? 6);
 
-	// Calculate resizes
-	const resizeCount = order.resize_extras?.filter(extra => {
-		// If countAll is true, count all resizes (for receipts/completed orders)
-		if (countAll) {
-			return true;
-		}
-		if (isEdit) {
-			// If we are looking for an edit's delivery time, we only count resizes linked to that specific edit
-			return !!extra.edit_page && (editId ? extra.edit_page.order_edit?.id === editId : true);
-		} else {
-			// If we are looking for the original order's delivery time, we count resizes that are NOT linked to any edit
-			return !extra.edit_page;
-		}
-	}).length ?? 0;
-	
-	return baseDeliveryTime + extraPageTime + resizeCount;
+  const resizeCount =
+    order.resize_extras?.filter((extra) => {
+      if (countAll) {
+        return true;
+      }
+      if (isEdit) {
+        return (
+          !!extra.edit_page &&
+          (editId ? extra.edit_page.order_edit?.id === editId : true)
+        );
+      } else {
+        return !extra.edit_page;
+      }
+    }).length ?? 0;
+
+  return baseDeliveryTime + extraPageTime + resizeCount;
 };
 
 export default function OrderDateDetails(props: Props) {
-	const { order } = props;
-	const startedDate = DateTime.fromJSDate(new Date(order?.started_at));
-	const orderTimeDate = DateTime.fromJSDate(new Date((order?.last_edited_at ?? order?.started_at) as string));
-	const orderTime = orderTimeDate.toFormat("dd LLL yyyy | hh:mma");
+  const { order } = props;
 
-	const deliveryTime = calculateDynamicDeliveryTime(order);
-	const delivery_date = orderTimeDate.plus({ hours: deliveryTime });
+  const startedDate = DateTime.fromJSDate(new Date(order?.started_at));
+  const orderTimeDate = DateTime.fromJSDate(
+    new Date((order?.last_edited_at ?? order?.started_at) as string),
+  );
+  const orderTime = orderTimeDate.toFormat("dd LLL yyyy | hh:mma");
 
-	return (
-		<>
-			<div className="my-[6px] sm:mb-8">
-				<header className="bg-[#333333] h-6 sm:h-11 flex items-center rounded-t-md p-2 px-4 text-white uppercase">
-					<p className="text-xs lg:font-medium sm:text-base">
-						Order Delivery Schedule
-					</p>
-				</header>
-				<div className="mt-[7px] lg:mt-[15px] px-4 lg:px-0">
-					<div className="flex items-center justify-between mb-1">
-						<p className="text-xs lg:font-medium sm:text-base">Delivery Time</p>
-						<p className="text-[10px] leading-3 sm:text-base">
-							{deliveryTime}hrs or Less
-						</p>
-					</div>
-					<div className="flex items-center justify-between mb-1">
-						<p className="text-xs lg:font-medium sm:text-base">Order Time</p>
-						<p className="text-[10px] capitalize leading-3 sm:text-base">
-							{orderTime.toLowerCase()}
-						</p>
-					</div>
-				</div>
-			</div>
-			<div className="sm:my-4 sm:mb-8">
-				<OrderCountDown deliveryDate={delivery_date.toString()} />
-			</div>
-		</>
-	);
+  const deliveryTime = calculateDynamicDeliveryTime(order);
+  const delivery_date = orderTimeDate.plus({ hours: deliveryTime });
+  const delay_date = order.delay_time
+    ? DateTime.fromISO(order.delay_time)
+    : delivery_date.plus({ hours: 72 });
+
+  return (
+    <>
+      <div className="my-[6px] sm:mb-8">
+        <header className="bg-[#333333] h-6 sm:h-11 flex items-center rounded-t-md p-2 px-4 text-white uppercase">
+          <p className="text-xs lg:font-medium sm:text-base">
+            Order Delivery Schedule
+          </p>
+        </header>
+        <div className="mt-[7px] lg:mt-[15px] px-4 lg:px-0">
+          <div className="flex items-center justify-between mb-1">
+            <p className="text-xs lg:font-medium sm:text-base">Delivery Time</p>
+            <p className="text-[10px] leading-3 sm:text-base">
+              {deliveryTime}hrs or Less
+            </p>
+          </div>
+          <div className="flex items-center justify-between mb-1">
+            <p className="text-xs lg:font-medium sm:text-base">Order Time</p>
+            <p className="text-[10px] capitalize leading-3 sm:text-base">
+              {orderTime.toLowerCase()}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="sm:my-4 sm:mb-8">
+        <OrderCountDown
+          deliveryDate={delivery_date.toString()}
+          delayDate={delay_date.toString()}
+        />
+      </div>
+    </>
+  );
 }
 
 export function EditedOrderDateDetails(props: EditDateDetailsProps) {
-	const { order, dateCreated, editId } = props;
-	
-	const deliveryTime = calculateDynamicDeliveryTime(order, true, editId);
-	const deliveryDate = DateTime.fromJSDate(new Date(dateCreated)).plus({
-		hours: deliveryTime,
-	});
+  const { order, dateCreated, editId } = props;
 
-	const orderTime = DateTime.fromJSDate(new Date(dateCreated)).toFormat(
-		"dd LLL yyyy | hh:mma",
-	);
+  const deliveryTime = calculateDynamicDeliveryTime(order, true, editId);
+  const deliveryDate = DateTime.fromJSDate(new Date(dateCreated)).plus({
+    hours: deliveryTime,
+  });
+  const delayDate = order.delay_time
+    ? DateTime.fromISO(order.delay_time)
+    : deliveryDate.plus({ hours: 72 });
 
-	return (
-		<>
-			<div className="my-[6px] sm:mb-8">
-				<header className="bg-[#333333] h-6 sm:h-11 flex items-center rounded-t-md p-2 px-4 text-white uppercase">
-					<p className="text-xs lg:font-medium sm:text-base">
-						Order Delivery Schedule
-					</p>
-				</header>
-				<div className="mt-[7px] lg:mt-[15px] px-4 lg:px-0">
-					<div className="flex items-center justify-between mb-1">
-						<p className="text-xs lg:font-medium sm:text-base">Delivery Time</p>
-						<p className="text-[10px] leading-3 sm:text-base">
-							{deliveryTime}hrs or Less
-						</p>
-					</div>
-					<div className="flex items-center justify-between mb-1">
-						<p className="text-xs lg:font-medium sm:text-base">Order Time</p>
-						<p className="text-[10px] capitalize leading-3 sm:text-base">
-							{orderTime.toLowerCase()}
-						</p>
-					</div>
-				</div>
-			</div>
-			<div className="sm:my-4 sm:mb-8">
-				<OrderCountDown deliveryDate={deliveryDate.toString()} />
-			</div>
-		</>
-	);
+  const orderTime = DateTime.fromJSDate(new Date(dateCreated)).toFormat(
+    "dd LLL yyyy | hh:mma",
+  );
+
+  return (
+    <>
+      <div className="my-[6px] sm:mb-8">
+        <header className="bg-[#333333] h-6 sm:h-11 flex items-center rounded-t-md p-2 px-4 text-white uppercase">
+          <p className="text-xs lg:font-medium sm:text-base">
+            Order Delivery Schedule
+          </p>
+        </header>
+        <div className="mt-[7px] lg:mt-[15px] px-4 lg:px-0">
+          <div className="flex items-center justify-between mb-1">
+            <p className="text-xs lg:font-medium sm:text-base">Delivery Time</p>
+            <p className="text-[10px] leading-3 sm:text-base">
+              {deliveryTime}hrs or Less
+            </p>
+          </div>
+          <div className="flex items-center justify-between mb-1">
+            <p className="text-xs lg:font-medium sm:text-base">Order Time</p>
+            <p className="text-[10px] capitalize leading-3 sm:text-base">
+              {orderTime.toLowerCase()}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="sm:my-4 sm:mb-8">
+        <OrderCountDown
+          deliveryDate={deliveryDate.toString()}
+          delayDate={delayDate.toString()}
+        />
+      </div>
+    </>
+  );
 }
-
-

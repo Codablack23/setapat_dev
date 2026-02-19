@@ -79,11 +79,49 @@ export default function OrderReciept(props: OrderRecieptProps) {
       const A4_WIDTH_PT = 595.28;
       const A4_HEIGHT_PT = 841.89;
 
-      // Render receipt into canvas
+      const isMobile = window.innerWidth < 1024;
+      const captureWidth = isMobile ? 390 : 615;
+
+      // Render receipt into canvas with stable width
       const receiptCanvas = await html2canvas(receiptRef.current, {
         scale: SCALE,
         useCORS: true,
         backgroundColor: null,
+        windowWidth: isMobile ? 390 : 1200,
+        onclone: (clonedDoc) => {
+          const element = clonedDoc.getElementById("receipt-content");
+          if (element) {
+            // 1. Set Safe Width (480px for mobile gives more breathing room than 390)
+            const safeMobileWidth = 480;
+            const widthToUse = isMobile ? safeMobileWidth : 615;
+            element.style.width = `${widthToUse}px`;
+            element.style.maxWidth = "none";
+            element.style.margin = "0 auto";
+
+            // 2. Inject CSS for Breathing Room
+            // Header (Black Bar)
+            const headers = element.querySelectorAll(".bg-setapat-black");
+            headers.forEach((el) => {
+              (el as HTMLElement).style.paddingLeft = "30px";
+              (el as HTMLElement).style.paddingRight = "30px";
+            });
+
+            // Rows (Items)
+            const rows = element.querySelectorAll(".border-y");
+            rows.forEach((el) => {
+              (el as HTMLElement).style.paddingLeft = "30px";
+              (el as HTMLElement).style.paddingRight = "30px";
+            });
+
+            // Disclaimer
+            const footer = element.querySelectorAll(
+              ".bg-primary.rounded-b-\\[7px\\]",
+            );
+            footer.forEach((el) => {
+              (el as HTMLElement).style.padding = "20px 30px";
+            });
+          }
+        },
       });
 
       const receiptWidth = receiptCanvas.width;
@@ -104,9 +142,11 @@ export default function OrderReciept(props: OrderRecieptProps) {
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, A4_WIDTH_PX, A4_HEIGHT_PX);
 
-      // Compute scaled size to fit inside A4
+      const paddingX = (isMobile ? 17 : 92) * SCALE;
+      const availableWidth = A4_WIDTH_PX - 2 * paddingX;
+
       const scaleRatio = Math.min(
-        A4_WIDTH_PX / receiptWidth,
+        availableWidth / receiptWidth,
         A4_HEIGHT_PX / receiptHeight,
       );
       const targetWidth = receiptWidth * scaleRatio;
@@ -221,6 +261,7 @@ export default function OrderReciept(props: OrderRecieptProps) {
         <div className="lg:px-0">
           <BackHeader2 title="ORDER RECEIPT" action={props.closeModal} />
           <div
+            id="receipt-content"
             ref={receiptRef}
             className="lg:max-w-[615px] pt-[18px] lg:py-[18px] mx-auto lg:pt-[32px]"
           >

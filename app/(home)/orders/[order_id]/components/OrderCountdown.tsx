@@ -43,7 +43,7 @@ export default function OrderCountDown(props: Props) {
       >
         <div>
           <div
-            className={`lg:text-3xl font-black flex gap-1 sm:gap-3 ${isDelayMode ? "animate-blink" : ""}`}
+            className="lg:text-3xl font-black flex gap-1 sm:gap-3"
             style={{ color: isDelayMode ? "#FC0101" : "inherit" }}
           >
             {props.deliveryDate ? (
@@ -104,7 +104,7 @@ export default function OrderCountDown(props: Props) {
         </div>
       </header>
       {isDelayMode && (
-        <p className="my-2 text-base font-bold">
+        <p className="mt-[7px] px-[14px] lg:px-0 text-[10px] lg:text-base font-bold">
           Automatically completes order after delay time elapse
         </p>
       )}

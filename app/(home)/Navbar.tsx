@@ -144,7 +144,7 @@ export default function Navbar() {
               </button>
               {/*  */}
               <Link href={"/"}>
-                <div className="max-w-[500px] flex gap-1 items-center">
+                <div className="max-w-[500px] flex gap-[9px] lg:gap-[6px] items-center">
                   <Image
                     src="/icons/logo.svg"
                     alt="menu"

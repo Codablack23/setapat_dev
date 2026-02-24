@@ -65,7 +65,9 @@ export default function OrderDateDetails(props: Props) {
   const deliveryTime = calculateDynamicDeliveryTime(order);
   const delivery_date = orderTimeDate.plus({ hours: deliveryTime });
   const delay_date = order.delay_time
-    ? DateTime.fromISO(order.delay_time)
+    ? DateTime.fromISO(order.delay_time.replace(/(Z|\+00:00)$/, ""), {
+        zone: "Africa/Lagos",
+      })
     : delivery_date.plus({ hours: 72 });
 
   return (
@@ -109,7 +111,9 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
     hours: deliveryTime,
   });
   const delayDate = order.delay_time
-    ? DateTime.fromISO(order.delay_time)
+    ? DateTime.fromISO(order.delay_time.replace(/(Z|\+00:00)$/, ""), {
+        zone: "Africa/Lagos",
+      })
     : deliveryDate.plus({ hours: 72 });
 
   const orderTime = DateTime.fromJSDate(new Date(dateCreated)).toFormat(

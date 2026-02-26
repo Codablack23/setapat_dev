@@ -172,20 +172,33 @@ export function PaymentContinueBtn() {
 	const handleSubmit = async () => {
 		setLoading(true);
 		try {
-			if (finalAmount <= 0.001 || paymentSuccess) {
-				await onPaystackSuccess();
-			} else {
-				setLoading(true);
-				makPayment({
-					onSuccess: onPaystackSuccess,
-					onClose: () => setLoading(false),
-				});
+			// if (finalAmount <= 0.001 || paymentSuccess) {
+			// 	await onPaystackSuccess();
+			// } else {
+			// 	setLoading(true);
+			// 	makPayment({
+			// 		onSuccess: onPaystackSuccess,
+			// 		onClose: () => setLoading(false),
+			// 	});
+			// }
+
+			const res = await OrdersService.checkout(orderDetail?.id as string,finalAmount/100)
+			if(res.status != "success"){
+				throw new Error(res.message)
 			}
+
+			if(!res.data?.checkout_url){
+				throw new Error("An error occurred could not generate checkout url")
+			}
+
+			window.open(res.data.checkout_url,"_blank")?.focus()
+
+
 		} catch (error) {
 			api.error({
 				message: "An Error Occurred",
 				description:
-					(error as Error).message ?? "An error occured could start order",
+					(error as Error).message ?? "An error occurred could not start order",
 			});
 		} finally {
 			setLoading(false);

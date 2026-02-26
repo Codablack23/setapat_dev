@@ -49,7 +49,7 @@ export default function LoginPage() {
             <div className="my-3 mt-[74px] sm:mt-7">
               <label
                 htmlFor=""
-                className="px-4 text-sm sm:text-lg text-[#707070]"
+                className="px-4 text-base sm:text-lg text-[#707070]"
               >
                 Email Address
               </label>
@@ -64,7 +64,7 @@ export default function LoginPage() {
             </div>
             <div className="my-3">
               <div className="flex items-center justify-between px-4">
-                <label htmlFor="" className="text-sm sm:text-lg text-[#707070]">
+                <label htmlFor="" className="text-base sm:text-lg text-[#707070]">
                   Password <span>*</span>
                 </label>
                 <Link href={"/accounts/forgot-password"}>

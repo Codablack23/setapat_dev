@@ -106,7 +106,7 @@ export default function PaymentMethods() {
       const res = await VoucherProvider.validateVoucher(code);
       if (res?.status !== "success" && !res?.data?.voucher) {
         setErrorMessage(
-          res?.message ?? "An error occured could not validate voucher"
+          res?.message ?? "An error occurred could not validate voucher"
         );
         setIsError(true);
         return;
@@ -119,7 +119,7 @@ export default function PaymentMethods() {
       setIsError(false);
       setErrorMessage(
         (error as Error)?.message ??
-          "An error occured could not validate voucher"
+          "An error occurred could not validate voucher"
       );
     } finally {
       setFetchingDiscount(false);
@@ -146,7 +146,7 @@ export default function PaymentMethods() {
               value={code}
               onChange={(e) => setCode(e.target.value)}
               placeholder="Enter Voucher Code"
-              className="text-[10px] w-full h-[34px] lg:h-[51px] rounded-tl-md indent-3 rounded-bl-md border border-[#333333] lg:text-lg outline-none"
+              className="text-[10px] w-full h-[34px] lg:h-[51px] rounded-tl-md indent-3 rounded-bl-md border border-[#333333] text-base lg:text-lg outline-none"
             />
           </div>
           <div className="flex-1 max-w-[71px] sm:max-w-[185px]">
@@ -156,7 +156,7 @@ export default function PaymentMethods() {
               disabled={loading || code.trim().length == 0}
               className="w-full py-1 text-sm text-white h-[34px] flex items-center justify-center lg:h-[51px] bg-[#333333] disabled:bg-[#A8A8A8] sm:text-lg rounded-r-md"
             >
-              {loading 
+              {loading
               ? <Spinner/>
               : <span>Cancel</span>}
             </button>
@@ -167,7 +167,7 @@ export default function PaymentMethods() {
               disabled={loading || code.trim().length == 0}
               className="w-full py-1 text-sm text-white h-[34px] flex items-center justify-center lg:h-[51px] bg-[#333333] disabled:bg-[#A8A8A8] sm:text-lg rounded-r-md"
             >
-              {loading 
+              {loading
               ? <Spinner/>
               : <span>Apply</span>}
             </button>

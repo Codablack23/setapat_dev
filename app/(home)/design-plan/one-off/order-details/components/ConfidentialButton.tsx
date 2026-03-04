@@ -2,6 +2,7 @@
 
 import SetapatCheckBox from "@/app/(home)/components/SetapatCheckbox";
 import InfoPopup from "@/app/(home)/components/InfoPopup";
+import { Image } from "antd";
 
 interface Props {
   confidential: boolean;
@@ -27,11 +28,15 @@ export default function ConfidentialButton(props: Props) {
 
         {/* ===>===>===>====> MENU ACTION BUTTON ====>===>====> */}
         <button
-          className="h-6 w-6 flex items-center justify-center"
+          className="ml-auto hidden lg:flex items-center justify-end lg:justify-center pr-0"
           onClick={props.togglePrompt}
         >
-          <i className="bi bi-three-dots hidden lg:block lg:text-3xl"></i>
-          <i className="bi bi-three-dots lg:hidden text-2xl"></i>
+          <Image
+            src="/icons/info.png"
+            className="w-full h-full"
+            alt="info"
+            preview={false}
+          />
         </button>
       </div>
 

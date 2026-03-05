@@ -61,7 +61,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 									<input
 										onChange={handleInput("width")}
 										type="number"
-										className="w-11/12 text-base lg:text-lg outline-0"
+										className="w-11/12 text-base lg:text-lg outline-white outline-0"
 										value={width}
 									/>
 									<button type="button">
@@ -80,7 +80,7 @@ export default function AdjustDesignExtra(props: AdjustDesignExtraProps) {
 										<input
 											onChange={handleInput("height")}
 											type="number"
-											className="w-11/12 text-base sm:text-lg outline-0"
+											className="w-11/12 text-base sm:text-lg outline-white outline-0"
 											value={height}
 										/>
 									</div>

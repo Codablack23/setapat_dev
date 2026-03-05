@@ -118,8 +118,6 @@ export default function SelectDesignExtra(props: SelectDesignExtraProps) {
 	const handleUpdateCurrentDesignExtra = (designExtra: ResizeExtraItem) => {
 		setCurrentDesignExtra(designExtra);
 
-		console.log({ designExtra });
-
 		setResizeExtras((prev) => {
 			return prev.map((item) => {
 				if (item.id === designExtra.id) {

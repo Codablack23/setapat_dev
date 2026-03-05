@@ -11,6 +11,7 @@ import { useContext, useState } from "react";
 import RateOrderForm from "./RateOrderForm";
 import { useAlert } from "@/app/contexts/Alert";
 import InfoPopup from "@/app/(home)/components/InfoPopup";
+import { Image } from "antd";
 
 interface Props {
   togglePrompt?: () => void;
@@ -132,15 +133,30 @@ export default function CompleteOrderButton(props: Props) {
             Mark as Completed
           </p>
         )}
-        <button className="ml-auto pr-[23px]" onClick={props.togglePrompt}>
-          <ThreeDotsHorizontalIcon
-            className="lg:hidden"
-            width={16}
-            fillColor={isComplete ? "#ffffff" : undefined}
+
+        {/* DESKTOP SCREEN */}
+        <button
+          className="ml-auto hidden lg:flex items-center justify-end lg:justify-center pr-0 lg:pr-[23px]"
+          onClick={props.togglePrompt}
+        >
+          <Image
+            src="/icons/info.png"
+            className="w-full h-full"
+            alt="info"
+            preview={false}
           />
-          <ThreeDotsHorizontalIcon
-            className="hidden md:inline-block"
-            fillColor={isComplete ? "#ffffff" : undefined}
+        </button>
+
+        {/* MOBILE SCREEN */}
+        <button
+          className="ml-auto flex w-6 h-6 lg:hidden items-center justify-end"
+          onClick={props.togglePrompt}
+        >
+          <Image
+            src="/icons/info.png"
+            className="w-full h-full"
+            alt="info"
+            preview={false}
           />
         </button>
 

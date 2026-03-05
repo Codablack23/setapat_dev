@@ -48,7 +48,12 @@ export default function ConfidentialButton(props: Props) {
       <button className="h-[18px] w-[18px] sm:h-6 sm:w-6 rounded-[5px] border-2 border-black"></button>
       <p className="text-xs sm:text-base">Marked as Confidential</p>
       <button className="ml-auto">
-        <ThreeDotsHorizontalIcon />
+        <InfoPopup
+          isOpen={props.promptShown ?? false}
+          onClose={props.togglePrompt ?? (() => {})}
+          title="Mark as Confidential"
+          description="Confidential Orders are classified design files that users restrict us permission to share on our site"
+        />
       </button>
     </div>
   );

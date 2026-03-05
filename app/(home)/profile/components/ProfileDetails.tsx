@@ -201,7 +201,17 @@ export default function ProfileDetails() {
                   </Link>
                 ))}
                 <div onClick={() => setSwitchOpen(true)}>
-                  <ItemLink title={"Switch Account"} Icon={SwitchAccountIcon} />
+                  <ItemLink
+                    title={
+                      <p>
+                        Switch Account{" "}
+                        <span className="text-[#A8A8A8]">
+                          (Desktop View Only)
+                        </span>
+                      </p>
+                    }
+                    Icon={SwitchAccountIcon}
+                  />
                 </div>
               </ul>
             </div>

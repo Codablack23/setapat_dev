@@ -15,8 +15,6 @@ import SelectDesignExtra from "./SelectDesignExtra";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import StepHeader from "../[oid]/StepHeader";
 import { scrollToTopInstantly } from "@/utils/helpers";
-import { useAlert } from "@/app/contexts/Alert";
-import { useCopyAlert } from "@/app/contexts/CopyAlert";
 
 export default function AddDesignBrief() {
 	const [extraSelectorShown, setExtraselectorShown] = useState(false);
@@ -24,8 +22,6 @@ export default function AddDesignBrief() {
 		useContext(OrderDetailsContext);
 	const openExtraSelector = () => setExtraselectorShown(true);
 	const closeExtraSelector = () => setExtraselectorShown(false);
-	const { openCopyAlert } = useCopyAlert();
-	const { openAlert } = useAlert();
 
 	useEffect(() => {
 		if (extraSelectorShown) {

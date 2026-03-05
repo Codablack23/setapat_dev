@@ -2,6 +2,7 @@ import { useState, ChangeEvent, useEffect, FormEventHandler } from "react"
 import { Orientation, Data } from "../../interfaces"
 import { convertDimensions, convertDimensionsByBase } from '../../lib/utils';
 import { ResizeExtra, ResizeExtraItem } from "@/lib/interfaces";
+import { message } from "antd";
 
 
 export interface AdjustDesignExtraProps {
@@ -19,6 +20,7 @@ export default function useAdjustDesign(props: AdjustDesignExtraProps) {
     const [widthEditable, setWidthEditable] = useState(false)
     const [width, setWidth] = useState(props.designExtra?.height ?? "0")
     const [unit, setUnit] = useState("ft")
+    
 
     const handleSelect = (value: string) => {
 
@@ -84,6 +86,17 @@ export default function useAdjustDesign(props: AdjustDesignExtraProps) {
     const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
         e.preventDefault()
 
+
+        if(!width || parseFloat(width.toString()) < 1){
+            message.error("Please add a valid width")
+            return;
+        }
+        if(!height || parseFloat(height.toString()) < 1){
+            message.error("Please add a valid height")
+            return;
+        }
+    
+
         if (props.designExtra) {
             props.updateDesignExtra({
                 ...props.designExtra,
@@ -94,8 +107,6 @@ export default function useAdjustDesign(props: AdjustDesignExtraProps) {
             props.next()
 
         }
-
-
 
     }
 

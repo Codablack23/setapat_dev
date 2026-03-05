@@ -145,14 +145,14 @@ export function PaymentContinueBtn() {
         Boolean(!!voucher)
       );
       if (response.status !== "success") {
-        throw new Error(response?.message ?? "An error occured");
+        throw new Error(response?.message ?? "An error occurred");
       }
       setNewOrderId(response?.data?.order.order_id)
       router.push(
         `/design-plan/one-off/order-details/${orderDetail?.id}?step=4`
       );
     } catch (error) {
-      const errorMessage = (error as Error)?.message ?? "An error occured";
+      const errorMessage = (error as Error)?.message ?? "An error occurred";
       api.error({
         message: "An Error Occurred",
         description: errorMessage,
@@ -172,17 +172,17 @@ export function PaymentContinueBtn() {
 	const handleSubmit = async () => {
 		setLoading(true);
 		try {
-			// if (finalAmount <= 0.001 || paymentSuccess) {
-			// 	await onPaystackSuccess();
-			// } else {
-			// 	setLoading(true);
-			// 	makPayment({
-			// 		onSuccess: onPaystackSuccess,
-			// 		onClose: () => setLoading(false),
-			// 	});
-			// }
+			if (finalAmount <= 0.001 || paymentSuccess) {
+				await onPaystackSuccess();
+			} else {
+				setLoading(true);
+				makPayment({
+					onSuccess: onPaystackSuccess,
+					onClose: () => setLoading(false),
+				});
+			}
 
-			const res = await OrdersService.checkout(orderDetail?.id as string,finalAmount/100)
+			const res = await OrdersService.checkout(orderDetail?.id as string,finalAmount)
 			if(res.status != "success"){
 				throw new Error(res.message)
 			}
@@ -191,7 +191,7 @@ export function PaymentContinueBtn() {
 				throw new Error("An error occurred could not generate checkout url")
 			}
 
-			window.open(res.data.checkout_url,"_blank")?.focus()
+			router.push(res.data.checkout_url)
 
 
 		} catch (error) {

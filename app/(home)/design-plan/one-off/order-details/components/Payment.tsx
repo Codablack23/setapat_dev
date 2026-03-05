@@ -1,11 +1,7 @@
 /** @format */
 
 "use client";
-import Spinner from "@/app/(home)/components/Spinner";
-import { Image, Input, Space } from "antd";
-import { useContext, useState } from "react";
-import { OrderDetailsContext } from "../../context/OrderDetailsContext";
-import { checkJSON, generateFullUnit } from "@/utils/helpers";
+import { Image } from "antd";
 import OrderSummary from "./OrderSummary";
 import { PaymentContinueBtn } from "./ContinueButton";
 import PaymentMethods from "./PaymentMethods";

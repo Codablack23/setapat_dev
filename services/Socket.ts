@@ -29,6 +29,9 @@ class SocketService implements SocketServiceInterface{
     connectUser(username:string,user_id:string){
         this.socket.emit("connect-user",{username,user_id})
     }
+    emitEvent<T>(event:string,data:T){
+        this.socket.emit("event",data)
+    }
     eventListener(event:string,listenerCallback:SocketListenerFunction){
         this.socket.on(event,listenerCallback)
         return ()=>{

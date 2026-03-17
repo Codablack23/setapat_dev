@@ -330,7 +330,7 @@ class OrdersService {
         `${this.api}/payments/checkout`,
         {
           order_id,
-          amount,
+          amount:amount/10,
           payment_type,
           edit_id
         },

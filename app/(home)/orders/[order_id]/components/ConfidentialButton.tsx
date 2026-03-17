@@ -1,8 +1,8 @@
 /** @format */
 
 import CheckIconFilled from "@/app/icons/check";
-import ThreeDotsHorizontalIcon from "@/app/icons/three-dots";
 import InfoPopup from "@/app/(home)/components/InfoPopup";
+import { Image } from "antd";
 
 interface Props {
   confidential: boolean;
@@ -21,16 +21,15 @@ export default function ConfidentialButton(props: Props) {
         <p className="text-xs leading-6 sm:text-base font-medium">
           Marked as Confidential
         </p>
-        <button className="ml-auto cursor-pointer" onClick={props.togglePrompt}>
-          <ThreeDotsHorizontalIcon
-            width={"20"}
-            className="lg:hidden"
-            fillColor="#ffffff"
-          />
-          <ThreeDotsHorizontalIcon
-            width={"26"}
-            className="lg:block hidden"
-            fillColor="#ffffff"
+        <button
+          className="ml-auto hidden lg:flex items-center justify-end lg:justify-center pr-0"
+          onClick={props.togglePrompt}
+        >
+          <Image
+            src="/icons/info.png"
+            className="w-full h-full"
+            alt="info"
+            preview={false}
           />
         </button>
 
@@ -47,14 +46,13 @@ export default function ConfidentialButton(props: Props) {
     <div className="bg-[#E3E3E3] px-4 sm:px-8 my-4 mb-[7px] sm:mb-8 flex gap-4 items-center h-6 sm:h-12 text-[#333333] capitalize font-semibold">
       <button className="h-[18px] w-[18px] sm:h-6 sm:w-6 rounded-[5px] border-2 border-black"></button>
       <p className="text-xs sm:text-base">Marked as Confidential</p>
-      <button className="ml-auto">
-        <InfoPopup
-          isOpen={props.promptShown ?? false}
-          onClose={props.togglePrompt ?? (() => {})}
-          title="Mark as Confidential"
-          description="Confidential Orders are classified design files that users restrict us permission to share on our site"
-        />
-      </button>
+      <button className="ml-auto"></button>
+      <InfoPopup
+        isOpen={props.promptShown ?? false}
+        onClose={props.togglePrompt ?? (() => {})}
+        title="Mark as Confidential"
+        description="Confidential Orders are classified design files that users restrict us permission to share on our site"
+      />
     </div>
   );
 }

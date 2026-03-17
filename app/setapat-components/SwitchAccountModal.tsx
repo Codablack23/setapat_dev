@@ -43,9 +43,8 @@ export function SwitchAccountModal({
     getAllowedAccountSwitch();
   }, [getAllowedAccountSwitch]);
 
-  const switchToDesignerAccount:MouseEventHandler = async (e) => {
-
-    e.stopPropagation()
+  const switchToDesignerAccount: MouseEventHandler = async (e) => {
+    e.stopPropagation();
 
     const designerUrl =
       process.env.NEXT_PUBLIC_DESIGNER_URL ?? "https://designer.setapat.com";
@@ -64,7 +63,9 @@ export function SwitchAccountModal({
             "An error occurred could not switch to designer account",
         );
       }
-      window.location.assign(`${designerUrl}/accounts/switch/${res.data.token}`);
+      window.location.assign(
+        `${designerUrl}/accounts/switch/${res.data.token}`,
+      );
     } catch (err) {
       const description =
         (err as Error)?.message ??
@@ -77,9 +78,8 @@ export function SwitchAccountModal({
       setSwitchingToDesigner(false);
     }
   };
-  const switchToSupervisorAccount:MouseEventHandler = async (e) => {
-
-    e.stopPropagation()
+  const switchToSupervisorAccount: MouseEventHandler = async (e) => {
+    e.stopPropagation();
 
     const supervisorUrl =
       process.env.NEXT_PUBLIC_SUPERVISOR_URL ??
@@ -93,7 +93,9 @@ export function SwitchAccountModal({
             "An error occurred could not switch to supervisor account",
         );
       }
-      window.location.assign(`${supervisorUrl}/accounts/switch/${res.data.token}`);
+      window.location.assign(
+        `${supervisorUrl}/accounts/switch/${res.data.token}`,
+      );
     } catch (err) {
       const description =
         (err as Error)?.message ??
@@ -144,7 +146,10 @@ export function SwitchAccountModal({
                 height={28}
                 width={28}
               />
-              <p className="text-xs lg:text-lg">Designer</p>
+              <p className="text-xs lg:text-lg">
+                Designer{" "}
+                <span className="text-[#A8A8A8]">(Desktop View Only)</span>
+              </p>
               {switchingToDesigner && (
                 <div className="ml-auto">
                   <Spinner height={24} width={24} />
@@ -154,7 +159,9 @@ export function SwitchAccountModal({
             <button
               onClick={switchToSupervisorAccount}
               disabled={
-                loading || !allowedSwitchAccounts.includes("SUPERVISOR") || switchingToSupervisor
+                loading ||
+                !allowedSwitchAccounts.includes("SUPERVISOR") ||
+                switchingToSupervisor
               }
               className="h-[34px] disabled:cursor-not-allowed disabled:opacity-40 lg:h-[51px] mt-[1px] bg-[#e3e3e3] rounded-b-lg w-full text-setapat-black px-4 flex items-center gap-x-2"
             >

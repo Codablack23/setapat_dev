@@ -24,6 +24,7 @@ import { AlertContext } from "@/app/contexts/Alert/AlertContext";
 import { ShareModal } from "@/app/setapat-components/ShareModal";
 import useModal from "@/hooks/useModal";
 import { shareDataNative, validateDeviceType } from "@/utils/helpers";
+import SocketProvider from "@/services/Socket";
 
 
 interface Props {
@@ -235,11 +236,16 @@ export function Design(props: TDprops) {
 }
 
 export default function TopDesigns(props: Props) {
-	const { designMetaData, loading } = useDesignSamplesMetadata("top-designs");
+	const { designMetaData, loading, refetch } = useDesignSamplesMetadata("top-designs");
 	const [scrollLeft, setScrollLeft] = useState(0);
 	const [maxScroll, setMaxScroll] = useState(0);
 	const [cardWidth, setCardWidth] = useState(0);
 	const [currentGroup, setCurrentGroup] = useState(0);
+
+ 
+	useEffect(()=>{
+		SocketProvider.eventListener("new_like",refetch)
+	},[refetch])
 
 	const designRef = useRef<HTMLDivElement>(null);
 
@@ -324,6 +330,7 @@ export default function TopDesigns(props: Props) {
 			const metadata = designMetaData?.[sample.id];
 			return {
 				...sample,
+				...metadata,
 				is_liked: metadata?.is_liked ?? sample.is_liked,
 				is_favourite: metadata?.is_favourite ?? sample.is_favourite,
 			};

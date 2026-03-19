@@ -5,23 +5,25 @@ import {
 	SetapatDropDown,
 } from "@/app/(home)/components/shared/SetapatDropDown";
 
+import { FeedBackCategory } from "@/services/User";
+
 const options: SetapatOption[] = [
 	{ value: "", label: "Select Category" },
-	{ value: "design-order", label: "Design order" },
-	{ value: "design-billing", label: "Design billing" },
-	{ value: "refunds", label: "Refunds" },
-	{ value: "customer-service", label: "Customer service" },
-	{ value: "i-have-a-sugestion", label: "I have a sugestion" },
+	{ value: FeedBackCategory.DESIGN_ORDER, label: "Design order" },
+	{ value: FeedBackCategory.DESIGN_BILLING, label: "Design billing" },
+	{ value: FeedBackCategory.REFUNDS, label: "Refunds" },
+	{ value: FeedBackCategory.CUSTOMER_SERVICE, label: "Customer service" },
+	{ value: FeedBackCategory.I_HAVE_A_SUGGESTION, label: "I have a sugestion" },
 	{
-		value: "i-can't-log-into-my-account",
+		value: FeedBackCategory.CANT_LOG_INTO_ACCOUNT,
 		label: "I can't log into my account",
 	},
-	{ value: "i-can't-download-files", label: "I can't download files" },
+	{ value: FeedBackCategory.CANT_DOWNLOAD_FILES, label: "I can't download files" },
 	{
-		value: "i-want-to-delete-my-account-and-data",
+		value: FeedBackCategory.DELETE_ACCOUNT_AND_DATA,
 		label: "I want to delete my account and data",
 	},
-	{ value: "others", label: "Others" },
+	{ value: FeedBackCategory.OTHERS, label: "Others" },
 ];
 
 interface ComplaintReasonProps {

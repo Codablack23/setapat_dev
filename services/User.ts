@@ -24,6 +24,29 @@ interface UpdateDetails {
     gender?:Gender
 }
 
+export enum FeedBackCategory {
+  DESIGN_ORDER = "design_order",
+  DESIGN_BILLING = "design_billing",
+  REFUNDS = "refunds",
+  CUSTOMER_SERVICE = "customer_service",
+  I_HAVE_A_SUGGESTION = "i_have_a_suggestion",
+  CANT_LOG_INTO_ACCOUNT = "i_can't_log_into_my_account",
+  CANT_DOWNLOAD_FILES = "i_can't_download_files",
+  DELETE_ACCOUNT_AND_DATA = "i_want_to_delete_my_account_and_data",
+  OTHERS = "others",
+}
+
+export enum FeedbackType {
+  ISSUE = "ISSUE",
+  SUGGESTION = "SUGGESTION",
+}
+
+export interface FeedbackPayload {
+  category: FeedBackCategory;
+  type: FeedbackType;
+  comment: string;
+}
+
 class UserService {
     private api: string = `${api}/users`
     private config = ()=>getHeaderConfig()
@@ -94,6 +117,16 @@ class UserService {
         catch (err: any) {
             return (err as AxiosError<ApiResponse>).response?.data as ApiResponse;
 
+        }
+    }
+
+    async submitFeedback(payload: FeedbackPayload) {
+        try {
+            const res = await axios.post<ApiResponse>(`${api}/feedback/suggestions`, payload, this.config())
+            return res.data
+        }
+        catch (err: any) {
+            return (err as AxiosError<ApiResponse>).response?.data as ApiResponse;
         }
     }
   

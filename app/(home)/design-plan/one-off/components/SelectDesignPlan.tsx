@@ -30,7 +30,7 @@ function QuickDeliveryCard(
       style={{ color: isDisabled ? "#707070" : "inherit" }}
       onClick={isDisabled ? onDisabledClick : undefined}
     >
-      <div className="flex gap-[4px] lg:gap-[8px] accent-gray-300 items-center">
+      <div className="flex gap-[4px] lg:gap-[8px] accent-[#E3E3E3] items-center">
         <SetapatCheckBox
           checked={quickDelivery && !isDisabled}
           onClick={isDisabled ? () => {} : handleSetQuickDelivery}

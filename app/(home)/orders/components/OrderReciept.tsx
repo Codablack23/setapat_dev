@@ -173,7 +173,8 @@ export default function OrderReciept(props: OrderRecieptProps) {
       if (!imageBlob) throw new Error("Could not create image blob");
 
       // ⬇️ 2. Upload full PNG
-      imageUrl = await FirebaseService.uploadFiles(imageBlob);
+      const imageFile = new File([imageBlob], "receipt.png", { type: "image/png" });
+      imageUrl = await FirebaseService.uploadFiles(imageFile);
       if (!imageUrl) throw new Error("Could not upload receipt image");
 
       // ⬇️ 3. Generate single-page A4 PDF
@@ -189,7 +190,8 @@ export default function OrderReciept(props: OrderRecieptProps) {
       const pdfBlob = pdf.output("blob");
 
       // ⬇️ 4. Upload PDF
-      pdfUrl = await FirebaseService.uploadFiles(pdfBlob);
+      const pdfFile = new File([pdfBlob], "receipt.pdf", { type: "application/pdf" });
+      pdfUrl = await FirebaseService.uploadFiles(pdfFile);
       if (!pdfUrl) throw new Error("Could not upload receipt PDF");
 
       // ⬇️ 5. Save URLs in DB

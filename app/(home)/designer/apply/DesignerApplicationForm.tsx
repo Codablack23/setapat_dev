@@ -9,7 +9,8 @@ import { notification } from "antd";
 import {
   SpecificationPicker,
   WorkingDayPicker,
-  WorkingHoursPicker,
+  WorkingHourPicker,
+  DesignToolPicker
 } from "./ItemPicker";
 import { SetapatDropDown } from "@/app/(home)/components/shared/SetapatDropDown";
 import { DesignerApplicationService } from "@/services/Application";
@@ -57,6 +58,7 @@ interface FormData {
   working_days: string[];
   opens_at: string;
   closes_at: string;
+  tools: string[];
 }
 
 export default function ApplicationForm() {
@@ -73,6 +75,7 @@ export default function ApplicationForm() {
     working_days: [],
     opens_at: "09:00",
     closes_at: "18:00",
+    tools: [],
   });
 
   const handleInput: ChangeEventHandler<HTMLInputElement> = (e) => {
@@ -156,7 +159,25 @@ export default function ApplicationForm() {
                 >
                   Working Hours <span>*</span>
                 </label>
-                <WorkingHoursPicker />
+                <WorkingHourPicker 
+                  opensAt={formData.opens_at}
+                  setOpensAt={(val) => handleUpdate({ opens_at: val })}
+                  closesAt={formData.closes_at}
+                  setClosesAt={(val) => handleUpdate({ closes_at: val })}
+                />
+              </div>
+
+              <div className="my-2 px-3 w-full">
+                <label
+                  htmlFor=""
+                  className="font-normal text-[#A8A8A8] text-base"
+                >
+                  Design Tools <span>*</span>
+                </label>
+                <DesignToolPicker
+                  value={formData.tools}
+                  handleSelect={(value) => handleUpdate({ tools: value })}
+                />
               </div>
 
               <InputField

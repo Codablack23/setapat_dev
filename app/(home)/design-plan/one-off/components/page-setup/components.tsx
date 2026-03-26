@@ -15,7 +15,7 @@ interface HeaderProps {
 interface WidthFieldProps {
   value: number | string;
   paperType: string;
-  handleInput: (value: number) => void;
+  handleInput: (value: number | string) => void;
 }
 
 interface OrientationFieldProps {
@@ -40,7 +40,6 @@ export const Header = (props: HeaderProps) => (
   </>
 );
 export const WidthField = (props: WidthFieldProps) => {
-  const [editable, setEditable] = useState(false);
   return (
     <div className="flex-1 sm:text-base md:text-lg">
       <div className="flex gap-2 sm:gap-0 justify-between items-center">
@@ -51,25 +50,20 @@ export const WidthField = (props: WidthFieldProps) => {
         </div>
         <div className="flex-1  max-w-[155px] px-[14px] flex lg:min-h-[51px] min-h-[36px] items-center border rounded-md border-setapat-black">
           <input
-            onChange={(e) => props.handleInput(parseFloat(e.target.value))}
-            readOnly={props.paperType !== "custom" && !editable}
+            onChange={(e) => {
+              const val = e.target.value;
+              props.handleInput(val === "" ? "" : parseFloat(val));
+            }}
             type="number"
             value={props.value}
-            className="w-full rounded-md outline-0 text-base lg:font-bold font-normal lg:text-lg"
+            className="w-full rounded-md outline-none border-none bg-transparent focus:ring-0 text-base lg:font-bold font-normal lg:text-lg"
           />
-          {props.paperType === "custom" && (
-            <button onClick={() => setEditable((prev) => !prev)}>
-              <Pencil height={32} width={32} className="hidden lg:block" />
-              <Pencil height={24} width={24} className="lg:hidden" />
-            </button>
-          )}
         </div>
       </div>
     </div>
   );
 };
 export const HeightField = (props: WidthFieldProps) => {
-  const [editable, setEditable] = useState(false);
   return (
     <div className="flex-1 text-xs sm:text-sm md:text-lg">
       <div className="flex gap-[4px] sm:gap-0 justify-between items-center">
@@ -81,17 +75,13 @@ export const HeightField = (props: WidthFieldProps) => {
         <div className="flex-1 max-w-[155px] px-[14px] lg:px-[14px] lg:min-h-[51px] min-h-[36px] flex items-center border rounded-md border-setapat-black">
           <input
             type="number"
-            onChange={(e) => props.handleInput(parseFloat(e.target.value))}
-            readOnly={props.paperType !== "custom" || !editable}
+            onChange={(e) => {
+              const val = e.target.value;
+              props.handleInput(val === "" ? "" : parseFloat(val));
+            }}
             value={props.value}
-            className="w-full outline-0 font-normal lg:font-bold text-xs lg:text-[18px]"
+            className="w-full outline-none border-none bg-transparent focus:ring-0 font-normal lg:font-bold text-xs lg:text-[18px]"
           />
-          {props.paperType === "custom" && (
-            <button onClick={() => setEditable((prev) => !prev)}>
-              <Pencil height={32} width={32} className="hidden lg:block" />
-              <Pencil height={24} width={24} className="lg:hidden" />
-            </button>
-          )}
         </div>
       </div>
     </div>

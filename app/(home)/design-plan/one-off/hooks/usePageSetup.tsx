@@ -147,22 +147,62 @@ export default function usePageSetup(pageNumber: number) {
         return selectedDesignType ? getDesignTypeDetails(selectedDesignType) : getDefaultDesignType()
     }
 
-    // Update width and determine orientation
+    // Update width and determine orientation and paper type
     const setWidth = (width: number | string) => {
-        const orientation = parseFloat(currentPageSetup.height.toString()) > parseFloat(width.toString())
-            ? "portrait"
-            : "landscape"
+        const height = currentPageSetup.height;
+        const widthVal = parseFloat(width.toString()) || 0;
+        const heightVal = parseFloat(height.toString()) || 0;
+        
+        const orientation = heightVal > widthVal ? "portrait" : "landscape";
 
-        handleUpdatePageSetup({ width, orientation })
+        let paperType = "custom";
+        const selectedDesignType = designTypes.find(type => type.name === currentPageSetup.designType);
+        
+        if (selectedDesignType) {
+            const { _paperSizes } = getDesignTypeDetails(selectedDesignType);
+            const matchedSize = _paperSizes.find(size => {
+                const dims = size.dimensions[currentPageSetup.unit];
+                if (!dims) return false;
+                const [w, h] = dims;
+                const matchNormal = parseFloat(w.toString()) === widthVal && parseFloat(h.toString()) === heightVal;
+                const matchInverted = parseFloat(h.toString()) === widthVal && parseFloat(w.toString()) === heightVal;
+                return matchNormal || matchInverted;
+            });
+            if (matchedSize) {
+                paperType = matchedSize.slug;
+            }
+        }
+
+        handleUpdatePageSetup({ width, orientation, paperType });
     }
 
-    // Update height and determine orientation
+    // Update height and determine orientation and paper type
     const setHeight = (height: number | string) => {
-        const orientation = parseFloat(height.toString()) > parseFloat(currentPage.width.toString())
-            ? "portrait"
-            : "landscape"
+        const width = currentPageSetup.width;
+        const widthVal = parseFloat(width.toString()) || 0;
+        const heightVal = parseFloat(height.toString()) || 0;
+        
+        const orientation = heightVal > widthVal ? "portrait" : "landscape";
 
-        handleUpdatePageSetup({ height, orientation })
+        let paperType = "custom";
+        const selectedDesignType = designTypes.find(type => type.name === currentPageSetup.designType);
+        
+        if (selectedDesignType) {
+            const { _paperSizes } = getDesignTypeDetails(selectedDesignType);
+            const matchedSize = _paperSizes.find(size => {
+                const dims = size.dimensions[currentPageSetup.unit];
+                if (!dims) return false;
+                const [w, h] = dims;
+                const matchNormal = parseFloat(w.toString()) === widthVal && parseFloat(h.toString()) === heightVal;
+                const matchInverted = parseFloat(h.toString()) === widthVal && parseFloat(w.toString()) === heightVal;
+                return matchNormal || matchInverted;
+            });
+            if (matchedSize) {
+                paperType = matchedSize.slug;
+            }
+        }
+
+        handleUpdatePageSetup({ height, orientation, paperType });
     }
 
     // Force set orientation and swap dimensions if needed

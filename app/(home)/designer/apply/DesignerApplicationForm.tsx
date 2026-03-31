@@ -110,7 +110,7 @@ export default function ApplicationForm() {
         </div>
       )}
       <div className="px-4">
-        <div className="w-full max-w-[650px] border border-black rounded-lg py-5 mx-auto px-[15px] sm:px-[55px]">
+        <div className="w-full max-w-[650px] border border-black rounded-lg py-5 mx-auto px-[15px] sm:px-[55px] overflow-hidden">
           <form className=" max-w-[539px] mx-auto" onSubmit={handleSubmit}>
             <p className="font-bold text-[32px] md:text-[40px] text-[#707070] leading-8 md:leading-10 md:mb-[30px] text-center">
               Designer <br /> Application
@@ -199,7 +199,7 @@ export default function ApplicationForm() {
                   >
                     Design Specifications <span>*</span>
                   </label>
-                  <div className="md:w-full pl-[16px] md:pl-0">
+                  <div className="w-full">
                     <SpecificationPicker
                       value={designerSpecifications}
                       handleSelect={setDesignerSpecifications}
@@ -213,7 +213,7 @@ export default function ApplicationForm() {
                   >
                     Working Days <span>*</span>
                   </label>
-                  <div className="md:w-full pl-[16px] md:pl-0">
+                  <div className="w-full">
                     <WorkingDayPicker
                       value={workingDays}
                       handleSelect={setWorkingDays}
@@ -227,7 +227,7 @@ export default function ApplicationForm() {
                   >
                     Working Hours <span>*</span>
                   </label>
-                  <div className="md:w-full pl-[16px] md:pl-0">
+                  <div className="w-full">
                     <WorkingHourPicker
                       opensAt={opensAt}
                       setOpensAt={setOpensAt}
@@ -243,7 +243,7 @@ export default function ApplicationForm() {
                   >
                     Design Tools <span>*</span>
                   </label>
-                  <div className="md:w-full pl-[16px] md:pl-0">
+                  <div className="w-full">
                     <DesignToolPicker value={tools} handleSelect={setTools} />
                   </div>
                 </div>

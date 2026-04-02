@@ -8,6 +8,9 @@ import { useState } from "react";
 import ComplaintReason from "../components/ComplaintReasons";
 import { BackHeader2 } from "../../components/shared/BackHeader";
 import Image from "next/image";
+import { message } from "antd";
+import UserService, { FeedBackCategory, FeedbackType } from "@/services/User";
+import Spinner from "@/app/(home)/components/Spinner";
 
 export default function Page() {
 	const [current, setCurrent] = useState({
@@ -20,9 +23,38 @@ export default function Page() {
 	}
 
 	const [reason, setReason] = useState("");
+	const [comment, setComment] = useState("");
 	const [isEditing, setIsEditing] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+
 	const handleSelect = (value: string) => {
 		setReason(value);
+	};
+
+	const handleSubmit = async () => {
+		if (!reason || !comment.trim()) {
+			message.error("Please select a category and write a message");
+			return;
+		}
+
+		setIsSubmitting(true);
+
+		const payload = {
+			category: reason as FeedBackCategory,
+			type: FeedbackType.ISSUE,
+			comment,
+		};
+
+		const res = await UserService.submitFeedback(payload);
+		setIsSubmitting(false);
+
+		if (res?.status === "success" || res?.message?.toLowerCase().includes("success")) {
+			message.success("Issue reported successfully");
+			setReason("");
+			setComment("");
+		} else {
+			message.error(res?.message || "Failed to report issue");
+		}
 	};
 
 	return (
@@ -73,9 +105,17 @@ export default function Page() {
 								placeholder="Write us a message"
 								className="p-3 text-setapat-black border rounded-md my-3 border-[#A8A8A8] bg-[#F0F0F0] w-full resize-none"
 								id=""
-								rows={7}></textarea>
-							<button className="bg-setapat-black h-12 flex items-center justify-center text-base sm:text-lg text-center rounded-md text-white w-full">
-								Submit
+								rows={7}
+								value={comment}
+								onChange={(e) => setComment(e.target.value)}
+								disabled={isSubmitting}
+							></textarea>
+							<button 
+								onClick={handleSubmit} 
+								disabled={isSubmitting}
+								className="bg-setapat-black h-12 flex gap-2 items-center justify-center text-base sm:text-lg text-center rounded-md text-white w-full disabled:opacity-50"
+							>
+								{isSubmitting ? <Spinner width={20} height={20} /> : "Submit"}
 							</button>
 						</div>
 					</div>

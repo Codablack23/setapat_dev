@@ -14,10 +14,10 @@ const firebaseConfig = {
   storageBucket: "setapat-25a80.appspot.com",
   messagingSenderId: "129057034112",
   appId: "1:129057034112:web:c3f8a41406679e0c837b65",
-  measurementId: "G-RBZJJVY3QG"
+  measurementId: "G-RBZJJVY3QG",
 };
 
 // Initialize Firebase
 export const app = initializeApp(firebaseConfig);
 // const analytics = getAnalytics(app);
-export const storage = getStorage(app)
+export const storage = getStorage(app);

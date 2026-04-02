@@ -123,7 +123,7 @@ class Auth {
     }
     async forgotPassword(email: string) {
         try {
-            const { data } = await axios.post<ApiResponse>(`${this.api}/accounts/forgot-password`, { email }, this.config())
+            const { data } = await axios.post<ApiResponse>(`${this.api}/forgot-password`, { email, source: "USER" }, this.config())
             return data
         }
         catch (err) {
@@ -131,9 +131,9 @@ class Auth {
 
         }
     }
-    async resetPassword(id: string, password: string) {
+    async resetPassword(token: string, password: string) {
         try {
-            const { data } = await axios.post<ApiResponse>(`${this.api}/accounts/reset-password/${id}`, { password }, this.config())
+            const { data } = await axios.post<ApiResponse>(`${this.api}/reset-password/${token}`, { password }, this.config())
             return data
         }
         catch (err) {

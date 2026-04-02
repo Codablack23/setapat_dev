@@ -244,7 +244,7 @@ export default function TopDesigns(props: Props) {
 
  
 	useEffect(()=>{
-		SocketProvider.eventListener("new_like",refetch)
+		return SocketProvider.eventListener("new_like",refetch)
 	},[refetch])
 
 	const designRef = useRef<HTMLDivElement>(null);

@@ -24,7 +24,7 @@ const CARDS_PER_SCROLL = 4;
 function DesignCollection({ collection }: DCprops) {
   return (
     <>
-      <div className="design-card lg:mb-[23px] mx-1 lg:mx-auto card p-1 lg:p-0 h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
+      <div className="design-card lg:mb-[23px] mx-1 lg:mx-auto card p-1 lg:p-[5px] h-[160px] lg:h-auto pb-[4px] rounded-b-lg">
         <Link
           href={`design-plan/one-off?design_type=${collection.design_type.toLowerCase()}&package=${collection.package?.toLowerCase()}`}
         >
@@ -109,20 +109,21 @@ export default function DesignCollections(props: Props) {
     (direction: "next" | "prev") => () => {
       if (!collectionRef.current || cardWidth <= 0) return;
 
-      const newGroup = direction === "next" 
-        ? Math.min(currentGroup + 1, totalGroups - 1)
-        : Math.max(currentGroup - 1, 0);
-      
+      const newGroup =
+        direction === "next"
+          ? Math.min(currentGroup + 1, totalGroups - 1)
+          : Math.max(currentGroup - 1, 0);
+
       const scrollPosition = newGroup * CARDS_PER_SCROLL * cardWidth;
-      
+
       collectionRef.current.scrollTo({
         left: scrollPosition,
         behavior: "smooth",
       });
-      
+
       setCurrentGroup(newGroup);
     },
-    [cardWidth, currentGroup, totalGroups]
+    [cardWidth, currentGroup, totalGroups],
   );
 
   // Drag-to-scroll state
@@ -180,7 +181,7 @@ export default function DesignCollections(props: Props) {
       </h3>
 
       <div
-        className={`flex lg:gap-[11px] gap-0 design-collection-container w-full px-[17px] lg:px-0 overflow-x-scroll lg:overflow-x-hidden ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+        className={`flex lg:gap-[16px] gap-0 design-collection-container w-full px-[17px] lg:px-0 overflow-x-scroll lg:overflow-x-hidden ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
         ref={collectionRef}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
@@ -188,14 +189,14 @@ export default function DesignCollections(props: Props) {
         onMouseLeave={handleMouseLeave}
       >
         <button
-          onClick={scrollByGroup('prev')}
+          onClick={scrollByGroup("prev")}
           disabled={isAsStart}
           className={`hidden z-[20] md:flex items-center justify-center rounded-full h-10 w-10 -left-[21px] bg-yellow-400 absolute top-40  `}
         >
           <ArrowLeftIcon iconColor={isAsStart ? "#A8A8A8" : "#000000"} />
         </button>
         <button
-          onClick={scrollByGroup('next')}
+          onClick={scrollByGroup("next")}
           disabled={isAtEnd}
           className={`hidden md:flex items-center justify-center rounded-full z-[20] h-10 w-10 bg-yellow-400 absolute top-40 -right-[0px]`}
         >

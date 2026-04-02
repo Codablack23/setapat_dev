@@ -51,19 +51,11 @@ function AuthUserNav(props: AuthUserNavProps) {
           <Link href={"/cart/"} className="">
             <Cart height={36} width={36} />
           </Link>
-          {/* <NotificationBadge
-						hasNotification={hasOrderNotification}
-						count={order.length}
-					/> */}
         </div>
         <div className="relative">
           <Link href={"/help/"}>
             <QuestionMarkIcon width={36} height={36} />
           </Link>
-          {/* <NotificationBadge
-						hasNotification={hasDisputeNotification}
-						count={dispute.length}
-					/> */}
         </div>
         <div className="relative">
           <Link href={"/profile/"}>
@@ -144,7 +136,7 @@ export default function Navbar() {
               </button>
               {/*  */}
               <Link href={"/"}>
-                <div className="max-w-[500px] flex gap-[9px] lg:gap-[6px] items-center">
+                <div className="max-w-[500px] relative flex gap-[9px] lg:gap-[6px] items-center">
                   <Image
                     src="/icons/logo.svg"
                     alt="menu"
@@ -153,8 +145,8 @@ export default function Navbar() {
                     className="mt-2"
                     preview={false}
                   />
-                  <div className="w-[66px] rounded-full h-[28px] flex items-center justify-center bg-setapat-black">
-                    <p className="text-base font-light text-center text-white">
+                  <div className="lg:w-[66px] absolute -right-11 lg:-right-[70px] w-[40px] rounded-full lg:h-[28px] h-[18px] flex items-center justify-center bg-setapat-black">
+                    <p className="text-xs lg:text-base font-normal text-center text-white">
                       Beta
                     </p>
                   </div>

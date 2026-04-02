@@ -27,14 +27,14 @@ function QuickDeliveryCard(
       className={`flex px-4 lg:px-[28px] mt-[7px] bg-[#E3E3E3] h-6 py-[3px] sm:h-11 lg:py-[10px] justify-between items-center ${
         isDisabled ? "cursor-pointer" : ""
       }`}
-      style={{ color: isDisabled ? "#707070" : "inherit" }}
+      style={{ color: isDisabled ? "#A8A8A8" : "inherit" }}
       onClick={isDisabled ? onDisabledClick : undefined}
     >
       <div className="flex gap-[4px] lg:gap-[8px] accent-[#E3E3E3] items-center">
         <SetapatCheckBox
           checked={quickDelivery && !isDisabled}
-          onClick={isDisabled ? () => {} : handleSetQuickDelivery}
-          checkColor={isDisabled ? "#707070" : undefined}
+          onClick={isDisabled ? (onDisabledClick || (() => {})) : handleSetQuickDelivery}
+          checkColor={isDisabled ? "#A8A8A8" : undefined}
           disabled={isDisabled}
         />
         <p className="lg:ml-1 text-xs sm:text-base font-normal sm:font-medium">

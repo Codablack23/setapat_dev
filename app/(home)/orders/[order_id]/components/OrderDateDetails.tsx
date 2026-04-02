@@ -64,15 +64,11 @@ export default function OrderDateDetails(props: Props) {
 
   const deliveryTime = order.delivery_time || 24;
   const delivery_date = order.delivery_date
-    ? DateTime.fromISO((order.delivery_date as string).replace(/(Z|\+00:00)$/, ""), {
-        zone: "Africa/Lagos",
-      })
+    ? DateTime.fromISO(order.delivery_date as string)
     : orderTimeDate.plus({ hours: deliveryTime });
 
   const delay_date = order.delay_time
-    ? DateTime.fromISO(order.delay_time.replace(/(Z|\+00:00)$/, ""), {
-        zone: "Africa/Lagos",
-      })
+    ? DateTime.fromISO(order.delay_time)
     : delivery_date;
 
   return (
@@ -113,15 +109,11 @@ export function EditedOrderDateDetails(props: EditDateDetailsProps) {
 
   const deliveryTime = order.delivery_time || 24;
   const deliveryDate = order.delivery_date
-    ? DateTime.fromISO((order.delivery_date as string).replace(/(Z|\+00:00)$/, ""), {
-        zone: "Africa/Lagos",
-      })
+    ? DateTime.fromISO(order.delivery_date as string)
     : DateTime.fromJSDate(new Date(dateCreated)).plus({ hours: deliveryTime });
 
   const delayDate = order.delay_time
-    ? DateTime.fromISO(order.delay_time.replace(/(Z|\+00:00)$/, ""), {
-        zone: "Africa/Lagos",
-      })
+    ? DateTime.fromISO(order.delay_time)
     : deliveryDate;
 
   const orderTime = DateTime.fromJSDate(new Date(dateCreated)).toFormat(

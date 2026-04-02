@@ -3,6 +3,7 @@
 import CheckIconFilled from "@/app/icons/check";
 import InfoPopup from "@/app/(home)/components/InfoPopup";
 import { Image } from "antd";
+import InfoIcon from "@/app/icons/info";
 
 interface Props {
   confidential: boolean;
@@ -25,12 +26,13 @@ export default function ConfidentialButton(props: Props) {
           className="ml-auto hidden lg:flex items-center justify-end lg:justify-center pr-0"
           onClick={props.togglePrompt}
         >
-          <Image
-            src="/icons/info.png"
-            className="w-full h-full"
-            alt="info"
-            preview={false}
-          />
+          <InfoIcon width={32} height={32} className="hidden lg:block" />
+        </button>
+        <button
+          className="ml-auto block lg:hidden items-center justify-end lg:justify-center pr-0"
+          onClick={props.togglePrompt}
+        >
+          <InfoIcon width={24} height={24} className="block lg:hidden" />
         </button>
 
         <InfoPopup

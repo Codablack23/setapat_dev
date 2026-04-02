@@ -2,6 +2,7 @@
 
 import { BackHeader2 } from "../../components/shared/BackHeader";
 import RateCard from "./RateCard";
+import { Image } from "antd";
 
 function Hr() {
 	return (
@@ -15,8 +16,19 @@ interface Props {
 
 export default function PlansAndPricingPage(props: Props) {
 	return (
-		<section className="px-4 mx-auto main-container">
-			<BackHeader2 title="PLANS & PRICING" action={props.onClose} />
+		<>
+			<nav className="card sticky top-0 bg-white" style={{ zIndex: 1000 }}>
+				<div className="flex items-center justify-center main-container py-[14px] lg:h-[80px]">
+					<Image
+						preview={false}
+						src="/images/setapat-logo-light.svg"
+						width={"120px"}
+						alt="Logo"
+					/>
+				</div>
+			</nav>
+			<section className="px-4 mx-auto main-container mt-4">
+				<BackHeader2 title="PLANS & PRICING" action={props.onClose} />
 			<div className="h-[1px] w-full bg-[#D2D2D2] mt-[14px] my-[7px] sm:hidden"></div>
 			<div className="max-w-[610px] min-h-screen mx-auto">
 				<div className="">
@@ -64,5 +76,6 @@ export default function PlansAndPricingPage(props: Props) {
 				</div>
 			</div>
 		</section>
+		</>
 	);
 }

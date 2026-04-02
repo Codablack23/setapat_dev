@@ -330,9 +330,9 @@ class OrdersService {
         `${this.api}/payments/checkout`,
         {
           order_id,
-          amount:amount/10,
+          amount,
           payment_type,
-          edit_id
+          edit_id,
         },
         getHeaderConfig(),
       );

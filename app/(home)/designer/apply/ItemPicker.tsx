@@ -1,6 +1,9 @@
 /** @format */
 
 "use client";
+
+import TimeIcon from "@/app/icons/time";
+
 const specifications = [
   "Flyer",
   "Poster",
@@ -21,15 +24,7 @@ const specifications = [
   "Proposal",
   "Invoice",
 ];
-const allDays = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-];
+
 interface PickerProps {
   value: string[];
   handleSelect: (values: string[]) => void;
@@ -40,18 +35,19 @@ export function SpecificationPicker(props: PickerProps) {
       if (props.value.includes(spec)) {
         return props.handleSelect(props.value.filter((item) => item !== spec));
       }
+
       return props.handleSelect([...props.value, spec]);
     };
   };
   return (
-    <div className="flex flex-wrap w-full gap-2 my-2">
+    <div className="flex flex-wrap w-full gap-x-[3px] gap-y-2 my-2 sm:gap-2">
       {specifications.map((s) => (
         <button
           type="button"
           onClick={selectItem(s)}
-          className={`px-5 py-1 ${
-            props.value.includes(s) ? "bg-setapat-black text-white" : ""
-          } hover:bg-setapat-black hover:text-white rounded-md border text-sm border-setapat-black transition-all`}
+          className={`px-3 md:px-5 py-1 ${
+            props.value.includes(s) ? "bg-dark text-white" : ""
+          } hover:bg-dark hover:text-white rounded-md border text-sm border-dark transition-all`}
           key={s}
         >
           {s}
@@ -60,6 +56,16 @@ export function SpecificationPicker(props: PickerProps) {
     </div>
   );
 }
+
+const alldays = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
 
 export function WorkingDayPicker(props: PickerProps) {
   const selectItem = (spec: string) => {
@@ -72,15 +78,15 @@ export function WorkingDayPicker(props: PickerProps) {
   };
   return (
     <div className="flex flex-wrap w-full gap-[6px] my-2">
-      {allDays.map((d) => (
+      {alldays.map((d) => (
         <button
           type="button"
           onClick={selectItem(d)}
           className={`px-3 py-1 ${
             props.value.includes(d)
-              ? "bg-setapat-black text-white"
-              : "bg-transparent text-setapat-black"
-          } hover:bg-setapat-black hover:text-white rounded-[4px] border text-sm border-setapat-black transition-all`}
+              ? "bg-[#333333] text-white"
+              : "bg-transparent text-[#333333]"
+          } hover:bg-[#333333] hover:text-white rounded-[4px] border text-sm border-[#333333] transition-all`}
           key={d}
         >
           {d.slice(0, 3)}
@@ -118,9 +124,9 @@ export function DesignToolPicker(props: PickerProps) {
           onClick={selectItem(s)}
           className={`px-5 py-1 ${
             props.value.includes(s)
-              ? "bg-setapat-black text-white"
-              : "bg-transparent text-setapat-black"
-          } hover:bg-setapat-black hover:text-white rounded-[4px] border border-setapat-black text-sm transition-all`}
+              ? "bg-[#333333] text-white"
+              : "bg-transparent text-[#333333]"
+          } hover:bg-[#333333] hover:text-white rounded-[4px] border border-[#333333] text-sm transition-all`}
           key={s}
         >
           {s}
@@ -129,8 +135,6 @@ export function DesignToolPicker(props: PickerProps) {
     </div>
   );
 }
-
-import TimeIcon from "@/app/icons/time";
 
 interface WorkingHourPickerProps {
   opensAt: string;
@@ -156,20 +160,20 @@ export function WorkingHourPicker({
           setOpensAt("00:00");
           setClosesAt("23:59");
         }}
-        className={`border text-center flex items-center justify-center text-sm rounded-md w-[56px] h-[32px] font-normal transition-all ${
+        className={`border text-center flex items-center justify-center text-sm rounded-md w-full md:w-[56px] h-[32px] font-normal transition-all ${
           rawStartTime === "00:00" && rawStopTime === "23:59"
-            ? "bg-setapat-black text-white border-setapat-black"
-            : "border-setapat-black text-setapat-black hover:bg-setapat-black hover:text-white"
+            ? "bg-black text-white border-black"
+            : "border-black text-black hover:bg-black hover:text-white"
         }`}
       >
         24hrs
       </button>
-      <div className="flex border border-setapat-black rounded-md py-0.5 items-center px-2 gap-2 transition-all">
+      <div className="flex border border-black rounded-md py-0.5 items-center px-0.5 md:px-2 md:gap-2 transition-all">
         <div
-          className={`flex items-center gap-2 border border-setapat-black rounded-md px-2  transition-all relative ${
+          className={`flex items-center md:gap-2 border border-black rounded-md px-0.5 md:px-2 transition-all relative ${
             rawStartTime === "00:00" && rawStopTime === "23:59"
-              ? "bg-setapat-black text-white"
-              : "bg-transparent text-setapat-black"
+              ? "bg-black text-white"
+              : "bg-transparent text-black"
           }`}
           onClick={(e) => {
             const input = e.currentTarget.querySelector("input");
@@ -198,13 +202,13 @@ export function WorkingHourPicker({
           />
         </div>
 
-        <span>—</span>
+        <span className="px-0.5">—</span>
 
         <div
-          className={`flex items-center gap-2 border border-setapat-black rounded-md px-2  transition-all relative ${
+          className={`flex items-center md:gap-2 border border-black rounded-md md:px-2  transition-all relative ${
             rawStartTime === "00:00" && rawStopTime === "23:59"
-              ? "bg-setapat-black text-white"
-              : "bg-transparent text-setapat-black"
+              ? "bg-black text-white"
+              : "bg-transparent text-black"
           }`}
           onClick={(e) => {
             const input = e.currentTarget.querySelector("input");

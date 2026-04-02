@@ -3,6 +3,7 @@
 import ChevronDown from "@/app/icons/chevron-down";
 import { ReactNode, useState } from "react";
 
+/** @format */
 interface Data {
   [key: string]: any;
 }
@@ -23,8 +24,9 @@ interface DropDownProps {
   onSelect: (value: any, option?: Data) => void;
   options: SetapatOption[];
 }
+
 export function SetapatDropDown(props: DropDownProps) {
-  const { options, label } = props;
+  const { options } = props;
 
   const [open, setOpen] = useState(false);
   const currentOption = options.find(
@@ -47,7 +49,7 @@ export function SetapatDropDown(props: DropDownProps) {
         <header
           className={`${props.className} main-transition border opacity-60 flex justify-between rounded-md cursor-not-allowed w-full px-[14px] h-[36px] lg:h-[51px] items-center border-black`}
         >
-          <p className="text-base text-[#a8a8a8] font-bold capitalize lg:text-lg">
+          <p className="text-xs text-[#a8a8a8] font-bold capitalize lg:text-base">
             {props.value}
           </p>
           <button
@@ -73,11 +75,13 @@ export function SetapatDropDown(props: DropDownProps) {
       <>
         <header
           onClick={toggleDropDown}
-          className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[7px] lg:px-[14px] min-h-[36px] lg:min-h-[51px] items-center border-black`}
+          className={`${props.className} main-transition cursor-pointer border flex justify-between rounded-md w-full px-[14px] min-h-[48px] lg:min-h-[51px] items-center border-black`}
         >
-          <p className="text-base font-normal lg:font-bold lg:text-lg">
-            {currentOption ? currentOption.label : (label ?? "Select Options")}
-          </p>
+          <div className="text-base font-normal lg:text-base">
+            {currentOption
+              ? currentOption.label
+              : (props.label ?? <p>Select Category </p>)}
+          </div>
           <button
             type="button"
             className={`${
@@ -101,7 +105,7 @@ export function SetapatDropDown(props: DropDownProps) {
             return (
               <li
                 onClick={selectOption(option)}
-                className={`lg:font-bold font-normal text-base lg:text-lg ${
+                className={`lg:font-bold font-normal text-sm lg:text-base ${
                   option.disabled
                     ? "opacity-30 cursor-not-allowed"
                     : "cursor-pointer"
@@ -110,7 +114,7 @@ export function SetapatDropDown(props: DropDownProps) {
                 } hover:text-white hover:bg-[#A8A8A8] border-[#A8A8A8] h-[36px] lg:h-[51px] px-3 lg:px-[14px] flex items-center`}
                 key={option.value}
               >
-                <p className="text-base lg:text-[18px]">{option.label}</p>
+                <p className="text-[14px] lg:text-[16px]">{option.label}</p>
               </li>
             );
           })}

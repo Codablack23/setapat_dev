@@ -205,7 +205,7 @@ export default function ProfileDetails() {
                     title={
                       <p>
                         Switch Account{" "}
-                        <span className="text-[#A8A8A8]">
+                        <span className="text-[#A8A8A8] font-normal">
                           (Desktop View Only)
                         </span>
                       </p>

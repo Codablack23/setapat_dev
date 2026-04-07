@@ -24,7 +24,11 @@ import { useCopyAlert } from "@/app/contexts/CopyAlert";
 import BriefAttachmentItem from "@/app/(home)/design-plan/one-off/order-details/components/BriefAttachmentItem";
 import { CopyAlertType } from "@/app/contexts/CopyAlert/CopyContext";
 
+import { useRouter } from "next/navigation";
+import OrdersTabHeader from "../../components/OrdersTabHeader";
+
 export default function OrderDetails() {
+  const router = useRouter();
   const { openCopyAlert } = useCopyAlert();
 
   const [open, setOpen] = useState(false);
@@ -65,7 +69,20 @@ export default function OrderDetails() {
   return (
     <>
       <BackHeader2 title="Order Summary" />
-      <div className="lg:grid lg:grid-cols-12 lg:mt-7">
+      <section className="">
+        <header className="max-w-[800px] mx-auto">
+          <div className="px-4">
+            <OrdersTabHeader
+              source="page"
+              setActiveTab={(tab) => {
+                router.push(`/orders?status=${tab}`);
+              }}
+              activeTab="pending"
+            />
+          </div>
+        </header>
+
+        <div className="lg:grid lg:grid-cols-12 lg:mt-7">
         <div className="lg:col-span-6">
           <header className="lg:my-[10px] flex items-center justify-between">
             <div className="lg:min-w-[148px]">
@@ -174,6 +191,7 @@ export default function OrderDetails() {
           />
         </div>
       </div>
+      </section>
     </>
   );
 }

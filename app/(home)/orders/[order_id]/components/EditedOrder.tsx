@@ -22,12 +22,15 @@ import { OrderDetailContext } from "@/app/contexts/OrderContext";
 import { BackHeader2 } from "@/app/(home)/components/shared/BackHeader";
 import { useCopyAlert } from "@/app/contexts/CopyAlert";
 import BriefAttachmentItem from "@/app/(home)/design-plan/one-off/order-details/components/BriefAttachmentItem";
+import { useRouter } from "next/navigation";
+import OrdersTabHeader from "../../components/OrdersTabHeader";
 
 interface Props {
 	currentEdit: OrderEditData;
 }
 
 export default function EditedOrderDetails({ currentEdit }: Props) {
+	const router = useRouter();
 	const { openCopyAlert } = useCopyAlert();
 
 	const [open, setOpen] = useState(false);
@@ -66,6 +69,19 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
 	return (
 		<>
 			<BackHeader2 title="Order Summary" />
+			<section className="">
+				<header className="max-w-[800px] mx-auto">
+					<div className="px-4">
+						<OrdersTabHeader
+							source="page"
+							setActiveTab={(tab) => {
+								router.push(`/orders?status=${tab}`);
+							}}
+							activeTab="pending"
+						/>
+					</div>
+				</header>
+
 			<div className="lg:grid lg:grid-cols-8 lg:mt-7">
 				<div className="lg:col-span-4">
 					<header className="lg:my-[10px] flex items-center justify-between">
@@ -181,6 +197,7 @@ export default function EditedOrderDetails({ currentEdit }: Props) {
 					/>
 				</div>
 			</div>
+			</section>
 		</>
 	);
 }

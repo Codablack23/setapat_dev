@@ -14,7 +14,7 @@ export default function SetapatCheckBox(props: SetapatCheckBoxProps) {
   return (
     <>
       <button
-        disabled={props.disabled}
+        aria-disabled={props.disabled}
         type="button"
         onClick={onClick}
         className={`h-[24px] w-[24px] flex items-center justify-center cursor-pointer lg:hidden`}
@@ -34,7 +34,7 @@ export default function SetapatCheckBox(props: SetapatCheckBoxProps) {
         )}
       </button>
       <button
-        disabled={props.disabled}
+        aria-disabled={props.disabled}
         type="button"
         onClick={onClick}
         className={`h-[24px] w-[24px] hidden lg:flex items-center justify-center cursor-pointer`}

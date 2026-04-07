@@ -36,7 +36,7 @@ export default function Page() {
         order_number,
       }));
     },
-    [setQuery]
+    [setQuery],
   );
 
   const handleSelectTab = useCallback(
@@ -44,7 +44,7 @@ export default function Page() {
       router.push(`/orders?status=${tab}`);
       setActiveTab(tab); // sync immediately for UI
     },
-    [router]
+    [router],
   );
 
   // Sync URL status to internal state + query

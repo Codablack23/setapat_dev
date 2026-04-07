@@ -57,22 +57,20 @@ export default function OrderDateDetails(props: Props) {
   const { order } = props;
 
   const startedDate = DateTime.fromJSDate(new Date(order?.started_at));
-  const orderTimeDate = DateTime.fromJSDate(
-    new Date((order?.last_edited_at ?? order?.started_at) as string),
+  const fixTimezone = (dateStr: string) => dateStr ? dateStr.replace(/(Z|\+00:00)$/, "+01:00") : dateStr;
+  
+  const orderTimeDate = DateTime.fromISO(
+    fixTimezone((order?.last_edited_at ?? order?.started_at) as string)
   );
   const orderTime = orderTimeDate.toFormat("dd LLL yyyy | hh:mma");
 
   const deliveryTime = order.delivery_time || 24;
   const delivery_date = order.delivery_date
-    ? DateTime.fromISO((order.delivery_date as string).replace(/(Z|\+00:00)$/, ""), {
-        zone: "Africa/Lagos",
-      })
+    ? DateTime.fromISO(fixTimezone(order.delivery_date as string))
     : orderTimeDate.plus({ hours: deliveryTime });
 
   const delay_date = order.delay_time
-    ? DateTime.fromISO(order.delay_time.replace(/(Z|\+00:00)$/, ""), {
-        zone: "Africa/Lagos",
-      })
+    ? DateTime.fromISO(fixTimezone(order.delay_time))
     : delivery_date;
 
   return (
@@ -111,20 +109,18 @@ export default function OrderDateDetails(props: Props) {
 export function EditedOrderDateDetails(props: EditDateDetailsProps) {
   const { order, dateCreated, editId } = props;
 
+  const fixTimezone = (dateStr: string) => dateStr ? dateStr.replace(/(Z|\+00:00)$/, "+01:00") : dateStr;
+  
   const deliveryTime = order.delivery_time || 24;
   const deliveryDate = order.delivery_date
-    ? DateTime.fromISO((order.delivery_date as string).replace(/(Z|\+00:00)$/, ""), {
-        zone: "Africa/Lagos",
-      })
-    : DateTime.fromJSDate(new Date(dateCreated)).plus({ hours: deliveryTime });
+    ? DateTime.fromISO(fixTimezone(order.delivery_date as string))
+    : DateTime.fromISO(fixTimezone(dateCreated)).plus({ hours: deliveryTime });
 
   const delayDate = order.delay_time
-    ? DateTime.fromISO(order.delay_time.replace(/(Z|\+00:00)$/, ""), {
-        zone: "Africa/Lagos",
-      })
+    ? DateTime.fromISO(fixTimezone(order.delay_time))
     : deliveryDate;
 
-  const orderTime = DateTime.fromJSDate(new Date(dateCreated)).toFormat(
+  const orderTime = DateTime.fromISO(fixTimezone(dateCreated)).toFormat(
     "dd LLL yyyy | hh:mma",
   );
 

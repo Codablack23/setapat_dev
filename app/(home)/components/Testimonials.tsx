@@ -62,7 +62,7 @@ function RatingStars({ rating }: { rating: number }) {
 function Testimony({ author, comment, date, image, rating }: TDprops) {
   return (
     <div className="w-full">
-      <div className="flex w-full gap-2 lg:pl-[28px] lg:w-[400px] lg:h-[162px] lg:gap-[29px] sm:border sm:border-[#A8A8A8] rounded-md">
+      <div className="flex w-full gap-2 lg:pl-[28px] lg:w-[400px] lg:h-[162px]  lg:gap-[29px] sm:border sm:border-[#A8A8A8] rounded-md">
         <div className="w-[80px] h-[80%] lg:w-[100px] lg:h-[100px] lg:mt-[28px] mt-[7px]">
           <Image
             width={"100%"}
@@ -81,8 +81,9 @@ function Testimony({ author, comment, date, image, rating }: TDprops) {
               <RatingStars rating={rating} />
             </div>
 
-            <div className="flex lg:text-xs lg:w-[70px] font-light lg:font-normal text-[9px]">
-              {date}
+            <div className="flex flex-col items-end lg:text-xs font-light lg:font-normal text-[9px] leading-3">
+              <span>{date.split(" ")[0]}</span>
+              <span>{date.split(" ").slice(1).join(" ")}</span>
             </div>
           </div>
 
@@ -111,7 +112,7 @@ export default function Testimonial() {
         </button>
       </div>
       <div
-        className="lg:flex lg:gap-[16px] design-collection-container max-h-[320px] pt-2 overflow-auto"
+        className="lg:flex lg:gap-[16px] h-[238px] lg:h-0 design-collection-container max-h-[320px] pt-2 overflow-auto"
         ref={designRef}
         onClick={scroll(500)}
       >

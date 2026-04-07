@@ -201,13 +201,15 @@ export default function CompletedOrderDetails() {
       <BackHeader2 title="Order Summary" />
       <section className="">
         <header className="max-w-[800px] mx-auto">
-          <OrdersTabHeader
-            source="page"
-            setActiveTab={(tab) => {
-              router.push(`/orders?tab=${tab}`);
-            }}
-            activeTab="order history"
-          />
+          <div className="px-4">
+            <OrdersTabHeader
+              source="page"
+              setActiveTab={(tab) => {
+                router.push(`/orders?status=${tab}`);
+              }}
+              activeTab="history"
+            />
+          </div>
         </header>
 
         {/* ===>> ====>> MOBILE VIEW ONLY ===>> ===>> */}

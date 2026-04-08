@@ -321,7 +321,7 @@ export interface PageSetupUpdateData {
 }
 
 export type Orientation = "portrait" | "landscape";
-export type UnitsType = "px" | "cm" | "mm" | "in" | "ft";
+export type UnitsType = "px" | "cm" | "mm" | "in" | "ft" | "inch";
 export type Units = UnitsType[];
 export type DesignClassKeys = "A1" | "A" | "B" | "C" | "D";
 

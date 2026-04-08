@@ -157,7 +157,7 @@ export default function useOneOffOrder() {
         confidential: true,
       });
       const fourPageSetup: NewOrderPageSetUp[] = new Array(2).fill({
-        unit: _unit,
+        unit: _unit === "in" ? "inch" : _unit,
         paperType: _paperType,
         height: _height,
         price,
@@ -167,7 +167,7 @@ export default function useOneOffOrder() {
       });
       const singlePageSetup: NewOrderPageSetUp[] = [
         {
-          unit: _unit,
+          unit: _unit === "in" ? "inch" : _unit,
           paperType: _paperType,
           height: _height,
           width: _width,
